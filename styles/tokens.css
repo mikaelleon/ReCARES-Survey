@@ -146,3 +146,39 @@
   --border-default: rgba(255, 255, 255, 0.3);
   --border-subtle: rgba(255, 255, 255, 0.14);
 }
+
+/* ==========================================================================
+   Scrollbars: one quiet system for every scroller in the app.
+   - Thin, rounded thumb on a clear track, tinted from the page's own ink (never the OS grey).
+   - Darkens when the scroller itself is hovered, so it says "grab me" only when you are there.
+   - `:where()` keeps specificity at zero: any scroller with its own rule (the sidebar, the
+     hidden tab strips, the paper notices) keeps winning.
+   - Standard properties only (Chrome 121+, Firefox, Safari 18.2+); older Chromium falls back to
+     the native bar, which is fine.
+   ========================================================================== */
+:root {
+  --scrollbar-thumb: rgba(16, 40, 28, 0.3);
+  --scrollbar-thumb-hover: rgba(16, 40, 28, 0.55);
+  --scrollbar-track: transparent;
+}
+
+[data-theme='dark'] {
+  --scrollbar-thumb: rgba(229, 235, 232, 0.26);
+  --scrollbar-thumb-hover: rgba(229, 235, 232, 0.5);
+}
+
+:where(*) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* The page itself keeps the standard width: it is the one people grab most. */
+:where(html) {
+  scrollbar-width: auto;
+}
+
+@media (hover: hover) {
+  :where(*:not(html, body):hover) {
+    scrollbar-color: var(--scrollbar-thumb-hover) var(--scrollbar-track);
+  }
+}
