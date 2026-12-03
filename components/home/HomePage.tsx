@@ -13,15 +13,15 @@ const PHOTO_SIZES = '(min-width: 1280px) 140vw, 800px';
 const goals = [
   {
     title: 'Private reporting',
-    body: 'Residents can reach out about personal safety concerns without public posts or waiting for the office to open.',
+    body: 'Residents can raise concerns without public posts or waiting for the office to open.',
   },
   {
     title: 'Services without a trip to the office',
     body: 'Residents with disabilities or mobility challenges can request documents, raise concerns and get help without going in person.',
   },
   {
-    title: 'Faster security response',
-    body: 'Guards and HOA staff get your real-time location pin, so they can respond sooner to suspicious behavior, break-ins and other safety concerns.',
+    title: 'Faster response',
+    body: 'HOA staff get the details and location you share, so they can respond to your concern sooner.',
   },
 ];
 
@@ -111,7 +111,7 @@ export function HomePage() {
               We are exploring a collaboration with the Camella Homes Tibig Homeowners Association.
               Nothing here represents an established partnership. This survey tells us whether a
               system like this would be useful before we design or build anything. It asks about
-              HOA office hours, security and reporting channels. Your answers decide which features
+              HOA office hours and reporting channels. Your answers decide which features
               come first.
             </p>
           </Notice>

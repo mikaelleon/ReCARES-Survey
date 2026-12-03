@@ -36,7 +36,16 @@ export function HeroNotice() {
     >
       <div className="hero-mast">
         <Image
+          className="hero-mast__img--light"
           src="/images/ReCARES-LOGO_SVG/logo-favicon.svg"
+          alt=""
+          width={44}
+          height={44}
+          unoptimized
+        />
+        <Image
+          className="hero-mast__img--dark"
+          src="/images/ReCARES-LOGO_SVG/logo-darkmode.svg"
           alt=""
           width={44}
           height={44}
@@ -47,7 +56,7 @@ export function HeroNotice() {
       <NoticeRule />
 
       <p className="notice__eyebrow">Camella Homes Tibig, Lipa City</p>
-      <h1 className="notice__title">Which safety and service problems should come first?</h1>
+      <h1 className="notice__title">Which resident services should come first?</h1>
       <p className="notice__body">
         Your answers decide what gets built first. It takes about 11 to 13 minutes, and your name
         is never asked.

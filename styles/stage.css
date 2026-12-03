@@ -623,94 +623,6 @@ html:has(.stage) body {
   }
 }
 
-/* A short phone (a browser with its toolbars showing is about 660px tall): one more notch. */
-@media (max-width: 699px) and (max-height: 700px) {
-  .stage .notice__body,
-  .goal__body,
-  .contact-list,
-  .faq__detail p {
-    font-size: 15px;
-    line-height: 1.45;
-  }
-
-  .stage .notice__title {
-    font-size: 24px;
-    margin-bottom: 8px;
-  }
-
-  .stage__hang > .notice,
-  .stage__hang > form > .notice {
-    --notice-pad-top: 54px;
-  }
-
-  .notice__row {
-    padding: 12px 0;
-  }
-
-  .hero-notice .notice__title {
-    font-size: 25px;
-  }
-
-  .hero-notice .notice__body {
-    font-size: 15px;
-  }
-
-  .hero-mast img {
-    width: 36px;
-    height: 36px;
-  }
-
-  .hero-mast__word {
-    font-size: 26px;
-  }
-
-  .hero-notice .notice__rule {
-    margin: 8px 0 12px;
-  }
-
-  .hero-notice .notice__link {
-    min-height: 40px;
-    margin-top: 2px;
-  }
-}
-
-/* The shortest phones (about 640px tall with its toolbars): the first notice still fits whole. */
-@media (max-width: 699px) and (max-height: 680px) {
-  .hero-notice .notice__title {
-    font-size: 24px;
-    line-height: 1.1;
-    margin: 6px 0 10px;
-  }
-
-  .hero-notice .notice__body {
-    font-size: 15px;
-    line-height: 1.4;
-  }
-
-  .hero-notice .notice__rule {
-    margin: 6px 0 10px;
-  }
-
-  .hero-notice .notice__link {
-    min-height: 44px;
-    margin-top: 0;
-  }
-
-  .hero-mast img {
-    width: 32px;
-    height: 32px;
-  }
-
-  .hero-mast__word {
-    font-size: 24px;
-  }
-
-  .hero-notice {
-    --notice-pad-top: 50px !important;
-    --stub-h: 64px;
-  }
-}
-
 /* Big screens: the same notices, larger, so the fence is not mostly empty photo. */
 @media (min-width: 1700px) and (min-height: 900px) {
   .stage__hang {
@@ -721,5 +633,306 @@ html:has(.stage) body {
 @media (min-width: 2200px) and (min-height: 1200px) {
   .stage__hang {
     zoom: 1.45;
+  }
+}
+
+/* FAQ questions are touch targets: 44px on a phone (the desktop list stays compact). */
+@media (max-width: 699px) {
+  .faq__q {
+    min-height: 44px;
+  }
+}
+
+/* The inline answer is for a phone's accordion only (see the phone block below). */
+.faq__inline {
+  display: none;
+}
+
+/* ==========================================================================
+   Phone: an ordinary page you scroll down.
+   A photo first screen with the question and one button; then one continuous sheet
+   of paper that slides up over the fixed photo, its sections ruled apart by hairlines.
+   Same markup as the fence (Notice, StageCell); only what it looks like changes here.
+   FenceStage reads window scroll instead of the track.
+   ========================================================================== */
+@media (max-width: 699px) {
+  html.is-stage,
+  html.is-stage body,
+  html:has(.stage),
+  html:has(.stage) body {
+    overflow: visible;
+    overscroll-behavior: auto;
+  }
+
+  .stage {
+    height: auto;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100dvh - var(--nav-h));
+    overflow: visible;
+  }
+
+  .stage__photo {
+    position: fixed;
+    inset: 0;
+    min-width: 0;
+    aspect-ratio: auto;
+    transform: none !important;
+  }
+
+  .stage::after {
+    position: fixed;
+  }
+
+  .stage__track {
+    position: static;
+    overflow: visible;
+    scroll-snap-type: none;
+    cursor: auto;
+  }
+
+  .stage__wrap {
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+  }
+
+  .stage__rail,
+  .stage__post,
+  .nav-steps {
+    display: none !important;
+  }
+
+  .stage__cell,
+  .stage__cell[data-fixed] {
+    flex: none;
+    display: block;
+    height: auto;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .stage__hang {
+    width: 100%;
+    transform: none !important;
+  }
+
+  /* --- The notice, flattened: a section of the sheet ---------------------------------- */
+  .stage .notice {
+    --notice-w: 100%;
+    --notice-pad-top: 32px;
+    --pad-x: 20px;
+    --stub-h: 56px;
+    max-height: none;
+    background: var(--paper);
+    border-top: 1px solid var(--ink-hairline);
+    animation: none !important;
+  }
+
+  .stage__hang > .notice,
+  .stage__hang > form > .notice {
+    --notice-pad-top: 32px;
+    --pad-x: 20px;
+    max-height: none;
+  }
+
+  .stage .notice__shadow,
+  .stage .notice__tie,
+  .stage .notice__paper::before,
+  .stage .notice__paper::after {
+    display: none;
+  }
+
+  .stage .notice .notice__paper {
+    overflow: visible;
+    clip-path: none !important;
+    animation: none !important;
+    background: none;
+    padding: var(--notice-pad-top) var(--pad-x) 24px;
+  }
+
+  .stage .notice--plain .notice__paper {
+    padding-bottom: 32px;
+  }
+
+  /* The first section after the photo is the top edge of the sheet. */
+  .stage__panel[data-section='about'] .stage__cell:first-child .notice {
+    border-top: 0;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -6px 24px rgba(4, 18, 10, 0.28);
+  }
+
+  .stage .notice__title {
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 0 0 12px;
+    text-wrap: balance;
+  }
+
+  .stage .notice__body {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  /* The stub is the button: one amber, one shape, wherever it appears. */
+  .stage .notice__stub {
+    width: auto;
+    height: var(--stub-h);
+    margin: 0 20px 28px;
+    padding: 0 20px;
+    border-radius: 8px;
+    background-image: none;
+    font-size: 16px;
+    transform-origin: 50% 50%;
+  }
+
+  .stage .notice__stub::before {
+    display: none;
+  }
+
+  .stage .notice__stub:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .stage .notice__stub:focus-visible {
+    outline-offset: 3px;
+  }
+
+  /* The paper under the last section clears the assistant's pill. */
+  .stage__cell[data-label='Message'] .notice {
+    padding-bottom: calc(var(--widget-clear) + 20px);
+  }
+
+  /* --- First screen: the photo, the question, one button ------------------------------- */
+  .stage__panel[data-section='survey'] .stage__cell {
+    display: flex;
+    /* The sheet's top edge shows below it: there is more, and it scrolls. */
+    min-height: calc(100vh - var(--nav-h) - 72px);
+    min-height: calc(100dvh - var(--nav-h) - 72px);
+  }
+
+  .stage__panel[data-section='survey'] .stage__hang {
+    display: flex;
+  }
+
+  .stage .hero-notice {
+    flex: 1;
+    background: linear-gradient(
+      to top,
+      rgba(4, 18, 10, 0.88) 0%,
+      rgba(4, 18, 10, 0.78) 55%,
+      rgba(4, 18, 10, 0) 100%
+    );
+    border-top: 0;
+    --notice-pad-top: 120px;
+  }
+
+  .stage .hero-notice .notice__paper {
+    flex: 1;
+    justify-content: flex-end;
+    padding-bottom: 20px;
+  }
+
+  .hero-notice .hero-mast,
+  .hero-notice .notice__rule,
+  .hero-notice .notice__link {
+    display: none;
+  }
+
+  .stage .hero-notice .notice__eyebrow {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .stage .hero-notice .notice__title {
+    margin: 8px 0 12px;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+
+  .stage .hero-notice .notice__body {
+    max-width: 34ch;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* --- FAQ: questions open their answer in place ----------------------------------------- */
+  .stage .faq[data-view] .faq__list {
+    display: block;
+  }
+
+  .stage .faq .faq__detail {
+    display: none;
+  }
+
+  .stage .faq__q {
+    min-height: 48px;
+    padding: 8px 4px;
+    font-size: 16px;
+    background: transparent;
+  }
+
+  .stage .faq__q[aria-current] {
+    background: transparent;
+  }
+
+  .stage .faq__q svg {
+    transition: transform 150ms ease;
+  }
+
+  .stage .faq__q[aria-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+
+  .faq__inline {
+    display: block;
+    padding: 0 4px 16px;
+    animation: faqIn 160ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+
+  .faq__inline p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  /* Focus and "scroll into view" land clear of the sticky navbar and the assistant's pill. */
+  .stage a,
+  .stage button,
+  .stage input,
+  .stage textarea {
+    scroll-margin-top: calc(var(--nav-h) + 24px);
+    scroll-margin-bottom: calc(var(--widget-clear) + 24px);
+  }
+}
+
+
+/* Dark theme: the first notice's mark and the desktop hero are on a dark board. */
+.hero-mast__img--dark {
+  display: none !important;
+}
+
+[data-theme='dark'] .hero-mast__img--dark {
+  display: block !important;
+}
+
+[data-theme='dark'] .hero-mast__img--light {
+  display: none !important;
+}
+
+[data-theme='dark'] .stage__ticks i {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 699px) {
+  /* The sheet's lit top edge on a dark page. */
+  [data-theme='dark'] .stage__panel[data-section='about'] .stage__cell:first-child .notice {
+    box-shadow:
+      0 -1px 0 rgba(255, 255, 255, 0.12),
+      0 -6px 24px rgba(0, 0, 0, 0.5);
   }
 }
