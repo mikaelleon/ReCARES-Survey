@@ -27,7 +27,8 @@
   --text-section-heading: var(--dark-emerald);
   --text-on-card-neutral: var(--dark-emerald);
   --text-on-card-brand: var(--white);
-  --text-on-accent: var(--black);
+  /* Dark shade of the accent's own hue (orange/amber), not neutral black. */
+  --text-on-accent: #2b1503;
   --text-on-primary: var(--white);
   --accent-primary: var(--dark-emerald);
   --accent-hover: var(--harvest-orange);

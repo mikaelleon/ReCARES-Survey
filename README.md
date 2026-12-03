@@ -29,7 +29,7 @@ This website is **not** that future system. It is the survey, the public explana
 
 | Audience | What they use | Start reading |
 | --- | --- | --- |
-| **Residents** | Homepage, FAQ, survey (English or Tagalog), optional interview invitation, inquiry form, RAGbot chat | [For residents](docs/for-residents.md) |
+| **Residents** | Homepage, FAQ, survey (English or Tagalog), optional interview invitation, inquiry form | [For residents](docs/for-residents.md) |
 | **Proponents** (student team) | Login, dashboard, responses, interview invites, members | [For proponents](docs/for-proponents.md) |
 | **Advisers and reviewers** | Combined results, review comments, and this documentation — not named households | [For advisers](docs/for-advisers.md) |
 | **Someone installing the code** | Local server, Firebase, deploy | [Getting started](docs/getting-started.md) |
@@ -44,7 +44,7 @@ If a word is unfamiliar, open the [glossary](docs/glossary.md).
 
 **Resident site**
 
-- Plain-language homepage: purpose, goals, FAQ, contact form, RAGbot chat.
+- Plain-language homepage: purpose, goals, FAQ, contact form.
 - A **branching 13-step survey** (about 11 to 13 minutes) with a two-checkbox consent and eligibility gate, a review screen, and a thank-you page. Details: [The survey](docs/survey.md).
 - **English / Tagalog toggle** on every survey screen. Only the displayed text changes; stored answers stay in English so analysis is consistent.
 - **Open problem discovery** that covers water supply or interruptions, power, garbage, lights, roads and drainage, noise, parking, security, permits, pets, common areas, and neighbor disputes.

@@ -39,13 +39,10 @@ const steps: StepDef[] = [
     id: 's1',
     title: 'About your household',
     subtitle: 'A few quick questions about your home. Your answers decide which questions come next.',
-    showRequiredNote: true,
     notes: [
       {
         kind: 'intro',
-        text:
-          'Your answers in this pre-screening form decides which sets of questions would be shown to you.\n' +
-          "You may choose 'Prefer not to say' for personal questions.",
+        text: "You may choose 'Prefer not to say' for personal questions.",
       },
     ],
     review: { code: 'A', title: 'About you' },

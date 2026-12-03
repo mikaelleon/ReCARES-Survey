@@ -96,9 +96,6 @@ function ThankYou() {
             </h2>
             <ul className="ty-list">
               <li>
-                <RichText text={t(COPY.good1)} />
-              </li>
-              <li>
                 <RichText text={t(COPY.good2)} />
               </li>
               <li>

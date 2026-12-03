@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Lato, Poppins } from 'next/font/google';
-import { ChatWidget } from '@/components/ChatWidget';
 import { AuthProvider } from '@/lib/auth/AuthProvider';
 import { ThemeProvider } from '@/lib/theme/ThemeProvider';
 import '@/styles/globals.css';
@@ -38,6 +37,7 @@ export const metadata: Metadata = {
     'Community needs assessment survey for residents of Camella Homes Tibig, Lipa City.',
   icons: {
     icon: [
+      { url: '/images/ReCARES-LOGO_SVG/recares-icon.svg', type: 'image/svg+xml', sizes: 'any' },
       { url: '/favicon_io/favicon.ico' },
       { url: '/favicon_io/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon_io/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
@@ -83,7 +83,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <AuthProvider>{children}</AuthProvider>
         </ThemeProvider>
-        <ChatWidget />
       </body>
     </html>
   );

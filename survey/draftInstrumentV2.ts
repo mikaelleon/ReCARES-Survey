@@ -1,5 +1,5 @@
 import { DEFAULT_INSTRUMENT } from '@/survey/defaultInstrument';
-import { gateByTransaction } from '@/survey/gating';
+import { gateByTransaction, TRANSACTION_GATED_STEPS } from '@/survey/gating';
 import { O1_V2_EXTRA_CATEGORIES } from '@/survey/o1';
 import {
   conditionRefs,
@@ -360,7 +360,56 @@ const A5B: QuestionDef = multi(
   { showWhen: A5_YES },
 );
 
+/**
+ * General resident: someone with no HOA transaction experience to report. Either the resident
+ * says they have not done any HOA transaction (A11), or a household member (A1 = 4 or 6) says
+ * someone else in the household deals with the HOA (A14). General residents skip the
+ * experience questions and still answer awareness, interest, and preference questions.
+ */
+const A14_OTHER_HANDLES: Condition = { op: 'neq', q: 'A14', value: 'someone_else' };
+const HANDLES_HOA: Condition = {
+  op: 'and',
+  args: [{ op: 'neq', q: 'A11', value: 'no_transaction_yet' }, A14_OTHER_HANDLES],
+};
+/** Past-experience items outside the three transaction-gated steps. Hidden from general residents. */
+const EXPERIENCE_ITEMS: readonly string[] = [
+  'P4', 'P6', 'P7',
+  'CL1',
+  'AM2', 'AM3', 'AM4', 'AM5', 'AM6', 'AM7', 'AM8', 'AM9', 'AM10', 'AM11', 'AM12', 'AM13', 'AM14',
+  'AN2', 'AN10',
+  'DF2', 'DF3', 'DF4',
+  'CC12', 'CC13',
+  'CH7', 'CH11', 'CH13',
+];
+
+function gateGeneralResident(q: QuestionDef): QuestionDef {
+  // Steps s7, s10 and s11 already hide on A11. A member who leaves HOA matters to someone else skips them too.
+  const gatedStep = TRANSACTION_GATED_STEPS.includes(q.stepId);
+  if (!gatedStep && !EXPERIENCE_ITEMS.includes(q.code)) return q;
+  const extra = gatedStep ? A14_OTHER_HANDLES : HANDLES_HOA;
+  return {
+    ...q,
+    showWhen: q.showWhen ? { op: 'and', args: [q.showWhen, extra] } : extra,
+    skipCode: q.skipCode ?? NS,
+  };
+}
+
 const additions: Record<string, QuestionDef[]> = {
+  // ---- step 2: who deals with the HOA ------------------------------------------------------
+  s2: [
+    single(
+      'A14',
+      's2',
+      'Do you personally deal with the HOA for your household, such as forms, permits, payments, or requests?',
+      opts(
+        ['myself', 'Yes, I handle these myself'],
+        ['shared', 'I share this with someone else in the household'],
+        ['someone_else', 'No, someone else in the household does'],
+      ),
+      { showWhen: { op: 'in', q: 'A1', value: [4, 6] } },
+    ),
+  ],
+
   // ---- step 1: screening --------------------------------------------------------------------
   s1: [
     single('A9', 's1', 'About how long have you been living in the subdivision?', STAY_RANGES(), { columns: 2 }),
@@ -1533,6 +1582,7 @@ function build(): Instrument {
     if (q.code === 'AC1_other') questions.push(...additions.s1!);
   }
   const insertAfter: Record<string, string> = {
+    s2: 'A11',
     s4: 'B9',
     s5: 'F5',
     s6: 'F10',
@@ -1556,8 +1606,12 @@ function build(): Instrument {
     title: 'Resident Needs Assessment (draft v2)',
     steps,
     // Same rule as v1: nothing about HOA service access, ID registration, or the homeowner and
-    // tenant experience is asked of someone who has never done an HOA transaction.
-    questions: applyDefaultAndOptional(questions).map((q) => gateByTransaction(q, NS)),
+    // tenant experience is asked of someone who has never done an HOA transaction. v2 extends it to
+    // household members who leave HOA matters to someone else (A14) and to the experience items listed
+    // in EXPERIENCE_ITEMS.
+    questions: applyDefaultAndOptional(questions)
+      .map((q) => gateByTransaction(q, NS))
+      .map(gateGeneralResident),
     baseVersion: base.version,
   };
   return sortQuestionsByStep(instrument);

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { RecaresMark } from '@/components/brand/RecaresMark';
 import { usePathname } from 'next/navigation';
 import { LanguageToggle } from '@/components/layout/LanguageToggle';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
@@ -66,7 +67,8 @@ export function AdminTopBar({
             );
           }}
         >
-          ReCARES Survey
+          <RecaresMark size={32} on="dark" />
+          <span>ReCARES Survey</span>
         </Link>
         <span className="admin-topbar__sub">{subtitle}</span>
       </div>

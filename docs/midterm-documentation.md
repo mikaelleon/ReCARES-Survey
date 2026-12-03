@@ -24,7 +24,7 @@
 
 ReCARES is **not** the future reporting-and-emergency system. It is the study tool the team uses to find out whether such a system would help the community. It has three parts:
 
-1. **Public site** for residents: homepage, FAQ, inquiry form, RAGbot chat, and an anonymous, branching 13-step survey in English or Tagalog.
+1. **Public site** for residents: homepage, FAQ, inquiry form, and an anonymous, branching 13-step survey in English or Tagalog.
 2. **Private team workspace** (`/admin/...`) where approved members read results, keep a Findings Log, handle interview invitations and inquiries, and manage members.
 3. **Firebase backend** that stores data and enforces who may read or write it.
 
@@ -62,7 +62,7 @@ There is no custom server. Protection comes from **Firestore security rules**, n
 
 | Role (UI label) | Stored as | Capability |
 | --- | --- | --- |
-| Resident | no account | Take survey, send inquiry, chat with RAGbot |
+| Resident | no account | Take survey, send inquiry |
 | Proponent | `admin` | Use workspace per permission switches; create/edit own findings; reply to reviews |
 | Adviser | `adviser` | Read findings; start, resolve, reopen review threads |
 | Superadmin | `superadmin` | Everything, including members, invites, access code, survey control |
@@ -73,7 +73,7 @@ Account statuses: **Pending**, **Active**, **Removed**, and *no profile* (Google
 
 ```text
 app/          Pages: resident site and /admin/...
-components/   survey/, admin/, dashboard/, home/, layout/, ragbot/, ui/
+components/   survey/, admin/, dashboard/, home/, layout/, ui/
 survey/       Instrument: schema, branching, validation, drafts, o1, i18n
 lib/          firebase/, auth/, admin/ (analytics, filters, CSV export)
 styles/       Global CSS and tokens
@@ -115,7 +115,6 @@ Rule highlights (`firestore.rules`):
 | Function | Notes |
 | --- | --- |
 | Homepage, FAQ, inquiry form | `components/home/` |
-| RAGbot chat | `components/ragbot/`, `ChatWidget.tsx` |
 | Consent and eligibility gate | Two required checkboxes; two exit screens record nothing |
 | 13-step branching survey | Homeowner path (resident types 1-4) vs tenant path (5-6); disability screening opens accessibility step; outside workers add permit items (`survey/branching.ts`) |
 | Per-step validation | Required items marked `*`, errors shown and focused (`survey/validate.ts`) |

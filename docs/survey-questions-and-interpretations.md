@@ -4,7 +4,7 @@ Source: draft instrument v2 (`survey/draftInstrumentV2.ts`, documented in `docs/
 
 **Versioning rule:** if the live v1 form is already collecting responses, do not change the wording or answer lists of the core codes F1, F3, F4, F5, F7. Apply the reworks of F8, F9, H1 and T1 only in the v2 rollout and analyze v1 and v2 responses separately for those items.
 
-> Count note: this file now lists 319 question rows (199 from the first v2 draft plus the `new-v3` additions). The totals table in `docs/survey-v2-question-bank.md` is out of date and is not used. Counted from the rows below.
+> Count note: this file now lists 320 question rows (199 from the first v2 draft plus the `new-v3` additions and A14). The totals table in `docs/survey-v2-question-bank.md` is out of date and is not used. Counted from the rows below.
 
 ## How to read
 
@@ -13,6 +13,7 @@ Source: draft instrument v2 (`survey/draftInstrumentV2.ts`, documented in `docs/
 - **Likert scales**: agreement or likelihood (see below). A "signal" is Neutral/Disagree/Strongly disagree on a favorably worded item, or Neutral/Agree/Strongly agree on a negatively worded one; signals unlock optional follow-ups. Likely/Very likely on F items also signals. Not applicable never signals.
 - **(reverse)**: negatively worded; flip before combining scores. Items: B8, S1, S2, P2, P3, P5, H2, T3, AC2, R9, CN7, CN12, AV4, DA5, CC23.
 - **Shown to**: resident types from A1: 1 owner living in unit, 2 OFW owner, 3 absentee owner, 4 household member of homeowner, 5 tenant/lessee, 6 household member of tenant.
+- **General resident**: someone with no HOA transaction experience to report. That is a resident who answered "I have not done any HOA transaction" in A11, or a household member (A1 = 4 or 6) who answered "someone else in the household does" in A14. General residents skip the experience questions (see "General resident gating" at the end) and still answer awareness, interest, and preference questions.
 - Hidden questions are stored as `not_shown`. "Prefer not to say" is an answer, not a blank.
 
 ### Agreement scale: what each answer means
@@ -217,6 +218,17 @@ _Steps 1 and 2. Establishes who the respondent is and decides which question set
   - `email_or_website`: You mainly use email or a website.
   - `through_neighbor_or_officer`: You mainly go through a neighbor or an HOA officer.
   - `no_transaction_yet`: You have not done any HOA transaction yet.
+
+### A14. Do you personally deal with the HOA for your household, such as forms, permits, payments, or requests?
+
+- **Type:** Single choice · **Level:** Default · **Source:** v2 (new)
+- **Shown to:** Household members only (A1 = 4 or 6). Condition: A1 = 4 or 6. Placed right after A11 so every later gate can read it.
+- **Possible answers:** Yes, I handle these myself; I share this with someone else in the household; No, someone else in the household does
+- **Intended interpretation:** Separates household members who have HOA experience from those who do not. A member who leaves HOA matters to someone else is treated as a general resident, the same as someone who answered "I have not done any HOA transaction" in A11. Keeps experience questions from collecting guesses or blanks.
+- **Per-answer meaning:**
+  - `myself`: You handle HOA matters for the household yourself.
+  - `shared`: You share HOA matters with someone else. You still answer the experience questions.
+  - `someone_else`: Someone else in the household deals with the HOA. You are treated as a general resident.
 
 
 ---
@@ -745,70 +757,70 @@ _Step 7. Baseline for how reachable and responsive the HOA is today. Evidence fo
 ### S1. The HOA office hours make it hard for me to do my transactions.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** v1
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Office hours get in the way. Evidence for the office-access problem. Negatively worded: reverse. (reverse)
 
 ### S2. I have to visit the HOA office in person even for simple matters.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** v1
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Must visit the office even for simple matters. Evidence for the office-access problem. Negatively worded: reverse. (reverse)
 
 ### S3. I receive a response to my concerns within a reasonable time.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** v1
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Responses arrive in reasonable time. Baseline for responsiveness.
 
 ### S4. I know which HOA office or officer to contact for each type of concern.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Knows whom to contact for each concern. Shows whether a single clear contact point is needed.
 
 ### S5. The HOA office is easy to reach by phone or message.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** HOA is easy to reach by phone or message. Shows reachability today.
 
 ### S6. HOA staff and officers are courteous when I deal with them.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** All six resident types. Condition: any of S3, S5 is Neutral, Disagree or Strongly disagree
+- **Shown to:** All six resident types. Condition: any of S3, S5 is Neutral, Disagree or Strongly disagree. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Staff courtesy. Shows service experience (descriptive).
 
 ### S7. I get clear instructions on the documents and steps I need.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** All six resident types. Condition: S2 is Neutral, Agree or Strongly agree or S4 is Neutral, Disagree or Strongly disagree
+- **Shown to:** All six resident types. Condition: S2 is Neutral, Agree or Strongly agree or S4 is Neutral, Disagree or Strongly disagree. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Gets clear instructions on documents and steps. Shows whether guidance, not just forms, is missing.
 
 ### S8. I can find out what happened to a request I made.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** All six resident types. Condition: any of S3, S5 is Neutral, Disagree or Strongly disagree
+- **Shown to:** All six resident types. Condition: any of S3, S5 is Neutral, Disagree or Strongly disagree. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Can find out what happened to a request. Evidence for status tracking (F5).
 
 ### S9. Reaching the HOA does not cost me much time or money.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** All six resident types. Condition: any of S1, S2 is Neutral, Agree or Strongly agree
+- **Shown to:** All six resident types. Condition: any of S1, S2 is Neutral, Agree or Strongly agree. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Reaching the HOA is not costly in time or money. Shows the travel and time burden.
 
 ### S10. I am satisfied with how the HOA handles my transactions today.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** All six resident types. Condition: S1 is Neutral, Agree or Strongly agree or S2 is Neutral, Agree or Strongly agree or S3 is Neutral, Disagree or Strongly disagree or S4 is Neutral, Disagree or Strongly disagree or S5 is Neutral, Disagree or Strongly disagree
+- **Shown to:** All six resident types. Condition: S1 is Neutral, Agree or Strongly agree or S2 is Neutral, Agree or Strongly agree or S3 is Neutral, Disagree or Strongly disagree or S4 is Neutral, Disagree or Strongly disagree or S5 is Neutral, Disagree or Strongly disagree. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Overall satisfaction with transactions today. Summary measure for the baseline.
 
@@ -816,7 +828,7 @@ _Step 7. Baseline for how reachable and responsive the HOA is today. Evidence fo
 ### S11. HOA documents are released and signed only on set days, and those days fit my schedule.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new-v3
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Fit of the fixed release and signing days. Supports appointment slots. (Reverse not needed.)
 
@@ -841,7 +853,7 @@ _Step 8. Gate traffic, waiting, ID at the gate and worker approval. Evidence for
 ### P4. About how many minutes does a typical wait at the gate take?
 
 - **Type:** Single choice (time ranges, optional) · **Level:** Default · **Source:** v1
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Intended interpretation:** Typical wait, picked from ranges. Reported beside the opinion items as an estimate from range midpoints.
 
 ### P5. Getting my construction or repair workers approved to enter takes too many steps.
@@ -854,14 +866,14 @@ _Step 8. Gate traffic, waiting, ID at the gate and worker approval. Evidence for
 ### P6. The steps for letting visitors into the subdivision are clear to me.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Visitor entry steps are clear. Shows whether the process is understood.
 
 ### P7. My visitors can enter without being turned away because of missing paperwork.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Visitors enter without being turned away over paperwork. Shows how often paperwork blocks entry.
 
@@ -1023,7 +1035,7 @@ _Restores what was dropped when the closure topic was removed. The panel asked f
 ### CL1. In the past 12 months, did you ask the HOA for permission to hold an event that blocked or closed the street?
 
 - **Type:** Single choice · **Level:** Default · **Source:** new-v3
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Yes; No
 - **Intended interpretation:** Share of households that requested a closure. Gates CL6 and CL7.
 
@@ -1107,91 +1119,91 @@ _Measures how amenity booking works today, what problems occur, and whether resi
 ### AM2. How did you usually make the reservation?
 
 - **Type:** Single choice · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them"
+- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Walk in at the HOA office; Phone call; Facebook page or message; HOA website booking; Through a neighbor or HOA officer; Other
 - **Intended interpretation:** Main booking channel today. Baseline for the online reservation feature.
 
 ### AM3. How many trips to the HOA office did your last reservation need, from request to confirmation?
 
 - **Type:** Single choice · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them"
+- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** None; 1; 2; 3 or more; Not sure
 - **Intended interpretation:** Office trips per reservation. Evidence of the office-visit burden for amenities.
 
 ### AM4. I could easily find out which dates and times were open for the facility.
 
 - **Type:** 5-point agreement scale · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them"
+- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Visibility of availability. Evidence for an availability calendar.
 
 ### AM5. The booking rules (how far ahead, who may use it, time limits) were clear to me before I applied.
 
 - **Type:** 5-point agreement scale · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them"
+- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Rules clarity. Supports automatic rule checks on the booking form.
 
 ### AM6. I knew the total cost and what had to be settled before my booking counted as confirmed.
 
 - **Type:** 5-point agreement scale · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them"
+- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Clarity of cost and confirmation steps. Supports a plain summary before submitting.
 
 ### AM7. Which of these problems happened with an amenity booking? Select all that apply.
 
 - **Type:** Multiple choice · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them"
+- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Double booking or date conflict; Booking not confirmed in time; Cancellation or refund was unclear; Rules were unclear or applied differently; Paperwork was lost or missing; Other; None of these
 - **Intended interpretation:** Booking problem inventory. Counts conflicts and paperwork loss that a calendar and a request record would prevent.
 
 ### AM8. I received proof of my booking and of what I paid.
 
 - **Type:** 5-point agreement scale · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them"
+- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Current proof of booking and payment. Baseline for the confirmation slip.
 
 ### AM9. I am confident that amenity payments to the HOA are recorded properly.
 
 - **Type:** 5-point agreement scale · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them"
+- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Trust in how payments are recorded. Baseline for transparency and accountability.
 
 ### AM10. I know how the amenity fees collected by the HOA are used.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them"
+- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Awareness of fee use. Shows whether published monthly amenity totals would matter to residents.
 
 ### AM11. As a tenant, I know whether I may reserve the amenities.
 
 - **Type:** 5-point agreement scale · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** Tenant types (5 and 6)
+- **Shown to:** Tenant types (5 and 6). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Tenant clarity on amenity access. Feeds the tenant and owner comparison. (Open point 2: confirm whether tenants may reserve.)
 
 ### AM12. Renting chairs, tables, or other items is easy to arrange and return.
 
 - **Type:** 5-point agreement scale · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 includes "Chairs or tables for rent" or "Other rented items"
+- **Shown to:** All six resident types. Condition: AM1 includes "Chairs or tables for rent" or "Other rented items". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Ease of rentals. Tests whether rentals belong inside the same booking request.
 
 ### AM13. How do you usually pay HOA amenity fees?
 
 - **Type:** Single choice · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them"
+- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Cash at the HOA office; GCash or another e-wallet; Bank transfer; Through someone else; Other; Not applicable
 - **Intended interpretation:** Current payment habits only. The platform does not process payments. This sizes how many bookings need a staff entry for money collected outside the system.
 
 ### AM14. I am comfortable with HOA staff keeping a record of the amounts I pay for amenities.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them"
+- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Acceptance of the payment log. Privacy check for the log.
 
@@ -1212,7 +1224,7 @@ _Measures how residents learn about assemblies, events, closures, and amenity ch
 ### AN2. In the past 12 months, how often did you miss an HOA announcement or event that you wanted to know about?
 
 - **Type:** Single choice · **Level:** Default · **Source:** new-v3
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Never; Once; 2 to 3 times; 4 or more times; Not sure
 - **Intended interpretation:** Reach of the current channels. The share who missed one or more is the main evidence that an announcement board is needed. Report next to AN1.
 
@@ -1268,7 +1280,7 @@ _Measures how residents learn about assemblies, events, closures, and amenity ch
 ### AN10. In the past 12 months, how many times could you not use an amenity because it was reserved or closed, and you were not told beforehand?
 
 - **Type:** Single choice · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them"
+- **Shown to:** All six resident types. Condition: AM1 is not "None of these" and not "I did not know I could reserve them". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Never; Once; 2 to 3 times; 4 or more times
 - **Intended interpretation:** Surprise unavailability. Evidence that residents need to see amenity status and reasons before they go.
 
@@ -1310,21 +1322,21 @@ _Measures whether a prefilled PDF with a print option fits how residents work, a
 ### DF2. How do you usually print a form?
 
 - **Type:** Single choice · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: DF1 is not "I have not used HOA forms"
+- **Shown to:** All six resident types. Condition: DF1 is not "I have not used HOA forms". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Printer at home; Print shop; The HOA office prints it; I ask someone to print it; I do not print; Other
 - **Intended interpretation:** Printing access. Shows the share who cannot print and need an alternative.
 
 ### DF3. When a form needs a signature, what would you prefer?
 
 - **Type:** Single choice · **Level:** Default · **Source:** new-v3
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Print it, sign at home, and upload a photo; Sign at the HOA office; Have a representative sign for me; Sign on the screen; No preference
 - **Intended interpretation:** Preferred signature route. Decides whether the platform supports upload of signed copies, on-screen signing, or office signing.
 
 ### DF4. Having to redo a form because of missing or wrong information has happened to me.
 
 - **Type:** Single choice · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: DF1 is not "I have not used HOA forms"
+- **Shown to:** All six resident types. Condition: DF1 is not "I have not used HOA forms". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Never; Once; 2 to 3 times; 4 or more times
 - **Intended interpretation:** Rework rate. Evidence for automatic checks before submission.
 
@@ -1520,21 +1532,21 @@ _Step 9. Comfort and trust around uploading an ID and registering online, and ho
 ### R1. I am comfortable uploading a photo of my valid ID to a secure online form.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** v1
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Comfort uploading an ID photo. Core privacy-readiness measure; pairs with F4.
 
 ### R2. I trust that only authorized HOA personnel would be able to see my ID.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** v1
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Trust that only authorized staff see the ID. Shows trust in HOA handling.
 
 ### R3. After my ID has been verified, how long should it be kept?
 
 - **Type:** Single choice · **Level:** Default · **Source:** v1
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Deleted right after verification; Kept for as long as I live in the subdivision; No preference; Not sure
 - **Intended interpretation:** Preferred ID retention (delete after verification vs keep). Sets the data-retention rule.
 - **Per-answer meaning:**
@@ -1546,56 +1558,56 @@ _Step 9. Comfort and trust around uploading an ID and registering online, and ho
 ### R4. I understand why the HOA needs to verify my ID.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Understands why the HOA verifies ID. Shows whether explaining the purpose would help.
 
 ### R5. I am comfortable giving my name and contact details to register online.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Comfortable giving name and contact details online. Shows readiness for registration.
 
 ### R6. I am confident my personal data would be handled safely.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Confident personal data would be handled safely. Shows confidence in data handling.
 
 ### R7. I would feel safer if the HOA explained how my data is protected.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** All six resident types. Condition: any of R6, R2 is Neutral, Disagree or Strongly disagree
+- **Shown to:** All six resident types. Condition: any of R6, R2 is Neutral, Disagree or Strongly disagree. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Would feel safer if protection were explained. Supports a plain privacy notice.
 
 ### R8. I am willing to wait for the HOA Board to verify my registration.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** All six resident types. Condition: R1 is Agree or Strongly agree
+- **Shown to:** All six resident types. Condition: R1 is Agree or Strongly agree. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Willing to wait for Board verification. Shows tolerance for verification time.
 
 ### R9. I prefer showing my ID in person instead of uploading it.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** All six resident types. Condition: R1 is Neutral, Disagree or Strongly disagree
+- **Shown to:** All six resident types. Condition: R1 is Neutral, Disagree or Strongly disagree. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Prefers showing ID in person. Shows resistance to online ID; reverse for adoption direction. (reverse)
 
 ### R12. I understand what happens to my ID photo after it is checked.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** All six resident types. Condition: any of R2, R6 is Neutral, Disagree or Strongly disagree
+- **Shown to:** All six resident types. Condition: any of R2, R6 is Neutral, Disagree or Strongly disagree. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Understands what happens to the ID photo afterward. Shows whether a retention notice is needed.
 
 ### R13. I am comfortable receiving the result of my verification by text message or email.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** All six resident types. Condition: any of R1, R5 is Agree or Strongly agree
+- **Shown to:** All six resident types. Condition: any of R1, R5 is Agree or Strongly agree. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Comfortable getting the result by text or email. Shows notification-channel acceptance.
 
@@ -1603,21 +1615,21 @@ _Step 9. Comfort and trust around uploading an ID and registering online, and ho
 ### R14. I am comfortable giving my workers' names, photos, and ID copies through a secure website.
 
 - **Type:** 5-point agreement scale · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: A5 is "Yes"
+- **Shown to:** All six resident types. Condition: A5 is "Yes". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Comfort sharing workers' details online. Privacy check for worker ID applications. Thumbmarks are taken at the office when the ID is claimed, so do not ask residents about thumbmark storage online.
 
 ### R15. How long should my workers' documents be kept?
 
 - **Type:** Single choice · **Level:** Conditional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: A5 is "Yes"
+- **Shown to:** All six resident types. Condition: A5 is "Yes". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Deleted once the ID is issued; Kept only while the work lasts; Kept for as long as I live in the subdivision; No preference; Not sure
 - **Intended interpretation:** Preferred retention of workers' documents. Sets the retention rule for worker documents. Compare with R3.
 
 ### R16. I know who at the HOA can see my workers' documents.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new-v3
-- **Shown to:** All six resident types. Condition: A5 is "Yes"
+- **Shown to:** All six resident types. Condition: A5 is "Yes". Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Awareness of who can see worker documents. Shows whether an access notice is needed.
 
@@ -1630,7 +1642,7 @@ _Step 10 (homeowner types only). Transactions homeowners actually do and how eas
 ### H1. Which HOA transactions did your household do in the past 12 months? Select all that apply.
 
 - **Type:** Multiple choice · **Level:** Conditional · **Source:** v1
-- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4)
+- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Clearance; Renovation permit; Vehicle sticker; Tenant registration or authorization; Amenity reservation (v2); Worker ID or work permit (v2); Inspection or bond refund (v2); Street or event closure permit (v2); None; Other
 - **Intended interpretation:** Transactions the household did in the past year. Shows transaction mix and gates H3.
 - **Per-answer meaning:**
@@ -1647,55 +1659,55 @@ _Step 10 (homeowner types only). Transactions homeowners actually do and how eas
 ### H2. Completing HOA clearances, forms, and permits needs more office visits than it should.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** v1
-- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4)
+- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Clearances and permits need too many office visits. Evidence for online forms. Negatively worded: reverse. (reverse)
 
 ### H3. Registering or authorizing a tenant with the HOA is easy.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** v1
-- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4) and H1 includes “Tenant registration or authorization”
+- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4) and H1 includes “Tenant registration or authorization”. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Registering or authorizing a tenant is easy. Baseline for the tenant registration process (homeowners who did it).
 
 ### H4. Describe one HOA transaction that took the longest, and why.
 
 - **Type:** Open text (300 characters) · **Level:** Conditional · **Source:** v1
-- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4)
+- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Intended interpretation:** Longest transaction and why. Coded into themes; may surface new problems.
 
 ### H6. Getting a clearance or certificate from the HOA is easy.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4)
+- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Getting a clearance or certificate is easy. Baseline for clearances.
 
 ### H7. Renovation permits are processed in a reasonable time.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4)
+- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Renovation permits take reasonable time. Baseline for renovation permits.
 
 ### H8. The requirements for a renovation permit are clear.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4) and (any of H6, H7 is Neutral, Disagree or Strongly disagree)
+- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4) and (any of H6, H7 is Neutral, Disagree or Strongly disagree). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Renovation permit requirements are clear. Shows clarity of requirements.
 
 ### H9. Applying for a vehicle sticker is simple.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4) and H1 includes “Vehicle sticker”
+- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4) and H1 includes “Vehicle sticker”. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Vehicle sticker application is simple. Baseline for stickers.
 
 ### H13. I know how long a clearance or permit will take before I apply.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4) and (H2 is Neutral, Agree or Strongly agree or H6 is Neutral, Disagree or Strongly disagree)
+- **Shown to:** Homeowner types (1 to 4). Condition: resident is a homeowner type (A1 = 1 to 4) and (H2 is Neutral, Agree or Strongly agree or H6 is Neutral, Disagree or Strongly disagree). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Knows how long a clearance or permit will take. Shows whether timelines are communicated.
 
@@ -1709,7 +1721,7 @@ _Step 10 (tenant types only). Requirements tenants deal with and how clear and e
 ### T1. Which HOA requirements did your household deal with as tenants in the past 12 months? Select all that apply.
 
 - **Type:** Multiple choice · **Level:** Conditional · **Source:** v1
-- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6)
+- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Tenant registration; Move-in clearance; Visitor or worker passes; Vehicle sticker; Forms needing the owner's signature or documents; Amenity reservation (v2); Permit that needed the owner's approval (v2); None; Other
 - **Intended interpretation:** Requirements the tenant household dealt with. Shows tenant transaction mix.
 - **Per-answer meaning:**
@@ -1722,76 +1734,76 @@ _Step 10 (tenant types only). Requirements tenants deal with and how clear and e
 ### T2. The HOA's forms and requirements for tenants are clear.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** v1
-- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6)
+- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Tenant forms and requirements are clear. Core clarity measure for tenants.
 
 ### T3. Completing HOA requirements as a tenant takes more steps than it should, such as needing the owner's documents or signature.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** v1
-- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6)
+- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Tenant requirements take too many steps (for example needing the owner). Evidence for delegated authorization. Negatively worded: reverse. (reverse)
 
 ### T4. Which HOA requirement was hardest for your household as a tenant?
 
 - **Type:** Open text (300 characters) · **Level:** Conditional · **Source:** v1
-- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6)
+- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Intended interpretation:** Hardest tenant requirement. Coded into themes.
 
 ### T6. Registering as a tenant with the HOA is easy.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6)
+- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Registering as a tenant is easy. Baseline for tenant registration.
 
 ### T11. I know who to contact at the HOA about tenant concerns.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6)
+- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Knows whom to contact about tenant concerns. Shows tenant contact point awareness.
 
 ### T12. Move-in clearance is processed in a reasonable time.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6) and T1 includes “Move-in clearance”
+- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6) and T1 includes “Move-in clearance”. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Move-in clearance takes a reasonable time. Baseline for move-in clearance.
 
 ### T13. I can find the list of HOA requirements for tenants without asking someone.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6)
+- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Can find the tenant requirements unaided. Shows whether a tenant requirements page is needed.
 
 ### T10. Vehicle stickers and visitor passes are easy to get as a tenant.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6) and (any of T6, T13 is Neutral, Disagree or Strongly disagree)
+- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6) and (any of T6, T13 is Neutral, Disagree or Strongly disagree). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Stickers and visitor passes are easy to get as a tenant. Shows tenant access to passes.
 
 ### T14. I can finish my tenant registration without many trips to the HOA office.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6) and (T3 is Neutral, Agree or Strongly agree or T6 is Neutral, Disagree or Strongly disagree)
+- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6) and (T3 is Neutral, Agree or Strongly agree or T6 is Neutral, Disagree or Strongly disagree). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Can finish registration without many office trips. Evidence for an online tenant path.
 
 ### T15. I understand which HOA requirements are mine as a tenant and which are the owner's.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6) and T2 is Neutral, Disagree or Strongly disagree
+- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6) and T2 is Neutral, Disagree or Strongly disagree. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Knows which requirements are the tenant's and which the owner's. Shows confusion over responsibilities.
 
 ### T16. The documents the HOA asks tenants to provide are reasonable.
 
 - **Type:** 5-point agreement scale · **Level:** Optional · **Source:** new
-- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6) and (T3 is Neutral, Agree or Strongly agree or T1 includes “Forms needing the owner's signature or documents”)
+- **Shown to:** Tenant types (5, 6). Condition: resident is a tenant type (A1 = 5 or 6) and (T3 is Neutral, Agree or Strongly agree or T1 includes “Forms needing the owner's signature or documents”). Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Documents asked of tenants are reasonable. Shows document burden on tenants.
 
@@ -1888,14 +1900,14 @@ _Step 11. Which everyday concerns residents face, how serious they are, whether 
 ### CC12. I feel comfortable reporting a concern to the HOA.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Comfort reporting to the HOA. Shows willingness to report.
 
 ### CC13. Concerns reported to the HOA are taken seriously.
 
 - **Type:** 5-point agreement scale · **Level:** Default · **Source:** new
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Strongly disagree · Disagree · Neutral · Agree · Strongly agree · Not applicable  (meaning of each point: see scale sections above)
 - **Intended interpretation:** Reports are taken seriously. Shows trust that reports lead somewhere.
 
@@ -2350,7 +2362,7 @@ _Step 15. Awareness and use of the HOA Facebook account and website, whether ann
 ### CH7. In the past 12 months, did you miss an announcement you later wished you had seen?
 
 - **Type:** Single choice · **Level:** Default · **Source:** new
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Never; Once; Several times
 - **Intended interpretation:** Missed an announcement they later wished they had seen. Missed-announcement rate; evidence for phase-wide notices.
 
@@ -2378,7 +2390,7 @@ _Step 15. Awareness and use of the HOA Facebook account and website, whether ann
 ### CH11. Have you ever been unsure whether an announcement was official?
 
 - **Type:** Single choice · **Level:** Default · **Source:** new
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Never; Once; Several times
 - **Intended interpretation:** Unsure whether an announcement was official. Frequency of doubt; evidence for a verified channel.
 
@@ -2392,7 +2404,7 @@ _Step 15. Awareness and use of the HOA Facebook account and website, whether ann
 ### CH13. Have you sent a message to the HOA and gotten no reply?
 
 - **Type:** Single choice · **Level:** Default · **Source:** new
-- **Shown to:** All six resident types
+- **Shown to:** All six resident types. Hidden from general residents (A11 = "I have not done any HOA transaction", or A14 = "someone else in the household does").
 - **Possible answers:** Yes; No; I have never sent one
 - **Intended interpretation:** Sent a message with no reply. Share who got no reply; evidence for responsiveness and ticketing.
 
@@ -2870,12 +2882,28 @@ Size and time (estimate, not tested): the additions bring the instrument to roug
 
 ## Gating summary for the new items
 
-- Default for everyone: AM1, CL1, CL2, CL10, AN1 to AN6, DF1, DF3, DF5, AV1, AV3, NT1, DA1, SC1, F2, F15, F20, F21, F23, F24, F25, F27, FN1 to FN14, B19, S11.
+- Default for everyone: AM1, CL2, CL10, AN1, AN3 to AN6, DF1, DF5, AV1, AV3, NT1, DA1, SC1, F2, F15, F20, F21, F23, F24, F25, F27, FN1 to FN14, B19.
+- Default except for general residents (A11 = no transaction, or A14 = someone else): CL1, AN2, DF3, S11. See "General resident gating".
 - Gated by A5 "Yes" (construction chain): A5b, CN1 to CN13, R14 to R16, F17, F18.
 - Gated by AM1 (amenities used): AM2 to AM14, AN10.
 - Gated by CL1 or CL2: CL3 to CL7.
 - Gated by CC4 "Yes": CC20 to CC23.
 - Gated by earlier answers: AV2 and AV5 (AV1), DA2 to DA4 (DA1), F16 (F15), F22 (F1, F3, F4, F5), AN7 and AN8 (AN6), F31 (F25).
+
+## General resident gating
+
+Two screeners decide who is a general resident: **A11** ("I have not done any HOA transaction") for every resident type, and **A14** ("someone else in the household does") for household members (A1 = 4 or 6). A14 is asked only of household members and sits right after A11.
+
+| Group | Questions | Rule |
+|---|---|---|
+| Whole steps hidden | Current HOA service access (S), Registration, ID verification and data privacy (R), Homeowner set (H) and Tenant set (T) | Hidden if A11 = no transaction, or A14 = someone else |
+| Experience items hidden | P4, P6, P7, CL1, AM2 to AM14, AN2, AN10, DF2 to DF4, CC12, CC13, CH7, CH11, CH13 | Hidden if A11 = no transaction, or A14 = someone else |
+| Kept for everyone | Digital access (B), feature interest (F, FN), AM1, CL2 to CL10, AN1, AN3 to AN9, AN11 to AN13, DF1, DF5 to DF7, AV, NT, DA, SC, CC (other than CC12 and CC13), HR, CH (other than CH7, CH11 and CH13), AC, O | Awareness, interest, and preference questions that do not need past HOA use |
+| A14 = "myself" or "shared" | Everything above | Treated like any resident with transaction experience |
+
+Effect in the draft: an owner with no transaction sees about 133 questions instead of 177, and a household member who leaves HOA matters to someone else sees about 131 (owner member) or 141 (tenant member). Hidden questions are stored as `not_shown`.
+
+Analysis note: report general residents as their own group. Do not mix their awareness and interest answers with transaction-experience results.
 
 ## Open points to confirm before launch
 

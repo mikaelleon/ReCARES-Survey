@@ -323,12 +323,11 @@ textarea:focus-visible,
   border: 0;
 }
 
-/* Floating utilities: scroll-top stacked above ElevenLabs ConvAI bar */
+/* Floating utilities: scroll-to-top, bottom-right corner */
 .scroll-top {
-  --scroll-top-widget-clearance: 92px; /* ConvAI “Start a call” pill height + gap */
   position: fixed;
   right: 20px;
-  bottom: calc(20px + var(--scroll-top-widget-clearance));
+  bottom: 20px;
   z-index: 40;
   width: 48px;
   height: 48px;
@@ -361,267 +360,15 @@ textarea:focus-visible,
   border-color: var(--border-default);
 }
 
-.ragbot {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 41;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-}
-
-.ragbot__fab {
-  width: 56px;
-  height: 56px;
-  display: grid;
-  place-items: center;
-  border: none;
-  border-radius: 14px;
-  background: var(--dark-emerald);
-  color: var(--white);
-  cursor: pointer;
-  box-shadow: 0 10px 28px rgba(19, 105, 63, 0.35);
-  transition: background-color 200ms ease-in-out, transform 200ms ease-in-out;
-}
-
-.ragbot__fab:hover {
-  background: var(--emerald-700);
-}
-
-.ragbot__fab:active {
-  transform: scale(0.96);
-}
-
-.ragbot__panel {
-  width: min(360px, calc(100vw - 32px));
-  height: min(480px, calc(100vh - 120px));
-  display: flex;
-  flex-direction: column;
-  background: var(--card-fill-neutral);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
-  animation: riseIn 280ms ease-in-out both;
-}
-
-.ragbot__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 14px 12px;
-  background: var(--dark-emerald);
-  color: var(--white);
-}
-
-.ragbot__title {
-  margin: 0;
-  font-family: var(--font-title);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--white);
-}
-
-.ragbot__sub {
-  margin: 4px 0 0;
-  font-size: 12px;
-  line-height: 1.4;
-  color: rgba(229, 235, 232, 0.78);
-}
-
-.ragbot__icon-btn {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--white);
-  cursor: pointer;
-}
-
-.ragbot__icon-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.ragbot__messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: var(--surface-1);
-}
-
-.ragbot__bubble {
-  max-width: 88%;
-  padding: 10px 12px;
-  border-radius: 12px;
-  font-size: 14px;
-  line-height: 1.5;
-  white-space: pre-wrap;
-}
-
-.ragbot__bubble--bot {
-  align-self: flex-start;
-  background: var(--card-fill-neutral);
-  color: var(--text-body);
-  border: 1px solid var(--border-subtle);
-}
-
-.ragbot__bubble--user {
-  align-self: flex-end;
-  background: var(--dark-emerald);
-  color: var(--white);
-}
-
-.ragbot__bubble--typing {
-  opacity: 0.72;
-  font-style: italic;
-}
-
-.ragbot__form {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-  padding: 12px;
-  border-top: 1px solid var(--border-subtle);
-  background: var(--card-fill-neutral);
-}
-
-.ragbot__input {
-  resize: none;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px 12px;
-  border: 1px solid var(--field-border);
-  border-radius: 10px;
-  background: var(--field-bg);
-  color: var(--field-text);
-  caret-color: var(--field-caret);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.ragbot__input::placeholder {
-  color: var(--field-placeholder);
-  opacity: 1;
-}
-
-.ragbot__input:disabled {
-  opacity: 0.7;
-}
-
-.ragbot__actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-self: end;
-}
-
-.ragbot__mic {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--border-default);
-  border-radius: 10px;
-  background: var(--surface-2);
-  color: var(--text-body);
-  cursor: pointer;
-  transition:
-    background-color 200ms ease-in-out,
-    border-color 200ms ease-in-out,
-    color 200ms ease-in-out;
-}
-
-.ragbot__mic:hover:not(:disabled) {
-  background: var(--surface-1);
-  border-color: var(--dark-emerald);
-}
-
-.ragbot__mic:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.ragbot__mic--live {
-  background: var(--harvest-orange);
-  border-color: var(--harvest-orange);
-  color: var(--black);
-  animation: ragbotMicPulse 1.1s ease-in-out infinite;
-}
-
-@keyframes ragbotMicPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(247, 128, 33, 0.45);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(247, 128, 33, 0);
-  }
-}
-
-.ragbot__send {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: none;
-  border-radius: 10px;
-  background: var(--harvest-orange);
-  color: var(--black);
-  cursor: pointer;
-  transition: background-color 200ms ease-in-out, opacity 200ms ease-in-out;
-}
-
-.ragbot__send:hover:not(:disabled) {
-  background: var(--bright-amber);
-}
-
-.ragbot__send:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.ragbot__voice-hint {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--text-caption);
-}
-
 @media (max-width: 480px) {
   .scroll-top {
     right: 16px;
-    bottom: calc(16px + var(--scroll-top-widget-clearance));
-  }
-
-  .ragbot {
-    right: 16px;
     bottom: 16px;
-  }
-
-  .ragbot__panel {
-    width: calc(100vw - 32px);
-    height: min(70vh, calc(100vh - 100px));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-top,
-  .ragbot__fab,
-  .ragbot__panel,
-  .ragbot__mic--live {
+  .scroll-top {
     transition: none;
     animation: none;
   }
@@ -9120,7 +8867,6 @@ html.admin-fit-viewport body {
   border-radius: 50%;
   filter: blur(48px);
   opacity: 0.55;
-  animation: authOrbFloat 14s ease-in-out infinite alternate;
 }
 
 .auth-page__orb--emerald {
@@ -9137,7 +8883,6 @@ html.admin-fit-viewport body {
   bottom: -10%;
   left: -8%;
   background: rgba(247, 128, 33, 0.22);
-  animation-delay: -4s;
 }
 
 .auth-page__grid {
@@ -9187,6 +8932,15 @@ html.admin-fit-viewport body {
   backdrop-filter: blur(10px);
 }
 
+.auth-page__tools--bare {
+  padding: 0;
+  gap: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
 [data-theme='dark'] .auth-page__tools {
   background: rgba(16, 26, 21, 0.78);
   border-color: rgba(142, 228, 181, 0.22);
@@ -9201,6 +8955,12 @@ html.admin-fit-viewport body {
   font-size: 12px;
   font-weight: 600;
   color: var(--dark-emerald);
+}
+
+[data-theme='dark'] .auth-page__tools--bare {
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
 
 [data-theme='dark'] .auth-page__session {
@@ -9284,7 +9044,6 @@ html.admin-fit-viewport body {
 .auth-page__brand .recares-wordmark {
   justify-content: center;
   letter-spacing: 0.02em;
-  animation: riseIn 480ms ease-out both;
 }
 
 .auth-page__eyebrow {
@@ -9295,7 +9054,6 @@ html.admin-fit-viewport body {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--dark-emerald);
-  animation: riseIn 520ms ease-out 40ms both;
 }
 
 [data-theme='dark'] .auth-page__eyebrow {
@@ -9315,16 +9073,13 @@ html.admin-fit-viewport body {
   --text-body: var(--white);
   --surface-2: rgba(255, 255, 255, 0.14);
   --text-caption: rgba(255, 255, 255, 0.75);
-  --error-red: var(--bright-amber);
-  --status-error: var(--bright-amber);
-  animation: riseIn 560ms ease-out 60ms both;
+  --error-red: #ffb4a8; /* the accent amber is for actions; errors read as their own colour */
+  --status-error: #ffb4a8;
 }
 
 .auth-card--signup {
-  max-height: min(72dvh, 720px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
+  /* The page scrolls, not the card: the submit button is never hidden below an inner scroll. */
+  max-width: 100%;
 }
 
 .auth-card__intro {
@@ -9374,9 +9129,22 @@ html.admin-fit-viewport body {
 
 .auth-card__alert {
   margin: 0;
-  color: var(--bright-amber);
+  padding: 10px 12px;
+  border-left: 3px solid #ffb4a8;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--white);
   font-size: 14px;
   line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.auth-card__alert[role='status'] {
+  border-left-color: var(--bright-amber);
+}
+
+.auth-card .field__req {
+  color: var(--bright-amber);
 }
 
 .auth-card__actions {
@@ -9415,6 +9183,10 @@ html.admin-fit-viewport body {
 .auth-card__link {
   color: var(--bright-amber);
   text-underline-offset: 3px;
+  /* a 44px target without moving the text */
+  display: inline-block;
+  padding: 13px 2px;
+  margin: -13px 0;
 }
 
 .auth-card__link:hover {
@@ -9424,8 +9196,8 @@ html.admin-fit-viewport body {
 /* Forgot password: a button that reads as a link, aligned to the field edge */
 .auth-card__link--button {
   align-self: flex-start;
-  min-height: 40px;
-  margin: -8px 0 -4px;
+  min-height: 44px;
+  margin: -10px 0 -6px;
   padding: 0;
   border: 0;
   background: none;
@@ -9440,14 +9212,36 @@ html.admin-fit-viewport body {
   cursor: not-allowed;
 }
 
+/* Sign-up is six fields: two to a row where there is room, so the button is on the first screen. */
+@media (min-width: 720px) {
+  .auth-page__inner:has(.auth-card--signup) {
+    max-width: 640px;
+  }
+
+  .auth-card--signup {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end; /* fields in a row share a baseline even when one has a hint above it */
+    gap: 16px 20px;
+  }
+
+  .auth-card--signup > .auth-card__intro,
+  .auth-card--signup > .auth-card__alert,
+  .auth-card--signup > .auth-card__actions,
+  .auth-card--signup > .auth-card__footer {
+    grid-column: 1 / -1;
+  }
+}
+
 .auth-page__back {
   text-align: center;
   margin: 22px 0 0;
   font-size: 14px;
-  animation: riseIn 600ms ease-out 80ms both;
 }
 
 .auth-page__back a {
+  display: inline-block;
+  padding: 13px 8px;
   color: var(--text-caption);
   text-decoration: none;
   font-weight: 600;
@@ -9469,9 +9263,6 @@ html.admin-fit-viewport body {
     padding-top: clamp(56px, 12vw, 72px);
   }
 
-  .auth-card--signup {
-    max-height: none;
-  }
 }@media (max-width: 640px) {.admin-authbar {
     padding-left: max(12px, env(safe-area-inset-left));
     padding-right: max(12px, env(safe-area-inset-right));
@@ -16222,11 +16013,11 @@ textarea.sb-input {
 
 /* Leave: an outlined pill so it reads as a control and matches the language switch */
 .survey-flow .survey-leave {
-  min-height: 44px;
+  min-height: var(--tb-h, 44px);
   margin: 0;
   padding: 0 16px 0 12px;
   border: 1px solid var(--border-subtle);
-  border-radius: 8px;
+  border-radius: var(--tb-r, 10px);
   background: var(--card-fill-neutral);
   color: var(--text-body);
   font-weight: 600;
@@ -16246,16 +16037,40 @@ textarea.sb-input {
 .survey-flow .survey-lang > div {
   gap: 2px !important;
   padding: 3px;
+  box-sizing: border-box;
+  height: var(--tb-h, 44px);
   border: 1px solid var(--border-subtle);
-  border-radius: 8px;
+  border-radius: var(--tb-r, 10px);
   background: var(--card-fill-neutral);
 }
 
-.survey-flow .survey-lang button {
-  border-radius: 5px !important;
-  height: 38px !important;
+/* Shape family for the toolbar: 44px tall, 10px outer radius.
+   Nested corners: inner radius = outer radius − inset (1px border + 3px padding). */
+.survey-toolbar {
+  --tb-h: 44px;
+  --tb-r: 22px; /* pill: half the 44px height */
+  --tb-inset: 4px;
+}
+
+/* The sliding thumb is its own element: give it the nested radius too */
+.survey-flow .lang-switch__thumb {
+  border-radius: calc(var(--tb-r, 22px) - var(--tb-inset, 4px));
+  top: 3px;
+  bottom: 3px;
+}
+
+.survey-flow .survey-lang button,
+.survey-flow .survey-lang button[aria-pressed] {
+  border-radius: calc(var(--tb-r, 10px) - var(--tb-inset, 4px)) !important;
+  height: calc(var(--tb-h, 44px) - 2 * var(--tb-inset, 4px)) !important;
   padding: 0 16px !important;
   font-size: 14px !important;
+}
+
+.survey-flow .survey-toolbar .nav-btn {
+  width: var(--tb-h) !important;
+  height: var(--tb-h) !important;
+  border-radius: var(--tb-r) !important;
 }
 
 .survey-flow .survey-lang button[aria-pressed='false'] {
@@ -16306,6 +16121,7 @@ textarea.sb-input {
   height: 48px !important;
   min-width: 140px;
   padding-inline: 24px !important;
+  border-radius: 10px !important;
 }
 
 @media (max-width: 760px) {
@@ -19568,10 +19384,9 @@ i.an-grp {
   padding: 0 12px;
 }
 
-/* Survey screens have no chat bar, so the scroll-top button drops to the corner. On phones it would sit
-   over Continue, and the page is short steps, so it is left out there. */
+/* Survey screens: on phones the scroll-top button would sit over Continue, and the page is short
+   steps, so it is left out there. */
 .survey-stage ~ .scroll-top {
-  --scroll-top-widget-clearance: 0px;
   border-radius: 8px;
   box-shadow: none;
 }
@@ -21001,4 +20816,64 @@ html[data-theme-switching] .survey-stage *::after {
 .admin-app.admin-app .rt-dir:active,
 .admin-app.admin-app .rt-toggle:active {
   transform: scale(0.96);
+}
+
+
+/* The ReCARES mark (components/brand/RecaresMark.tsx): the colour file on light surfaces, the
+   dark-mode file on emerald and dark ones. */
+.recares-mark {
+  display: inline-flex;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--mark);
+  height: var(--mark);
+  border-radius: calc(var(--mark) * 0.24);
+}
+
+.recares-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.recares-mark--auto .recares-mark__dark,
+[data-theme='dark'] .recares-mark--auto .recares-mark__light {
+  display: none;
+}
+
+[data-theme='dark'] .recares-mark--auto .recares-mark__dark {
+  display: block;
+}
+
+.admin-authbar__logo,
+.admin-topbar__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-sidebar__logo {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-sidebar__logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.admin-sidebar.is-collapsed .admin-sidebar__logo-text {
+  display: none;
+}
+
+.auth-page__brand .recares-mark {
+  margin: 0 auto 10px;
+}
+
+.page-loader__word {
+  display: none;
 }

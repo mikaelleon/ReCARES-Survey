@@ -91,9 +91,7 @@ export function Button({
 
   const primaryText = isDisabled
     ? 'var(--text-caption)'
-    : onDark || hover
-      ? 'var(--text-on-accent)'
-      : 'var(--black)';
+    : 'var(--text-on-accent)';
 
   const style: CSSProperties = isPrimary
     ? {
