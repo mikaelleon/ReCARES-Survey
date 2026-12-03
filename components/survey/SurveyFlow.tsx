@@ -12,7 +12,6 @@ import { ReviewSummary } from '@/components/survey/ReviewSummary';
 import { LeaveSurvey } from '@/components/survey/LeaveSurvey';
 import { RichText } from '@/components/survey/RichText';
 import { COPY } from '@/survey/copy';
-import { REQUIRED_NOTE } from '@/components/survey/SurveyFields';
 import { InstrumentStep } from '@/components/survey/InstrumentStep';
 import {
   SurveyLanguageProvider,
@@ -432,7 +431,7 @@ function SurveyFlowInner() {
               </Button>
             ) : null}
             <Button variant={hasDraft ? 'secondary' : 'primary'} onClick={startOver}>
-              {t('Start the survey')}
+              {hasDraft ? t('Start over') : t('Start the survey')}
             </Button>
           </div>
           {hasDraft ? <p className="survey-resume-note">{t(COPY.resume)}</p> : null}
@@ -450,7 +449,6 @@ function SurveyFlowInner() {
       {screen === 'consent' ? (
         <>
           <div className="survey-questions">
-            <p className="na-required-note">{t(REQUIRED_NOTE)}</p>
             <div className="survey-card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <p className="na-intro" style={{ fontSize: 16, lineHeight: 1.55, color: 'var(--text-body)' }}><RichText text={t(COPY.consentPrivacy)} /></p>
               <p className="na-intro" style={{ fontSize: 16, lineHeight: 1.55, color: 'var(--text-body)' }}><RichText text={t(COPY.consentVoluntary)} /></p>
@@ -519,7 +517,7 @@ function SurveyFlowInner() {
           </div>
           <div className="survey-actions">
             <Button variant="primary" onClick={continueConsent}>
-              {t('Continue')}
+              {t('Continue to the survey')}
             </Button>
           </div>
         </>
@@ -552,7 +550,7 @@ function SurveyFlowInner() {
               {t('Back')}
             </Button>
             <Button variant="primary" onClick={continueStep}>
-              {t('Continue')}
+              {t('Next page')}
               <ArrowRight className="survey-arrow survey-arrow--next" size={16} strokeWidth={2.4} aria-hidden="true" />
             </Button>
           </div>
@@ -591,7 +589,7 @@ function SurveyFlowInner() {
               {t('Back')}
             </Button>
             <Button variant="primary" disabled={submitting} onClick={submit}>
-              {t('Submit')}
+              {t('Submit my answers')}
             </Button>
           </div>
         </>

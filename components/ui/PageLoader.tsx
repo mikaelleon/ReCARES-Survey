@@ -1,3 +1,5 @@
+import { RecaresMark } from '@/components/brand/RecaresMark';
+
 /**
  * Branded full-region loading state. Prefer this over a blank screen or “Loading…”.
  * Inline layout styles keep it centered even if stylesheet load is delayed.
@@ -36,13 +38,7 @@ export function PageLoader({
         }}
       >
         <div className="page-loader__mark" aria-hidden="true">
-          <span className="page-loader__word">
-            <span>Re</span>
-            <span className="page-loader__c">C</span>
-            <span className="page-loader__ar">AR</span>
-            <span className="page-loader__e">E</span>
-            <span>S</span>
-          </span>
+          <RecaresMark size={64} on="auto" />
           <span className="page-loader__spinner" />
         </div>
         <p className="page-loader__label">{label}</p>

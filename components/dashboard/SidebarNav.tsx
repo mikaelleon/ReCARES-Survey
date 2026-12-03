@@ -1,5 +1,6 @@
 'use client';
 
+import { RecaresMark } from '@/components/brand/RecaresMark';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -228,8 +229,11 @@ export function SidebarNav({
             onNavigate={() => onOpenChange(false)}
             title="ReCARES Survey Administration"
           >
-            <span className="admin-sidebar__logo-name">ReCARES</span>
-            <span className="admin-sidebar__logo-sub">Survey Administration</span>
+            <RecaresMark size={36} on="dark" />
+            <span className="admin-sidebar__logo-text">
+              <span className="admin-sidebar__logo-name">ReCARES</span>
+              <span className="admin-sidebar__logo-sub">Survey Administration</span>
+            </span>
           </AdminNavLink>
           {onCollapsedChange ? (
             <button

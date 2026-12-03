@@ -15,7 +15,7 @@ The homepage has five jobs, in order:
 3. **About us** — who the student team is, and that collaboration with the HOA is still exploratory.
 4. **Goals of this study** — safer private reporting, accessible services, faster security response.
 5. **FAQ** — common questions, plus a side card with time estimate, voluntary note, and confidentiality.
-6. **Contact** — inquiry form for the team, or **Chat with RAGbot**.
+6. **Contact** — inquiry form for the team. Messages go to the team's admin inbox.
 
 The **sticky bar** at the top stays on screen: Home, About, FAQ, Start the survey, and a moon button for dark mode. On a phone, those links sit in a menu button.
 
@@ -51,14 +51,6 @@ Near the end, you may be asked if the team may contact you for a follow-up inter
 - There is also a standalone interview page at `/survey/interview/` if someone needs that form by itself.
 
 Your interview details are for the research team, not a public listing.
-
----
-
-## RAGbot
-
-RAGbot is a chat helper on the public site. Use it for questions about the survey, screening, and FAQ topics. It does **not** file an HOA complaint or talk to security.
-
-If the chat widget does not appear, an ad blocker or browser shield may be hiding it. You can still use the inquiry form.
 
 ---
 

@@ -11,7 +11,6 @@ function isSurveyPath(pathname: string): boolean {
 
 /**
  * Resident chrome. Survey screens drop the navbar so the form has the whole screen. The landing page is one locked screen (see FenceStage), so it has no footer: the footer's facts live on its notices.
- * RAGbot lives in the root layout as the ElevenLabs widget.
  */
 export function ResidentChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();

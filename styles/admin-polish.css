@@ -386,3 +386,35 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Nested corners for every sliding-thumb control (view modes, chart type, dashboard view,
+   members view, wizard steps). Track and thumb are both pills; the thumb sits --seg-inset
+   inside the track's edge (1px border + 2px padding), so its radius is the track's minus
+   that inset: concentric at every size. Switches (24px track, 18px knob, 3px inset) already
+   follow the same rule.
+   ========================================================================== */
+.admin-app.admin-app :is(.ws-seg, .members-view, .view-switcher, .dash-view-toggle, .an-seg, .branch-guide__mode) {
+  --seg-inset: 3px;
+  --seg-r: 999px;
+  padding: 2px;
+  border-radius: var(--seg-r);
+}
+
+.admin-app.admin-app .admin-app__main :is(
+    .view-switcher__btn,
+    .dash-view-toggle__btn,
+    .members-view__btn,
+    .ws-seg__btn,
+    .ws-seg button,
+    .an-seg button,
+    .branch-guide__mode-btn
+  ),
+.admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn, .dash-view-toggle__btn, .branch-guide__mode-btn) {
+  border-radius: var(--seg-r);
+}
+
+.admin-app.admin-app [data-thumb]::before,
+.admin-app.admin-app .an-seg[data-thumb]::before {
+  border-radius: var(--seg-r);
+}

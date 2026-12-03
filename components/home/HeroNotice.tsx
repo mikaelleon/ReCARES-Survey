@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { RecaresMark } from '@/components/brand/RecaresMark';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { CSSProperties, MouseEvent } from 'react';
@@ -35,22 +35,7 @@ export function HeroNotice() {
       }
     >
       <div className="hero-mast">
-        <Image
-          className="hero-mast__img--light"
-          src="/images/ReCARES-LOGO_SVG/logo-favicon.svg"
-          alt=""
-          width={44}
-          height={44}
-          unoptimized
-        />
-        <Image
-          className="hero-mast__img--dark"
-          src="/images/ReCARES-LOGO_SVG/logo-darkmode.svg"
-          alt=""
-          width={44}
-          height={44}
-          unoptimized
-        />
+        <RecaresMark size={44} on="auto" />
         <span className="hero-mast__word">ReCARES</span>
       </div>
       <NoticeRule />

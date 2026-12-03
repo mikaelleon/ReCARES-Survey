@@ -911,19 +911,7 @@ html:has(.stage) body {
 }
 
 
-/* Dark theme: the first notice's mark and the desktop hero are on a dark board. */
-.hero-mast__img--dark {
-  display: none !important;
-}
-
-[data-theme='dark'] .hero-mast__img--dark {
-  display: block !important;
-}
-
-[data-theme='dark'] .hero-mast__img--light {
-  display: none !important;
-}
-
+/* Dark theme: ticks on the photo. */
 [data-theme='dark'] .stage__ticks i {
   background: rgba(255, 255, 255, 0.45);
 }

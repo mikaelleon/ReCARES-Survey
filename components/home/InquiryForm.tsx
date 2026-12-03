@@ -95,7 +95,7 @@ export function InquiryForm() {
             value={name}
             disabled={submitting}
             onChange={(e) => {
-              setName(e.target.value);
+              setName(e.target.value.slice(0, 200));
               afterEdit();
             }}
           />
@@ -110,7 +110,7 @@ export function InquiryForm() {
             value={email}
             disabled={submitting}
             onChange={(e) => {
-              setEmail(e.target.value);
+              setEmail(e.target.value.slice(0, 254));
               if (emailError) setEmailError(null);
               afterEdit();
             }}
@@ -126,7 +126,7 @@ export function InquiryForm() {
             disabled={submitting}
             rows={5}
             onChange={(e) => {
-              setMessage(e.target.value);
+              setMessage(e.target.value.slice(0, 5000));
               if (messageError) setMessageError(null);
               afterEdit();
             }}

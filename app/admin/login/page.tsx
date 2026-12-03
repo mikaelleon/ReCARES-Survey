@@ -76,6 +76,12 @@ export default function AdminLoginPage() {
   const [busy, setBusy] = useState(false);
   const [method, setMethod] = useState<'email' | 'google' | null>(null);
 
+  /* A phone's keyboard would cover the form on arrival, so only a mouse or trackpad gets focus. */
+  useEffect(() => {
+    if (!ready || user || !window.matchMedia('(hover: hover)').matches) return;
+    document.getElementById('login-email')?.focus();
+  }, [ready, user]);
+
   useEffect(() => {
     if (!ready || !user) return;
     routeForAccess(user.accessState);
@@ -220,7 +226,6 @@ export default function AdminLoginPage() {
           autoComplete="username"
           placeholder="name@ub.edu.ph"
           value={email}
-          autoFocus
           disabled={busy}
           onChange={(e) => {
             setEmail(e.target.value);
@@ -235,7 +240,6 @@ export default function AdminLoginPage() {
           label="Password"
           type="password"
           autoComplete="current-password"
-          placeholder="••••••••"
           value={password}
           disabled={busy}
           onChange={(e) => {

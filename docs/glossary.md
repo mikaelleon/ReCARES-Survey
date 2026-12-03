@@ -23,7 +23,6 @@ Words used the same way across ReCARES documentation.
 | **Firestore** | Google’s database used for responses, accounts, invites, and interview interest. |
 | **Firebase Auth** | Google’s sign-in service for proponents (email/password or Google). |
 | **Static export** | The site is built into plain files in `out/` for Firebase Hosting. |
-| **RAGbot** | Chat helper on the resident site for survey/FAQ questions. |
 | **Phase** | Subdivision phase (1–6, including Heights, Highlands, Eastgrove). |
 | **Instrument version** | Short label (for example `v1`) stored on each submitted survey so later question-set changes can be compared. |
 | **Survey window** | Open, paused, or closed. Only open accepts new submissions. An optional schedule (opens at / closes at) can open or close it automatically. |

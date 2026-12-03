@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { RecaresMark } from '@/components/brand/RecaresMark';
 import { RecaresWordmark } from '@/components/brand/RecaresWordmark';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { useTheme } from '@/lib/theme/ThemeProvider';
@@ -30,7 +31,9 @@ export function AuthPageShell({
         <span className="auth-page__grid" />
       </div>
 
-      <div className="auth-page__tools">
+      <div
+        className={`auth-page__tools${sessionEmail || onLogout ? '' : ' auth-page__tools--bare'}`}
+      >
         {sessionEmail ? (
           <span className="auth-page__session" title={sessionEmail}>
             {sessionEmail}
@@ -46,7 +49,8 @@ export function AuthPageShell({
 
       <div className="auth-page__inner">
         <header className="auth-page__brand">
-          <RecaresWordmark size={40} />
+          <RecaresMark size={64} on="auto" priority />
+          <RecaresWordmark size={32} />
           <p className="auth-page__eyebrow">{eyebrow}</p>
         </header>
         {children}

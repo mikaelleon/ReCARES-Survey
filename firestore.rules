@@ -354,7 +354,17 @@ service cloud.firestore {
     }
 
     match /inquiries/{inquiryId} {
-      allow create: if true;
+      // Public "Send a message" form: only the fields the form writes, with sane sizes,
+      // always starting as 'new'. Residents cannot read, edit or delete anything.
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'message', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['email', 'message', 'status', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 3 && request.resource.data.email.size() <= 254
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 5000
+        && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 200))
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
       // Public inbox — proponents and superadmins only (not advisers).
       allow read, update, delete: if isActiveProponentOrSuperadmin();
     }

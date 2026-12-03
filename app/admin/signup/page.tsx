@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FormEvent, useRef, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { AuthPageShell } from '@/components/admin/AuthPageShell';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -42,6 +42,10 @@ export default function AdminSignupPage() {
   const [password2Error, setPassword2Error] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia('(hover: hover)').matches) document.getElementById('signup-name')?.focus();
+  }, []);
 
   const passwordHint =
     password.length === 0
@@ -157,7 +161,6 @@ export default function AdminSignupPage() {
           autoComplete="name"
           placeholder="Full name"
           value={name}
-          autoFocus
           disabled={busy}
           onChange={(e) => {
             setName(e.target.value);
@@ -225,7 +228,6 @@ export default function AdminSignupPage() {
           label="Password"
           type="password"
           autoComplete="new-password"
-          placeholder="••••••••"
           value={password}
           disabled={busy}
           onChange={(e) => {
@@ -242,7 +244,6 @@ export default function AdminSignupPage() {
           label="Confirm password"
           type="password"
           autoComplete="new-password"
-          placeholder="••••••••"
           value={password2}
           disabled={busy}
           onChange={(e) => {

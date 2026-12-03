@@ -11,11 +11,8 @@
   gap: 12px;
 }
 
-.hero-mast img {
-  width: 44px;
-  height: 44px;
-  display: block;
-  margin-left: -3px; /* the mark has 3px of air inside its box; the glyph meets the text edge */
+.hero-mast .recares-mark {
+  margin-left: -3px; /* the mark has air inside its box; the glyph meets the text edge */
 }
 
 .hero-mast__word {

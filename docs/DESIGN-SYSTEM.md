@@ -257,7 +257,6 @@ Borders are 1px. Cards on the homepage often rely on fill plus radius; admin car
 | Admin drawer | 80 |
 | Mobile nav overlay | 60 |
 | Resident navbar | 50 |
-| Chat widget | 41 |
 | Scroll-to-top | 40 |
 | Admin top bar | 30 |
 | Dropdown menus inside admin | 20 |
@@ -483,13 +482,15 @@ Chat button: 56×56, radius 14px, emerald, white icon, hover `--emerald-700`. Pa
 
 ### Logo
 
-| `surface` | Asset | Use on |
-| --- | --- | --- |
-| `dark` | `logo-darkmode.svg` | Emerald or black (nav 40px, footer 56px) |
-| `light` | `logo-lightmode.svg` | Page background `#e5ebe8` |
-| `favicon` | `logo-favicon.svg` | Compact mark on light cards (About, 200px on the homepage) |
+Use `RecaresMark` (`components/brand/RecaresMark.tsx`). Its `on` prop picks the file:
 
-`alt` text is “ReCARES Survey”. Match the asset to the background. On theme-aware page surfaces, use the dark asset when `data-theme="dark"` and the light or favicon asset when light.
+| `on` | Asset | Use on |
+| --- | --- | --- |
+| `dark` | `recares-icon-darkmode.svg` | Emerald or black, always (navbar, admin bars, sidebar) |
+| `light` | `recares-icon.svg` | Light surfaces, always |
+| `auto` | both | Surfaces that follow the theme (auth pages, loaders, the first notice): the theme shows one |
+
+Both files live in `public/images/ReCARES-LOGO_SVG`. `RecaresLogo` (`surface`: `dark` or `light`) wraps it for older call sites.
 
 ---
 
@@ -512,7 +513,7 @@ One locked screen, no scroll (see Fence stage). Everything is a paper notice (No
 1. **Survey** — a 480px notice on the right, the court behind it on the left: logo mark and Poppins wordmark, four-color rule, eyebrow (“Camella Homes Tibig, Lipa City”), `h1` (“Which safety and service problems should come first?”), one body paragraph (11 to 13 minutes, name never asked), “Why we’re asking” link (goes to the About stop), then the amber stub “Start the survey” behind a dashed perforation. When the survey is paused or closed the stub turns paper-grey, shows “Survey paused” or “Survey closed”, and loses the arrow. Copy addresses the resident (“your answers”), per section 2. Source: `components/home/HeroNotice.tsx`, `styles/hero.css`.
 2. **About** — “Why we’re asking” (two paragraphs, including the line that nothing here represents an established partnership) beside “Goals of this study” (three ruled rows, title over one sentence; no cards, no icons).
 3. **FAQ** — the FAQ notice and the facts notice with a second “Start the survey” stub.
-4. **Contact** — a text notice (the choices, “Chat with RAGbot” as a text link, and a quiet “Proponent access” link, which is where the old footer's admin link went) and the inquiry form printed as a reply slip: fields on paper, “Send message” as the amber stub. Sending tears the stub off and leaves a torn edge and “Message sent.”; typing again puts a fresh stub back.
+4. **Contact** — a text notice (the invitation to write to the team, and a quiet “Proponent access” link, which is where the old footer's admin link went) and the inquiry form printed as a reply slip: fields on paper, “Send message” as the amber stub. Sending tears the stub off and leaves a torn edge and “Message sent.”; typing again puts a fresh stub back.
 
 There is no footer on the landing page: its collaboration disclaimer moved into “Why we’re asking”, its admin link into the contact notice, and its repeats of the capstone line and the contact pointer were dropped. All text on a notice is ink: `Notice` re-themes `--text-*`, `--field-*` and borders to ink and paper, so the same markup reads the same in light and dark theme. Notices have no `.lift`, no hover movement, and no reveal on scroll. Source: `components/home/HomePage.tsx`, `FaqNotices.tsx`, `InquiryForm.tsx`.
 
@@ -681,4 +682,3 @@ These are already shipped. Matching them keeps the next site consistent with thi
 - Admin copy is English even when the language pill is present.
 - **Open decision:** this document says section headings and card titles are uppercase. The homepage was moved to sentence case on 2026-11-17 (Why we’re asking, Goals, FAQ and its sidebar), at the owner’s request. Either update sections 2 and 4 or restore uppercase; the two should agree.
 - The homepage used to state the survey length twice with different numbers (FAQ answer: “about 11 to 13 minutes”, FAQ sidebar: “around 10 to 15 minutes”). The facts notice now says 11 to 13 to match the FAQ and the hero. If 10 to 15 was the intended range, change all three.
-- The ElevenLabs call pill is third-party and sits bottom-right over the stage. The stage keeps its own controls clear of it: bottom-left from 700px wide, in the navbar below that, and it reserves room for the pill on phones so a notice's last lines never sit under it. Scroll-to-top never appears on the landing page (it cannot scroll).

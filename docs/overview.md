@@ -33,7 +33,7 @@ Homepage, FAQ, inquiry             Login / signup
 Needs-assessment survey            Dashboard (combined counts)
 Optional interview interest        Responses (tables and charts)
 Thank-you page                     Interview Invites board
-RAGbot chat helper                 Members & Invites (superadmin manages)
+(none)                             Members & Invites (superadmin manages)
 ```
 
 The **resident** side is public. The **proponent** side is locked behind a Google or email-and-password account that a **superadmin** has approved (or that was created from a personal invite).

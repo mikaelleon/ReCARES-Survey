@@ -14,8 +14,8 @@ export interface LintIssue {
   target?: string;
 }
 
-/** Core codes a specific version has chosen to retire. Draft v2 drops F2 with the closure permit topic. */
-const RETIRED_CORE_BY_VERSION: Record<string, string[]> = { v2: ['F2'] };
+/** Core codes a specific version has chosen to retire. None now: draft v2 restores F2 for closure permits. */
+const RETIRED_CORE_BY_VERSION: Record<string, string[]> = {};
 
 const CODE_PATTERN = /^[A-Za-z][A-Za-z0-9_]{0,29}$/;
 
