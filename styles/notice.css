@@ -200,11 +200,11 @@
 .notice__eyebrow {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(11px, 3.1vw, 13px);
+  font-size: clamp(12px, 3.1vw, 13px);
   white-space: nowrap;
   font-weight: 700;
   line-height: 1.4;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -458,3 +458,68 @@
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Dark theme. The paper turns into a dark emerald board with light ink; it is not
+   a light sheet left standing on a dark page. Scoped to the stage and its notices, so
+   no other page's --ink or --paper changes. The derived tokens are written out again
+   because a custom property that mixes others is resolved where it is defined.
+   Raised things are lighter than what they sit on: board < field.
+   ========================================================================== */
+[data-theme='dark'] .stage,
+[data-theme='dark'] .notice {
+  --paper: #15231b;
+  --ink: #e9f0ea;
+  --ink-soft: color-mix(in srgb, var(--ink) 72%, var(--paper));
+  --ink-hairline: color-mix(in srgb, var(--ink) 16%, transparent);
+  --dark-emerald: #8ee4b5; /* the brand green, lifted to read on a dark board */
+}
+
+[data-theme='dark'] .notice {
+  --text-body: var(--ink);
+  --text-headline: var(--dark-emerald);
+  --text-section-heading: var(--dark-emerald);
+  --text-on-card-neutral: var(--ink);
+  --text-caption: var(--ink-soft);
+  --border-default: color-mix(in srgb, var(--ink) 34%, transparent);
+  --border-subtle: var(--ink-hairline);
+  --surface-2: color-mix(in srgb, var(--ink) 9%, transparent);
+  --field-bg: #21352a;
+  --field-text: #f2f5f3;
+  --field-placeholder: rgba(242, 245, 243, 0.6);
+  --field-border: rgba(255, 255, 255, 0.34);
+  --field-caret: #f2f5f3;
+  --error-red: #ff9a90;
+  --status-error: #ff9a90;
+}
+
+/* Light on the board comes from the same upper left, only fainter. */
+[data-theme='dark'] .notice__paper::before {
+  opacity: 0.12;
+}
+
+[data-theme='dark'] .notice__paper::after {
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 42%);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.12),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .notice__tie,
+[data-theme='dark'] .notice__tie::before {
+  background: linear-gradient(90deg, #2c312e, #4a514d 52%, #2c312e);
+}
+
+[data-theme='dark'] .notice__link:hover {
+  color: #c4f3da;
+}
+
+/* Black focus rings vanish on a dark board. */
+[data-theme='dark'] .notice__link:focus-visible,
+[data-theme='dark'] .notice__quiet:focus-visible,
+[data-theme='dark'] .faq__q:focus-visible,
+[data-theme='dark'] .faq__back:focus-visible {
+  outline-color: var(--white);
+}
+
+/* The stub stays amber with black type in both themes: it is the one accent. */

@@ -4,8 +4,11 @@ import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Notice } from '@/components/ui/Notice';
+import { prefersReducedMotion } from '@/lib/ui/useTear';
 import { useSurveyTear } from '@/lib/ui/useSurveyTear';
 import { FAQ } from '@/survey/content';
+
+const isPhone = () => window.matchMedia('(max-width: 699px)').matches;
 
 /**
  * The FAQ notice. Wide: the questions on the left, the answer beside them, so nothing
@@ -24,7 +27,16 @@ export function FaqNotice() {
     if (open !== null) {
       lastOpen.current = open;
       const back = backRef.current;
-      if (back && back.offsetParent !== null) back.focus();
+      if (back && back.offsetParent !== null) {
+        back.focus({ preventScroll: true });
+        /* On a phone the page scrolls: keep the top of the notice in view, so the answer
+           is not left above or below the screen when the list shrinks to one answer. */
+        const notice = back.closest<HTMLElement>('.stage__cell');
+        const top = notice?.getBoundingClientRect().top ?? 0;
+        if (top < 56 || top > window.innerHeight * 0.5) {
+          window.scrollBy({ top: top - 56, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        }
+      }
     } else if (lastOpen.current !== null) {
       questionRefs.current[lastOpen.current]?.focus();
     }
@@ -60,12 +72,18 @@ export function FaqNotice() {
                 className="faq__q"
                 aria-current={shown === index}
                 aria-controls="faq-detail"
-                onClick={() => setOpen(index)}
+                aria-expanded={open === index}
+                onClick={() => setOpen(open === index && isPhone() ? null : index)}
                 onKeyDown={(e) => onKeyDown(e, index)}
               >
                 <span>{item.question}</span>
                 <ChevronRight size={18} strokeWidth={2.4} aria-hidden="true" />
               </button>
+              {open === index ? (
+                <div className="faq__inline">
+                  <p>{item.answer}</p>
+                </div>
+              ) : null}
             </li>
           ))}
         </ul>

@@ -39,7 +39,7 @@ export const FAQ = [
   {
     question: "Is this the actual reporting system I'll use later?",
     answer:
-      'No. This is only the needs assessment survey. Nothing you submit here reaches security or the HOA office as a report.',
+      'No. This is only the needs assessment survey. Nothing you submit here reaches the HOA office as a report.',
   },
   {
     question: 'Who can I contact if I have questions or concerns about the survey?',

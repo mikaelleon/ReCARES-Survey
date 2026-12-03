@@ -51,6 +51,11 @@ const FALLBACK_STOPS = [
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
+/** On a phone the notices are a page you scroll down, not a fence you walk along (see stage.css). */
+const VERTICAL_QUERY = '(max-width: 699px)';
+const NAV_H = 56;
+const isVertical = () => typeof window !== 'undefined' && window.matchMedia(VERTICAL_QUERY).matches;
+
 /* ---------------------------------------------------------------------------
    Panels and cells. A panel is one wide-screen stop (it holds one or two cells);
    below 1280px panels dissolve and every cell is its own stop (see stage.css).
@@ -167,6 +172,22 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     const track = trackRef.current;
     const photoEl = photoRef.current;
     if (!track) return;
+    if (isVertical()) {
+      /* Reading a page: the notice that has reached the upper part of the screen is "here". */
+      if (photoEl) photoEl.style.transform = '';
+      const line = NAV_H + (window.innerHeight - NAV_H) * 0.4;
+      let here = 0;
+      stopsRef.current.forEach((s, i) => {
+        if (s.el.getBoundingClientRect().top <= line) here = i;
+      });
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) here = stopsRef.current.length - 1;
+      if (here !== indexRef.current) {
+        indexRef.current = here;
+        setIndex(here);
+      }
+      return;
+    }
     const x = track.scrollLeft;
     const max = Math.max(0, track.scrollWidth - track.clientWidth);
     if (photoEl) {
@@ -192,6 +213,14 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     const track = trackRef.current;
     const stop = stopsRef.current[clamp(i, 0, stopsRef.current.length - 1)];
     if (!track || !stop) return;
+    if (isVertical()) {
+      const top = stop.el.getBoundingClientRect().top + window.scrollY - NAV_H;
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: instant || prefersReducedMotion() ? 'auto' : 'smooth',
+      });
+      return;
+    }
     const max = Math.max(0, track.scrollWidth - track.clientWidth);
     track.scrollTo({
       left: Math.min(stop.left, max),
@@ -217,6 +246,10 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     const resize = () => {
       collect();
       measure();
+      if (isVertical()) {
+        stopsRef.current.forEach((s) => s.el.removeAttribute('inert'));
+        return; // a phone's toolbars resize the window as you scroll: never jump
+      }
       goTo(indexRef.current, true);
     };
     window.addEventListener('resize', resize);
@@ -238,7 +271,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     const stop = stopsRef.current[index];
     if (!stop) return;
     stopsRef.current.forEach((s, i) => {
-      if (i === index) s.el.removeAttribute('inert');
+      if (i === index || isVertical()) s.el.removeAttribute('inert');
       else s.el.setAttribute('inert', '');
     });
     const state: StageState = {
@@ -360,6 +393,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       const target = e.target as HTMLElement | null;
       if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
       if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      if (isVertical()) return; // the page scrolls natively
       /* Keys are fired fast and often, so they jump: the new stop shows on the next frame. */
       const last = stopsRef.current.length - 1;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') goTo(Math.min(last, indexRef.current + 1), true);
@@ -390,6 +424,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       kickSway.current();
     };
     track.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     /* Hanging notices lag the rail, then swing back. A damped spring on the real
        scroll velocity, applied straight to each notice's hang, resting on an exact
@@ -455,7 +490,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       return false;
     };
     const onWheel = (e: WheelEvent) => {
-      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (isVertical() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (canScrollInside(e.target, e.deltaY)) return;
       e.preventDefault();
       const now = performance.now();
@@ -478,7 +513,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     let drag: { x: number; left: number; moved: boolean; from: number } | null = null;
     let suppressClick = false;
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (isVertical() || e.pointerType !== 'mouse' || e.button !== 0) return;
       if ((e.target as HTMLElement).closest('.notice, a, button, input, textarea, select, label')) return;
       drag = { x: e.clientX, left: track.scrollLeft, moved: false, from: indexRef.current };
       track.style.scrollSnapType = 'none';
@@ -513,7 +548,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
 
     /* Tap the notice peeking in at the right edge to bring it in. */
     const onClick = (e: MouseEvent) => {
-      if (suppressClick) return;
+      if (suppressClick || isVertical()) return;
       const target = e.target as HTMLElement;
       if (target.closest('.notice, a, button, input, textarea, select, label')) return;
       const active = stopsRef.current[indexRef.current];
@@ -525,6 +560,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
 
     return () => {
       track.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', onScroll);
       track.removeEventListener('wheel', onWheel);
       track.removeEventListener('pointerdown', onDown);
       track.removeEventListener('pointermove', onMove);

@@ -72,7 +72,7 @@ function StageSteps() {
   } as const;
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+    <div className="nav-steps" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
       <button
         type="button"
         className="nav-btn"
