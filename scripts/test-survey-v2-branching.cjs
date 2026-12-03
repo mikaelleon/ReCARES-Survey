@@ -264,7 +264,9 @@ check('CH all Agree -> CH21-23 hidden', fill(['CH6', 4], ['CH16', 4], ['CH10', 4
 // Switching resident type clears stale branch answers
 check('tenant -> owner clears T/TO answers', fill(['A1', 5], ['T2', 4], ['TO1', optId('TO1', 'No')], ['A1', 1]), { hide: ['T2', 'TO1', 'TO5'] });
 
-// Per-type invariant: with no answers, five Likert items per rated category are visible.
+// Per-type invariant: with no answers, a fixed number of Likert items per rated category is visible.
+// B, S, CC and AC gained one default item each in the gap-analysis revision. F gained the likelihood list (varies by resident type).
+const F_DEFAULT = { 1: 18, 2: 18, 3: 18, 4: 17, 5: 16, 6: 16 };
 const likertByPrefix = (a) => {
   const out = {};
   for (const q of inst.questions) {
@@ -276,7 +278,7 @@ const likertByPrefix = (a) => {
 };
 for (const v of [1, 2, 3, 4, 5, 6]) {
   const counts = likertByPrefix(fill(['A1', v], ['P1', [noneP1]], ['A5', 'no'], ...(v <= 3 ? [['A13', 'yes']] : [])));
-  const expected = { B: 5, F: 5, S: 5, P: 5, R: 5, CC: 5, HR: 5, CH: 5, AC: 5 };
+  const expected = { B: 6, F: F_DEFAULT[v], S: 6, P: 5, R: 5, CC: 6, HR: 5, CH: 5, AC: 6 };
   if (v <= 4) expected.H = 5;
   else {
     expected.T = 5;

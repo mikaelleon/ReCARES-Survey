@@ -44,6 +44,22 @@ const RENTS_OUT: Condition = {
 const CONCERN_PICKED: Condition = { op: 'answered', q: 'CC2b' };
 const CONCERN_REPORTED: Condition = { op: 'and', args: [CONCERN_PICKED, { op: 'eq', q: 'CC4', value: 'yes' }] };
 const CONCERN_NOT_REPORTED: Condition = { op: 'and', args: [CONCERN_PICKED, { op: 'eq', q: 'CC4', value: 'no' }] };
+/** Household had construction, renovation, or repair work done (A5). Gate for the construction chain (CN). */
+const A5_YES: Condition = { op: 'eq', q: 'A5', value: 'yes' };
+/** Household used or requested at least one amenity (AM1). Gate for the amenity follow-ups. */
+const AM_USED: Condition = {
+  op: 'and',
+  args: [
+    { op: 'notIncludes', q: 'AM1', value: 'none' },
+    { op: 'notIncludes', q: 'AM1', value: 'did_not_know' },
+  ],
+};
+const CL_EXPOSED: Condition = { op: 'in', q: 'CL2', value: ['often', 'sometimes'] };
+const USED_FORMS: Condition = { op: 'neq', q: 'DF1', value: 'not_used' };
+const AV_OPEN: Condition = { op: 'in', q: 'AV1', value: [3, 4, 5] };
+const DA_ANY: Condition = { op: 'notIncludes', q: 'DA1', value: 'no_one' };
+/** Likely or Very likely on a likelihood item, or Agree or Strongly agree on an agreement item. */
+const LIKELY = (code: string): Condition => ({ op: 'in', q: code, value: [4, 5] });
 
 // ---- helpers ---------------------------------------------------------------------------
 
@@ -169,7 +185,85 @@ const newSteps: Record<string, StepDef> = {
     ],
     review: { code: 'CH', title: 'HOA communication channels' },
   },
+  s19: {
+    id: 's19',
+    title: 'Construction permits, worker IDs, and work permits',
+    subtitle: 'About the HOA paperwork for the construction, renovation, or repair work at your home.',
+    notes: [{ kind: 'intro', text: 'These questions are about the permits, IDs, and inspections for the work done at your home.' }],
+    review: { code: 'CN', title: 'Construction permits and worker IDs' },
+  },
+  s20: {
+    id: 's20',
+    title: 'Street and event closures',
+    subtitle: 'About events and work that block or close a street, and how neighbors are told.',
+    notes: [{ kind: 'intro', text: 'Some of these questions are about closures that affect your street, even if you did not ask for them.' }],
+    review: { code: 'CL', title: 'Street and event closures' },
+  },
+  s21: {
+    id: 's21',
+    title: 'Amenity reservations',
+    subtitle: 'About reserving the court, clubhouse, pool, or rental items.',
+    review: { code: 'AM', title: 'Amenity reservations' },
+  },
+  s22: {
+    id: 's22',
+    title: 'Announcements, events, and notices',
+    subtitle: 'How you hear about HOA announcements, events, and assemblies, and what you would want.',
+    notes: [{ kind: 'intro', text: 'These questions are about how news and notices reach you.' }],
+    review: { code: 'AN', title: 'Announcements, events, and notices' },
+  },
+  s23: {
+    id: 's23',
+    title: 'Forms, printing, and signatures',
+    subtitle: 'How you get, print, and sign HOA forms today.',
+    review: { code: 'DF', title: 'Forms, printing, and signatures' },
+  },
+  s24: {
+    id: 's24',
+    title: 'Automatic form check',
+    subtitle: 'How you feel about a check that finds missing items before a person reviews your form.',
+    notes: [
+      {
+        kind: 'intro',
+        text: 'The check only points out missing or unreadable items. A person at the HOA always makes the final decision.',
+      },
+    ],
+    review: { code: 'AV', title: 'Automatic form check' },
+  },
+  s25: {
+    id: 's25',
+    title: 'Updates, representatives, and appointments',
+    subtitle: 'How you would want to hear about your requests, who could act for you, and when you could visit the office.',
+    review: { code: 'NT', title: 'Status updates' },
+  },
 };
+
+/** Plain-language feature cards, shown above the feature interest questions (F and FN). */
+export const FEATURE_CARDS: ReadonlyArray<[name: string, text: string]> = [
+  ['Visitor and worker pre-registration', 'Register visitors and workers online before they arrive and get a temporary pass the guard can check.'],
+  ['Tenant and owner forms', "Fill in and submit tenant and owner forms online, with the owner's approval where needed."],
+  ['Online registration with ID', 'Upload a photo of your valid ID. A person on the HOA Board checks it.'],
+  ['Requests with status tracking', 'Send a request and see where it is, from received to done.'],
+  ['Complaint with progress', 'File a complaint, get a reference number, and see what action was taken.'],
+  ['Permits online', 'Apply for a clearance, renovation permit, or vehicle sticker online.'],
+  ['Construction documents and worker permits', 'Upload the required construction documents against a checklist, and apply for worker IDs and work or overtime permits.'],
+  ['Amenity reservation', 'See which dates are open for the court, clubhouse, or pool, and send a booking request. The HOA staff confirm it after you pay at the office.'],
+  ['Booking and payment confirmation slip', 'After the office records your payment, download or print a slip that confirms the booking. It is not an official receipt.'],
+  ['Street closure permits and notices', 'Ask permission for an event that closes the street. Neighbors in the same phase get a notice with a suggested route.'],
+  ['Printable copy of your form', 'Download a filled-in PDF of any form you submit. Print it if you need to sign it.'],
+  ['Automatic check', 'The website checks your form and ID photo for missing items and tells you right away. A person at the HOA still makes the decision.'],
+  ['Updates', 'Get text or email updates when your request changes.'],
+  ['Representative access', 'Allow a family member or another person you trust to submit and track requests for you.'],
+  ['Appointment slots', 'Pick a time online for steps you must do at the office.'],
+  ['Accessible version', 'Larger text, higher contrast, and screen reader support.'],
+  ['Announcement board', 'One official place for HOA announcements, sorted by topic, with a "Posted by HOA office" label on every post.'],
+  ['Community calendar', 'One calendar for general assemblies, clubhouse events, and approved street closures. You can add an event to your phone calendar.'],
+  ['Assembly notice', 'See the date, time, venue, and agenda of a general assembly. Say if you will attend, or name an authorized representative.'],
+  ['Amenity availability', 'See which dates are open or taken for each amenity. A taken date shows a reason such as "Reserved" or "HOA event", never a household name.'],
+  ['Detour map', 'When a street is closed, see the closed street and a suggested detour on a simple map of the subdivision, with the same directions written out.'],
+  ['Notice choices', 'Choose which topics you hear about and whether they reach you by text, email, or the website.'],
+  ['Document library', 'Search HOA circulars, rules, and resolutions in one place.'],
+];
 
 // ---- new and changed questions ---------------------------------------------------------------
 
@@ -224,6 +318,48 @@ const CHANNELS = (): OptionDef[] =>
 const HEARD_BEFORE_MOVE = { op: 'in', q: 'TO1', value: ['yes_fully', 'yes_partly'] } as Condition;
 const NOT_FULLY_ORIENTED = { op: 'in', q: 'TO1', value: ['yes_partly', 'no', 'not_sure'] } as Condition;
 
+const IMPORTANCE_OPTIONS = (): OptionDef[] =>
+  opts(
+    ['not_important', 'Not important at all'],
+    ['slightly', 'Slightly important'],
+    ['moderately', 'Moderately important'],
+    ['very', 'Very important'],
+    ['essential', 'Essential'],
+    ['not_understood', 'I do not understand this feature'],
+  );
+
+/** The 13 feature groups rated in FN1 to FN13 and offered in FN14. Order matches FN1 to FN13. */
+const FEATURE_GROUPS: Array<[string, string]> = [
+  ['pre_registration', 'Visitor and worker pre-registration'],
+  ['forms', 'Online owner and tenant forms'],
+  ['registration', 'Online registration with ID check'],
+  ['requests', 'Requests and complaints with status tracking'],
+  ['construction', 'Construction permits, worker IDs, and work permits'],
+  ['amenities', 'Amenity reservations and availability calendar'],
+  ['closures', 'Street closure permits, notices, and detour'],
+  ['announcements', 'Announcement board, community calendar, and assembly notices'],
+  ['printable', 'Printable copies of forms'],
+  ['auto_check', 'Automatic check before a person reviews'],
+  ['representative', 'Representative access'],
+  ['appointments', 'Appointment slots for office steps'],
+  ['accessible', 'Accessible version of the website'],
+];
+
+/** Follows A5. Sizes small jobs against major jobs, because the permit chain differs by size. */
+const A5B: QuestionDef = multi(
+  'A5b',
+  's1',
+  'What kind of work was it? Select all that apply.',
+  opts(
+    ['small_repair', 'Small repair'],
+    ['renovation', 'Renovation or addition'],
+    ['new_construction', 'New construction'],
+    ['installation', 'Installation (aircon, electrical, plumbing)'],
+    ['other', 'Other'],
+  ),
+  { showWhen: A5_YES },
+);
+
 const additions: Record<string, QuestionDef[]> = {
   // ---- step 1: screening --------------------------------------------------------------------
   s1: [
@@ -250,6 +386,19 @@ const additions: Record<string, QuestionDef[]> = {
     likert('B15', 's4', 'I can afford enough mobile data or Wi-Fi to use online services.'),
     likert('B16', 's4', 'I feel safe doing transactions online.'),
     likert('B18', 's4', 'I check my phone or email often enough to see important notices.', { allowNA: true }),
+    likert('B19', 's4', 'I can open and save a PDF file on my phone.'),
+    single(
+      'B20',
+      's4',
+      'Who usually prints documents for your household?',
+      opts(
+        ['i_do', 'I do'],
+        ['household', 'Someone in the household'],
+        ['print_shop', 'A print shop'],
+        ['hoa_office', 'The HOA office'],
+        ['nobody', 'Nobody'],
+      ),
+    ),
   ],
 
   // ---- step 5: more feature interest --------------------------------------------------------
@@ -263,6 +412,151 @@ const additions: Record<string, QuestionDef[]> = {
       {},
       'likelihood',
     ),
+    likert(
+      'F15',
+      's5',
+      "How likely are you to use a website to reserve an amenity and see which dates are open?",
+      {},
+      'likelihood',
+    ),
+    likert(
+      'F16',
+      's5',
+      "How likely are you to download or print a booking and payment confirmation slip from the website?",
+      { showWhen: LIKELY('F15') },
+      'likelihood',
+    ),
+    likert(
+      'F17',
+      's5',
+      "How likely are you to use a website to submit your construction permit documents with a checklist?",
+      { showWhen: A5_YES },
+      'likelihood',
+    ),
+    likert(
+      'F18',
+      's5',
+      "How likely are you to use a website to apply for worker IDs and work or overtime permits?",
+      { showWhen: A5_YES },
+      'likelihood',
+    ),
+    likert(
+      'F19',
+      's5',
+      "How likely are you to use a website or text message to receive notices of street closures with a suggested route?",
+      {},
+      'likelihood',
+    ),
+    likert(
+      'F20',
+      's5',
+      "How likely are you to download and print a copy of any of your submitted forms?",
+      {},
+      'likelihood',
+    ),
+    likert(
+      'F21',
+      's5',
+      "How likely are you to use text or email updates on the status of your requests?",
+      {},
+      'likelihood',
+    ),
+    likert(
+      'F22',
+      's5',
+      "How likely are you to book an appointment time online for steps that must be done at the office?",
+      { showWhen: { op: 'or', args: ['F1', 'F3', 'F4', 'F5'].map(LIKELY) } },
+      'likelihood',
+    ),
+    likert(
+      'F23',
+      's5',
+      "How likely are you to use a website to file a complaint and follow its progress?",
+      {},
+      'likelihood',
+    ),
+    likert(
+      'F24',
+      's5',
+      "How likely are you to read HOA announcements on one official board on the website, sorted by topic?",
+      {},
+      'likelihood',
+    ),
+    likert(
+      'F25',
+      's5',
+      "How likely are you to use a community calendar that shows assemblies, clubhouse events, and approved street closures?",
+      {},
+      'likelihood',
+    ),
+    likert(
+      'F26',
+      's5',
+      "How likely are you to use an assembly notice that shows the agenda and lets you say if you will attend or name a representative?",
+      { showWhen: HOMEOWNER },
+      'likelihood',
+    ),
+    likert(
+      'F27',
+      's5',
+      "How likely are you to check on the website whether an amenity is open or taken on a date, without making a booking?",
+      {},
+      'likelihood',
+    ),
+    likert(
+      'F28',
+      's5',
+      "How likely are you to choose which topics and which channels (text, email, website) HOA notices come through?",
+      {},
+      'likelihood',
+    ),
+    likert(
+      'F29',
+      's5',
+      "How likely are you to use a map that shows the detour when your street is closed?",
+      {},
+      'likelihood',
+    ),
+    likert(
+      'F30',
+      's5',
+      "How likely are you to search the website for HOA circulars, rules, and resolutions?",
+      {},
+      'likelihood',
+    ),
+    likert(
+      'F31',
+      's5',
+      "How likely are you to add HOA events to your phone calendar from the website?",
+      { showWhen: LIKELY('F25') },
+      'likelihood',
+    ),
+  ],
+
+  // ---- step 6: feature need (FN) ------------------------------------------------------------
+  s6: [
+    single('FN1', 's6', 'How important is this feature to you or your household? Feature: Visitor and worker pre-registration.', IMPORTANCE_OPTIONS()),
+    single('FN2', 's6', 'How important is this feature to you or your household? Feature: Online owner and tenant forms.', IMPORTANCE_OPTIONS()),
+    single('FN3', 's6', 'How important is this feature to you or your household? Feature: Online registration with ID check.', IMPORTANCE_OPTIONS()),
+    single('FN4', 's6', 'How important is this feature to you or your household? Feature: Requests and complaints with status tracking.', IMPORTANCE_OPTIONS()),
+    single('FN5', 's6', 'How important is this feature to you or your household? Feature: Construction permits, worker IDs, and work permits.', IMPORTANCE_OPTIONS()),
+    single('FN6', 's6', 'How important is this feature to you or your household? Feature: Amenity reservations and availability calendar.', IMPORTANCE_OPTIONS()),
+    single('FN7', 's6', 'How important is this feature to you or your household? Feature: Street closure permits, notices, and detour.', IMPORTANCE_OPTIONS()),
+    single('FN8', 's6', 'How important is this feature to you or your household? Feature: Announcement board, community calendar, and assembly notices.', IMPORTANCE_OPTIONS()),
+    single('FN9', 's6', 'How important is this feature to you or your household? Feature: Printable copies of forms.', IMPORTANCE_OPTIONS()),
+    single('FN10', 's6', 'How important is this feature to you or your household? Feature: Automatic check before a person reviews.', IMPORTANCE_OPTIONS()),
+    single('FN11', 's6', 'How important is this feature to you or your household? Feature: Representative access.', IMPORTANCE_OPTIONS()),
+    single('FN12', 's6', 'How important is this feature to you or your household? Feature: Appointment slots for office steps.', IMPORTANCE_OPTIONS()),
+    single('FN13', 's6', 'How important is this feature to you or your household? Feature: Accessible version of the website.', IMPORTANCE_OPTIONS()),
+    multi(
+      'FN14',
+      's6',
+      'Which of these would you not use, or would you prefer not to have? Select up to 3.',
+      [...FEATURE_GROUPS.map(([id, label]) => ({ id, label })), { id: 'none', label: 'None, I would use them all' }],
+      { maxSelect: 3, exclusiveId: 'none' },
+    ),
+    { code: 'FN15', stepId: 's6', type: 'text', text: 'Which feature, if any, worries you most? Why? (optional, short answer)', maxLength: 300, hints: FREE_TEXT_HINT },
+    { code: 'FN16', stepId: 's6', type: 'text', text: 'Is there an HOA service problem that none of these features would solve? (optional, short answer)', maxLength: 300, hints: FREE_TEXT_HINT },
   ],
 
   // ---- step 7: more service access ----------------------------------------------------------
@@ -274,6 +568,7 @@ const additions: Record<string, QuestionDef[]> = {
     likert('S8', 's7', 'I can find out what happened to a request I made.', { allowNA: true }),
     likert('S9', 's7', 'Reaching the HOA does not cost me much time or money.', { allowNA: true }),
     likert('S10', 's7', 'I am satisfied with how the HOA handles my transactions today.', { allowNA: true }),
+    likert('S11', 's7', 'HOA documents are released and signed only on set days, and those days fit my schedule.'),
   ],
 
   // ---- step 8: more permits ----------------------------------------------------------------
@@ -315,6 +610,23 @@ const additions: Record<string, QuestionDef[]> = {
     likert('R9', 's10', 'I prefer showing my ID in person instead of uploading it.'),
     likert('R12', 's10', 'I understand what happens to my ID photo after it is checked.'),
     likert('R13', 's10', 'I am comfortable receiving the result of my verification by text message or email.'),
+    likert('R14', 's10', "I am comfortable giving my workers' names, photos, and ID copies through a secure website.", {
+      showWhen: A5_YES,
+    }),
+    single(
+      'R15',
+      's10',
+      "How long should my workers' documents be kept?",
+      opts(
+        ['deleted_once_issued', 'Deleted once the ID is issued'],
+        ['while_work_lasts', 'Kept only while the work lasts'],
+        ['while_resident', 'Kept for as long as I live in the subdivision'],
+        ['no_preference', 'No preference'],
+        ['not_sure', 'Not sure'],
+      ),
+      { showWhen: A5_YES },
+    ),
+    likert('R16', 's10', "I know who at the HOA can see my workers' documents.", { showWhen: A5_YES }),
   ],
 
   // ---- step 11: homeowner and tenant sets ---------------------------------------------------
@@ -409,6 +721,10 @@ const additions: Record<string, QuestionDef[]> = {
       'Instructions in simple words and short steps would help me or someone in my household use an online service.',
       { allowNA: true },
     ),
+    likert('AC14', 's12', 'A printed copy with larger text would help me or someone in my household.', {
+      showWhen: { op: 'eq', q: 'A4', value: 'yes' },
+    }),
+    likert('AC15', 's12', 'A map is easy for me to read and use.'),
   ],
 
   // ---- step 14: community concerns (CC) -----------------------------------------------------
@@ -509,6 +825,29 @@ const additions: Record<string, QuestionDef[]> = {
     likert('CC17', 's14', 'Pets in my neighborhood are kept under control.'),
     likert('CC18', 's14', 'Construction and repair work near my home is done at reasonable hours.'),
     likert('CC19', 's14', 'Visitors to my neighborhood behave respectfully.'),
+    single(
+      'CC20',
+      's14',
+      'How did you send your last complaint to the HOA?',
+      opts(
+        ['paper_form', 'Paper complaint form'],
+        ['facebook', 'Facebook message'],
+        ['email', 'Email'],
+        ['phone', 'Phone'],
+        ['told_office', 'Told someone at the office'],
+        ['through_officer_neighbor', 'Through an officer or neighbor'],
+        ['never_filed', 'I never filed one'],
+      ),
+      { showWhen: { op: 'eq', q: 'CC4', value: 'yes' } },
+    ),
+    likert('CC21', 's14', 'I was told what action was taken on my complaint.', {
+      showWhen: { op: 'eq', q: 'CC4', value: 'yes' },
+    }),
+    likert('CC22', 's14', 'I knew who was handling my complaint.', { showWhen: { op: 'eq', q: 'CC4', value: 'yes' } }),
+    likert('CC23', 's14', 'Having to name the other person and give their address made me hesitate to file.', {
+      showWhen: { op: 'or', args: [{ op: 'eq', q: 'CC4', value: 'yes' }, { op: 'answered', q: 'CC6' }] },
+    }),
+    likert('CC24', 's14', 'I would want to follow the progress of my complaint online.'),
   ],
 
   // ---- step 15: house rules awareness (HR) --------------------------------------------------
@@ -800,6 +1139,106 @@ const additions: Record<string, QuestionDef[]> = {
       allowNA: true,
     }),
   ],
+
+  // ---- step 19: construction permits, worker IDs, work permits (CN), households with work done ----
+  s19: [
+    multi("CN1", "s19", "Which of these steps did your household or contractor go through for the work? Select all that apply.", opts(["permit", "Construction or renovation permit application"], ["documents", "Submitting the required documents"], ["worker_id", "Worker or contractor ID applications"], ["work_permit", "Work permit or overtime permit"], ["inspection", "Inspection before or after the work"], ["gate_pass", "Gate pass for taking materials out"], ["bond_refund", "Construction bond refund"], ["none", "None of these"]), { showWhen: A5_YES, exclusiveId: 'none' }),
+    single("CN2", "s19", "Who handled the HOA paperwork for the work?", opts(["i_did", "I did"], ["family_member", "A family member"], ["contractor", "The contractor or foreman"], ["representative", "A representative with a written authorization"], ["other", "Other"]), { showWhen: A5_YES }),
+    single("CN3", "s19", "In total, how many trips to the HOA office did the whole process need (permit, worker IDs, inspection, gate pass, and refund)?", opts(["none", "None"], ["1_2", "1 to 2"], ["3_5", "3 to 5"], ["6_plus", "6 or more"], ["not_sure", "Not sure"]), { showWhen: A5_YES }),
+    single("CN4", "s19", "From the time you gave complete documents, how long did the permit approval take?", opts(["under_1_week", "Under 1 week"], ["about_1_week", "About 1 week"], ["2_3_weeks", "2 to 3 weeks"], ["over_3_weeks", "More than 3 weeks"], ["not_sure", "Not sure"]), { showWhen: { op: 'includes', q: 'CN1', value: 'permit' } }),
+    likert("CN5", "s19", "I knew all the required documents before I started.", { showWhen: A5_YES }),
+    likert("CN6", "s19", "The days and hours for submitting, releasing, or signing documents fit my schedule.", { showWhen: A5_YES }),
+    likert("CN7", "s19", "I had to write the same information on several forms.", { showWhen: A5_YES }),
+    likert("CN8", "s19", "It was easy to get my workers' IDs approved on time.", { showWhen: { op: 'includes', q: 'CN1', value: 'worker_id' } }),
+    likert("CN9", "s19", "Overtime permits were easy to get when I needed them.", { allowNA: true, showWhen: { op: 'includes', q: 'CN1', value: 'work_permit' } }),
+    likert("CN10", "s19", "I could find out the status of my permit or inspection without visiting the office.", { showWhen: A5_YES }),
+    likert("CN11", "s19", "The steps to get the construction bond refunded are clear.", { allowNA: true, showWhen: { op: 'includes', q: 'CN1', value: 'bond_refund' } }),
+    likert("CN12", "s19", "Waiting for HOA paperwork delayed the work.", { showWhen: A5_YES }),
+    likert("CN13", "s19", "A checklist that tells me which document is missing before I submit would help me.", { showWhen: A5_YES }),
+  ],
+
+  // ---- step 20: street and event closures (CL) ----------------------------------------------
+  s20: [
+    single("CL1", "s20", "In the past 12 months, did you ask the HOA for permission to hold an event that blocked or closed the street?", opts(["yes", "Yes"], ["no", "No"]), { layout: ['bento-pair'] }),
+    single("CL2", "s20", "In the past 12 months, was your street blocked or closed by someone else's event or work?", opts(["often", "Often"], ["sometimes", "Sometimes"], ["no", "No"], ["not_sure", "Not sure"])),
+    multi("CL3", "s20", "How did you find out about the closure? Select all that apply.", opts(["notice_board", "Notice board"], ["facebook", "Facebook"], ["chat_group", "Text or chat group"], ["guard", "Security guard"], ["neighbor", "Neighbor"], ["not_told", "I was not told"], ["other", "Other"]), { showWhen: CL_EXPOSED, exclusiveId: 'not_told' }),
+    likert("CL4", "s20", "I get enough notice before a street closure that affects me.", { showWhen: CL_EXPOSED }),
+    likert("CL5", "s20", "I know which route to take when my street is closed.", { showWhen: CL_EXPOSED }),
+    likert("CL6", "s20", "The steps to get permission for a street event were clear.", { showWhen: { op: 'eq', q: 'CL1', value: 'yes' } }),
+    likert("CL7", "s20", "The allowed hours for events were clear to me.", { showWhen: { op: 'eq', q: 'CL1', value: 'yes' } }),
+    single("CL8", "s20", "How soon before a closure would you want to be told?", opts(["same_day", "On the same day"], ["1_day", "1 day before"], ["2_3_days", "2 to 3 days before"], ["1_week", "1 week before"], ["no_preference", "No preference"])),
+    multi("CL9", "s20", "How would you want to be told? Select all that apply.", opts(["text_message", "Text message"], ["website", "Website notice"], ["email", "Email"], ["facebook", "Facebook post"], ["notice_board", "Notice board"], ["chat_group", "Chat group"])),
+    single("CL10", "s20", "When a street is closed, which would help you more?", opts(["map", "A map that shows the detour"], ["text", "Written step-by-step directions"], ["both", "Both"], ["neither", "Neither, I already know the area"], ["not_sure", "Not sure"])),
+  ],
+
+  // ---- step 21: amenity reservations (AM) ---------------------------------------------------
+  s21: [
+    multi("AM1", "s21", "In the past 12 months, which HOA amenities or rentals did your household use or request? Select all that apply.", opts(["basketball_court", "Basketball court"], ["clubhouse", "Clubhouse"], ["pool", "Swimming pool"], ["chairs_tables", "Chairs or tables for rent"], ["other_rentals", "Other rented items (ladder, speaker)"], ["none", "None of these"], ["did_not_know", "I did not know I could reserve them"]), { exclusiveId: 'none' }),
+    single("AM2", "s21", "How did you usually make the reservation?", opts(["walk_in", "Walk in at the HOA office"], ["phone", "Phone call"], ["facebook", "Facebook page or message"], ["website", "HOA website booking"], ["neighbor_or_officer", "Through a neighbor or HOA officer"], ["other", "Other"]), { showWhen: AM_USED }),
+    single("AM3", "s21", "How many trips to the HOA office did your last reservation need, from request to confirmation?", opts(["none", "None"], ["1", "1"], ["2", "2"], ["3_plus", "3 or more"], ["not_sure", "Not sure"]), { showWhen: AM_USED }),
+    likert("AM4", "s21", "I could easily find out which dates and times were open for the facility.", { showWhen: AM_USED }),
+    likert("AM5", "s21", "The booking rules (how far ahead, who may use it, time limits) were clear to me before I applied.", { showWhen: AM_USED }),
+    likert("AM6", "s21", "I knew the total cost and what had to be settled before my booking counted as confirmed.", { showWhen: AM_USED }),
+    multi("AM7", "s21", "Which of these problems happened with an amenity booking? Select all that apply.", opts(["double_booking", "Double booking or date conflict"], ["not_confirmed", "Booking not confirmed in time"], ["refund_unclear", "Cancellation or refund was unclear"], ["rules_unclear", "Rules were unclear or applied differently"], ["paperwork_lost", "Paperwork was lost or missing"], ["other", "Other"], ["none", "None of these"]), { showWhen: AM_USED, exclusiveId: 'none' }),
+    likert("AM8", "s21", "I received proof of my booking and of what I paid.", { showWhen: AM_USED }),
+    likert("AM9", "s21", "I am confident that amenity payments to the HOA are recorded properly.", { showWhen: AM_USED }),
+    likert("AM10", "s21", "I know how the amenity fees collected by the HOA are used.", { showWhen: AM_USED }),
+    likert("AM11", "s21", "As a tenant, I know whether I may reserve the amenities.", { showWhen: TENANT }),
+    likert("AM12", "s21", "Renting chairs, tables, or other items is easy to arrange and return.", { showWhen: { op: 'or', args: [{ op: 'includes', q: 'AM1', value: 'chairs_tables' }, { op: 'includes', q: 'AM1', value: 'other_rentals' }] } }),
+    single("AM13", "s21", "How do you usually pay HOA amenity fees?", opts(["cash_office", "Cash at the HOA office"], ["e_wallet", "GCash or another e-wallet"], ["bank_transfer", "Bank transfer"], ["through_someone", "Through someone else"], ["other", "Other"], ["not_applicable", "Not applicable"]), { showWhen: AM_USED }),
+    likert("AM14", "s21", "I am comfortable with HOA staff keeping a record of the amounts I pay for amenities.", { showWhen: AM_USED }),
+  ],
+
+  // ---- step 22: announcements, events, notices (AN) -----------------------------------------
+  s22: [
+    multi("AN1", "s22", "Where do you usually find out about HOA announcements and events? Select all that apply.", opts(["facebook", "HOA Facebook account"], ["notice_board", "Notice board at the gate or clubhouse"], ["chat_group", "Text or chat group"], ["website", "HOA website"], ["email", "Email"], ["neighbors_officers", "Neighbors or officers"], ["guard", "Security guard"], ["do_not_find_out", "I usually do not find out"]), { exclusiveId: 'do_not_find_out' }),
+    single("AN2", "s22", "In the past 12 months, how often did you miss an HOA announcement or event that you wanted to know about?", opts(["never", "Never"], ["once", "Once"], ["2_3_times", "2 to 3 times"], ["4_plus", "4 or more times"], ["not_sure", "Not sure"])),
+    likert("AN3", "s22", "I can tell which HOA messages and posts are official."),
+    likert("AN4", "s22", "HOA announcements usually reach me early enough for me to act on them."),
+    multi("AN5", "s22", "Which kinds of notices do you want to receive? Select all that apply.", opts(["assemblies", "General assemblies and meetings"], ["events", "Clubhouse or community events"], ["closures", "Street closures and road works"], ["amenity_changes", "Amenity unavailable or schedule changes"], ["maintenance", "Maintenance work or service interruptions in the subdivision"], ["circulars", "Circulars, rules, and resolutions"], ["none", "None of these"]), { exclusiveId: 'none' }),
+    single("AN6", "s22", "Did you attend the most recent general assembly?", opts(["yes", "Yes"], ["did_not_know", "No, I did not know about it"], ["knew_could_not", "No, I knew but could not attend"], ["chose_not", "No, I chose not to attend"], ["not_applicable", "Not applicable"])),
+    likert("AN7", "s22", "Before the most recent general assembly, I knew the date, time, venue, and agenda.", { showWhen: { op: 'neq', q: 'AN6', value: 'not_applicable' } }),
+    likert("AN8", "s22", "If I could not attend a general assembly, I would want to name an authorized representative through the website.", { showWhen: { op: 'and', args: [HOMEOWNER, { op: 'in', q: 'AN6', value: ['knew_could_not', 'chose_not'] }] } }),
+    multi("AN9", "s22", "How do you find out whether an amenity is free on a date you want? Select all that apply.", opts(["visit_or_call", "Visit or call the HOA office"], ["facebook", "Message the HOA on Facebook"], ["notice_board", "Check the notice board"], ["neighbor_or_officer", "Ask a neighbor or officer"], ["cannot_find_out", "I cannot find out"], ["never_tried", "I have never tried"]), { exclusiveId: 'never_tried' }),
+    single("AN10", "s22", "In the past 12 months, how many times could you not use an amenity because it was reserved or closed, and you were not told beforehand?", opts(["never", "Never"], ["once", "Once"], ["2_3_times", "2 to 3 times"], ["4_plus", "4 or more times"]), { showWhen: AM_USED }),
+    likert("AN11", "s22", "Seeing an amenity marked \"Reserved\" or \"Closed\" without the name of the household is enough for me."),
+    single("AN12", "s22", "How would you prefer to see upcoming HOA events and assemblies?", opts(["calendar", "A calendar"], ["list", "A list of upcoming events"], ["reminders", "Reminder messages only"], ["no_preference", "No preference"])),
+    likert("AN13", "s22", "I want to choose which kinds of notices I receive."),
+  ],
+
+  // ---- step 23: forms, printing, signatures (DF) --------------------------------------------
+  s23: [
+    single("DF1", "s23", "How do you usually get HOA forms?", opts(["website", "Download from the website"], ["office", "Get them at the HOA office"], ["messenger", "Through Facebook or messenger"], ["someone_else", "Through someone else"], ["other", "Other"], ["not_used", "I have not used HOA forms"])),
+    single("DF2", "s23", "How do you usually print a form?", opts(["home_printer", "Printer at home"], ["print_shop", "Print shop"], ["hoa_office", "The HOA office prints it"], ["ask_someone", "I ask someone to print it"], ["do_not_print", "I do not print"], ["other", "Other"]), { showWhen: USED_FORMS }),
+    single("DF3", "s23", "When a form needs a signature, what would you prefer?", opts(["print_sign_upload", "Print it, sign at home, and upload a photo"], ["sign_at_office", "Sign at the HOA office"], ["representative", "Have a representative sign for me"], ["sign_on_screen", "Sign on the screen"], ["no_preference", "No preference"])),
+    single("DF4", "s23", "Having to redo a form because of missing or wrong information has happened to me.", opts(["never", "Never"], ["once", "Once"], ["2_3_times", "2 to 3 times"], ["4_plus", "4 or more times"]), { showWhen: USED_FORMS }),
+    likert("DF5", "s23", "Forms already filled in with my saved details would save me time."),
+    likert("DF6", "s23", "I would keep a digital copy of every form I submit."),
+    likert("DF7", "s23", "A printed copy of my completed form is useful when something needs my signature or thumbmark."),
+  ],
+
+  // ---- step 24: automatic form check (AV) --------------------------------------------------
+  s24: [
+    likert("AV1", "s24", "I am comfortable with an automatic check that tells me if my form or ID photo is missing something before a person at the HOA reviews it."),
+    likert("AV2", "s24", "I would want to be told right away what is wrong so I can fix it myself.", { showWhen: AV_OPEN }),
+    likert("AV3", "s24", "A person at the HOA, not a computer, should make the final decision on my application."),
+    likert("AV4", "s24", "I worry that an automatic check could wrongly reject a correct document."),
+    single("AV5", "s24", "If the check finds a problem, how would you want to be told?", opts(["on_screen", "On the screen right away"], ["text_message", "Text message"], ["email", "Email"], ["call", "A call from HOA staff"], ["no_preference", "No preference"]), { showWhen: AV_OPEN }),
+  ],
+
+  // ---- step 25: status updates (NT), delegated access (DA), appointment slots (SC) --------------
+  s25: [
+    multi("NT1", "s25", "How would you want updates on your requests? Select all that apply.", opts(["text_message", "Text message"], ["email", "Email"], ["in_website", "Message inside the website"], ["facebook", "Facebook message"], ["phone_call", "Phone call"], ["check_myself", "I would check the website myself"])),
+    single("NT2", "s25", "When would you want to be told?", opts(["every_change", "Every time the status changes"], ["action_needed", "Only when I need to do something"], ["finished", "Only when it is finished"], ["no_preference", "No preference"])),
+    likert("NT3", "s25", "I would want to see the full history of my requests in one place."),
+    multi("DA1", "s25", "Who would you allow to act for you on the website? Select all that apply.", opts(["spouse_partner", "Spouse or partner"], ["adult_child_relative", "Adult child or relative"], ["caregiver_helper", "Caregiver or helper"], ["contractor_foreman", "Contractor or foreman"], ["caretaker_manager", "Property caretaker or manager"], ["no_one", "No one"]), { exclusiveId: 'no_one', review: { code: 'DA', title: 'Delegated access' } }),
+    multi("DA2", "s25", "Which tasks would you allow them to do? Select all that apply.", opts(["submit_forms", "Fill in and submit forms"], ["upload_documents", "Upload documents"], ["track_status", "Track the status"], ["receive_notices", "Receive notices"], ["reserve_amenities", "Reserve amenities"], ["register_visitors", "Register visitors and workers"], ["nothing", "Nothing"]), { showWhen: DA_ANY, exclusiveId: 'nothing', review: { code: 'DA', title: 'Delegated access' } }),
+    likert("DA3", "s25", "I want to be able to cancel or change who is allowed to act for me at any time.", { showWhen: DA_ANY, review: { code: 'DA', title: 'Delegated access' } }),
+    likert("DA4", "s25", "I would want to be told when my representative submits something for me.", { showWhen: DA_ANY, review: { code: 'DA', title: 'Delegated access' } }),
+    likert("DA5", "s25", "Getting a signed authorization letter for my representative takes too much effort.", { showWhen: { op: 'in', q: 'A1', value: [1, 2, 3] }, review: { code: 'DA', title: 'Delegated access' } }),
+    multi("SC1", "s25", "Which times would you most want for in-person steps such as ID pickup, inspection, or signing? Select up to 2.", opts(["weekday_day", "Weekday daytime"], ["weekday_evening", "Weekday after 5 PM"], ["sat_morning", "Saturday morning"], ["sat_afternoon", "Saturday afternoon"], ["sunday", "Sunday"], ["no_preference", "No preference"]), { maxSelect: 2, exclusiveId: 'no_preference', review: { code: 'SC', title: 'Appointment slots' } }),
+    likert("SC2", "s25", "Choosing an appointment time online would save me a trip to the office.", { review: { code: 'SC', title: 'Appointment slots' } }),
+  ],
 };
 
 // ---- default and optional Likert items ---------------------------------------------------------
@@ -811,7 +1250,7 @@ const additions: Record<string, QuestionDef[]> = {
 //   unfavorable-worded statement (the REVERSE_CODED ones): Neutral, Agree or Strongly agree (3, 4, 5)
 // Not applicable never signals. Likelihood items in F signal on interest (Likely or Very likely).
 
-const UNFAVORABLE_WORDING = new Set(['S1', 'S2', 'B8', 'P2', 'P3', 'P5', 'H2', 'T3', 'AC2']);
+const UNFAVORABLE_WORDING = new Set(['S1', 'S2', 'B8', 'P2', 'P3', 'P5', 'H2', 'T3', 'AC2', 'CN7', 'CN12', 'AV4', 'DA5', 'CC23']);
 
 const weak = (code: string): Condition =>
   UNFAVORABLE_WORDING.has(code)
@@ -830,9 +1269,9 @@ const F_CORE = ['F1', 'F3', 'F4', 'F5'];
 
 /** Default (always shown to the category's audience) Likert codes per category. */
 export const DEFAULT_LIKERT: Readonly<Record<string, readonly string[]>> = {
-  B: ['B7', 'B14', 'B15', 'B16', 'B18'],
-  F: ['F1', 'F3', 'F4', 'F5', 'F7'],
-  S: ['S1', 'S2', 'S3', 'S4', 'S5'],
+  B: ['B7', 'B14', 'B15', 'B16', 'B18', 'B19'],
+  F: ['F1', 'F2', 'F3', 'F4', 'F5', 'F7', 'F15', 'F20', 'F21', 'F23', 'F24', 'F25', 'F27'],
+  S: ['S1', 'S2', 'S3', 'S4', 'S5', 'S11'],
   P: ['P6', 'P7', 'P9', 'P10', 'P11'],
   R: ['R1', 'R2', 'R4', 'R5', 'R6'],
   H: ['H2', 'H6', 'H7', 'H8', 'H9'],
@@ -843,6 +1282,9 @@ export const DEFAULT_LIKERT: Readonly<Record<string, readonly string[]>> = {
   OM: OM_BASE,
   CH: ['CH6', 'CH10', 'CH16', 'CH17', 'CH18'],
   AC: ['AC2', 'AC3', 'AC5', 'AC6', 'AC10'],
+  AN: ['AN3', 'AN4'],
+  DF: ['DF5'],
+  AV: ['AV1', 'AV3'],
 };
 
 /** Base items that v1 or the first pass gated, now shown by default with a Not applicable choice. */
@@ -923,7 +1365,16 @@ const OPTIONAL_TRIGGERS: Record<string, Condition> = {
 
 /** Optional items that keep only their own earlier gate (the gate already depends on an earlier answer). */
 const OPTIONAL_BY_EXISTING_GATE = ['H3', 'P5', 'TO4', 'CC9', 'CC10', 'CH19', 'CH20'];
-export const OPTIONAL_LIKERT: readonly string[] = [...Object.keys(OPTIONAL_TRIGGERS), ...OPTIONAL_BY_EXISTING_GATE];
+/** Optional items added with the gap analysis. Each carries its own gate on an earlier answer. */
+const OPTIONAL_NEW = [
+  'AM10', 'AM14', 'AN11', 'AN13', 'AC14', 'AC15', 'AV4', 'CC24', 'CN13', 'DA5', 'DF6', 'DF7',
+  'F16', 'F17', 'F18', 'F19', 'F22', 'F26', 'F28', 'F29', 'F30', 'F31', 'NT3', 'R16', 'SC2',
+];
+export const OPTIONAL_LIKERT: readonly string[] = [
+  ...Object.keys(OPTIONAL_TRIGGERS),
+  ...OPTIONAL_BY_EXISTING_GATE,
+  ...OPTIONAL_NEW,
+];
 
 function applyDefaultAndOptional(questions: QuestionDef[]): QuestionDef[] {
   const out = questions.map((q) => {
@@ -972,7 +1423,62 @@ function applyDefaultAndOptional(questions: QuestionDef[]): QuestionDef[] {
 /** Fix up v1 questions that need a skip code so every hidden question stores a value. */
 function carryOver(q: QuestionDef): QuestionDef {
   const copy: QuestionDef = structuredClone(q);
-  if (copy.code === 'F8') copy.options = copy.options?.filter((o) => o.id !== 'closure');
+  // F2 is restored in this revision: the panel asked for closure permits and notices.
+  if (copy.code === 'F2') {
+    copy.text = 'How likely are you to use a website to ask for permission to hold an event that closes the street?';
+  }
+  // F8: ten answers, in build order. The wording of "requests" now includes complaints.
+  if (copy.code === 'F8') {
+    const byId = new Map((copy.options ?? []).map((o) => [o.id, o]));
+    const keep = (id: string, patch: Partial<OptionDef> = {}): OptionDef => ({ ...byId.get(id)!, ...patch });
+    copy.options = [
+      keep('pre_registration'),
+      keep('forms'),
+      keep('registration'),
+      keep('requests', { label: 'Online requests and complaints with status tracking' }),
+      { id: 'construction', label: 'Construction permits, worker IDs, and work permits' },
+      { id: 'amenity', label: 'Amenity reservations' },
+      keep('closure', { label: 'Street closure permits and notices' }),
+      keep('accessible'),
+      { id: 'printable', label: 'Printable copies of my forms' },
+      keep('none_of_these'),
+    ];
+  }
+  if (copy.code === 'F9') {
+    const options = copy.options ?? [];
+    const at = options.findIndex((o) => o.id === 'nothing_would_stop_me');
+    options.splice(
+      at,
+      0,
+      { id: 'no_printer', label: 'I do not have a printer or a way to print' },
+      { id: 'paper_signature', label: 'My paperwork needs a paper signature or thumbmark' },
+      { id: 'wrongful_rejection', label: 'I worry an automatic check could wrongly reject my documents' },
+      { id: 'prefer_person', label: 'I would rather deal with a person' },
+    );
+    copy.options = options;
+  }
+  if (copy.code === 'H1') {
+    const options = copy.options ?? [];
+    options.splice(
+      options.findIndex((o) => o.id === 'none'),
+      0,
+      { id: 'amenity', label: 'Amenity reservation' },
+      { id: 'worker_id_permit', label: 'Worker ID or work permit' },
+      { id: 'inspection_refund', label: 'Inspection or bond refund' },
+      { id: 'closure_permit', label: 'Street or event closure permit' },
+    );
+    copy.options = options;
+  }
+  if (copy.code === 'T1') {
+    const options = copy.options ?? [];
+    options.splice(
+      options.findIndex((o) => o.id === 'none'),
+      0,
+      { id: 'amenity', label: 'Amenity reservation' },
+      { id: 'owner_approval_permit', label: "Permit that needed the owner's approval" },
+    );
+    copy.options = options;
+  }
   if (copy.code === 'O1') {
     copy.categories = [
       ...(copy.categories ?? []),
@@ -988,24 +1494,48 @@ function build(): Instrument {
   const base = structuredClone(DEFAULT_INSTRUMENT);
 
   const questions: QuestionDef[] = [];
-  // Street and event closure permits (step 9) are not asked in v2. The topic lives in O1 only.
+  // The v1 closure step (C1 to C3, step 9) stays retired. The new CL section replaces it, and F2 is restored.
   base.steps = base.steps.filter((step) => step.id !== 's9');
-  base.questions = base.questions.filter((q) => q.stepId !== 's9' && q.code !== 'F2');
+  base.questions = base.questions.filter((q) => q.stepId !== 's9');
   const stepOrder = base.steps.map((s) => s.id);
-  // New steps sit between the homeowner/tenant step and the accessibility step.
-  const at = stepOrder.indexOf('s12');
-  const order = [...stepOrder.slice(0, at), 's14', 's15', 's16', 's17', 's18', ...stepOrder.slice(at)];
+  // CN, CL, AM, AN, DF, AV and the NT/DA/SC step follow the gate and worker permits (s8).
+  // CC, HR, TO, OM and CH sit between the homeowner/tenant step and the accessibility step.
+  const afterPermits = stepOrder.indexOf('s8') + 1;
+  const withPermitSteps = [
+    ...stepOrder.slice(0, afterPermits),
+    's19',
+    's20',
+    's21',
+    's22',
+    's23',
+    's24',
+    's25',
+    ...stepOrder.slice(afterPermits),
+  ];
+  const at = withPermitSteps.indexOf('s12');
+  const order = [...withPermitSteps.slice(0, at), 's14', 's15', 's16', 's17', 's18', ...withPermitSteps.slice(at)];
 
-  const steps: StepDef[] = order.map((id) => newSteps[id] ?? base.steps.find((s) => s.id === id)!);
+  const steps: StepDef[] = order.map((id) => newSteps[id] ?? structuredClone(base.steps.find((s) => s.id === id)!));
+  // Feature cards go above the first feature interest question so F7 and FN1 to FN13 refer to a visible list.
+  const featureStep = steps.find((st) => st.id === 's5')!;
+  featureStep.notes = [
+    ...(featureStep.notes ?? []),
+    {
+      kind: 'intro',
+      text: ['Feature cards. Each question below refers to one of these features:', ...FEATURE_CARDS.map(([name, text]) => `${name}: ${text}`)].join('\n'),
+    },
+  ];
 
   // A7 and A8 are feature flagged in v1; both are carried over as they are.
   for (const q of base.questions) {
     questions.push(carryOver(q));
+    if (q.code === 'A5') questions.push(A5B);
     if (q.code === 'AC1_other') questions.push(...additions.s1!);
   }
   const insertAfter: Record<string, string> = {
     s4: 'B9',
     s5: 'F5',
+    s6: 'F10',
     s7: 'S3',
     s8: 'P5',
     s10: 'R3',
@@ -1016,7 +1546,9 @@ function build(): Instrument {
     const index = questions.findIndex((q) => q.code === afterCode);
     questions.splice(index + 1, 0, ...additions[stepId]!);
   }
-  for (const stepId of ['s14', 's15', 's16', 's17', 's18']) questions.push(...additions[stepId]!);
+  for (const stepId of ['s14', 's15', 's16', 's17', 's18', 's19', 's20', 's21', 's22', 's23', 's24', 's25']) {
+    questions.push(...additions[stepId]!);
+  }
 
   const instrument: Instrument = {
     version: 'v2',
@@ -1038,8 +1570,9 @@ export const DRAFT_VERSION = 'v2';
 
 /**
  * Statements where a higher score is the less favorable answer. Flip these before combining them
- * with positively worded items. All but R9 are carried over from v1 unchanged. R9 is a preference
- * for in-person ID checks, so it runs against online adoption.
+ * with positively worded items. B8, S1, S2, P2, P3, P5, H2, T3 and AC2 are carried over from v1
+ * unchanged. R9 is a preference for in-person ID checks, so it runs against online adoption. CN7,
+ * CN12, AV4, DA5 and CC23 are new negatively worded items.
  */
 export const REVERSE_CODED: readonly string[] = [
   'B8',
@@ -1052,6 +1585,11 @@ export const REVERSE_CODED: readonly string[] = [
   'T3',
   'AC2',
   'R9',
+  'CN7',
+  'CN12',
+  'AV4',
+  'DA5',
+  'CC23',
 ];
 
 /** Written in the plan but not built, and why. */
@@ -1070,8 +1608,7 @@ export const BLOCKED_ITEMS: ReadonlyArray<{ code: string; reason: string }> = [
 export const DROPPED_ITEMS: ReadonlyArray<{ code: string; reason: string }> = [
   { code: 'B12', reason: 'Removed as unnecessary. R1 and F4 already cover comfort with uploading an ID photo.' },
   { code: 'B17', reason: 'Removed as unnecessary. Replaced by B18, which asks whether the resident sees important notices.' },
-  { code: 'F2', reason: 'Removed with the closure permit topic. F2 was a core code. The dashboard now skips it when absent, and the v2 lint list retires it.' },
-  { code: 'C1 to C14 (step 9)', reason: 'Street and event closure permits are not asked as a step. The topic is covered only by the new closure category in O1. The F8 choice for closure permits is removed too.' },
+  { code: 'C1 to C14 (step 9)', reason: 'Replaced by the new CL section (CL1 to CL10). F2 and the F8 closure choice are restored.' },
   { code: 'H5', reason: 'Same construct as HR1 and HR2 (knowing the rules).' },
   { code: 'T5', reason: 'Same construct as TO1 to TO4 (orientation).' },
   { code: 'T7', reason: 'Covered by the shared mirror statement on forms and permits for a rented unit (TO15, OM5).' },
