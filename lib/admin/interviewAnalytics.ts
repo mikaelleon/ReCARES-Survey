@@ -1,3 +1,4 @@
+import { csvEscape } from '@/lib/admin/csvDownload';
 import type { InterviewInviteRow } from '@/lib/firebase/interviewManage';
 
 export const INTERVIEW_WEEKDAYS = [
@@ -147,6 +148,8 @@ export function buildAvailabilityMonth(
 export function buildInterviewContactsCsv(rows: InterviewInviteRow[]): string {
   const header = [
     'email',
+    'preferredName',
+    'addressAs',
     'interviewFormat',
     'preferredDate',
     'preferredClock',
@@ -164,6 +167,8 @@ export function buildInterviewContactsCsv(rows: InterviewInviteRow[]): string {
       .join(' | ');
     return [
       row.email,
+      row.preferredName ?? '',
+      row.addressAs ?? '',
       row.interviewFormat,
       row.preferredDate ?? '',
       row.preferredClock ?? '',
@@ -175,7 +180,7 @@ export function buildInterviewContactsCsv(rows: InterviewInviteRow[]): string {
       row.confirmedDateTime ?? '',
       notes,
     ]
-      .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+      .map(csvEscape)
       .join(',');
   });
   return [header.join(','), ...body].join('\n');

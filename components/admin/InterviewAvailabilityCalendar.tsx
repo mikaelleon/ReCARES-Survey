@@ -180,6 +180,8 @@ export function InterviewAvailabilityCalendar({
                     </span>
                     <span className="iv-cal__when">
                       {row.interviewFormat} · {timeLabel(row)}
+                      {row.preferredName ? ` · Name: ${row.preferredName}` : ''}
+                      {row.addressAs ? ` · Address as: ${row.addressAs}` : ''}
                     </span>
                   </li>
                 ))}

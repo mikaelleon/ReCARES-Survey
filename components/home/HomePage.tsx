@@ -4,6 +4,7 @@ import { HeroNotice } from '@/components/home/HeroNotice';
 import { InquiryContactChoices } from '@/components/home/InquiryContactChoices';
 import { InquiryForm } from '@/components/home/InquiryForm';
 import { Notice } from '@/components/ui/Notice';
+import { ADVISER } from '@/survey/content';
 import '@/styles/notice.css';
 import '@/styles/stage.css';
 import '@/styles/hero.css';
@@ -105,7 +106,7 @@ export function HomePage() {
             <p className="notice__body">
               ReCARES (Resident Centered Assistance for Reporting and Emergency System) is a
               capstone project by fourth-year Information Technology students at the University of
-              Batangas, Lipa Campus, supervised by our academic adviser.
+              Batangas, Lipa Campus, supervised by our capstone adviser, {ADVISER}.
             </p>
             <p className="notice__body">
               We are exploring a collaboration with the Camella Homes Tibig Homeowners Association.

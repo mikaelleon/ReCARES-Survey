@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Lato, Poppins } from 'next/font/google';
 import { AuthProvider } from '@/lib/auth/AuthProvider';
 import { ThemeProvider } from '@/lib/theme/ThemeProvider';
+import '@fontsource/open-sauce-one/400.css';
+import '@fontsource/open-sauce-one/700.css';
 import '@/styles/globals.css';
 import '@/styles/inquiries.css';
 import '@/styles/workspace-ui.css';
@@ -70,14 +72,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-theme="light" className={`${lato.variable} ${poppins.variable}`} suppressHydrationWarning>
       <head>
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/@fontsource/open-sauce-one@5.2.5/400.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/@fontsource/open-sauce-one@5.2.5/700.css"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var t=null;try{var c=localStorage.getItem('recares-theme-choice');if(c==='dark'||c==='light')t=c;}catch(e){}if(!t){try{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){t='light';}}document.documentElement.setAttribute('data-theme',t);})();`,

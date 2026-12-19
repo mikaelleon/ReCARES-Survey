@@ -13,7 +13,9 @@ import { useQueryParam } from '@/lib/navigation/useQueryParam';
 import {
   registerAdmin,
   registerAdminFromInvite,
+  resendAdminVerification,
   signupErrorMessage,
+  EmailVerificationRequiredError,
 } from '@/lib/firebase/auth';
 
 const REQUESTED_ROLE_OPTIONS = ADMIN_ROLE_OPTIONS.map((role) => ADMIN_ROLE_LABELS[role]);
@@ -42,6 +44,9 @@ export default function AdminSignupPage() {
   const [password2Error, setPassword2Error] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** Set once the account exists and only needs its email verified. */
+  const [verifyEmail, setVerifyEmail] = useState<string | null>(null);
+  const [verifyNote, setVerifyNote] = useState<string | null>(null);
 
   useEffect(() => {
     if (window.matchMedia('(hover: hover)').matches) document.getElementById('signup-name')?.focus();
@@ -60,6 +65,24 @@ export default function AdminSignupPage() {
     requestAnimationFrame(() => {
       formRef.current?.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus();
     });
+  };
+
+  const handleResend = async () => {
+    if (!verifyEmail) return;
+    setBusy(true);
+    setFormError(null);
+    try {
+      const result = await resendAdminVerification(verifyEmail, password);
+      setVerifyNote(
+        result === 'sent'
+          ? `Verification link sent to ${verifyEmail}. Open it, then log in.`
+          : 'Your email is verified. Log in to continue.',
+      );
+    } catch (error) {
+      setFormError(signupErrorMessage(error));
+    } finally {
+      setBusy(false);
+    }
   };
 
   const handleSubmit = async (event: FormEvent) => {
@@ -129,10 +152,43 @@ export default function AdminSignupPage() {
         router.push('/admin/pending');
       }
     } catch (error) {
-      setFormError(signupErrorMessage(error));
+      if (error instanceof EmailVerificationRequiredError) {
+        setVerifyEmail(error.email);
+        setVerifyNote(error.message);
+      } else {
+        setFormError(signupErrorMessage(error));
+      }
       setBusy(false);
     }
   };
+
+  if (verifyEmail) {
+    return (
+      <AuthPageShell>
+        <div className="auth-card auth-card--status" data-auth="">
+          <div className="auth-card__intro">
+            <h1 className="auth-card__title">Verify your email</h1>
+            <p className="auth-card__lead" role="status">
+              {verifyNote}
+            </p>
+          </div>
+          {formError ? (
+            <p role="alert" className="auth-card__alert">
+              {formError}
+            </p>
+          ) : null}
+          <div className="auth-card__actions">
+            <Button variant="primary" onDark fullWidth href="/admin/login/">
+              Go to log in
+            </Button>
+            <Button variant="secondary" onDark fullWidth onClick={() => void handleResend()} disabled={busy}>
+              Resend verification email
+            </Button>
+          </div>
+        </div>
+      </AuthPageShell>
+    );
+  }
 
   return (
     <AuthPageShell>

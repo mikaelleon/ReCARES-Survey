@@ -7,11 +7,13 @@ import {
   linkWithCredential,
   reauthenticateWithCredential,
   reauthenticateWithPopup,
+  sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
   updatePassword,
+  updateProfile,
   type User,
 } from 'firebase/auth';
 import {
@@ -24,10 +26,12 @@ import {
   setDoc,
   updateDoc,
   where,
+  writeBatch,
 } from 'firebase/firestore';
 import {
   getAdminAccessState,
   isSignInAllowed,
+  type AdminAccessState,
   type AdminInvite,
   type AdminPermissions,
   type AdminProfile,
@@ -35,10 +39,17 @@ import {
   type AdminStatus,
 } from '@/lib/admin/access';
 import { normalizeSummaryWidgets } from '@/lib/admin/summaryWidgets';
+import {
+  EmailVerificationRequiredError,
+  inviteBlockedMethod,
+  needsTokenRefresh,
+  runAuthFlow,
+} from '@/lib/auth/inviteFlow';
 import { getFirebaseAuth, getFirestoreDb } from '@/lib/firebase/config';
 
 export type { AdminProfile, AdminInvite, AdminRole, AdminStatus, AdminPermissions };
 export { getAdminAccessState } from '@/lib/admin/access';
+export { EmailVerificationRequiredError } from '@/lib/auth/inviteFlow';
 
 const NOT_CONFIGURED = 'Firebase is not configured. Add the project keys to .env.local.';
 
@@ -176,12 +187,12 @@ const EMAIL_ALREADY_REGISTERED =
 
 async function queryAdminsByEmail(
   email: string,
-): Promise<{ id: string; profile: AdminProfile }[]> {
+): Promise<{ id: string; profile: AdminProfile; rawPermissions: unknown }[]> {
   const db = getFirestoreDb();
   if (!db || !email.trim()) return [];
   const normalized = email.trim().toLowerCase();
   const seen = new Set<string>();
-  const out: { id: string; profile: AdminProfile }[] = [];
+  const out: { id: string; profile: AdminProfile; rawPermissions: unknown }[] = [];
   for (const candidate of Array.from(new Set([email.trim(), normalized]))) {
     let snap;
     try {
@@ -198,6 +209,7 @@ async function queryAdminsByEmail(
       out.push({
         id: item.id,
         profile: mapAdminDoc(item.data() as Record<string, unknown>),
+        rawPermissions: item.data().permissions,
       });
     }
   }
@@ -206,7 +218,7 @@ async function queryAdminsByEmail(
 
 async function findAdminProfileByEmail(
   email: string,
-): Promise<{ id: string; profile: AdminProfile } | null> {
+): Promise<{ id: string; profile: AdminProfile; rawPermissions: unknown } | null> {
   const matches = await queryAdminsByEmail(email);
   if (matches.length === 0) return null;
   return (
@@ -282,13 +294,18 @@ export async function resolveAdminProfile(
   ) {
     const db = getFirestoreDb();
     if (!db) return byEmail.profile;
+    const current = getFirebaseAuth()?.currentUser;
+    if (current && current.uid === uid && !(await refreshEmailVerification(current))) {
+      throw new EmailVerificationRequiredError(current.email ?? email, false);
+    }
     await setDoc(doc(db, 'admins', uid), {
       fullName: byEmail.profile.fullName,
       email: (email.trim() || byEmail.profile.email).toLowerCase(),
       requestedRole: byEmail.profile.requestedRole || byEmail.profile.role || 'Proponent',
       role: byEmail.profile.role,
       status: 'active',
-      permissions: byEmail.profile.permissions || {},
+      // Rules require the stored value unchanged, not the legacy defaults mapAdminDoc fills in.
+      permissions: byEmail.rawPermissions ?? {},
       createdAt: byEmail.profile.createdAt ?? serverTimestamp(),
       approvedAt: byEmail.profile.approvedAt ?? serverTimestamp(),
       approvedBy: byEmail.profile.approvedBy ?? byEmail.id,
@@ -327,7 +344,14 @@ async function findUnusedInviteByEmail(email: string): Promise<(AdminInvite & { 
     where('email', '==', email.trim().toLowerCase()),
     where('used', '==', false),
   );
-  const snap = await getDocs(q);
+  let snap;
+  try {
+    snap = await getDocs(q);
+  } catch (error) {
+    // No readable invite for this account is the same as no invite.
+    if (firebaseCode(error) === 'permission-denied') return null;
+    throw error;
+  }
   if (snap.empty) return null;
   const first = snap.docs[0];
   const data = first.data() as Record<string, unknown>;
@@ -351,7 +375,9 @@ async function writeActiveFromInvite(
 ): Promise<void> {
   const { db } = requireServices();
   // Persist the Auth email so rules can match request.auth.token.email.
-  await setDoc(doc(db, 'admins', uid), {
+  // One batch, so a failure cannot leave the profile written and the invite still open.
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'admins', uid), {
     fullName: fullName.trim(),
     email: email.trim(),
     requestedRole: invite.role,
@@ -363,127 +389,259 @@ async function writeActiveFromInvite(
     approvedBy: invite.createdBy,
     inviteId: invite.id,
   });
-  await updateDoc(doc(db, 'invites', invite.id), {
+  batch.update(doc(db, 'invites', invite.id), {
     used: true,
     usedAt: serverTimestamp(),
+  });
+  await batch.commit();
+}
+
+/** True once the ID token the rules will see says the email is verified. */
+async function refreshEmailVerification(user: User): Promise<boolean> {
+  if (!user.emailVerified) await user.reload();
+  if (!user.emailVerified) return false;
+  const { claims } = await user.getIdTokenResult();
+  if (needsTokenRefresh(user.emailVerified, claims.email_verified)) await user.getIdToken(true);
+  return true;
+}
+
+async function trySendVerification(user: User): Promise<boolean> {
+  try {
+    await sendEmailVerification(user);
+    return true;
+  } catch (error) {
+    console.warn('sendEmailVerification failed', error);
+    // Throttled means a link went out moments ago.
+    return firebaseCode(error) === 'auth/too-many-requests';
+  }
+}
+
+const ensuring = new Map<string, Promise<AdminProfile | null>>();
+
+/**
+ * The signed-in user's profile. When they have none but an unused invite matches their email,
+ * claim it. Throws EmailVerificationRequiredError (nothing written) if the email is unverified.
+ */
+export function ensureAdminProfile(user: User): Promise<AdminProfile | null> {
+  const running = ensuring.get(user.uid);
+  if (running) return running;
+  const next = (async () => {
+    const email = (user.email ?? '').trim();
+    const profile = await resolveAdminProfile(user.uid, email);
+    if (profile || !email) return profile;
+    const invite = await findUnusedInviteByEmail(email);
+    if (!invite) return null;
+    const { signInProvider } = await user.getIdTokenResult();
+    const blocked = inviteBlockedMethod(invite.permissions, signInProvider);
+    if (blocked) throw new Error(SIGN_IN_BLOCKED[blocked]);
+    if (!(await refreshEmailVerification(user))) {
+      throw new EmailVerificationRequiredError(email, false);
+    }
+    await assertEmailFreeForNewAdmin(email, user.uid);
+    await writeActiveFromInvite(user.uid, user.displayName?.trim() || 'Proponent', email, invite);
+    return getAdminProfile(user.uid);
+  })().finally(() => ensuring.delete(user.uid));
+  ensuring.set(user.uid, next);
+  return next;
+}
+
+/**
+ * "Check access again": re-reads the profile, claiming a matching invite if possible.
+ * Unlike the session loader, it throws so the caller can say what is still missing.
+ */
+export function checkAdminAccess(): Promise<AdminAccessState> {
+  return runAuthFlow(async () => {
+    const user = getFirebaseAuth()?.currentUser;
+    if (!user) return 'unauthenticated' as const;
+    return getAdminAccessState(await ensureAdminProfile(user));
   });
 }
 
 /**
  * Self-registration without invite → pending until a superadmin approves.
+ * An invited email is never turned into a pending request: it verifies and claims the invite.
  */
-export async function registerAdmin(params: {
+export function registerAdmin(params: {
   fullName: string;
   email: string;
   password: string;
   requestedRole: string;
   accessCode: string;
 }): Promise<void> {
-  const { validateSignupAccessCode } = await import('@/lib/firebase/accessCode');
-  if (!(await validateSignupAccessCode(params.accessCode))) {
-    throw new Error('Invalid access code.');
-  }
-  const { auth, db } = requireServices();
-  // Create the Auth account first: the admins collection is only readable when
-  // signed in, so the duplicate-email check must run authenticated.
-  const credential = await createUserWithEmailAndPassword(
-    auth,
-    params.email.trim(),
-    params.password,
-  );
-  const email = (credential.user.email ?? params.email).trim().toLowerCase();
-  try {
-    await assertEmailFreeForNewAdmin(email, credential.user.uid);
-    await setDoc(doc(db, 'admins', credential.user.uid), {
-      fullName: params.fullName.trim(),
-      email,
+  return runAuthFlow(async () => {
+    const { validateSignupAccessCode } = await import('@/lib/firebase/accessCode');
+    if (!(await validateSignupAccessCode(params.accessCode))) {
+      throw new Error('Invalid access code.');
+    }
+    const { auth, db } = requireServices();
+    // Create the Auth account first: the admins collection is only readable when
+    // signed in, so the duplicate-email check must run authenticated.
+    const credential = await createUserWithEmailAndPassword(
+      auth,
+      params.email.trim(),
+      params.password,
+    );
+    const email = (credential.user.email ?? params.email).trim().toLowerCase();
+    let invited = false;
+    try {
+      await assertEmailFreeForNewAdmin(email, credential.user.uid);
+      const invite = await findUnusedInviteByEmail(email);
+      if (invite) {
+        if (invite.permissions?.signInPassword === false) throw new Error(SIGN_IN_BLOCKED.password);
+        invited = true;
+      } else {
+        await setDoc(doc(db, 'admins', credential.user.uid), {
+          fullName: params.fullName.trim(),
+          email,
+          requestedRole: params.requestedRole.trim() || 'Proponent',
+          role: null,
+          status: 'pending',
+          permissions: {},
+          createdAt: serverTimestamp(),
+        });
+      }
+    } catch (error) {
+      await credential.user.delete().catch(() => undefined);
+      throw error;
+    }
+    if (!invited) return;
+    // Kept so the claim after verification has the name typed here.
+    await updateProfile(credential.user, { displayName: params.fullName.trim() }).catch(() => undefined);
+    const sent = await trySendVerification(credential.user);
+    await signOut(auth);
+    throw new EmailVerificationRequiredError(email, sent);
+  });
+}
+
+/**
+ * Signup via invite link. Auth account is created first so invite read rules
+ * can match request.auth.token.email (see docs/ADMIN_ACCESS_DECISIONS.md).
+ * A new password account is unverified, so this normally ends in EmailVerificationRequiredError;
+ * the invite is claimed at the next sign-in.
+ */
+export function registerAdminFromInvite(params: {
+  fullName: string;
+  email: string;
+  password: string;
+  inviteId: string;
+}): Promise<void> {
+  return runAuthFlow(async () => {
+    const { auth, db } = requireServices();
+    const typed = params.email.trim();
+    let created = true;
+    let user: User;
+    try {
+      user = (await createUserWithEmailAndPassword(auth, typed, params.password)).user;
+    } catch (error) {
+      if (firebaseCode(error) !== 'auth/email-already-in-use') throw error;
+      // An earlier attempt may have left an account with no profile. Same password: carry on.
+      try {
+        user = (await signInWithEmailAndPassword(auth, typed.toLowerCase(), params.password)).user;
+      } catch {
+        throw error;
+      }
+      created = false;
+    }
+    const email = (user.email ?? typed).trim().toLowerCase();
+
+    try {
+      if (!created && (await getDoc(doc(db, 'admins', user.uid))).exists()) {
+        throw new Error(EMAIL_ALREADY_REGISTERED);
+      }
+      await assertEmailFreeForNewAdmin(email, user.uid);
+      const invite = await getInvite(params.inviteId).catch((error) => {
+        // Rules deny an invite that is missing or issued for someone else.
+        if (firebaseCode(error) === 'permission-denied') return null;
+        throw error;
+      });
+      if (!invite || invite.used) {
+        throw new Error('This invite link is no longer valid.');
+      }
+      if (invite.permissions?.signInPassword === false) {
+        throw new Error(SIGN_IN_BLOCKED.password);
+      }
+      if (invite.email.trim().toLowerCase() !== email) {
+        throw new Error('This invite was issued for a different email address.');
+      }
+      await updateProfile(user, { displayName: params.fullName.trim() }).catch(() => undefined);
+      if (!(await refreshEmailVerification(user))) {
+        const sent = await trySendVerification(user);
+        await signOut(auth);
+        throw new EmailVerificationRequiredError(email, sent);
+      }
+      await writeActiveFromInvite(user.uid, params.fullName, email, invite);
+    } catch (error) {
+      // Keep the account when it only needs verifying; otherwise undo what this attempt made.
+      if (!(error instanceof EmailVerificationRequiredError)) {
+        if (created) await user.delete().catch(() => undefined);
+        else await signOut(auth);
+      }
+      throw error;
+    }
+  });
+}
+
+/**
+ * Sends the verification link again. Signs in just long enough to do it when nobody is signed in.
+ */
+export function resendAdminVerification(
+  email: string,
+  password = '',
+): Promise<'sent' | 'already-verified'> {
+  return runAuthFlow(async () => {
+    const { auth } = requireServices();
+    const wanted = email.trim().toLowerCase();
+    const signedIn = auth.currentUser?.email?.toLowerCase() === wanted ? auth.currentUser : null;
+    const user = signedIn ?? (await signInWithEmailAndPassword(auth, wanted, password)).user;
+    try {
+      if (await refreshEmailVerification(user)) return 'already-verified' as const;
+      if (!(await trySendVerification(user))) throw new EmailVerificationRequiredError(wanted, false);
+      return 'sent' as const;
+    } finally {
+      if (!signedIn) await signOut(auth);
+    }
+  });
+}
+
+/**
+ * Finish a sign-in that has no admins document yet (access-code path).
+ * Claims a matching invite if there is one; otherwise creates a pending profile.
+ */
+export function completeGoogleAdmin(params: {
+  requestedRole: string;
+  accessCode: string;
+}): Promise<AdminAccessState> {
+  return runAuthFlow(async () => {
+    const { validateSignupAccessCode } = await import('@/lib/firebase/accessCode');
+    if (!(await validateSignupAccessCode(params.accessCode))) {
+      throw new Error('Invalid access code.');
+    }
+    const { auth, db } = requireServices();
+    const user = auth.currentUser;
+    if (!user) {
+      throw new Error('Sign in with Google before entering the access code.');
+    }
+    try {
+      await ensureAdminProfile(user);
+    } catch (error) {
+      if (!(error instanceof EmailVerificationRequiredError)) throw error;
+      throw new EmailVerificationRequiredError(error.email, await trySendVerification(user));
+    }
+    const existing = await getDoc(doc(db, 'admins', user.uid));
+    if (existing.exists()) {
+      return getAdminAccessState(mapAdminDoc(existing.data() as Record<string, unknown>));
+    }
+    await assertEmailFreeForNewAdmin(user.email ?? '', user.uid);
+    await setDoc(doc(db, 'admins', user.uid), {
+      fullName: user.displayName?.trim() || 'Proponent',
+      email: (user.email ?? '').toLowerCase(),
       requestedRole: params.requestedRole.trim() || 'Proponent',
       role: null,
       status: 'pending',
       permissions: {},
       createdAt: serverTimestamp(),
     });
-  } catch (error) {
-    await credential.user.delete().catch(() => undefined);
-    throw error;
-  }
-}
-
-/**
- * Signup via invite link. Auth account is created first so invite read rules
- * can match request.auth.token.email (see docs/ADMIN_ACCESS_DECISIONS.md).
- */
-export async function registerAdminFromInvite(params: {
-  fullName: string;
-  email: string;
-  password: string;
-  inviteId: string;
-}): Promise<void> {
-  const { auth } = requireServices();
-  const credential = await createUserWithEmailAndPassword(
-    auth,
-    params.email.trim(),
-    params.password,
-  );
-  const email = (credential.user.email ?? params.email).trim().toLowerCase();
-
-  try {
-    await assertEmailFreeForNewAdmin(email, credential.user.uid);
-  } catch (error) {
-    await credential.user.delete().catch(() => undefined);
-    throw error;
-  }
-
-  const invite = await getInvite(params.inviteId);
-  if (!invite || invite.used) {
-    await credential.user.delete().catch(() => undefined);
-    throw new Error('This invite link is no longer valid.');
-  }
-  if (invite.permissions?.signInPassword === false) {
-    await credential.user.delete().catch(() => undefined);
-    throw new Error(SIGN_IN_BLOCKED.password);
-  }
-  if (invite.email.trim().toLowerCase() !== email.toLowerCase()) {
-    await credential.user.delete().catch(() => undefined);
-    throw new Error('This invite was issued for a different email address.');
-  }
-
-  try {
-    await writeActiveFromInvite(credential.user.uid, params.fullName, email, invite);
-  } catch (error) {
-    await credential.user.delete().catch(() => undefined);
-    throw error;
-  }
-}
-
-/**
- * Finish a Google sign-in that has no admins document yet (access-code path).
- * Creates a pending profile — not immediately active.
- */
-export async function completeGoogleAdmin(params: {
-  requestedRole: string;
-  accessCode: string;
-}): Promise<void> {
-  const { validateSignupAccessCode } = await import('@/lib/firebase/accessCode');
-  if (!(await validateSignupAccessCode(params.accessCode))) {
-    throw new Error('Invalid access code.');
-  }
-  const { auth, db } = requireServices();
-  const user = auth.currentUser;
-  if (!user) {
-    throw new Error('Sign in with Google before entering the access code.');
-  }
-  const existing = await getDoc(doc(db, 'admins', user.uid));
-  if (existing.exists()) return;
-  await assertEmailFreeForNewAdmin(user.email ?? '', user.uid);
-  await setDoc(doc(db, 'admins', user.uid), {
-    fullName: user.displayName?.trim() || 'Proponent',
-    email: (user.email ?? '').toLowerCase(),
-    requestedRole: params.requestedRole.trim() || 'Proponent',
-    role: null,
-    status: 'pending',
-    permissions: {},
-    createdAt: serverTimestamp(),
+    return 'pending' as const;
   });
 }
 
@@ -496,19 +654,30 @@ export const SIGN_IN_BLOCKED = {
 
 const BLOCKED_MESSAGES: string[] = Object.values(SIGN_IN_BLOCKED);
 
-export async function loginWithEmail(email: string, password: string): Promise<void> {
-  const { auth } = requireServices();
-  const credential = await signInWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
-  let profile: AdminProfile | null = null;
-  try {
-    profile = await resolveAdminProfile(credential.user.uid, credential.user.email ?? '');
-  } catch {
-    // Profile problems are reported by the caller's own lookup; only an explicit "off" blocks here.
-  }
-  if (!isSignInAllowed(profile, 'signInPassword')) {
-    await signOut(auth);
-    throw new Error(SIGN_IN_BLOCKED.password);
-  }
+export function loginWithEmail(email: string, password: string): Promise<void> {
+  return runAuthFlow(async () => {
+    const { auth } = requireServices();
+    const credential = await signInWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
+    let profile: AdminProfile | null = null;
+    try {
+      profile = await ensureAdminProfile(credential.user);
+    } catch (error) {
+      if (error instanceof EmailVerificationRequiredError) {
+        const sent = await trySendVerification(credential.user);
+        await signOut(auth);
+        throw new EmailVerificationRequiredError(error.email, sent);
+      }
+      if (error instanceof Error && BLOCKED_MESSAGES.includes(error.message)) {
+        await signOut(auth);
+        throw error;
+      }
+      // Profile problems are reported by the caller's own lookup; only an explicit "off" blocks here.
+    }
+    if (!isSignInAllowed(profile, 'signInPassword')) {
+      await signOut(auth);
+      throw new Error(SIGN_IN_BLOCKED.password);
+    }
+  });
 }
 
 /**
@@ -531,11 +700,13 @@ export type GoogleLoginResult =
  * Google sign-in. If no admins doc, try matching unused invite by email;
  * otherwise send the user to the access-code completion screen.
  */
-export async function loginWithGoogle(): Promise<GoogleLoginResult> {
-  const { auth } = requireServices();
-  const provider = new GoogleAuthProvider();
-  const credential = await signInWithPopup(auth, provider);
-  return resolveGoogleUser(credential.user);
+export function loginWithGoogle(): Promise<GoogleLoginResult> {
+  return runAuthFlow(async () => {
+    const { auth } = requireServices();
+    const provider = new GoogleAuthProvider();
+    const credential = await signInWithPopup(auth, provider);
+    return resolveGoogleUser(credential.user);
+  });
 }
 
 export const GOOGLE_EMAIL_MISMATCH = 'The Google account is not the one for that email.';
@@ -544,7 +715,11 @@ export const GOOGLE_EMAIL_MISMATCH = 'The Google account is not the one for that
  * Lets one account use both methods. Proves ownership with Google first, then attaches the
  * typed password to that same account, so email and password works from then on.
  */
-export async function addPasswordWithGoogle(email: string, password: string): Promise<GoogleLoginResult> {
+export function addPasswordWithGoogle(email: string, password: string): Promise<GoogleLoginResult> {
+  return runAuthFlow(() => attachPasswordWithGoogle(email, password));
+}
+
+async function attachPasswordWithGoogle(email: string, password: string): Promise<GoogleLoginResult> {
   const { auth } = requireServices();
   const wanted = email.trim().toLowerCase();
   const credential = await signInWithPopup(auth, new GoogleAuthProvider());
@@ -608,42 +783,26 @@ export async function changeOwnPassword(params: {
 }
 
 async function resolveGoogleUser(user: User): Promise<GoogleLoginResult> {
-  const email = user.email ?? '';
+  const auth = getFirebaseAuth();
+  let profile: AdminProfile | null;
   try {
-    const profile = await resolveAdminProfile(user.uid, email);
-    if (profile) {
-      if (!isSignInAllowed(profile, 'signInGoogle')) {
-        const auth = getFirebaseAuth();
-        if (auth) await signOut(auth);
-        throw new Error(SIGN_IN_BLOCKED.google);
-      }
-      return getAdminAccessState(profile);
-    }
+    profile = await ensureAdminProfile(user);
   } catch (error) {
     console.warn('loginWithGoogle profile resolve failed', error);
+    if (error instanceof EmailVerificationRequiredError) {
+      const sent = await trySendVerification(user);
+      if (auth) await signOut(auth);
+      throw new EmailVerificationRequiredError(error.email, sent);
+    }
+    if (error instanceof Error && BLOCKED_MESSAGES.includes(error.message) && auth) await signOut(auth);
     throw error;
   }
-
-  const emailKey = email.trim().toLowerCase();
-  if (emailKey) {
-    const invite = await findUnusedInviteByEmail(emailKey);
-    if (invite) {
-      if (invite.permissions?.signInGoogle === false) {
-        const auth = getFirebaseAuth();
-        if (auth) await signOut(auth);
-        throw new Error(SIGN_IN_BLOCKED.google);
-      }
-      await assertEmailFreeForNewAdmin(email, user.uid);
-      await writeActiveFromInvite(
-        user.uid,
-        user.displayName?.trim() || 'Proponent',
-        email,
-        invite,
-      );
-      return 'active';
-    }
+  if (!profile) return 'needs-access-code';
+  if (!isSignInAllowed(profile, 'signInGoogle')) {
+    if (auth) await signOut(auth);
+    throw new Error(SIGN_IN_BLOCKED.google);
   }
-  return 'needs-access-code';
+  return getAdminAccessState(profile);
 }
 
 export async function logoutAdmin(): Promise<void> {
@@ -676,6 +835,8 @@ export function signInMethodLabel(providerId: string | undefined): string {
 
 export function loginErrorMessage(error: unknown): string {
   const code = firebaseCode(error);
+  if (error instanceof EmailVerificationRequiredError) return error.message;
+  if (error instanceof Error && error.message === EMAIL_ALREADY_REGISTERED) return error.message;
   if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
     return 'Google sign-in was cancelled.';
   }
@@ -728,6 +889,7 @@ export function loginErrorMessage(error: unknown): string {
 
 export function signupErrorMessage(error: unknown): string {
   const code = firebaseCode(error);
+  if (error instanceof EmailVerificationRequiredError) return error.message;
   if (error instanceof Error) {
     if (
       BLOCKED_MESSAGES.includes(error.message) ||
@@ -748,6 +910,12 @@ export function signupErrorMessage(error: unknown): string {
   }
   if (code === 'auth/weak-password') {
     return 'Password must be at least 6 characters.';
+  }
+  if (code === 'auth/too-many-requests') {
+    return 'Too many attempts. Wait a few minutes, then try again.';
+  }
+  if (code === 'auth/network-request-failed') {
+    return 'Could not reach the sign-in service. Check your connection and try again.';
   }
   if (code === 'permission-denied') {
     return 'Sign-up was blocked by the database access rules. Ask a superadmin to check that your invite is unused and issued for this exact email.';

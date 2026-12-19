@@ -573,6 +573,11 @@
    "stepId": "OPEN",
    "type": "single",
    "text": "What is your age range?",
+   "hints": [
+    {
+     "text": "We ask for your age range to see whether different age groups need different kinds of help with an online service. It is reported only in group totals, and you may choose 'Prefer not to say'."
+    }
+   ],
    "columns": 2,
    "layout": [
     "survey-bento"
@@ -612,68 +617,6 @@
     "O-ROUTE"
    ],
    "sectionTitle": "About you and how you use HOA services"
-  },
-  {
-   "code": "A7",
-   "stepId": "OPEN",
-   "type": "single",
-   "text": "What is your sex?",
-   "layout": [
-    "survey-bento"
-   ],
-   "options": [
-    {
-     "id": "female",
-     "label": "Female"
-    },
-    {
-     "id": "male",
-     "label": "Male"
-    },
-    {
-     "id": "prefer_not_to_say",
-     "label": "Prefer not to say"
-    }
-   ],
-   "objective": [
-    "O-ROUTE"
-   ]
-  },
-  {
-   "code": "A8",
-   "stepId": "OPEN",
-   "type": "single",
-   "text": "What is your civil status?",
-   "columns": 2,
-   "options": [
-    {
-     "id": "single",
-     "label": "Single"
-    },
-    {
-     "id": "married",
-     "label": "Married"
-    },
-    {
-     "id": "living_with_partner",
-     "label": "Living with a partner"
-    },
-    {
-     "id": "widowed",
-     "label": "Widowed"
-    },
-    {
-     "id": "separated",
-     "label": "Separated"
-    },
-    {
-     "id": "prefer_not_to_say",
-     "label": "Prefer not to say"
-    }
-   ],
-   "objective": [
-    "O-ROUTE"
-   ]
   },
   {
    "code": "A10",
@@ -11275,6 +11218,25 @@
    "text": "How difficult is it for you or someone in your household to go to the HOA office in person?",
    "scale": "agreement",
    "allowNA": true,
+   "showWhen": {
+    "op": "or",
+    "args": [
+     {
+      "op": "eq",
+      "q": "A4",
+      "value": "yes"
+     },
+     {
+      "op": "in",
+      "q": "A6",
+      "value": [
+       "55-64",
+       "65+"
+      ]
+     }
+    ]
+   },
+   "skipCode": "not_shown",
    "objective": [
     "O2.1"
    ],
@@ -11294,6 +11256,25 @@
    "text": "How helpful would a website that is easier to see, read, and hear be to you or someone in your household using an online form?",
    "scale": "agreement",
    "allowNA": true,
+   "showWhen": {
+    "op": "or",
+    "args": [
+     {
+      "op": "eq",
+      "q": "A4",
+      "value": "yes"
+     },
+     {
+      "op": "in",
+      "q": "A6",
+      "value": [
+       "55-64",
+       "65+"
+      ]
+     }
+    ]
+   },
+   "skipCode": "not_shown",
    "objective": [
     "O2.1"
    ],
@@ -11311,6 +11292,32 @@
    "stepId": "M-ACCESS",
    "type": "single",
    "text": "If an online service were available, who would use it for the household member who needs help?",
+   "showWhen": {
+    "op": "or",
+    "args": [
+     {
+      "op": "eq",
+      "q": "A4",
+      "value": "yes"
+     },
+     {
+      "op": "in",
+      "q": "AC2",
+      "value": [
+       4,
+       5
+      ]
+     },
+     {
+      "op": "in",
+      "q": "AC3",
+      "value": [
+       4,
+       5
+      ]
+     }
+    ]
+   },
    "options": [
     {
      "id": "the_person_themselves",
@@ -11329,6 +11336,7 @@
      "label": "Not applicable"
     }
    ],
+   "skipCode": "not_shown",
    "objective": [
     "O2.1"
    ]
@@ -11340,6 +11348,25 @@
    "text": "How easy or difficult are HOA forms to read and understand?",
    "scale": "agreement",
    "allowNA": true,
+   "showWhen": {
+    "op": "or",
+    "args": [
+     {
+      "op": "eq",
+      "q": "A4",
+      "value": "yes"
+     },
+     {
+      "op": "in",
+      "q": "A6",
+      "value": [
+       "55-64",
+       "65+"
+      ]
+     }
+    ]
+   },
+   "skipCode": "not_shown",
    "objective": [
     "O2.1"
    ],
@@ -11359,6 +11386,25 @@
    "text": "How well can people in your household who need help use a website on their own?",
    "scale": "agreement",
    "allowNA": true,
+   "showWhen": {
+    "op": "or",
+    "args": [
+     {
+      "op": "eq",
+      "q": "A4",
+      "value": "yes"
+     },
+     {
+      "op": "in",
+      "q": "A6",
+      "value": [
+       "55-64",
+       "65+"
+      ]
+     }
+    ]
+   },
+   "skipCode": "not_shown",
    "objective": [
     "O1",
     "O2.1"
@@ -11380,25 +11426,48 @@
    "scale": "agreement",
    "allowNA": true,
    "showWhen": {
-    "op": "or",
+    "op": "and",
     "args": [
      {
-      "op": "in",
-      "q": "AC3",
-      "value": [
-       4,
-       5
+      "op": "or",
+      "args": [
+       {
+        "op": "eq",
+        "q": "A4",
+        "value": "yes"
+       },
+       {
+        "op": "in",
+        "q": "A6",
+        "value": [
+         "55-64",
+         "65+"
+        ]
+       }
       ]
      },
      {
-      "op": "includes",
-      "q": "AC1",
-      "value": "difficulty_seeing"
-     },
-     {
-      "op": "includes",
-      "q": "AC1",
-      "value": "difficulty_reading_forms"
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "AC3",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "includes",
+        "q": "AC1",
+        "value": "difficulty_seeing"
+       },
+       {
+        "op": "includes",
+        "q": "AC1",
+        "value": "difficulty_reading_forms"
+       }
+      ]
      }
     ]
    },
@@ -11423,20 +11492,43 @@
    "scale": "agreement",
    "allowNA": true,
    "showWhen": {
-    "op": "or",
+    "op": "and",
     "args": [
      {
-      "op": "in",
-      "q": "AC3",
-      "value": [
-       4,
-       5
+      "op": "or",
+      "args": [
+       {
+        "op": "eq",
+        "q": "A4",
+        "value": "yes"
+       },
+       {
+        "op": "in",
+        "q": "A6",
+        "value": [
+         "55-64",
+         "65+"
+        ]
+       }
       ]
      },
      {
-      "op": "includes",
-      "q": "AC1",
-      "value": "difficulty_seeing"
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "AC3",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "includes",
+        "q": "AC1",
+        "value": "difficulty_seeing"
+       }
+      ]
      }
     ]
    },
@@ -11461,20 +11553,43 @@
    "scale": "agreement",
    "allowNA": true,
    "showWhen": {
-    "op": "or",
+    "op": "and",
     "args": [
      {
-      "op": "in",
-      "q": "AC3",
-      "value": [
-       4,
-       5
+      "op": "or",
+      "args": [
+       {
+        "op": "eq",
+        "q": "A4",
+        "value": "yes"
+       },
+       {
+        "op": "in",
+        "q": "A6",
+        "value": [
+         "55-64",
+         "65+"
+        ]
+       }
       ]
      },
      {
-      "op": "includes",
-      "q": "AC1",
-      "value": "difficulty_seeing"
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "AC3",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "includes",
+        "q": "AC1",
+        "value": "difficulty_seeing"
+       }
+      ]
      }
     ]
    },
@@ -11521,6 +11636,25 @@
    "text": "How easy or difficult is it to enter the HOA office and common areas?",
    "scale": "agreement",
    "allowNA": true,
+   "showWhen": {
+    "op": "or",
+    "args": [
+     {
+      "op": "eq",
+      "q": "A4",
+      "value": "yes"
+     },
+     {
+      "op": "in",
+      "q": "A6",
+      "value": [
+       "55-64",
+       "65+"
+      ]
+     }
+    ]
+   },
+   "skipCode": "not_shown",
    "scaleLabels": [
     "Very difficult",
     "Difficult",
@@ -11537,6 +11671,25 @@
    "text": "How easy or difficult is it to move around inside the HOA office and common areas?",
    "scale": "agreement",
    "allowNA": true,
+   "showWhen": {
+    "op": "or",
+    "args": [
+     {
+      "op": "eq",
+      "q": "A4",
+      "value": "yes"
+     },
+     {
+      "op": "in",
+      "q": "A6",
+      "value": [
+       "55-64",
+       "65+"
+      ]
+     }
+    ]
+   },
+   "skipCode": "not_shown",
    "scaleLabels": [
     "Very difficult",
     "Difficult",
@@ -11554,12 +11707,35 @@
    "scale": "agreement",
    "allowNA": true,
    "showWhen": {
-    "op": "in",
-    "q": "AC6",
-    "value": [
-     1,
-     2,
-     3
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "eq",
+        "q": "A4",
+        "value": "yes"
+       },
+       {
+        "op": "in",
+        "q": "A6",
+        "value": [
+         "55-64",
+         "65+"
+        ]
+       }
+      ]
+     },
+     {
+      "op": "in",
+      "q": "AC6",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     }
     ]
    },
    "skipCode": "not_shown",
@@ -11583,12 +11759,35 @@
    "scale": "agreement",
    "allowNA": true,
    "showWhen": {
-    "op": "in",
-    "q": "AC5",
-    "value": [
-     1,
-     2,
-     3
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "eq",
+        "q": "A4",
+        "value": "yes"
+       },
+       {
+        "op": "in",
+        "q": "A6",
+        "value": [
+         "55-64",
+         "65+"
+        ]
+       }
+      ]
+     },
+     {
+      "op": "in",
+      "q": "AC5",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     }
     ]
    },
    "skipCode": "not_shown",
@@ -11612,9 +11811,32 @@
    "scale": "agreement",
    "skipCode": "not_shown",
    "showWhen": {
-    "op": "eq",
-    "q": "A4",
-    "value": "yes"
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "eq",
+        "q": "A4",
+        "value": "yes"
+       },
+       {
+        "op": "in",
+        "q": "A6",
+        "value": [
+         "55-64",
+         "65+"
+        ]
+       }
+      ]
+     },
+     {
+      "op": "eq",
+      "q": "A4",
+      "value": "yes"
+     }
+    ]
    },
    "objective": [
     "O2.1"
@@ -11634,6 +11856,25 @@
    "type": "likert",
    "text": "How easy or difficult is it for you to read and use a map?",
    "scale": "agreement",
+   "showWhen": {
+    "op": "or",
+    "args": [
+     {
+      "op": "eq",
+      "q": "A4",
+      "value": "yes"
+     },
+     {
+      "op": "in",
+      "q": "A6",
+      "value": [
+       "55-64",
+       "65+"
+      ]
+     }
+    ]
+   },
+   "skipCode": "not_shown",
    "objective": [
     "O2.4",
     "O2.1"

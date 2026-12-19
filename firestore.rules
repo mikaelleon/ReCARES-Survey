@@ -222,24 +222,62 @@ service cloud.firestore {
         && emailMatches(request.resource.data.email)
         && request.resource.data.keys().hasAll([
           'fullName', 'email', 'requestedRole', 'role', 'status', 'permissions', 'createdAt'
-        ]);
+        ])
+        && request.resource.data.keys().hasOnly([
+          'fullName', 'email', 'requestedRole', 'role', 'status', 'permissions', 'createdAt'
+        ])
+        && request.resource.data.permissions == {};
+    }
+
+    // Anyone can register a password account with someone else's address, so claiming a
+    // role by email needs proof of the inbox.
+    function emailVerified() {
+      return request.auth.token.email_verified == true;
     }
 
     function creatingFromInvite() {
-      return request.resource.data.keys().hasAll(['inviteId'])
+      return emailVerified()
+        && request.resource.data.keys().hasAll(['inviteId', 'permissions'])
+        && request.resource.data.keys().hasOnly([
+          'fullName', 'email', 'requestedRole', 'role', 'status', 'permissions',
+          'createdAt', 'approvedAt', 'approvedBy', 'inviteId'
+        ])
         && request.resource.data.status == 'active'
         && emailMatches(request.resource.data.email)
         && emailMatches(inviteDoc(request.resource.data.inviteId).email)
         && inviteDoc(request.resource.data.inviteId).used == false
-        && request.resource.data.role == inviteDoc(request.resource.data.inviteId).role;
+        && request.resource.data.role == inviteDoc(request.resource.data.inviteId).role
+        && request.resource.data.permissions
+          == inviteDoc(request.resource.data.inviteId).get('permissions', {})
+        // The claim and the "used" mark are one batch.
+        && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteId)).data.used == true;
+    }
+
+    // A relink may not change what the source profile is allowed to do. Older profiles have
+    // no permissions map; the client fills in the role's page defaults for those
+    // (mapAdminDoc in lib/firebase/auth.ts).
+    function linkedPermissionsOk(source) {
+      return request.resource.data.permissions == source.get('permissions', {})
+        || (source.get('permissions', {}) == {}
+          && (
+            (source.role == 'admin' && request.resource.data.permissions
+              == {'responsesDashboard': true, 'interviewInvites': false, 'findingNotes': true})
+            || (source.role == 'adviser' && request.resource.data.permissions
+              == {'responsesDashboard': false, 'interviewInvites': false, 'findingNotes': true})
+          ));
     }
 
     // Manual Console bootstrap often uses the wrong document ID. Allow copying an
     // already-active profile for this email onto admins/{auth.uid}.
     function linkingFromExistingEmailDoc() {
-      return request.resource.data.keys().hasAll([
+      return emailVerified()
+        && request.resource.data.keys().hasAll([
           'linkedFromDocumentId', 'fullName', 'email', 'requestedRole',
           'role', 'status', 'permissions'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'linkedFromDocumentId', 'fullName', 'email', 'requestedRole',
+          'role', 'status', 'permissions', 'createdAt', 'approvedAt', 'approvedBy'
         ])
         && request.resource.data.status == 'active'
         && (request.resource.data.role == 'admin'
@@ -252,7 +290,24 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/admins/$(request.resource.data.linkedFromDocumentId)).data.status
           == 'active'
         && get(/databases/$(database)/documents/admins/$(request.resource.data.linkedFromDocumentId)).data.role
-          == request.resource.data.role;
+          == request.resource.data.role
+        && linkedPermissionsOk(
+          get(/databases/$(database)/documents/admins/$(request.resource.data.linkedFromDocumentId)).data);
+    }
+
+    // After a relink the client soft-removes the old copy. Without this a removed member
+    // could relink again from the copy that stayed active.
+    function retiringLinkedSource(docId) {
+      return emailVerified()
+        && isActiveAdmin()
+        && docId != request.auth.uid
+        && adminDoc(request.auth.uid).get('linkedFromDocumentId', null) == docId
+        && resource.data.status == 'active'
+        && emailMatches(resource.data.email)
+        && request.resource.data.status == 'removed'
+        && request.resource.data.removedBy == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'removedAt', 'removedBy', 'supersededByUid']);
     }
 
     match /admins/{uid} {
@@ -274,8 +329,9 @@ service cloud.firestore {
       allow update: if request.auth != null && (
         isActiveSuperadmin(request.auth.uid) ||
         (request.auth.uid == uid
-          && !request.resource.data.diff(resource.data).affectedKeys()
-            .hasAny(['role', 'status', 'permissions', 'approvedAt', 'approvedBy', 'updatedAt', 'removedAt', 'removedBy', 'inviteId']))
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['fullName', 'summaryWidgets']))
+        || retiringLinkedSource(uid)
       );
 
       // Pending reject, or hard-delete of already-removed historical records.
@@ -297,7 +353,9 @@ service cloud.firestore {
       allow update: if request.auth != null && (
         isActiveSuperadmin(request.auth.uid)
         || (
-          emailMatches(resource.data.email)
+          // Reading stays open before verification; using the invite up does not.
+          emailVerified()
+          && emailMatches(resource.data.email)
           && resource.data.used == false
           && request.resource.data.used == true
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedAt'])
@@ -329,27 +387,102 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    function isDateString(value) {
+      return value is string && value.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$');
+    }
+
+    // Exactly the fields the resident survey writes. The two consent fields are optional
+    // because cached older clients do not send them. The answers map is capped by key
+    // count only (the v4 instrument has about 265 questions plus follow-up keys).
+    function needsAssessmentShapeOk(responseId) {
+      return request.resource.data.keys().hasOnly([
+          'responseId', 'submittedDate', 'status', 'lastStepReached', 'deviceClass',
+          'answers', 'instrumentVersion', 'consentGiven', 'consentNoticeVersion'
+        ])
+        && request.resource.data.keys().hasAll([
+          'responseId', 'submittedDate', 'status', 'lastStepReached', 'deviceClass',
+          'answers', 'instrumentVersion'
+        ])
+        && request.resource.data.responseId == responseId
+        && responseId.size() <= 100
+        && isDateString(request.resource.data.submittedDate)
+        && request.resource.data.status in ['complete', 'partial']
+        && request.resource.data.lastStepReached is int
+        && request.resource.data.lastStepReached >= 0
+        && request.resource.data.lastStepReached <= 200
+        && request.resource.data.deviceClass in ['phone', 'computer']
+        && request.resource.data.answers is map
+        && request.resource.data.answers.size() <= 500
+        && request.resource.data.instrumentVersion is string
+        && request.resource.data.instrumentVersion.size() >= 1
+        && request.resource.data.instrumentVersion.size() <= 40
+        && request.resource.data.get('consentGiven', true) == true
+        && (!('consentNoticeVersion' in request.resource.data)
+          || (request.resource.data.consentNoticeVersion is string
+            && request.resource.data.consentNoticeVersion.size() >= 1
+            && request.resource.data.consentNoticeVersion.size() <= 40));
+    }
+
     match /needsAssessmentResponses/{responseId} {
-      allow create: if surveyAcceptsResponses();
+      // The public form: strict shape, only while the survey is open. Proponents and
+      // superadmins may also write documents directly (demo seed scripts).
+      allow create: if isActiveProponentOrSuperadmin()
+        || (surveyAcceptsResponses() && needsAssessmentShapeOk(responseId));
       allow read, update: if isActiveAdmin();
       // Hard-deleting research data is not an adviser action.
       allow delete: if isActiveProponentOrSuperadmin() && actionOk('responsesDelete');
     }
 
+    // Exactly the fields the follow-up interview form writes. Outreach fields (notes,
+    // confirmedDateTime) are added later by the team, never on create.
+    function interviewInterestShapeOk() {
+      return request.resource.data.keys().hasOnly([
+          'email', 'interviewFormat', 'preferredDate', 'preferredClock', 'preferredDays',
+          'preferredTime', 'preferredTimeOther', 'addressAs', 'contactStatus', 'submittedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'email', 'interviewFormat', 'preferredDate', 'preferredClock', 'preferredDays',
+          'preferredTime', 'contactStatus', 'submittedAt'
+        ])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && request.resource.data.interviewFormat in ['Online', 'Face-to-face']
+        && isDateString(request.resource.data.preferredDate)
+        && request.resource.data.preferredClock is string
+        && request.resource.data.preferredClock.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')
+        && request.resource.data.preferredDays is list
+        && request.resource.data.preferredDays.size() >= 1
+        && request.resource.data.preferredDays.size() <= 7
+        && request.resource.data.preferredDays.hasOnly([
+          'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
+        ])
+        && request.resource.data.preferredTime in ['Morning', 'Afternoon', 'Evening', 'Other']
+        && (!('preferredTimeOther' in request.resource.data)
+          || (request.resource.data.preferredTimeOther is string
+            && request.resource.data.preferredTimeOther.size() <= 200))
+        && (!('addressAs' in request.resource.data)
+          || request.resource.data.addressAs in [
+            "Ma'am", 'Sir', 'Mr.', 'Ms. or Miss', 'Mrs.', 'Mx.', 'No preference'
+          ])
+        && request.resource.data.contactStatus == 'not_contacted'
+        && request.resource.data.submittedAt == request.time;
+    }
+
     match /interviewInterest/{invitationId} {
-      allow create: if true;
+      allow create: if isActiveProponentOrSuperadmin() || interviewInterestShapeOk();
       allow read: if isActiveAdmin();
       allow update: if isActiveAdmin() && actionOk('interviewsEdit');
       allow delete: if isActiveProponentOrSuperadmin() && actionOk('interviewsDelete');
     }
 
     match /responses/{responseId} {
-      allow create: if true;
+      allow create: if false; // Unused by the app.
       allow read, update, delete: if isActiveAdmin();
     }
 
     match /interview_contacts/{contactId} {
-      allow create: if true;
+      allow create: if false; // Unused by the app.
       allow read, update, delete: if isActiveAdmin();
     }
 
@@ -450,8 +583,9 @@ service cloud.firestore {
     match /surveyInstruments/{version} {
       allow read: if resource.data.status == 'published' || isActiveAdmin();
 
+      // 'published' on create: publishing a bundled draft that was never saved.
       allow create: if isActiveProponentOrSuperadmin()
-        && request.resource.data.status == 'draft'
+        && request.resource.data.status in ['draft', 'published']
         && request.resource.data.version == version;
 
       allow update: if isActiveProponentOrSuperadmin()

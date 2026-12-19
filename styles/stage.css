@@ -486,6 +486,16 @@ html:has(.stage) body {
   text-wrap: pretty;
 }
 
+.faq__bullets {
+  margin: 8px 0;
+  padding-left: 20px;
+  list-style: disc;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
 .faq__back {
   display: none;
   align-items: center;
@@ -922,5 +932,50 @@ html:has(.stage) body {
     box-shadow:
       0 -1px 0 rgba(255, 255, 255, 0.12),
       0 -6px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ==========================================================================
+   Motion off (LANDING_MOTION in lib/ui/useTear.ts). Nothing moves on its own, and
+   the paint-heavy layers that have to be redrawn while scrolling are simplified.
+   ========================================================================== */
+html:has(.stage[data-motion='off']) {
+  scroll-behavior: auto;
+}
+
+.stage[data-motion='off'] *,
+.stage[data-motion='off'] *::before,
+.stage[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.stage[data-motion='off'] .stage__track {
+  scroll-behavior: auto;
+}
+
+.stage[data-motion='off'] .stage__photo {
+  will-change: auto;
+}
+
+/* Two blurred shadow layers per notice become one ordinary shadow. */
+.stage[data-motion='off'] .notice__shadow::before,
+.stage[data-motion='off'] .notice__shadow::after {
+  content: none;
+}
+
+.stage[data-motion='off'] .notice__shadow {
+  box-shadow: 6px 10px 20px rgba(4, 18, 10, 0.45);
+}
+
+/* Blending the paper grain makes the browser recomposite it on every scroll frame. */
+.stage[data-motion='off'] .notice__paper::before {
+  mix-blend-mode: normal;
+  opacity: 0.12;
+}
+
+@media (max-width: 699px) {
+  .stage[data-motion='off'] .notice__shadow {
+    display: none;
   }
 }

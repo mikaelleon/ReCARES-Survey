@@ -10,13 +10,14 @@ import {
 } from 'firebase/firestore';
 import { getFirestoreDb } from '@/lib/firebase/config';
 import { messageForFirestoreWriteError, requireDocumentId } from '@/lib/firebase/writeErrors';
+import { isAddressAs, type AddressAs } from '@/lib/interviewAddress';
 import type {
   InterviewContactStatus,
   InterviewInvitation,
   InterviewNote,
 } from '@/survey/schema';
 
-export type InterviewInviteRow = InterviewInvitation & { id: string };
+export type InterviewInviteRow = InterviewInvitation & { id: string; addressAs?: AddressAs; preferredName?: string };
 
 function requireDb() {
   const db = getFirestoreDb();
@@ -84,6 +85,8 @@ function mapDoc(id: string, data: Record<string, unknown>): InterviewInviteRow {
   return {
     id,
     email: typeof data.email === 'string' ? data.email : '',
+    preferredName: typeof data.preferredName === 'string' ? data.preferredName.slice(0, 80) : undefined,
+    addressAs: isAddressAs(data.addressAs) ? data.addressAs : undefined,
     interviewFormat: data.interviewFormat === 'Face-to-face' ? 'Face-to-face' : 'Online',
     preferredDays: Array.isArray(data.preferredDays)
       ? data.preferredDays.filter((d): d is string => typeof d === 'string')

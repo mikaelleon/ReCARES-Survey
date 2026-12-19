@@ -80,6 +80,8 @@ export function InterviewNotesDrawer({
                 Contact notes
               </h2>
               <p className="admin-drawer__sub">{row.email}</p>
+              {row.preferredName ? <p className="admin-drawer__sub">Name: {row.preferredName}</p> : null}
+              {row.addressAs ? <p className="admin-drawer__sub">Address as: {row.addressAs}</p> : null}
             </div>
             <button type="button" className="admin-drawer__close" onClick={onClose}>
               Close

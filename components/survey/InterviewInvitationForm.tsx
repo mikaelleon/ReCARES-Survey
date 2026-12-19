@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useT } from '@/components/survey/SurveyLanguage';
 import { submitInterviewInvitation } from '@/lib/firebase/firestore';
+import { ADDRESS_OPTIONS, type AddressAs } from '@/lib/interviewAddress';
 import {
   HOURS_12,
   MINUTES_5,
@@ -52,7 +53,9 @@ export function InterviewInvitationForm({
 }) {
   const t = useT();
   const embedded = variant === 'embedded';
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [addressAs, setAddressAs] = useState<AddressAs | ''>('');
   const [interviewFormat, setInterviewFormat] = useState<
     InterviewInvitation['interviewFormat'] | ''
   >('');
@@ -67,14 +70,16 @@ export function InterviewInvitationForm({
   const touch = (key: string) =>
     setTouched((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
 
+  const nameOk = name.trim() !== '';
   const emailOk = isValidEmail(email);
   const formatOk = interviewFormat !== '';
   const minDate = tomorrowIso();
   const dateOk = isValidFutureDate(date);
   const clock = to24Hour(hour, minute, meridiem);
   const timeOk = clock != null && isWithinInterviewHours(clock);
-  const canSubmit = emailOk && formatOk && dateOk && timeOk && !submitting;
+  const canSubmit = nameOk && emailOk && formatOk && dateOk && timeOk && !submitting;
 
+  const nameBad = Boolean(touched.name) && !nameOk;
   const emailBad = Boolean(touched.email) && email.trim() !== '' && !emailOk;
   const dateBad = Boolean(touched.date) && date !== '' && !dateOk;
   const timeBad =
@@ -96,8 +101,10 @@ export function InterviewInvitationForm({
     setError('');
     try {
       await submitInterviewInvitation({
+        preferredName: name.trim(),
         email: email.trim(),
         interviewFormat,
+        addressAs: addressAs || undefined,
         preferredDate: date,
         preferredClock: clock,
         // Kept in the older shape so existing reports still group these invites.
@@ -141,7 +148,7 @@ export function InterviewInvitationForm({
       <div className="na-intro">
         <p>{t("Some respondents may be invited to a short follow-up interview about topics from the survey.")}</p>
         <ul className="na-intro__list">
-          <li>{t("This form is separate from your survey answers and cannot be linked to them.")}</li>
+          <li>{t("This form is saved separately from your survey answers and is not used to link them.")}</li>
           <li>{t("Taking part is voluntary.")}</li>
           <li>{t("Sharing your details does not guarantee that you will be selected. Participants are chosen based on the study's needs and the overall survey results.")}</li>
           <li>{t("If you are interested, we will email you before scheduling anything.")}</li>
@@ -162,6 +169,50 @@ export function InterviewInvitationForm({
           <h2 className="iv-group__title" id="iv-contact-h">
             {t('1. How can we reach you?')}
           </h2>
+          <label className="na-q" htmlFor="interview-name">
+            {t('What name should we call you?')} <Req />
+          </label>
+          <p className="na-hint" id="interview-name-hint">{t('For example, Maria or Santos')}</p>
+          <input
+            id="interview-name"
+            className="na-input"
+            type="text"
+            autoComplete="nickname"
+            name="preferred-name"
+            maxLength={80}
+            required
+            value={name}
+            aria-describedby={nameBad ? 'interview-name-hint interview-name-err' : 'interview-name-hint'}
+            aria-invalid={nameBad ? true : undefined}
+            onBlur={() => touch('name')}
+            onChange={(event) => setName(event.target.value)}
+          />
+          {nameBad ? (
+            <p className="na-error" id="interview-name-err" role="alert">
+              {t('Please tell us what name to use.')}
+            </p>
+          ) : null}
+
+          <div className="na-q" id="interview-address-label">
+            {t('How would you like us to address you?')} <span className="iv-optional">{t('(optional)')}</span>
+          </div>
+          <div className="na-radios na-radios--2" role="radiogroup" aria-labelledby="interview-address-label">
+            {ADDRESS_OPTIONS.map((option) => (
+              <label key={option} className="na-radio">
+                <input
+                  type="radio"
+                  name="interview-address"
+                  checked={addressAs === option}
+                  onChange={() => setAddressAs(option)}
+                />
+                <span className="na-dot" aria-hidden="true" />
+                <span className="na-radio-copy">
+                  <span>{t(option)}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+
           <label className="na-q" htmlFor="interview-email">
             {t('Email address')} <Req />
           </label>

@@ -10,8 +10,12 @@
  * these and nothing a resident submitted. Ids are deterministic: running the seed twice does not
  * duplicate anything, the second run reports the docs as already present.
  *
- * --clear needs an active proponent/superadmin account (rules gate deletes):
- *   DEMO_ADMIN_EMAIL=... DEMO_ADMIN_PASSWORD=... node scripts/seed-demo-data.mjs --clear
+ * Writing and clearing need an active proponent or superadmin account (rules reject demo docs
+ * from anonymous clients):
+ *   SEED_ADMIN_EMAIL=... SEED_ADMIN_PASSWORD=... node scripts/seed-demo-data.mjs
+ *
+ * Emulator: with FIRESTORE_EMULATOR_HOST and FIREBASE_AUTH_EMULATOR_HOST set (emulators:exec sets
+ * both), the script uses project demo-recares and never reads .env.local.
  *
  * Answers follow survey/schema.ts (instrument v1). Interview invites live in their own collection
  * and are not linked to a response, matching the app's privacy rule.
@@ -20,12 +24,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { initializeApp } from 'firebase/app';
-import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
+import { connectAuthEmulator, getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import {
   Timestamp,
   collection,
+  connectFirestoreEmulator,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   getFirestore,
   query,
@@ -631,51 +637,81 @@ function loadEnv() {
 }
 
 function connect() {
-  const env = loadEnv();
+  const fsHost = process.env.FIRESTORE_EMULATOR_HOST;
+  const authHost = process.env.FIREBASE_AUTH_EMULATOR_HOST;
+  if (Boolean(fsHost) !== Boolean(authHost)) {
+    console.error('Set both FIRESTORE_EMULATOR_HOST and FIREBASE_AUTH_EMULATOR_HOST, or neither.');
+    process.exit(1);
+  }
+  // Emulator runs never read .env.local, so they cannot reach the real project.
+  const env = fsHost
+    ? { NEXT_PUBLIC_FIREBASE_API_KEY: 'demo-key', NEXT_PUBLIC_FIREBASE_PROJECT_ID: 'demo-recares' }
+    : loadEnv();
   const app = initializeApp({
     apiKey: env.NEXT_PUBLIC_FIREBASE_API_KEY,
     authDomain: env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
     projectId: env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
     appId: env.NEXT_PUBLIC_FIREBASE_APP_ID,
   });
-  return { app, db: getFirestore(app), projectId: env.NEXT_PUBLIC_FIREBASE_PROJECT_ID };
+  const db = getFirestore(app);
+  if (fsHost) {
+    const [host, port] = fsHost.split(':');
+    connectFirestoreEmulator(db, host, Number(port));
+    connectAuthEmulator(getAuth(app), `http://${authHost}`, { disableWarnings: true });
+  }
+  return { app, db, projectId: env.NEXT_PUBLIC_FIREBASE_PROJECT_ID };
+}
+
+let session = null;
+
+/** One signed-in connection. Exits with a clear message when the account is not given. */
+async function adminSession() {
+  if (session) return session;
+  const email = process.env.SEED_ADMIN_EMAIL;
+  const password = process.env.SEED_ADMIN_PASSWORD;
+  if (!email || !password) {
+    console.error('Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (an active proponent or superadmin account).');
+    process.exit(1);
+  }
+  const connection = connect();
+  try {
+    await signInWithEmailAndPassword(getAuth(connection.app), email, password);
+  } catch (e) {
+    console.error(`Sign-in failed for SEED_ADMIN_EMAIL: ${e.code || e.message}`);
+    process.exit(1);
+  }
+  session = connection;
+  return session;
 }
 
 async function writeAll() {
-  const { db, projectId } = connect();
+  const { db, projectId } = await adminSession();
   console.log(`Writing to Firestore project "${projectId}"...`);
   let ok = 0;
   let existing = 0;
   const failures = [];
   const put = async (col, id, data) => {
     try {
+      // Leave existing docs alone, so edits made in the dashboard survive a second run.
+      if ((await getDoc(doc(db, col, id))).exists()) {
+        existing += 1;
+        return;
+      }
       await setDoc(doc(db, col, id), data);
       ok += 1;
     } catch (e) {
-      // A doc that already exists needs an admin update, which an anonymous run is not allowed to do.
-      if (e.code === 'permission-denied') existing += 1;
-      else failures.push(`${col}/${id}: ${e.code || e.message}`);
+      failures.push(`${col}/${id}: ${e.code || e.message}`);
     }
   };
   for (const r of responses) await put('needsAssessmentResponses', r.doc.responseId, r.doc);
   for (const i of invites) await put('interviewInterest', i.id, i.doc);
-  console.log(`Written ${ok}, already present or blocked ${existing}, failed ${failures.length}.`);
+  console.log(`Written ${ok}, already present ${existing}, failed ${failures.length}.`);
   failures.slice(0, 10).forEach((f) => console.log('  ' + f));
-  if (existing > 0 && ok === 0) {
-    console.log('Nothing new written. Either the demo data is already there, or the survey window is closed (Survey control).');
-  }
   process.exit(failures.length ? 1 : 0);
 }
 
 async function clearAll() {
-  const email = process.env.DEMO_ADMIN_EMAIL;
-  const password = process.env.DEMO_ADMIN_PASSWORD;
-  if (!email || !password) {
-    console.error('Set DEMO_ADMIN_EMAIL and DEMO_ADMIN_PASSWORD (an active proponent or superadmin) to use --clear.');
-    process.exit(1);
-  }
-  const { app, db, projectId } = connect();
-  await signInWithEmailAndPassword(getAuth(app), email, password);
+  const { db, projectId } = await adminSession();
   console.log(`Clearing demo docs in "${projectId}"...`);
   for (const col of ['needsAssessmentResponses', 'interviewInterest']) {
     const snap = await getDocs(query(collection(db, col), where('demoSeed', '==', true)));

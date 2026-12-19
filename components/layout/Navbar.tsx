@@ -11,7 +11,7 @@ import {
 } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronLeft, ChevronRight, Menu, RotateCcw, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, KeyRound, Menu, RotateCcw, X } from 'lucide-react';
 import { RecaresLogo } from '@/components/brand/RecaresLogo';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { useSurveyWindow } from '@/lib/admin/useSurveyWindow';
@@ -125,6 +125,10 @@ export function Navbar() {
   const { acceptsResponses, config } = useSurveyWindow();
   const surveyCta =
     acceptsResponses ? 'Start the survey' : config.status === 'paused' ? 'Survey paused' : 'Survey closed';
+  /* The one filled button in the bar, so residents see it first. */
+  const ctaColors = acceptsResponses
+    ? { border: '1.5px solid var(--bright-amber)', background: 'var(--bright-amber)', color: 'var(--black)' }
+    : { border: '1.5px solid rgba(255,255,255,.7)', color: 'var(--white)' };
   const [active, setActive] = useState<SectionKey>('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuClosing, setMenuClosing] = useState(false);
@@ -269,8 +273,7 @@ export function Navbar() {
           minHeight: 40,
           padding: '0 16px',
           borderRadius: 8,
-          border: '1.5px solid rgba(255,255,255,.7)',
-          color: 'var(--white)',
+          ...ctaColors,
           fontSize: 15,
           fontWeight: 700,
           textDecoration: 'none',
@@ -355,6 +358,26 @@ export function Navbar() {
             >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
+          )}
+
+          {!isMobile && (
+            <Link
+              href="/admin/login"
+              aria-label="Proponent access"
+              title="Proponent access"
+              className="nav-link"
+              style={{
+                width: 32,
+                height: 40,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'var(--white)',
+                opacity: 0.55,
+              }}
+            >
+              <KeyRound size={16} aria-hidden="true" />
+            </Link>
           )}
 
           <ThemeToggle onDark aria-label={themeLabel} onClick={toggleTheme} />
@@ -457,8 +480,7 @@ export function Navbar() {
                 minHeight: 44,
                 padding: '0 18px',
                 borderRadius: 8,
-                border: '1.5px solid rgba(255,255,255,.7)',
-                color: 'var(--white)',
+                ...ctaColors,
                 fontSize: 15,
                 fontWeight: 700,
                 textDecoration: 'none',
@@ -468,6 +490,27 @@ export function Navbar() {
               }}
             >
               {surveyCta}
+            </Link>
+
+            <Link
+              href="/admin/login"
+              onClick={closeMenu}
+              className="nav-link"
+              style={{
+                marginTop: 'auto',
+                minHeight: 44,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                fontFamily: 'var(--font-sans)',
+                fontSize: 13,
+                color: 'var(--white)',
+                opacity: 0.6,
+                textDecoration: 'none',
+              }}
+            >
+              <KeyRound size={14} aria-hidden="true" />
+              Proponent access
             </Link>
           </div>
         </div>

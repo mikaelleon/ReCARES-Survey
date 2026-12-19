@@ -12,7 +12,7 @@ import {
   type ReactNode,
 } from 'react';
 import { THEME_SHIFT } from '@/lib/theme/ThemeProvider';
-import { prefersReducedMotion } from '@/lib/ui/useTear';
+import { LANDING_MOTION, skipLandingMotion } from '@/lib/ui/useTear';
 import {
   isStageSection,
   STAGE_GO,
@@ -190,7 +190,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     }
     const x = track.scrollLeft;
     const max = Math.max(0, track.scrollWidth - track.clientWidth);
-    if (photoEl) {
+    if (photoEl && LANDING_MOTION) {
       const p = max > 0 ? clamp(x / max, 0, 1) : 0;
       photoEl.style.transform = `translate3d(${(-p * driftRef.current).toFixed(2)}px,0,0)`;
     }
@@ -217,14 +217,14 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       const top = stop.el.getBoundingClientRect().top + window.scrollY - NAV_H;
       window.scrollTo({
         top: Math.max(0, top),
-        behavior: instant || prefersReducedMotion() ? 'auto' : 'smooth',
+        behavior: instant || skipLandingMotion() ? 'auto' : 'smooth',
       });
       return;
     }
     const max = Math.max(0, track.scrollWidth - track.clientWidth);
     track.scrollTo({
       left: Math.min(stop.left, max),
-      behavior: instant || prefersReducedMotion() ? 'auto' : 'smooth',
+      behavior: instant || skipLandingMotion() ? 'auto' : 'smooth',
     });
   }, []);
 
@@ -351,7 +351,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     const onShift = (e: Event) => {
       const to = (e as CustomEvent<'light' | 'dark'>).detail;
       window.clearTimeout(timer);
-      if (prefersReducedMotion()) {
+      if (skipLandingMotion()) {
         settle();
         return;
       }
@@ -444,7 +444,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       const x = track.scrollLeft;
       const pxPerMs = (x - lastX) / dt;
       lastX = x;
-      const target = prefersReducedMotion() ? 0 : clamp(-pxPerMs * 3.4, -4, 4);
+      const target = skipLandingMotion() ? 0 : clamp(-pxPerMs * 3.4, -4, 4);
       swayVelocity += (target - sway) * 0.14 * k;
       swayVelocity *= Math.pow(0.78, k);
       sway += swayVelocity * k;
@@ -461,7 +461,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       swayRaf = requestAnimationFrame(tick);
     };
     kickSway.current = () => {
-      if (running) return;
+      if (!LANDING_MOTION || running) return;
       running = true;
       lastX = track.scrollLeft;
       lastT = performance.now();
@@ -499,7 +499,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
         accumulated = 0;
       }
       lastWheel = now;
-      if (streamUsed || now - lastNav < 320) return;
+      if (streamUsed || now - lastNav < (LANDING_MOTION ? 320 : 160)) return;
       accumulated += e.deltaY;
       if (Math.abs(accumulated) < 30) return;
       streamUsed = true;
@@ -583,6 +583,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     <section
       ref={stageRef}
       className="stage"
+      data-motion={LANDING_MOTION ? 'on' : 'off'}
       aria-roledescription="carousel"
       aria-label="About the survey"
     >

@@ -280,6 +280,7 @@ textarea:focus-visible,
   .nav-start:hover {
     background: rgba(255, 255, 255, 0.14);
     color: var(--white);
+    filter: brightness(1.08);
   }
 }
 
@@ -10417,8 +10418,8 @@ html.admin-fit-viewport body {
 }
 
 .survey-dialog__danger {
-  border: 1px solid var(--status-error);
-  background: var(--status-error);
+  border: 1px solid var(--status-error-fill);
+  background: var(--status-error-fill);
   color: #fff;
 }
 
@@ -10916,9 +10917,9 @@ html.admin-fit-viewport body {
 .confirm-delete__danger {
   min-height: 44px;
   padding: 0 20px;
-  border: 1px solid var(--status-error);
+  border: 1px solid var(--status-error-fill);
   border-radius: 8px;
-  background: var(--status-error);
+  background: var(--status-error-fill);
   color: #fff;
   font-family: var(--font-sans);
   font-size: var(--text-button-size, 14px);

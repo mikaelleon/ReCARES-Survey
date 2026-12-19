@@ -13,6 +13,8 @@ export interface SurveyDraft {
   chunk?: number;
   /** Milliseconds when consent was passed. Used only as a local bot check. Never stored on the response. */
   consentedAt: number;
+  /** Privacy notice the resident agreed to. Missing on drafts saved before it was recorded. */
+  consentNoticeVersion?: string;
   /** Instrument the answers belong to. A draft from another version is discarded. */
   instrumentVersion?: string;
 }
@@ -28,6 +30,11 @@ export function readDraft(): SurveyDraft | null {
   } catch {
     return null;
   }
+}
+
+/** True when a saved draft was agreed to under another privacy notice, or one that was not recorded. */
+export function draftNeedsConsent(draft: SurveyDraft, noticeVersion: string): boolean {
+  return draft.consentNoticeVersion !== noticeVersion;
 }
 
 export function writeDraft(draft: SurveyDraft): void {

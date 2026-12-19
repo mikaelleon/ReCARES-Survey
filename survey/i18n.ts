@@ -116,6 +116,8 @@ const FIL: Record<string, string> = {
 
   // ---- Step 2 ----
   'What is your age range?': 'Anong saklaw ng iyong edad?',
+  "We ask for your age range to see whether different age groups need different kinds of help with an online service. It is reported only in group totals, and you may choose 'Prefer not to say'.":
+    'Tinatanong namin ang saklaw ng iyong edad upang malaman kung magkakaibang uri ng tulong sa online na serbisyo ang kailangan ng iba’t ibang pangkat ng edad. Iniuulat lamang ito bilang kabuuan ng bawat pangkat, at maaari mong piliin ang ‘Mas gusto kong hindi sabihin’.',
   '18 to 24': '18 hanggang 24',
   '25 to 34': '25 hanggang 34',
   '35 to 44': '35 hanggang 44',
@@ -409,8 +411,19 @@ const FIL: Record<string, string> = {
 
   "Your interview interest was saved separately from your survey answers.": "Nai-save nang hiwalay sa iyong mga sagot sa survey ang iyong interes sa panayam.",
   "You can continue to the next screen when ready.": "Maaari kang magpatuloy sa susunod na screen kapag handa ka na.",
+  "(optional)": "(opsyonal)",
+  "What name should we call you?": "Anong pangalan ang itatawag namin sa iyo?",
+  "For example, Maria or Santos": "Halimbawa, Maria o Santos",
+  "Please tell us what name to use.": "Pakisabi kung anong pangalan ang gagamitin namin.",
+  "How would you like us to address you?": "Paano mo gustong tawagin ka namin?",
+  "Ma'am": "Ma'am",
+  "Sir": "Sir",
+  "Mr.": "Mr.",
+  "Ms. or Miss": "Ms. o Miss",
+  "Mrs.": "Mrs.",
+  "Mx.": "Mx.",
   "Some respondents may be invited to a short follow-up interview about topics from the survey.": "Maaaring imbitahan ang ilang respondent sa maikling follow-up na panayam tungkol sa mga paksa mula sa survey.",
-  "This form is separate from your survey answers and cannot be linked to them.": "Hiwalay ang porma na ito sa iyong mga sagot sa survey, at hindi maiuugnay ang ibibigay mo rito sa mga ito.",
+  "This form is saved separately from your survey answers and is not used to link them.": "Hiwalay na nai-save ang porma na ito sa iyong mga sagot sa survey at hindi ginagamit upang pag-ugnayin ang mga ito.",
   "Taking part is voluntary.": "Kusang-loob ang pakikilahok.",
   "Sharing your details does not guarantee that you will be selected. Participants are chosen based on the study's needs and the overall survey results.": "Hindi garantiya ng pagpili ang pagbibigay ng iyong detalye. Pinipili ang mga kalahok batay sa pangangailangan ng pag-aaral at sa kabuuang resulta ng survey.",
   "If you are interested, we will email you before scheduling anything.": "Kung interesado ka, mag-i-email kami sa iyo bago mag-iskedyul ng anuman.",

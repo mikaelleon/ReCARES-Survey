@@ -2,6 +2,8 @@
 // Source of objectives: ReCARES paper, section 1.3 "Objectives of the Project".
 // The first id in each list is the primary objective, the second (if any) is secondary.
 
+import { INCLUDE_SEX_AND_CIVIL_STATUS } from '@/survey/flags';
+
 export interface ProjectObjective {
   id: string;
   label: string;
@@ -32,8 +34,7 @@ export const QUESTION_OBJECTIVES: Record<string, string[]> = {
   A12: ["O-ROUTE"],
   A13: ["O-ROUTE"],
   A6: ["O-ROUTE"],
-  A7: ["O-ROUTE"],
-  A8: ["O-ROUTE"],
+  ...(INCLUDE_SEX_AND_CIVIL_STATUS ? { A7: ["O-ROUTE"], A8: ["O-ROUTE"] } : {}),
   A10: ["O2.1", "O-ROUTE"],
   A11: ["O1", "O-ROUTE"],
   A4: ["O-ROUTE", "O2.1"],

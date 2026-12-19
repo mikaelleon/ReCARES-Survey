@@ -43,7 +43,7 @@ export function HeroNotice() {
       <p className="notice__eyebrow">Camella Homes Tibig, Lipa City</p>
       <h1 className="notice__title">Which resident services should come first?</h1>
       <p className="notice__body">
-        Your answers decide what gets built first. It takes about 11 to 13 minutes, and your name
+        Your answers decide what gets built first. It takes about 15 to 20 minutes, and your name
         is never asked.
       </p>
       <Link href="/#about" className="notice__link" onClick={onWhy}>

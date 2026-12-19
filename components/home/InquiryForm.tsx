@@ -134,6 +134,9 @@ export function InquiryForm() {
             error={messageError}
           />
         </div>
+        <p className="notice__body" style={{ marginTop: 14, fontSize: 14 }}>
+          Your name is optional. Your name (if given), email and message are used only to reply to you and are deleted no later than the end of the capstone project.
+        </p>
         {sent ? (
           <p className="slip-sent" role="status">
             Message sent. We will reply to the email you gave.

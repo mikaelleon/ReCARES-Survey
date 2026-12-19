@@ -60,7 +60,7 @@ Firebase prints a Hosting URL. Open it in a private window and click through:
 
 - Homepage
 - Start the survey (at least to consent)
-- Footer → Proponent access → login
+- Top bar key button → Proponent access → login
 
 ---
 
@@ -113,7 +113,7 @@ Do not put secrets that must stay server-only into `NEXT_PUBLIC_*`. The access c
 - [ ] Survey submit creates a document you can see in Console
 - [ ] Superadmin can sign in on the hosted URL
 - [ ] Brave/Shields users see the Firestore notice if they block the database
-- [ ] Footer “Proponent access” is the only public admin door
+- [ ] Top bar “Proponent access” key button is the only public admin door
 - [ ] Inquiry form: a test message appears on `/admin/inquiries/`
 
 ---

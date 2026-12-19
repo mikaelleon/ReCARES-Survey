@@ -14,7 +14,9 @@ import {
   loginWithEmail,
   addPasswordWithGoogle,
   loginWithGoogle,
+  resendAdminVerification,
   resolveAdminProfile,
+  EmailVerificationRequiredError,
   sendAdminPasswordReset,
 } from '@/lib/firebase/auth';
 import { getFirebaseAuth } from '@/lib/firebase/config';
@@ -73,6 +75,8 @@ export default function AdminLoginPage() {
   const [resetNote, setResetNote] = useState<string | null>(null);
   /** True after a failed email sign-in: the account may be Google-only. */
   const [canAddPassword, setCanAddPassword] = useState(false);
+  /** Set when sign-in is waiting on the emailed verification link. */
+  const [canResend, setCanResend] = useState(false);
   const [busy, setBusy] = useState(false);
   const [method, setMethod] = useState<'email' | 'google' | null>(null);
 
@@ -123,12 +127,16 @@ export default function AdminLoginPage() {
     setBusy(true);
     setMethod('email');
     setFormError(null);
+    setResetNote(null);
+    setCanResend(false);
     try {
       await loginWithEmail(trimmed, password);
       await finishLogin();
     } catch (error) {
+      const unverified = error instanceof EmailVerificationRequiredError;
       setFormError(loginErrorMessage(error));
-      setCanAddPassword(true);
+      setCanResend(unverified);
+      setCanAddPassword(!unverified);
       setBusy(false);
       setMethod(null);
     }
@@ -161,6 +169,25 @@ export default function AdminLoginPage() {
     setEmailError(!trimmed ? 'Email is required.' : !isValidEmail(trimmed) ? 'Enter a valid email address.' : null);
     setPasswordError(!password ? 'Password is required.' : null);
     focusFirstInvalid();
+  };
+
+  const handleResend = async () => {
+    setBusy(true);
+    setResetNote(null);
+    try {
+      const result = await resendAdminVerification(email, password);
+      setFormError(null);
+      setCanResend(false);
+      setResetNote(
+        result === 'sent'
+          ? `Verification link sent to ${email.trim()}. Open it, then log in.`
+          : 'Your email is verified. Log in to continue.',
+      );
+    } catch (error) {
+      setFormError(loginErrorMessage(error));
+    } finally {
+      setBusy(false);
+    }
   };
 
   const handleReset = async () => {
@@ -268,6 +295,16 @@ export default function AdminLoginPage() {
           <p role="status" className="auth-card__alert">
             {resetNote}
           </p>
+        ) : null}
+        {canResend ? (
+          <button
+            type="button"
+            className="auth-card__link auth-card__link--button"
+            disabled={busy}
+            onClick={() => void handleResend()}
+          >
+            Resend verification email
+          </button>
         ) : null}
         {canAddPassword && formError ? (
           <button

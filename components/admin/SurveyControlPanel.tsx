@@ -826,7 +826,7 @@ export function SurveyControlPanel() {
                       {effective === 'open' ? (
                         <>
                           <p className="survey-preview__body">
-                            The survey takes about 11 to 13 minutes. Your answers are anonymous.
+                            The survey takes about 15 to 20 minutes. Your answers are anonymous.
                           </p>
                           <span className="survey-preview__btn">Start the survey</span>
                         </>

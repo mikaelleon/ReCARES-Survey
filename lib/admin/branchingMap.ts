@@ -52,7 +52,7 @@ export const BRANCH_LEGEND: BranchLegendItem[] = [
     title: 'Accessibility',
     plainRule:
       'Extra questions if someone in the household has a disability or mobility limitation.',
-    rule: 'AC1 unlocks when A4 = Yes. AC2–AC4 follow on the accessibility step.',
+    rule: 'AC1 unlocks when A4 = Yes. AC2–AC3 need A4 = Yes or age 55+. AC4 also needs A4 = Yes or agreement on AC2 or AC3.',
   },
   {
     chip: 'P+',
@@ -321,7 +321,7 @@ export const BRANCH_SECTIONS: BranchSection[] = [
     title: 'Accessibility needs',
     path: 'gated',
     chip: 'AC',
-    gateSummary: 'A4 = Yes unlocks AC1; AC2–AC4 follow on this step',
+    gateSummary: 'A4 = Yes unlocks AC1; AC2–AC4 need A4 = Yes or age 55+',
     questions: [
       {
         code: 'AC1',

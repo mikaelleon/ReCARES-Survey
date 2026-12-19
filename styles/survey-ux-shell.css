@@ -37,6 +37,7 @@
   --sx-error-tint: color-mix(in srgb, #9C1D17 9%, var(--sx-card));
   --sx-err-w: 3px;
   --sx-focus: var(--black);
+  --border-focus: var(--sx-focus); /* shared .na-* rings follow the survey's own ring colour */
   --sx-ring: var(--black);
   --sx-amber: var(--bright-amber);
   --sx-on-amber: var(--black);
@@ -1191,4 +1192,13 @@ html .sx-flow .ty-sheet .notice__paper {
   border-radius: 12px;
   clip-path: none;
   box-shadow: var(--sx-card-shadow, 0 0 0 1px var(--sx-line));
+}
+
+/*
+ * Wide desktop: the column takes some of the empty margin so five-point scales wrap less.
+ * 528px is the page list, its gap and edge (264px) mirrored on the right, so the column
+ * stays centred and never runs under the list.
+ */
+@media (min-width: 1280px) {
+  .sx-flow { --sx-col: min(920px, calc(100vw - 528px)); }
 }

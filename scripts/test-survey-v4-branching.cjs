@@ -43,18 +43,18 @@ const stats = (a) => {
 
 // ---- Path counts (from the dev preview) ----
 const paths = [
-  ['nothing answered', [], 146, 17],
-  ['A1=1 i_do walk_in', [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in']], 153, 18],
-  ['A1=1 it_varies walk_in', [['A1', 1], ['A10', 'it_varies'], ['A11', 'walk_in']], 153, 18],
-  ['A1=1 i_do no_transaction_yet', [['A1', 1], ['A10', 'i_do'], ['A11', 'no_transaction_yet']], 111, 15],
-  ['A1=1 household_member', [['A1', 1], ['A10', 'household_member']], 110, 15],
-  ['A1=1 caregiver_or_rep', [['A1', 1], ['A10', 'caregiver_or_rep']], 110, 15],
-  ['A1=1 A13=yes i_do walk_in', [['A1', 1], ['A13', 'yes'], ['A10', 'i_do'], ['A11', 'walk_in']], 159, 18],
-  ['A1=1 i_do walk_in A4=yes', [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in'], ['A4', 'yes']], 156, 18],
-  ['A1=5 i_do walk_in', [['A1', 5], ['A10', 'i_do'], ['A11', 'walk_in']], 166, 19],
-  ['A1=5 owner_or_landlord', [['A1', 5], ['A10', 'owner_or_landlord']], 120, 17],
-  ['A1=4 i_do walk_in', [['A1', 4], ['A10', 'i_do'], ['A11', 'walk_in']], 151, 18],
-  ['A1=4 household_member', [['A1', 4], ['A10', 'household_member']], 108, 15],
+  ['nothing answered', [], 136, 17],
+  ['A1=1 i_do walk_in', [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in']], 143, 18],
+  ['A1=1 it_varies walk_in', [['A1', 1], ['A10', 'it_varies'], ['A11', 'walk_in']], 143, 18],
+  ['A1=1 i_do no_transaction_yet', [['A1', 1], ['A10', 'i_do'], ['A11', 'no_transaction_yet']], 101, 15],
+  ['A1=1 household_member', [['A1', 1], ['A10', 'household_member']], 100, 15],
+  ['A1=1 caregiver_or_rep', [['A1', 1], ['A10', 'caregiver_or_rep']], 100, 15],
+  ['A1=1 A13=yes i_do walk_in', [['A1', 1], ['A13', 'yes'], ['A10', 'i_do'], ['A11', 'walk_in']], 149, 18],
+  ['A1=1 i_do walk_in A4=yes', [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in'], ['A4', 'yes']], 154, 18],
+  ['A1=5 i_do walk_in', [['A1', 5], ['A10', 'i_do'], ['A11', 'walk_in']], 156, 19],
+  ['A1=5 owner_or_landlord', [['A1', 5], ['A10', 'owner_or_landlord']], 110, 17],
+  ['A1=4 i_do walk_in', [['A1', 4], ['A10', 'i_do'], ['A11', 'walk_in']], 141, 18],
+  ['A1=4 household_member', [['A1', 4], ['A10', 'household_member']], 98, 15],
 ];
 for (const [name, pairs, q, pg] of paths) {
   const s = stats(fill(...pairs));
@@ -153,6 +153,45 @@ check('A11 shown for A10=i_do', stats(fill(['A1', 1], ['A10', 'i_do'])).codes.ha
     stepAccess(inst, a).missing.forEach((n) => { gap += n; });
     check(`missing count ${name}: list ${list.length} = pager ${gap}`, list.length === gap);
   }
+}
+
+// ---- Sex and civil status removed; age disclaimer ----
+const { DEFAULT_INSTRUMENT: v1 } = require(path.join(root, 'survey/defaultInstrument.ts'));
+const { DRAFT_INSTRUMENT_V2: v2 } = require(path.join(root, 'survey/draftInstrumentV2.ts'));
+const { activeStepNumbers, stepProgress } = require(path.join(root, 'survey/model.ts'));
+for (const [label, i] of [['v1', v1], ['v2', v2], ['v4', inst]]) {
+  check(`${label}: A7 and A8 absent`, !findQuestion(i, 'A7') && !findQuestion(i, 'A8'));
+  check(`${label}: age question has the disclaimer`, findQuestion(i, 'A6').hints?.[0]?.text.startsWith('We ask for your age range'));
+
+  // ---- Age rule and AC4 gate ----
+  const run = (...pairs) => {
+    let a = {};
+    for (const [k, v] of pairs) a = normalizeAnswers(i, { ...a, [k]: v });
+    return a;
+  };
+  const shown = (code, a) => questionVisible(findQuestion(i, code), a);
+  for (const [a4, age, want] of [
+    ['yes', '18-24', true], ['no', '55-64', true], ['no', '65+', true], ['prefer_not_to_say', '65+', true],
+    ['no', '45-54', false], ['no', 'prefer_not_to_say', false], ['prefer_not_to_say', 'prefer_not_to_say', false],
+  ]) {
+    const a = run(['A4', a4], ['A6', age]);
+    check(`${label}: A4=${a4} age ${age} ${want ? 'shows' : 'hides'} AC2 and AC3`, shown('AC2', a) === want && shown('AC3', a) === want);
+    check(`${label}: A4=${a4} age ${age} AC4 before AC2/AC3`, shown('AC4', a) === (a4 === 'yes'));
+  }
+  for (const [code, value, want] of [['AC2', 4, true], ['AC2', 5, true], ['AC3', 4, true], ['AC3', 5, true], ['AC2', 3, false], ['AC3', 'not_applicable', false]]) {
+    check(`${label}: ${code}=${value} ${want ? 'shows' : 'hides'} AC4`, shown('AC4', run(['A4', 'no'], ['A6', '65+'], [code, value])) === want);
+  }
+  const stale = run(['A4', 'no'], ['A6', '65+'], ['AC2', 5], ['AC4', 'family_member'], ['A6', '25-34']);
+  check(`${label}: lowering the age drops AC2 and AC4 answers`, !shown('AC4', stale) && stale.AC2 !== 5 && stale.AC4 !== 'family_member');
+}
+{
+  const at = v1.steps.findIndex((st) => st.id === 's12') + 1;
+  const skip = normalizeAnswers(v1, { A4: 'no', A6: '25-34' });
+  const keep = normalizeAnswers(v1, { A4: 'no', A6: '65+' });
+  check('v1: accessibility page skipped when not needed', !activeStepNumbers(v1, skip).includes(at));
+  check('v1: accessibility page shown at 65+', activeStepNumbers(v1, keep).includes(at));
+  const ageStep = v1.steps.findIndex((st) => st.id === 's2') + 1;
+  check('v1: page total drops as soon as the age rules the page out', stepProgress(v1, keep, ageStep).total === stepProgress(v1, skip, ageStep).total + 1);
 }
 
 // ---- Lint ----

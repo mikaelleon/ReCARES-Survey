@@ -666,3 +666,41 @@ html:not([data-theme='dark']):not([data-sx-contrast='mono']) .sx-flow:not([data-
 .sx-flow .na-followups .interview-invite-fields .iv-group {
   padding: 0;
 }
+
+/* Honorifics are short, so they sit in two columns at every width instead of one tall list. */
+.sx-flow .interview-invite-fields .na-radios.na-radios--2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+}
+.sx-flow .interview-invite-fields .na-radios--2 .na-radio {
+  min-height: 44px;
+  align-items: center;
+}
+.sx-flow .iv-optional {
+  color: var(--sx-muted);
+  font-weight: 400;
+}
+
+/*
+ * Welcome screen: the three cards keep a reading width (the wider desktop column is for
+ * scales), and their text runs the full card, justified from tablet up. Phones stay
+ * ragged right, where justifying a narrow line opens large gaps between words.
+ */
+.sx-flow:has(.sx-intro) { --sx-col: 720px; }
+.survey-flow.sx-flow .sx-intro p,
+.sx-flow .sx-privacy__text,
+.survey-flow.sx-flow .na-check,
+.survey-flow.sx-flow .na-check span {
+  max-width: none;
+}
+@media (min-width: 640px) {
+  .survey-flow.sx-flow .sx-intro p,
+  .sx-flow .sx-privacy__text,
+  .survey-flow.sx-flow .na-check,
+  .survey-flow.sx-flow .na-check span {
+    text-align: justify;
+    text-wrap: wrap;
+    hyphens: auto;
+  }
+}

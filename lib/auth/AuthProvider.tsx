@@ -1,6 +1,6 @@
 'use client';
 
-import { onAuthStateChanged } from 'firebase/auth';
+import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   createContext,
   useCallback,
@@ -20,7 +20,8 @@ import {
   type PermissionKey,
 } from '@/lib/admin/access';
 import { DEFAULT_SUMMARY_WIDGETS } from '@/lib/admin/summaryWidgets';
-import { logoutAdmin, resolveAdminProfile, signInMethodLabel } from '@/lib/firebase/auth';
+import { EmailVerificationRequiredError, whenAuthFlowIdle } from '@/lib/auth/inviteFlow';
+import { ensureAdminProfile, logoutAdmin, signInMethodLabel, SIGN_IN_BLOCKED } from '@/lib/firebase/auth';
 import { getFirebaseAuth } from '@/lib/firebase/config';
 
 export interface AdminUser {
@@ -61,21 +62,26 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 const FIRESTORE_BLOCKED_MESSAGE =
   'Could not reach Cloud Firestore. If you use Brave or an ad blocker, allow trackers/shields for this site, then refresh.';
 
-async function sessionFromUid(
-  uid: string,
-  email: string,
-  providerId: string | undefined,
+async function sessionFromUser(
+  current: User,
 ): Promise<{ user: AdminUser; firestoreError: string | null }> {
+  const uid = current.uid;
+  const email = current.email ?? '';
+  const providerId = current.providerData[0]?.providerId;
   let profile = null;
   let firestoreError: string | null = null;
   try {
-    profile = await resolveAdminProfile(uid, email);
+    profile = await ensureAdminProfile(current);
     if (!profile) {
       await new Promise((resolve) => setTimeout(resolve, 400));
-      profile = await resolveAdminProfile(uid, email);
+      profile = await ensureAdminProfile(current);
     }
-  } catch {
-    firestoreError = FIRESTORE_BLOCKED_MESSAGE;
+  } catch (error) {
+    // Waiting on verification (or a switched-off method) is not a connection problem.
+    const expected =
+      error instanceof EmailVerificationRequiredError ||
+      (error instanceof Error && (Object.values(SIGN_IN_BLOCKED) as string[]).includes(error.message));
+    if (!expected) firestoreError = FIRESTORE_BLOCKED_MESSAGE;
   }
 
   const accessState = getAdminAccessState(profile);
@@ -115,11 +121,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setFirestoreError(null);
       return;
     }
-    const next = await sessionFromUid(
-      current.uid,
-      current.email ?? '',
-      current.providerData[0]?.providerId,
-    );
+    await whenAuthFlowIdle();
+    if (auth.currentUser?.uid !== current.uid) return;
+    const next = await sessionFromUser(current);
+    if (auth.currentUser?.uid !== current.uid) return;
     setUser(next.user);
     setFirestoreError(next.firestoreError);
   }, []);
@@ -139,12 +144,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setReady(true);
         return;
       }
-      void sessionFromUid(
-        firebaseUser.uid,
-        firebaseUser.email ?? '',
-        firebaseUser.providerData[0]?.providerId,
-      )
-        .then((session) => {
+      // A sign-in or sign-up may still be writing the profile; read it once that has finished.
+      const stale = () => auth.currentUser?.uid !== firebaseUser.uid;
+      void whenAuthFlowIdle()
+        .then(async () => {
+          if (stale()) return;
+          const session = await sessionFromUser(firebaseUser);
+          if (stale()) return;
           setUser(session.user);
           setFirestoreError(session.firestoreError);
           setReady(true);

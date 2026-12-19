@@ -8,7 +8,7 @@ This page is a field guide to the admin workspace. For *who is allowed to do wha
 
 ## Sign in
 
-1. Open **Proponent access** in the public footer, or go to `/admin/login/`.
+1. Open **Proponent access** (the key button in the top bar, or in the menu on a phone), or go to `/admin/login/`.
 2. Use **email and password**, or **Continue with Google**.
 3. What happens next depends on your account:
 

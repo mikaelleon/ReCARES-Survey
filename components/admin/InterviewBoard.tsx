@@ -100,6 +100,8 @@ function InviteRow({
             {row.email}
           </p>
           <p className="iv-row__when">{whenLabel(row)}</p>
+          {row.preferredName ? <p className="iv-row__meta">Name: {row.preferredName}</p> : null}
+          {row.addressAs ? <p className="iv-row__meta">Address as: {row.addressAs}</p> : null}
           <p className="iv-row__meta">
             {columnId === 'confirmed' && row.confirmedDateTime
               ? `Confirmed ${formatSubmitted(row.confirmedDateTime)}`

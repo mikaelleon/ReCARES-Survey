@@ -1,8 +1,9 @@
 'use client';
 
 import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
-import { getAuth, type Auth } from 'firebase/auth';
-import { getFirestore, type Firestore } from 'firebase/firestore';
+import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
+import { connectAuthEmulator, getAuth, type Auth } from 'firebase/auth';
+import { connectFirestoreEmulator, getFirestore, type Firestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -13,6 +14,11 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
+/** Local testing only: point the app at the Firebase emulators instead of a real project. */
+const useEmulators = process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === '1';
+/** reCAPTCHA v3 site key for App Check. Unset means App Check is off. */
+const appCheckSiteKey = process.env.NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY;
+
 function hasFirebaseConfig(): boolean {
   return Boolean(
     firebaseConfig.apiKey &&
@@ -20,6 +26,18 @@ function hasFirebaseConfig(): boolean {
       firebaseConfig.projectId &&
       firebaseConfig.appId,
   );
+}
+
+function startAppCheck(firebaseApp: FirebaseApp): void {
+  if (!appCheckSiteKey || useEmulators || typeof window === 'undefined') return;
+  try {
+    initializeAppCheck(firebaseApp, {
+      provider: new ReCaptchaV3Provider(appCheckSiteKey),
+      isTokenAutoRefreshEnabled: true,
+    });
+  } catch {
+    // Already started, or blocked by the browser. Requests still go out without a token.
+  }
 }
 
 /**
@@ -32,7 +50,14 @@ export function getFirebaseApp(): FirebaseApp | null {
   }
 
   try {
-    return getApps().length ? getApp() : initializeApp(firebaseConfig);
+    if (getApps().length) return getApp();
+    const firebaseApp = initializeApp(firebaseConfig);
+    startAppCheck(firebaseApp);
+    if (useEmulators) {
+      connectFirestoreEmulator(getFirestore(firebaseApp), '127.0.0.1', 8080);
+      connectAuthEmulator(getAuth(firebaseApp), 'http://127.0.0.1:9099', { disableWarnings: true });
+    }
+    return firebaseApp;
   } catch {
     // TODO: surface a non-fatal init error once logging is wired
     return null;

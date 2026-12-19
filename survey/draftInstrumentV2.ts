@@ -1,4 +1,4 @@
-import { DEFAULT_INSTRUMENT } from '@/survey/defaultInstrument';
+import { ACCESS_NEED, DEFAULT_INSTRUMENT } from '@/survey/defaultInstrument';
 import { QUESTION_OBJECTIVES } from '@/survey/objectives';
 import { REWORDS_V2 } from '@/survey/rewordsV2';
 import { gateByTransaction, TRANSACTION_GATED_STEPS } from '@/survey/gating';
@@ -1614,6 +1614,15 @@ function build(): Instrument {
   for (const stepId of ['s14', 's15', 's16', 's17', 's18', 's19', 's20', 's21', 's22', 's23', 's24', 's25']) {
     questions.push(...additions[stepId]!);
   }
+
+  // The accessibility needs questions on s12 follow the v1 age rule. A4, AC1 and F6 keep their own rules.
+  questions.forEach((q, index) => {
+    if (q.stepId !== 's12' || !q.code.startsWith('AC') || q.code.startsWith('AC1_') || q.code === 'AC1') return;
+    // AC2 to AC4 already carry their rule from v1.
+    if (['AC2', 'AC3', 'AC4'].includes(q.code)) return;
+    const showWhen: Condition = q.showWhen ? { op: 'and', args: [ACCESS_NEED, q.showWhen] } : ACCESS_NEED;
+    questions[index] = { ...q, showWhen, skipCode: q.skipCode ?? NS };
+  });
 
   const instrument: Instrument = {
     version: 'v2',

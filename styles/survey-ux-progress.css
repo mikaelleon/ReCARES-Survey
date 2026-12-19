@@ -173,6 +173,9 @@ html[data-sx-contrast='mono'] .sx-track__fill,
   padding: 16px;
   background: rgba(0, 0, 0, 0.55);
 }
+.sx-confirm::backdrop {
+  background: transparent; /* the dialog paints its own dim layer */
+}
 .sx-confirm__box {
   width: 100%;
   max-width: 440px;

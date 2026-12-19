@@ -3,6 +3,7 @@
 import { addDoc, collection, deleteDoc, doc, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
 import { getFirestoreDb } from '@/lib/firebase/config';
 import { getSurveyConfig } from '@/lib/firebase/surveyConfig';
+import type { AddressAs } from '@/lib/interviewAddress';
 import { messageForFirestoreWriteError, requireDocumentId } from '@/lib/firebase/writeErrors';
 import { surveyAcceptsResponses } from '@/survey/instrument';
 import type { InterviewInvitation, SurveyResponseDocument } from '@/survey/schema';
@@ -72,7 +73,10 @@ export async function deleteNeedsAssessments(responseIds: string[]): Promise<voi
  * New invites start as not_contacted until an admin logs outreach.
  */
 export async function submitInterviewInvitation(
-  data: Omit<InterviewInvitation, 'submittedAt' | 'contactStatus' | 'confirmedDateTime'>,
+  data: Omit<InterviewInvitation, 'submittedAt' | 'contactStatus' | 'confirmedDateTime'> & {
+    addressAs?: AddressAs;
+    preferredName?: string;
+  },
 ): Promise<void> {
   const db = getFirestoreDb();
   if (!db) return;

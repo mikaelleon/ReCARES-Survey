@@ -1,3 +1,4 @@
+import { csvEscape } from '@/lib/admin/csvDownload';
 import {
   LIKERT_LABELS,
   type SampleRecord,
@@ -195,7 +196,7 @@ export function buildCsv(records: SampleRecord[]): string {
       r.instrumentVersion ?? '',
       ...LIKERT_LABELS.map((l) => r.section2[l.key] ?? ''),
     ]
-      .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+      .map(csvEscape)
       .join(','),
   );
   return [header.join(','), ...rows].join('\n');

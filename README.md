@@ -34,7 +34,7 @@ This website is **not** that future system. It is the survey, the public explana
 | **Advisers and reviewers** | Combined results, review comments, and this documentation — not named households | [For advisers](docs/for-advisers.md) |
 | **Someone installing the code** | Local server, Firebase, deploy | [Getting started](docs/getting-started.md) |
 
-Residents never see the admin workspace. The team reaches it from a quiet **Proponent access** link in the site footer.
+Residents never see the admin workspace. The team reaches it from a small, subtle **Proponent access** key button in the top bar (in the menu on a phone).
 
 If a word is unfamiliar, open the [glossary](docs/glossary.md).
 

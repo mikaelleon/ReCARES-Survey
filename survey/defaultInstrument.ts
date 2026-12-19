@@ -23,6 +23,18 @@ const A10_NOTE =
 const ASSISTED_NOTE =
   'You can finish this survey with help. Someone you trust can read the questions and enter the answers you choose.';
 
+const AGE_NOTE =
+  "We ask for your age range to see whether different age groups need different kinds of help with an online service. It is reported only in group totals, and you may choose 'Prefer not to say'.";
+
+/** Who is asked the accessibility needs questions: a household with a disability, or a respondent aged 55 or older. */
+export const ACCESS_NEED: Condition = {
+  op: 'or',
+  args: [
+    { op: 'eq', q: 'A4', value: 'yes' },
+    { op: 'in', q: 'A6', value: ['55-64', '65+'] },
+  ],
+};
+
 const opts = (...pairs: Array<[string, string]>): OptionDef[] =>
   pairs.map(([id, label]) => ({ id, label }));
 
@@ -260,6 +272,7 @@ const bundledQuestions: QuestionDef[] = [
     stepId: 's2',
     type: 'single',
     text: 'What is your age range?',
+    hints: [{ text: AGE_NOTE }],
     columns: 2,
     layout: ['survey-bento'],
     options: [
@@ -667,16 +680,31 @@ const bundledQuestions: QuestionDef[] = [
   },
 
   // ---- Step 12 ----
-  likert('AC2', 's12', 'Going to the HOA office in person is difficult for me or for someone in my household.', 'agreement', { allowNA: true }),
+  likert('AC2', 's12', 'Going to the HOA office in person is difficult for me or for someone in my household.', 'agreement', {
+    allowNA: true,
+    showWhen: ACCESS_NEED,
+  }),
   likert(
     'AC3',
     's12',
-    'Larger text, higher contrast, or screen reader support would help me or someone in my household use an online form.', 'agreement', { allowNA: true }),
+    'Larger text, higher contrast, or screen reader support would help me or someone in my household use an online form.',
+    'agreement',
+    { allowNA: true, showWhen: ACCESS_NEED },
+  ),
   {
     code: 'AC4',
     stepId: 's12',
     type: 'single',
     text: 'If an online service were available, who would use it for the household member who needs help?',
+    // Only when a need has been reported: a disability in the household, or agreement with AC2 or AC3.
+    showWhen: {
+      op: 'or',
+      args: [
+        { op: 'eq', q: 'A4', value: 'yes' },
+        { op: 'in', q: 'AC2', value: [4, 5] },
+        { op: 'in', q: 'AC3', value: [4, 5] },
+      ],
+    },
     options: opts(
       ['the_person_themselves', 'The person themselves'],
       ['family_member', 'A family member'],

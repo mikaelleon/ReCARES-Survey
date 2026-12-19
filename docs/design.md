@@ -71,7 +71,7 @@ The moon button switches theme. Without a choice, the site follows the device’
 | Resident | Homepage, survey, thank-you | Home, About, FAQ, Start the survey |
 | Proponent | `/admin/…` | Dashboard, Responses, Interviews, Members |
 
-Admin entry on the public site is only **Proponent access** in the footer.
+Admin entry on the public site is only **Proponent access**, a faint key button in the top bar (in the menu on a phone).
 
 ---
 

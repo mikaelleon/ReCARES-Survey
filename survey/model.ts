@@ -342,9 +342,13 @@ function hasAnswer(v: unknown): boolean {
   return !(Array.isArray(v) && v.length === 0);
 }
 
-/** True while a question that decides one of these steps has not been answered yet. */
+/**
+ * True while a question that decides one of these steps has not been answered yet. A rule that reads
+ * a question on the same step cannot unlock the step, so it is not counted.
+ */
 function awaitingAnswer(own: QuestionDef[], a: Answers): boolean {
-  return own.some((q) => Array.from(conditionRefs(q.showWhen)).some((ref) => !hasAnswer(a[ref])));
+  const codes = new Set(own.map((q) => q.code));
+  return own.some((q) => Array.from(conditionRefs(q.showWhen)).some((ref) => !codes.has(ref) && !hasAnswer(a[ref])));
 }
 
 /**

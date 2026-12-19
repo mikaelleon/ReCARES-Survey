@@ -13,7 +13,7 @@ import { StickyProgress } from '@/components/survey/StickyProgress';
 import { ReviewSummary } from '@/components/survey/ReviewSummary';
 import { LeaveSurvey } from '@/components/survey/LeaveSurvey';
 import { RichText } from '@/components/survey/RichText';
-import { COPY } from '@/survey/copy';
+import { CONSENT_NOTICE_VERSION, COPY } from '@/survey/copy';
 import { InstrumentStep } from '@/components/survey/InstrumentStep';
 import {
   SurveyLanguageProvider,
@@ -52,6 +52,7 @@ import {
 import {
   clearDraft,
   deviceAlreadySubmitted,
+  draftNeedsConsent,
   markSubmittedOnDevice,
   readDraft,
   surveyDraftWriter,
@@ -242,12 +243,15 @@ function SurveyFlowInner() {
   const [e2, setE2] = useState<'yes' | 'no' | ''>('');
   const [consentedAt, setConsentedAt] = useState(0);
   const [hasDraft, setHasDraft] = useState(false);
+  /** The saved draft predates the current privacy notice, so consent is asked again before resuming. */
+  const [reconsent, setReconsent] = useState(false);
   const [alreadySent, setAlreadySent] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const confirmRef = useRef<HTMLDialogElement | null>(null);
   const [saveStamp, setSaveStamp] = useState(0);
   const [size, setSize] = useState<TextSize>('normal');
   const titleRef = useRef<HTMLHeadingElement | null>(null);
@@ -275,6 +279,7 @@ function SurveyFlowInner() {
       setInstrument(live);
       setOverrides(live.translations ?? {});
       setHasDraft(Boolean(usable));
+      setReconsent(Boolean(draft && usable && draftNeedsConsent(draft, CONSENT_NOTICE_VERSION)));
       setReady(true);
     };
     // Local development only: /survey?instrument=v2 loads the bundled draft v2 without reading Firestore.
@@ -394,6 +399,8 @@ function SurveyFlowInner() {
       chunk: screen === 'review' ? undefined : chunkIndex,
       lastStepReached,
       consentedAt,
+      // Steps and review are only reachable after agreeing to the current notice.
+      consentNoticeVersion: CONSENT_NOTICE_VERSION,
       instrumentVersion: instrument.version,
     };
     writer.schedule(draft, () => setSaveStamp(Date.now()));
@@ -473,6 +480,10 @@ function SurveyFlowInner() {
     if (!surveyAcceptsResponses(surveyConfig.status)) return;
     const draft = readDraft();
     if (!draft) return;
+    if (draftNeedsConsent(draft, CONSENT_NOTICE_VERSION)) {
+      if (!confirmConsent()) return;
+      setReconsent(false);
+    }
     const restored = normalizeWith(instrument, draft.answers as Answers);
     setAnswers(restored);
     setLastStepReached(draft.lastStepReached);
@@ -501,10 +512,11 @@ function SurveyFlowInner() {
     setE2('');
     setErrors({});
     setHasDraft(false);
+    setReconsent(false);
   };
 
-  const startSurvey = () => {
-    if (!surveyAcceptsResponses(surveyConfig.status)) return;
+  /** True when both boxes are ticked. Otherwise shows the errors and focuses the first open box. */
+  const confirmConsent = (): boolean => {
     if (e1 !== 'agree' || e2 !== 'yes') {
       const next: Record<string, string> = { consent: 'Please tick both boxes to continue' };
       if (e1 !== 'agree') next.E1 = 'Please tick this box to continue.';
@@ -513,11 +525,17 @@ function SurveyFlowInner() {
       window.setTimeout(() => {
         document.getElementById(e1 !== 'agree' ? 'E1-input' : 'E2-input')?.focus();
       }, 0);
-      return;
+      return false;
     }
+    setErrors({});
+    return true;
+  };
+
+  const startSurvey = () => {
+    if (!surveyAcceptsResponses(surveyConfig.status)) return;
+    if (!confirmConsent()) return;
     setConsentedAt(Date.now());
     setLastStepReached(0);
-    setErrors({});
     pushPage();
     goTo(firstStepNumber(instrument, answers), 0, answers);
     setScreen('step');
@@ -634,6 +652,8 @@ function SurveyFlowInner() {
       deviceClass: deviceClass(),
       answers: finalAnswers,
       instrumentVersion: instrument.version,
+      consentGiven: true,
+      consentNoticeVersion: CONSENT_NOTICE_VERSION,
     };
     setSubmitting(true);
     setSubmitError('');
@@ -660,14 +680,12 @@ function SurveyFlowInner() {
     }
   };
 
-  // Escape closes the send dialog.
+  // The send dialog is a native modal: focus is trapped, Escape closes it and focus returns.
   useEffect(() => {
-    if (!confirmOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setConfirmOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    const dialog = confirmRef.current;
+    if (!dialog) return;
+    if (confirmOpen && !dialog.open) dialog.showModal();
+    if (!confirmOpen && dialog.open) dialog.close();
   }, [confirmOpen]);
 
   if (!ready) return null;
@@ -810,9 +828,9 @@ function SurveyFlowInner() {
                       <a href="/#contact" target="_blank" rel="noopener noreferrer">{t(COPY.privacyContactLink)}</a>.
                     </p>
                   </section>
-                  {hasDraft ? (
-                    <p className="survey-resume-note sx-note">{t(COPY.resume)}</p>
-                  ) : (
+                  {hasDraft ? <p className="survey-resume-note sx-note">{t(COPY.resume)}</p> : null}
+                  {reconsent ? <p className="sx-note">{t(COPY.reconsent)}</p> : null}
+                  {!hasDraft || reconsent ? (
                     <div className={errors.consent ? 'survey-card survey-card--error' : 'survey-card'}>
                       <div className="na-q" id="consent-label">
                         {t(COPY.consentHeading)}
@@ -868,7 +886,7 @@ function SurveyFlowInner() {
                         ) : null}
                       </div>
                     </div>
-                  )}
+                  ) : null}
                   {errors.consent ? (
                     <p className="na-error survey-error-summary sx-error-summary" role="alert">
                       <AlertCircle size={18} strokeWidth={2.2} aria-hidden="true" />
@@ -920,17 +938,17 @@ function SurveyFlowInner() {
                   setScreen('step');
                 }}
               />
-              <label className="visually-hidden" htmlFor="company">
-                {t('Company')}
-              </label>
-              <input
-                id="company"
-                className="visually-hidden"
-                tabIndex={-1}
-                autoComplete="off"
-                value={honeypot}
-                onChange={(event) => setHoneypot(event.target.value)}
-              />
+              {/* Honeypot for bots: hidden from sight and from screen readers. */}
+              <div className="visually-hidden" aria-hidden="true">
+                <label htmlFor="company">{t('Company')}</label>
+                <input
+                  id="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(event) => setHoneypot(event.target.value)}
+                />
+              </div>
               {submitError ? (
                 <p className="na-error sx-error-summary" role="alert">
                   <AlertCircle size={18} strokeWidth={2.2} aria-hidden="true" />
@@ -1010,42 +1028,45 @@ function SurveyFlowInner() {
         ) : null}
       </div>
 
-      {confirmOpen ? (
-        <div className="sx-confirm" role="presentation" onClick={() => setConfirmOpen(false)}>
-          <div
-            className="sx-confirm__box"
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="sx-confirm-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <h2 id="sx-confirm-title" className="sx-confirm__title">
-              {t('Send your answers?')}
-            </h2>
-            <p className="sx-confirm__text">{t('You cannot change them after sending.')}</p>
-            <div className="sx-actions sx-actions--nav">
-              <button
-                type="button"
-                className="sx-btn sx-btn--secondary sx-btn--back"
-                autoFocus
-                onClick={() => setConfirmOpen(false)}
-              >
-                {t('Go back')}
-              </button>
-              <button
-                type="button"
-                className="sx-btn sx-btn--primary sx-btn--next"
-                onClick={() => {
-                  setConfirmOpen(false);
-                  void submit();
-                }}
-              >
-                {t('Send now')}
-              </button>
-            </div>
+      {/* Always mounted so close() can return focus. The class is set only while open,
+          because .sx-confirm sets display and would show a closed dialog. */}
+      <dialog
+        ref={confirmRef}
+        className={confirmOpen ? 'sx-confirm' : undefined}
+        style={{ boxSizing: 'border-box', width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none', margin: 0, border: 0 }}
+        role="alertdialog"
+        aria-labelledby="sx-confirm-title"
+        onClose={() => setConfirmOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setConfirmOpen(false);
+        }}
+      >
+        <div className="sx-confirm__box">
+          <h2 id="sx-confirm-title" className="sx-confirm__title">
+            {t('Send your answers?')}
+          </h2>
+          <p className="sx-confirm__text">{t('You cannot change them after sending.')}</p>
+          <div className="sx-actions sx-actions--nav">
+            <button
+              type="button"
+              className="sx-btn sx-btn--secondary sx-btn--back"
+              onClick={() => setConfirmOpen(false)}
+            >
+              {t('Go back')}
+            </button>
+            <button
+              type="button"
+              className="sx-btn sx-btn--primary sx-btn--next"
+              onClick={() => {
+                setConfirmOpen(false);
+                void submit();
+              }}
+            >
+              {t('Send now')}
+            </button>
           </div>
         </div>
-      ) : null}
+      </dialog>
     </div>
   );
 }

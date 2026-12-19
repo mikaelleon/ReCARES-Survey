@@ -137,6 +137,9 @@ export interface SurveyResponseDocument {
   answers: Partial<SurveyAnswers>;
   /** Published instrument id at submit time (see survey/instrument.ts). */
   instrumentVersion?: string;
+  /** Proof of consent; absent on responses sent before it was recorded. */
+  consentGiven?: true;
+  consentNoticeVersion?: string;
   /**
    * Not currently written. Average Completion Time needs a real start timestamp
    * captured when the resident begins the survey — do not invent durations from

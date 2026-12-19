@@ -103,10 +103,10 @@ check(
   fill(['A4', 'yes'], ['AC1', [optId('AC1', 'Difficulty reading or understanding forms')]]),
   { show: ['AC7'], hide: ['AC8', 'AC9'] },
 );
-check('AC3 Agree -> AC7/8/9', fill(['AC3', 4]), { show: ['AC7', 'AC8', 'AC9'] });
+check('AC3 Agree -> AC7/8/9', fill(['A4', 'yes'], ['AC3', 4]), { show: ['AC7', 'AC8', 'AC9'] });
 check('AC3 Neutral -> AC7/8/9 hidden', fill(['AC3', 3]), { hide: ['AC7', 'AC8', 'AC9'] });
-check('AC6 Disagree -> AC11', fill(['AC6', 2]), { show: ['AC11'] });
-check('AC5 Neutral -> AC13', fill(['AC5', 3]), { show: ['AC13'] });
+check('AC6 Disagree -> AC11', fill(['A4', 'yes'], ['AC6', 2]), { show: ['AC11'] });
+check('AC5 Neutral -> AC13', fill(['A4', 'yes'], ['AC5', 3]), { show: ['AC13'] });
 check('AC5 Agree -> AC13 hidden', fill(['AC5', 4]), { hide: ['AC13'] });
 check('A5=yes -> P5', fill(['A5', 'yes']), { show: ['P5'], hide: ['P12'] });
 check('A5=no -> P5/P12 hidden', fill(['A5', 'no']), { hide: ['P5', 'P12'] });
@@ -277,7 +277,7 @@ const likertByPrefix = (a) => {
   return out;
 };
 for (const v of [1, 2, 3, 4, 5, 6]) {
-  const counts = likertByPrefix(fill(['A1', v], ['P1', [noneP1]], ['A5', 'no'], ...(v <= 3 ? [['A13', 'yes']] : [])));
+  const counts = likertByPrefix(fill(['A6', '65+'], ['A1', v], ['P1', [noneP1]], ['A5', 'no'], ...(v <= 3 ? [['A13', 'yes']] : [])));
   const expected = { B: 6, F: F_DEFAULT[v], S: 6, P: 5, R: 5, CC: 6, HR: 5, CH: 5, AC: 6 };
   if (v <= 4) expected.H = 5;
   else {

@@ -19,7 +19,7 @@ The homepage has five jobs, in order:
 
 The **sticky bar** at the top stays on screen: Home, About, FAQ, Start the survey, and a moon button for dark mode. On a phone, those links sit in a menu button.
 
-**Proponent access** is only in the footer, on purpose, so residents are not invited into the admin login by accident.
+**Proponent access** is a small, faint key button in the top bar (in the menu on a phone), kept subtle on purpose, so residents are not invited into the admin login by accident.
 
 ---
 

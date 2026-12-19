@@ -7,14 +7,17 @@ import { Button } from '@/components/ui/Button';
 import { PageLoader } from '@/components/ui/PageLoader';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
-import { ADMIN_ROLE_LABELS, ADMIN_ROLE_OPTIONS } from '@/lib/admin/access';
+import { ADMIN_ROLE_LABELS, ADMIN_ROLE_OPTIONS, pathForAccessState } from '@/lib/admin/access';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { useAdminRouteGate } from '@/lib/auth/useAdminRouteGate';
 import {
+  checkAdminAccess,
   completeGoogleAdmin,
   goToAdminLogin,
   goToAdminPath,
+  resendAdminVerification,
   signupErrorMessage,
+  EmailVerificationRequiredError,
 } from '@/lib/firebase/auth';
 
 const REQUESTED_ROLE_OPTIONS = ADMIN_ROLE_OPTIONS.map((role) => ADMIN_ROLE_LABELS[role]);
@@ -31,6 +34,7 @@ export default function AdminCompletePage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(false);
+  const [canResend, setCanResend] = useState(false);
 
   if (!ready || !allowRender || !user) {
     return <PageLoader label="Checking your access…" />;
@@ -43,13 +47,44 @@ export default function AdminCompletePage() {
   const handleCheckAccess = async () => {
     setChecking(true);
     setFormError(null);
+    setCanResend(false);
     try {
+      const state = await checkAdminAccess();
+      // The route gate redirects once the reloaded profile grants anything.
       await reloadProfile();
-      await new Promise((resolve) => setTimeout(resolve, 100));
+      if (state === 'unauthenticated') {
+        setFormError('No access found for this email yet. Ask a superadmin, or enter the access code below.');
+      }
+    } catch (error) {
+      if (error instanceof EmailVerificationRequiredError) {
+        setCanResend(true);
+        setFormError(
+          `Verify ${user.email} before your access can open. Open the link we emailed you, or resend it below, then check access again.`,
+        );
+      } else {
+        const known = signupErrorMessage(error);
+        setFormError(
+          known === signupErrorMessage(null) ? 'Could not check your access. Try again.' : known,
+        );
+      }
+    } finally {
+      setChecking(false);
+    }
+  };
+
+  const handleResend = async () => {
+    setBusy(true);
+    try {
+      const result = await resendAdminVerification(user.email);
+      setFormError(
+        result === 'sent'
+          ? `Verification link sent to ${user.email}. Open it, then check access again.`
+          : 'Your email is verified. Check access again.',
+      );
     } catch (error) {
       setFormError(signupErrorMessage(error));
     } finally {
-      setChecking(false);
+      setBusy(false);
     }
   };
 
@@ -61,10 +96,11 @@ export default function AdminCompletePage() {
     setBusy(true);
     setFormError(null);
     try {
-      await completeGoogleAdmin({ requestedRole, accessCode: code });
+      const state = await completeGoogleAdmin({ requestedRole, accessCode: code });
       await reloadProfile();
-      goToAdminPath('/admin/pending');
+      goToAdminPath(pathForAccessState(state));
     } catch (error) {
+      setCanResend(error instanceof EmailVerificationRequiredError);
       setFormError(signupErrorMessage(error));
       setBusy(false);
     }
@@ -76,8 +112,8 @@ export default function AdminCompletePage() {
         <div className="auth-card__intro">
           <h1 className="auth-card__title">Finish access</h1>
           <p className="auth-card__lead">
-            Google confirmed who you are. If a superadmin already created your profile, check access
-            again. Otherwise enter the access code to request approval.
+            You are signed in. If you were invited or a superadmin already created your profile, check
+            access again. Otherwise enter the access code to request approval.
           </p>
         </div>
 
@@ -123,6 +159,17 @@ export default function AdminCompletePage() {
           <p role="alert" className="auth-card__alert">
             {formError}
           </p>
+        ) : null}
+
+        {canResend ? (
+          <button
+            type="button"
+            className="auth-card__link auth-card__link--button"
+            disabled={busy}
+            onClick={() => void handleResend()}
+          >
+            Resend verification email
+          </button>
         ) : null}
 
         <div className="auth-card__actions">

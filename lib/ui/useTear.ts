@@ -22,6 +22,17 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
+ * Landing page animations (gust, sway, photo drift, smooth scroll, theme crossfade, tear).
+ * Off by default so scrolling and buttons respond at once. Set to true to bring them back.
+ */
+export const LANDING_MOTION: boolean = false;
+
+/** True when the landing page should move nothing. */
+export function skipLandingMotion(): boolean {
+  return !LANDING_MOTION || prefersReducedMotion();
+}
+
+/**
  * State for a notice's tear-off stub. `tear(then, { keepTorn })` plays the tear and
  * calls `then` when it ends; with `keepTorn` the paper stays torn (a form that was sent),
  * otherwise a stall timer restores the stub (a link that did not open).
@@ -43,7 +54,7 @@ export function useTear() {
   }, []);
 
   const tear = useCallback((then: () => void, options: { keepTorn?: boolean } = {}) => {
-    if (prefersReducedMotion()) {
+    if (skipLandingMotion()) {
       // Same outcome, no movement.
       setState(options.keepTorn ? 'torn' : 'idle');
       then();

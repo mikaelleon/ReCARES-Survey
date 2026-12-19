@@ -46,6 +46,72 @@ function formatTs(iso: string): string {
   });
 }
 
+/** Codes whose consumers call array methods on the value. */
+const ARRAY_CODES = new Set(['B1', 'O1', 'AC1', 'F8', 'F9', 'P1', 'H1', 'T1']);
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  if (!value || typeof value !== 'object') return false;
+  const proto = Object.getPrototypeOf(value);
+  return proto === null || Object.getPrototypeOf(proto) === null;
+}
+
+function isScalar(value: unknown): value is string | number | boolean {
+  return typeof value === 'string' || typeof value === 'boolean' || Number.isFinite(value);
+}
+
+/**
+ * Anyone can create a response document, so keep only the shapes the survey writes:
+ * scalars, lists of scalars, and the one-level `...Details` map. Everything else is dropped.
+ */
+export function sanitizeAnswers(raw: unknown): Partial<SurveyAnswers> {
+  const out: Record<string, unknown> = {};
+  if (!isPlainObject(raw)) return out as Partial<SurveyAnswers>;
+  for (const [key, value] of Object.entries(raw)) {
+    if (key === '__proto__') continue;
+    if (Array.isArray(value)) {
+      out[key] = value.filter(isScalar);
+    } else if (ARRAY_CODES.has(key)) {
+      continue;
+    } else if (isScalar(value)) {
+      out[key] = value;
+    } else if (key.endsWith('Details') && isPlainObject(value)) {
+      const details: Record<string, unknown> = {};
+      for (const [name, pick] of Object.entries(value)) {
+        if (name === '__proto__') continue;
+        if (Array.isArray(pick)) details[name] = pick.filter((p) => typeof p === 'string');
+        else if (typeof pick === 'string') details[name] = pick;
+      }
+      out[key] = details;
+    }
+  }
+  return out as Partial<SurveyAnswers>;
+}
+
+/**
+ * Map raw collection docs to dashboard rows, newest first. The row id is always the real
+ * document id (a `responseId` inside the document can point at someone else's), and every
+ * field is type-checked before use.
+ */
+export function mapResponseDocs(docs: { id: string; data: () => unknown }[]): SampleRecord[] {
+  return docs
+    .map((item) => {
+      const raw = item.data();
+      const data: Record<string, unknown> = isPlainObject(raw) ? raw : {};
+      return mapSurveyDocToSample({
+        responseId: item.id,
+        submittedDate: typeof data.submittedDate === 'string' ? data.submittedDate : '',
+        status: data.status === 'partial' ? 'partial' : 'complete',
+        lastStepReached: Number.isFinite(data.lastStepReached) ? (data.lastStepReached as number) : 0,
+        deviceClass: data.deviceClass === 'computer' ? 'computer' : 'phone',
+        answers: sanitizeAnswers(data.answers),
+        instrumentVersion:
+          typeof data.instrumentVersion === 'string' ? data.instrumentVersion : undefined,
+      } as SurveyResponseDocument);
+    })
+    .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))
+    .slice(0, 500);
+}
+
 /**
  * Map a Firestore needsAssessmentResponses doc into dashboard SampleRecord shape.
  */
@@ -53,7 +119,7 @@ export function mapSurveyDocToSample(
   doc: SurveyResponseDocument,
   language: 'EN' | 'FIL' = 'EN',
 ): SampleRecord {
-  const a = (doc.answers || {}) as Partial<SurveyAnswers>;
+  const a = sanitizeAnswers(doc.answers);
   const section2: SampleSection2 = {
     s2_adequacy: asLikert(a.F1),
     s2_frequency: asLikertOrNull(a.F2),

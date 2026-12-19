@@ -63,7 +63,7 @@ const IMPORTANCE_SCORE: Record<string, number> = {
 
 export function scaleScore(value: unknown): number | null {
   if (value === 99 || value === 'not_shown' || value == null) return null;
-  if (typeof value === 'string' && value in IMPORTANCE_SCORE) return IMPORTANCE_SCORE[value]!;
+  if (typeof value === 'string' && Object.prototype.hasOwnProperty.call(IMPORTANCE_SCORE, value)) return IMPORTANCE_SCORE[value]!;
   const n = typeof value === 'number' ? value : Number(value);
   if (n === 1 || n === 2 || n === 3 || n === 4 || n === 5) return n;
   return null;
@@ -197,7 +197,9 @@ export const WAIT_RANGE_MINUTES: Record<string, number> = {
 
 function waitMinutes(value: unknown): number | null {
   if (typeof value === 'number') return Number.isFinite(value) && value >= 0 ? value : null;
-  if (typeof value === 'string') return WAIT_RANGE_MINUTES[value] ?? null;
+  if (typeof value === 'string' && Object.prototype.hasOwnProperty.call(WAIT_RANGE_MINUTES, value)) {
+    return WAIT_RANGE_MINUTES[value]!;
+  }
   return null;
 }
 

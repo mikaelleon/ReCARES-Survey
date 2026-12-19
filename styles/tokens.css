@@ -36,8 +36,11 @@
   --border-structural: var(--dim-grey);
   --border-default: rgba(0, 0, 0, 0.3);
   --border-subtle: rgba(0, 0, 0, 0.12);
-  --border-focus: var(--bright-amber);
-  --status-error: var(--error-red);
+  /* Focus ring and error text need 3:1 / 4.5:1 on the light page; amber is only for dark surfaces. */
+  --border-focus: var(--dark-emerald);
+  --status-error: #b3261e;
+  /* Solid danger buttons carry white text, so their fill stays dark in both themes. */
+  --status-error-fill: #b3261e;
   --state-error: var(--error-red);
   --state-success: var(--bright-amber);
   --overlay-backdrop: rgba(0, 0, 0, 0.6);
@@ -145,6 +148,9 @@
   --text-on-card-neutral: var(--white);
   --border-default: rgba(255, 255, 255, 0.3);
   --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-focus: var(--bright-amber);
+  /* --error-red is only 3.3:1 on the dark cards. */
+  --status-error: #ff9a90;
 }
 
 /* ==========================================================================
@@ -181,4 +187,25 @@
   :where(*:not(html, body):hover) {
     scrollbar-color: var(--scrollbar-thumb-hover) var(--scrollbar-track);
   }
+}
+
+/* Dark surfaces that exist in the light theme too: the ring goes back to amber on them. */
+.admin-sidebar,
+.admin-authbar,
+.admin-drawer__head,
+.admin-undo,
+.auth-card,
+.admin-kanban-card--proponent,
+.dash-stat--hero,
+.dash-recent-panel,
+.dash-simple__hero,
+.dash-tile--cta,
+.an-highlights,
+.stage {
+  --border-focus: var(--bright-amber);
+}
+
+/* Paper notices flip with the theme, so their ring follows the ink. */
+.notice {
+  --border-focus: var(--ink);
 }

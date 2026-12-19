@@ -1,11 +1,6 @@
-'use client';
-
-import Link from 'next/link';
-
 /**
  * Inquiry section copy: the message form is the one way to reach the team.
- * Printed on the notice it sits in (see HomePage). The quiet link at the foot is the
- * proponents' way in, kept from the old footer.
+ * Printed on the notice it sits in (see HomePage).
  */
 export function InquiryContactChoices() {
   return (
@@ -18,9 +13,6 @@ export function InquiryContactChoices() {
         You can also write to us if you would like to know more about the study before deciding whether to
         participate.
       </p>
-      <Link href="/admin/login" className="notice__quiet" style={{ marginTop: 12 }}>
-        Proponent access
-      </Link>
     </>
   );
 }

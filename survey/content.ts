@@ -1,15 +1,37 @@
 /** Homepage FAQ. Survey instrument copy lives in the v2 screen components. */
 
-export const FAQ = [
+export const ADVISER = 'Russel G. Reyes';
+
+/** Contact details show in the FAQ only when filled in. */
+export const PROPONENTS: { name: string; email?: string; phone?: string }[] = [
+  { name: 'Kimberly Claire A. Aliwate' },
+  { name: 'Brent Justine V. Castillo' },
+  { name: 'Nib Hoxan S. Lat' },
+];
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+  /** Printed under the answer as bullets. */
+  bullets?: string[];
+  /** Printed after the bullets. */
+  note?: string;
+}
+
+export const FAQ: FaqItem[] = [
   {
     question: 'Who is running this survey?',
     answer:
       "This survey is part of a capstone research project by fourth-year Information Technology students at the University of Batangas, Lipa Campus. We're exploring a possible collaboration with the Camella Homes Tibig Homeowners Association, and this survey is one of the ways we're finding out whether residents here would actually benefit from a system like this.",
+    bullets: [
+      ...PROPONENTS.map((p) => `${p.name}, proponent`),
+      `${ADVISER}, capstone adviser`,
+    ],
   },
   {
     question: 'Do I have to answer every question?',
     answer:
-      'Questions with a red asterisk need an answer before you can continue. Personal questions include Prefer not to say. You can stop at any time before you submit, and no response is saved until you submit.',
+      'Taking part is voluntary. Questions marked with a red asterisk need an answer before you can continue, and some offer “Prefer not to say”. You can stop at any time before you submit, and no response is sent until you submit.',
   },
   {
     question: "Why did I see a question that my neighbor didn't?",
@@ -24,7 +46,7 @@ export const FAQ = [
   {
     question: 'How long will this take?',
     answer:
-      'About 11 to 13 minutes. You can leave and come back on the same device to resume where you stopped.',
+      'About 15 to 20 minutes. You can leave and come back on the same device to resume where you stopped.',
   },
   {
     question: 'What happens after I submit the survey?',
@@ -44,6 +66,8 @@ export const FAQ = [
   {
     question: 'Who can I contact if I have questions or concerns about the survey?',
     answer:
-      'Use the inquiry form on this page to message the team. Direct contact details for our academic adviser are pending and will be added before the survey goes live.',
+      'You can reach any of the proponents:',
+    bullets: PROPONENTS.map((p) => [p.name, p.email, p.phone].filter(Boolean).join(' · ')),
+    note: 'We highly suggest using the inquiry form on this page, so that we see your question or concern right away.',
   },
 ];

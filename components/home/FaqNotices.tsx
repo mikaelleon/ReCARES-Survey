@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Notice } from '@/components/ui/Notice';
-import { prefersReducedMotion } from '@/lib/ui/useTear';
+import { skipLandingMotion } from '@/lib/ui/useTear';
 import { useSurveyTear } from '@/lib/ui/useSurveyTear';
-import { FAQ } from '@/survey/content';
+import { FAQ, type FaqItem } from '@/survey/content';
 
 const isPhone = () => window.matchMedia('(max-width: 699px)').matches;
 
@@ -34,7 +34,7 @@ export function FaqNotice() {
         const notice = back.closest<HTMLElement>('.stage__cell');
         const top = notice?.getBoundingClientRect().top ?? 0;
         if (top < 56 || top > window.innerHeight * 0.5) {
-          window.scrollBy({ top: top - 56, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          window.scrollBy({ top: top - 56, behavior: skipLandingMotion() ? 'auto' : 'smooth' });
         }
       }
     } else if (lastOpen.current !== null) {
@@ -81,7 +81,7 @@ export function FaqNotice() {
               </button>
               {open === index ? (
                 <div className="faq__inline">
-                  <p>{item.answer}</p>
+                  <Answer item={item} />
                 </div>
               ) : null}
             </li>
@@ -95,11 +95,27 @@ export function FaqNotice() {
           </button>
           <div key={shown}>
             <h3>{FAQ[shown].question}</h3>
-            <p>{FAQ[shown].answer}</p>
+            <Answer item={FAQ[shown]} />
           </div>
         </div>
       </div>
     </Notice>
+  );
+}
+
+function Answer({ item }: { item: FaqItem }) {
+  return (
+    <>
+      <p>{item.answer}</p>
+      {item.bullets ? (
+        <ul className="faq__bullets">
+          {item.bullets.map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
+      ) : null}
+      {item.note ? <p>{item.note}</p> : null}
+    </>
   );
 }
 
@@ -118,10 +134,10 @@ export function FactsNotice() {
         </Link>
       }
     >
-      <Fact title="Estimated time" body="The survey takes about 11 to 13 minutes to complete." />
+      <Fact title="Estimated time" body="The survey takes about 15 to 20 minutes to complete." />
       <Fact
         title="Voluntary"
-        body="You can skip any question, and some sections only appear if they apply to you."
+        body="Taking part is voluntary. Questions marked with a red asterisk need an answer to continue, some offer “Prefer not to say”, and you may stop at any time before submitting. Some sections only appear if they apply to you."
       />
       <Fact title="Confidential" body="Your answers are never shared with your name attached." />
     </Notice>
