@@ -1,0 +1,569 @@
+[
+ {
+  "code": "CN5",
+  "page": "Construction permits, worker IDs, and work permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I knew all the required documents before I started.",
+  "subtitle": ""
+ },
+ {
+  "code": "CN6",
+  "page": "Construction permits, worker IDs, and work permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "The days and hours for submitting, releasing, or signing documents fit my schedule.",
+  "subtitle": ""
+ },
+ {
+  "code": "CN7",
+  "page": "Construction permits, worker IDs, and work permits",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": false,
+  "text": "I had to write the same information on several forms.",
+  "subtitle": ""
+ },
+ {
+  "code": "CN8",
+  "page": "Construction permits, worker IDs, and work permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "It was easy to get my workers' IDs approved on time.",
+  "subtitle": ""
+ },
+ {
+  "code": "CN9",
+  "page": "Construction permits, worker IDs, and work permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Overtime permits were easy to get when I needed them.",
+  "subtitle": ""
+ },
+ {
+  "code": "CN10",
+  "page": "Construction permits, worker IDs, and work permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I could find out the status of my permit or inspection without visiting the office.",
+  "subtitle": ""
+ },
+ {
+  "code": "CN11",
+  "page": "Construction permits, worker IDs, and work permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The steps to get the construction bond refunded are clear.",
+  "subtitle": ""
+ },
+ {
+  "code": "CN12",
+  "page": "Construction permits, worker IDs, and work permits",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": false,
+  "text": "Waiting for HOA paperwork delayed the work.",
+  "subtitle": ""
+ },
+ {
+  "code": "CN13",
+  "page": "Construction permits, worker IDs, and work permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "A checklist that tells me which document is missing before I submit would help me.",
+  "subtitle": ""
+ },
+ {
+  "code": "AM4",
+  "page": "Amenity reservations",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I could easily find out which dates and times were open for the facility.",
+  "subtitle": ""
+ },
+ {
+  "code": "AM5",
+  "page": "Amenity reservations",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "The booking rules (how far ahead, who may use it, time limits) were clear to me before I applied.",
+  "subtitle": ""
+ },
+ {
+  "code": "AM6",
+  "page": "Amenity reservations",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Before my booking was confirmed, I knew what I had to pay.",
+  "subtitle": ""
+ },
+ {
+  "code": "AM8",
+  "page": "Amenity reservations",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I received proof of my booking and of what I paid.",
+  "subtitle": ""
+ },
+ {
+  "code": "AM9",
+  "page": "Amenity reservations",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am confident that amenity payments to the HOA are recorded properly.",
+  "subtitle": ""
+ },
+ {
+  "code": "AM10",
+  "page": "Amenity reservations",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I know how the amenity fees collected by the HOA are used.",
+  "subtitle": ""
+ },
+ {
+  "code": "AM11",
+  "page": "Amenity reservations",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "As a tenant, I know whether I may reserve the amenities.",
+  "subtitle": ""
+ },
+ {
+  "code": "AM12",
+  "page": "Amenity reservations",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Renting chairs, tables, or other items is easy to arrange and return.",
+  "subtitle": ""
+ },
+ {
+  "code": "AM14",
+  "page": "Amenity reservations",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am comfortable with HOA staff keeping a record of the amounts I pay for amenities.",
+  "subtitle": ""
+ },
+ {
+  "code": "H2",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": true,
+  "text": "Completing HOA clearances, forms, and permits needs more office visits than it should.",
+  "subtitle": ""
+ },
+ {
+  "code": "H3",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Getting my tenant registered or approved with the HOA is easy.",
+  "subtitle": ""
+ },
+ {
+  "code": "H6",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Getting a clearance or certificate from the HOA is easy.",
+  "subtitle": ""
+ },
+ {
+  "code": "H7",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Renovation permits are processed in a reasonable time.",
+  "subtitle": ""
+ },
+ {
+  "code": "H8",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The requirements for a renovation permit are clear.",
+  "subtitle": ""
+ },
+ {
+  "code": "H9",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Applying for a vehicle sticker is simple.",
+  "subtitle": ""
+ },
+ {
+  "code": "H13",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I know how long a clearance or permit will take before I apply.",
+  "subtitle": ""
+ },
+ {
+  "code": "OM3",
+  "page": "Renting out your unit",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The owner and the tenant of a unit can reach each other quickly when something needs to be fixed or signed.",
+  "subtitle": ""
+ },
+ {
+  "code": "OM4",
+  "page": "Renting out your unit",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Tenants are told the subdivision rules before or when they move in.",
+  "subtitle": ""
+ },
+ {
+  "code": "OM5",
+  "page": "Renting out your unit",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Getting HOA forms, permits, or passes for a rented unit takes a reasonable number of steps.",
+  "subtitle": ""
+ },
+ {
+  "code": "OM6",
+  "page": "Renting out your unit",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The owner's signature or documents for HOA forms can be obtained without long delays.",
+  "subtitle": ""
+ },
+ {
+  "code": "OM7",
+  "page": "Renting out your unit",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The right person, owner or tenant, is the one who receives the notice when a rule is broken in a rented unit.",
+  "subtitle": ""
+ },
+ {
+  "code": "OM8",
+  "page": "Renting out your unit",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Tenants are treated the same as owners by neighbors.",
+  "subtitle": ""
+ },
+ {
+  "code": "OM9",
+  "page": "Renting out your unit",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Tenants are treated the same as owners by the HOA.",
+  "subtitle": ""
+ },
+ {
+  "code": "OM10",
+  "page": "Renting out your unit",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "A standard HOA orientation sheet would make it easier for owners to orient their tenants.",
+  "subtitle": ""
+ },
+ {
+  "code": "OM11",
+  "page": "Renting out your unit",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I understand my responsibilities as the owner of a rented unit.",
+  "subtitle": ""
+ },
+ {
+  "code": "OM12",
+  "page": "Renting out your unit",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I am confident my tenant knows the subdivision rules.",
+  "subtitle": ""
+ },
+ {
+  "code": "B7",
+  "page": "Digital access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "My internet connection is stable enough to finish an online form without interruption.",
+  "subtitle": ""
+ },
+ {
+  "code": "B14",
+  "page": "Digital access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I can use a website without asking someone for help.",
+  "subtitle": ""
+ },
+ {
+  "code": "B10",
+  "page": "Digital access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am comfortable filling out a form on my phone.",
+  "subtitle": ""
+ },
+ {
+  "code": "B15",
+  "page": "Digital access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I can afford enough mobile data or Wi-Fi to use online services.",
+  "subtitle": ""
+ },
+ {
+  "code": "B8",
+  "page": "Digital access",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": false,
+  "text": "I avoid installing new apps because of limited phone storage or mobile data.",
+  "subtitle": ""
+ },
+ {
+  "code": "B16",
+  "page": "Digital access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I feel safe sending forms or making payments online.",
+  "subtitle": ""
+ },
+ {
+  "code": "B11",
+  "page": "Digital access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I can read text on my phone screen without difficulty.",
+  "subtitle": ""
+ },
+ {
+  "code": "B18",
+  "page": "Digital access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I check my phone or email often enough to see important notices.",
+  "subtitle": ""
+ },
+ {
+  "code": "B13",
+  "page": "Digital access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I know how to upload a file or photo to a website.",
+  "subtitle": ""
+ },
+ {
+  "code": "B9",
+  "page": "Digital access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am comfortable opening a website on my phone browser instead of installing an app.",
+  "subtitle": ""
+ },
+ {
+  "code": "B19",
+  "page": "Digital access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I can open and save a document file, such as a form, on my phone.",
+  "subtitle": ""
+ },
+ {
+  "code": "NT3",
+  "page": "Updates, representatives, and appointments",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I would want to see the full history of my requests in one place.",
+  "subtitle": ""
+ },
+ {
+  "code": "DA3",
+  "page": "Updates, representatives, and appointments",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I want to be able to cancel or change who is allowed to act for me at any time.",
+  "subtitle": ""
+ },
+ {
+  "code": "DA4",
+  "page": "Updates, representatives, and appointments",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I would want to be told when my representative submits something for me.",
+  "subtitle": ""
+ },
+ {
+  "code": "DA5",
+  "page": "Updates, representatives, and appointments",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": false,
+  "text": "Getting a signed letter that allows my representative to act for me takes too much effort.",
+  "subtitle": ""
+ },
+ {
+  "code": "F6",
+  "page": "Accessibility needs",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use a version of the website that is made to be easier to see and use?",
+  "subtitle": "For example, if you have poor eyesight or use a small screen."
+ },
+ {
+  "code": "AC2",
+  "page": "Accessibility needs",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": true,
+  "text": "Going to the HOA office in person is difficult for me or for someone in my household.",
+  "subtitle": ""
+ },
+ {
+  "code": "AC3",
+  "page": "Accessibility needs",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "A website that is easier to see, read, and hear would help me or someone in my household use an online form.",
+  "subtitle": ""
+ },
+ {
+  "code": "AC5",
+  "page": "Accessibility needs",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "HOA forms are easy to read and understand.",
+  "subtitle": ""
+ },
+ {
+  "code": "AC6",
+  "page": "Accessibility needs",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "People in my household who need help can use a website on their own.",
+  "subtitle": ""
+ },
+ {
+  "code": "AC7",
+  "page": "Accessibility needs",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Words that are easier to read on a small screen would help me or someone in my household use an online form.",
+  "subtitle": ""
+ },
+ {
+  "code": "AC8",
+  "page": "Accessibility needs",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Words and buttons that are easier to see for people with weak eyesight would help me or someone in my household use an online form.",
+  "subtitle": ""
+ },
+ {
+  "code": "AC9",
+  "page": "Accessibility needs",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Having the form read out loud would help me or someone in my household use an online form.",
+  "subtitle": ""
+ },
+ {
+  "code": "AC10",
+  "page": "Accessibility needs",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The HOA office and common areas are easy to enter and move around in.",
+  "subtitle": ""
+ },
+ {
+  "code": "AC11",
+  "page": "Accessibility needs",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I would trust a family member or representative to submit forms for me online.",
+  "subtitle": ""
+ },
+ {
+  "code": "AC13",
+  "page": "Accessibility needs",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Instructions in simple words and short steps would help me or someone in my household use an online service.",
+  "subtitle": ""
+ },
+ {
+  "code": "AC14",
+  "page": "Accessibility needs",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "A printed copy that is easier to read would help me or someone in my household.",
+  "subtitle": ""
+ },
+ {
+  "code": "AC15",
+  "page": "Accessibility needs",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "A map is easy for me to read and use.",
+  "subtitle": ""
+ }
+]

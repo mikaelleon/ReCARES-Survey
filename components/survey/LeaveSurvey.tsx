@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Trash2, X } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import { Trash2, X } from 'lucide-react';
 import { useT } from '@/components/survey/SurveyLanguage';
 import { clearDraft } from '@/survey/draft';
 
 /**
- * "Leave the survey" control.
+ * "Leave the survey" control (icon-only X in the top bar).
  * - No progress to lose (welcome, consent, thank-you screens): goes straight home.
  * - Mid-survey: asks first, explains that progress is kept on this device, and
  *   offers to erase it for shared devices.
+ * The dialog is a native modal: focus is trapped inside and Escape closes it.
  */
 export function LeaveSurvey({ hasProgress }: { hasProgress: boolean }) {
   const t = useT();
@@ -35,19 +35,21 @@ export function LeaveSurvey({ hasProgress }: { hasProgress: boolean }) {
   };
 
   return (
-    <>
+    <div className="sx-leave-slot">
       <button
         type="button"
-        className="survey-leave"
+        className="sx-iconbtn sx-leave"
+        aria-label={t('Leave the survey')}
+        title={t('Leave the survey')}
+        aria-haspopup={hasProgress ? 'dialog' : undefined}
         onClick={() => (hasProgress ? setOpen(true) : router.push('/'))}
       >
-        <ArrowLeft className="survey-leave__icon" size={16} strokeWidth={2.2} aria-hidden="true" />
-        <span>{t('Leave the survey')}</span>
+        <X size={22} strokeWidth={2.2} aria-hidden="true" />
       </button>
 
       <dialog
         ref={dialogRef}
-        className="survey-dialog"
+        className="survey-dialog sx-dialog"
         aria-labelledby="leave-title"
         aria-describedby="leave-desc"
         onClose={() => setOpen(false)}
@@ -59,7 +61,7 @@ export function LeaveSurvey({ hasProgress }: { hasProgress: boolean }) {
         <div className="survey-dialog__body">
           <button
             type="button"
-            className="survey-dialog__close"
+            className="sx-iconbtn survey-dialog__close"
             aria-label={t('Close')}
             onClick={() => setOpen(false)}
           >
@@ -75,24 +77,24 @@ export function LeaveSurvey({ hasProgress }: { hasProgress: boolean }) {
           </p>
           {confirmErase ? (
             <div className="survey-dialog__actions">
-              <Button variant="primary" onClick={() => setConfirmErase(false)}>
+              <button type="button" className="sx-btn sx-btn--primary" autoFocus onClick={() => setConfirmErase(false)}>
                 {t('Go back')}
-              </Button>
-              <button type="button" className="survey-dialog__danger" onClick={() => leave(true)}>
+              </button>
+              <button type="button" className="sx-btn sx-btn--danger" onClick={() => leave(true)}>
                 <Trash2 size={16} strokeWidth={2.2} aria-hidden="true" />
-                {t('Yes, erase and leave')}
+                {t('Erase and leave')}
               </button>
             </div>
           ) : (
             <div className="survey-dialog__actions">
-              <Button variant="primary" onClick={() => setOpen(false)}>
+              <button type="button" className="sx-btn sx-btn--primary" autoFocus onClick={() => setOpen(false)}>
                 {t('Stay and keep answering')}
-              </Button>
-              <Button variant="secondary" onClick={() => leave(false)}>
+              </button>
+              <button type="button" className="sx-btn sx-btn--secondary" onClick={() => leave(false)}>
                 {t('Leave and keep my progress')}
-              </Button>
+              </button>
               <div className="survey-dialog__divider" role="separator" />
-              <button type="button" className="survey-dialog__erase" onClick={() => setConfirmErase(true)}>
+              <button type="button" className="sx-btn sx-btn--quiet-danger" onClick={() => setConfirmErase(true)}>
                 <Trash2 size={16} strokeWidth={2.2} aria-hidden="true" />
                 {t('Leave and erase my answers from this device')}
               </button>
@@ -101,6 +103,6 @@ export function LeaveSurvey({ hasProgress }: { hasProgress: boolean }) {
           )}
         </div>
       </dialog>
-    </>
+    </div>
   );
 }

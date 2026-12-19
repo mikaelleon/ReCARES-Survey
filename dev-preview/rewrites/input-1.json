@@ -1,0 +1,632 @@
+[
+ {
+  "code": "S1",
+  "page": "Current HOA service access",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": true,
+  "text": "The HOA office hours make it hard for me to do my transactions.",
+  "subtitle": ""
+ },
+ {
+  "code": "S2",
+  "page": "Current HOA service access",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": true,
+  "text": "I have to visit the HOA office in person even for simple matters.",
+  "subtitle": ""
+ },
+ {
+  "code": "S3",
+  "page": "Current HOA service access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I receive a response to my concerns within a reasonable time.",
+  "subtitle": ""
+ },
+ {
+  "code": "S4",
+  "page": "Current HOA service access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I know which HOA office or officer to contact for each type of concern.",
+  "subtitle": ""
+ },
+ {
+  "code": "S5",
+  "page": "Current HOA service access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The HOA office is easy to reach by phone or message.",
+  "subtitle": ""
+ },
+ {
+  "code": "S6",
+  "page": "Current HOA service access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "HOA staff and officers are courteous when I deal with them.",
+  "subtitle": ""
+ },
+ {
+  "code": "S7",
+  "page": "Current HOA service access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I get clear instructions on the documents and steps I need.",
+  "subtitle": ""
+ },
+ {
+  "code": "S8",
+  "page": "Current HOA service access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I can find out what happened to a request I made.",
+  "subtitle": ""
+ },
+ {
+  "code": "S9",
+  "page": "Current HOA service access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Reaching the HOA does not cost me much time or money.",
+  "subtitle": ""
+ },
+ {
+  "code": "S10",
+  "page": "Current HOA service access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I am satisfied with how the HOA handles my transactions today.",
+  "subtitle": ""
+ },
+ {
+  "code": "S11",
+  "page": "Current HOA service access",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "The set days when HOA documents are released and signed fit my schedule.",
+  "subtitle": ""
+ },
+ {
+  "code": "DF5",
+  "page": "Forms, printing, and signatures",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Forms already filled in with my saved details would save me time.",
+  "subtitle": ""
+ },
+ {
+  "code": "DF6",
+  "page": "Forms, printing, and signatures",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I would keep a digital copy of every form I submit.",
+  "subtitle": ""
+ },
+ {
+  "code": "DF7",
+  "page": "Forms, printing, and signatures",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "A printed copy of my completed form is useful when something needs my signature or thumbmark.",
+  "subtitle": ""
+ },
+ {
+  "code": "AN3",
+  "page": "Announcements, events, and notices",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I can tell which HOA messages and posts are official.",
+  "subtitle": ""
+ },
+ {
+  "code": "AN4",
+  "page": "Announcements, events, and notices",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "HOA announcements usually reach me early enough for me to act on them.",
+  "subtitle": ""
+ },
+ {
+  "code": "AN7",
+  "page": "Announcements, events, and notices",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Before the most recent general assembly, I knew the date, time, place, and topics to be discussed.",
+  "subtitle": ""
+ },
+ {
+  "code": "AN8",
+  "page": "Announcements, events, and notices",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "If I could not attend a general assembly, I would want to choose someone to attend for me, using the website.",
+  "subtitle": ""
+ },
+ {
+  "code": "AN11",
+  "page": "Announcements, events, and notices",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Seeing an amenity marked \"Reserved\" or \"Closed\" without the name of the household is enough for me.",
+  "subtitle": ""
+ },
+ {
+  "code": "AN13",
+  "page": "Announcements, events, and notices",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I want to choose which kinds of notices I receive.",
+  "subtitle": ""
+ },
+ {
+  "code": "T2",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The HOA's forms and requirements for tenants are clear.",
+  "subtitle": ""
+ },
+ {
+  "code": "T3",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": true,
+  "text": "Completing HOA requirements as a tenant takes more steps than it should, such as needing the owner's documents or signature.",
+  "subtitle": ""
+ },
+ {
+  "code": "T6",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Registering as a tenant with the HOA is easy.",
+  "subtitle": ""
+ },
+ {
+  "code": "T11",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I know who to contact at the HOA about tenant concerns.",
+  "subtitle": ""
+ },
+ {
+  "code": "T12",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Move-in clearance is processed in a reasonable time.",
+  "subtitle": ""
+ },
+ {
+  "code": "T13",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I can find the list of HOA requirements for tenants without asking someone.",
+  "subtitle": ""
+ },
+ {
+  "code": "T10",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Vehicle stickers and visitor passes are easy to get as a tenant.",
+  "subtitle": ""
+ },
+ {
+  "code": "T14",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I can finish my tenant registration without many trips to the HOA office.",
+  "subtitle": ""
+ },
+ {
+  "code": "T15",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I understand which HOA requirements are mine as a tenant and which are the owner's.",
+  "subtitle": ""
+ },
+ {
+  "code": "T16",
+  "page": "Tenant and lessee",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The documents the HOA asks tenants to provide are reasonable.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC9",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am satisfied with how my report was handled.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC10",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "An advance notice or reminder would have prevented this concern.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC12",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I feel comfortable reporting a concern to the HOA.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC13",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Concerns reported to the HOA are taken seriously.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC14",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Noise in my neighborhood is kept at a reasonable level.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC15",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Parking in my neighborhood is orderly.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC16",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Garbage and sanitation in my neighborhood are well managed.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC17",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Pets in my neighborhood are kept under control.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC18",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Construction and repair work near my home is done at reasonable hours.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC19",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Visitors to my neighborhood behave respectfully.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC21",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I was told what action was taken on my complaint.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC22",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I knew who was handling my complaint.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC23",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": false,
+  "text": "Having to name the other person and give their address made me hesitate to file.",
+  "subtitle": ""
+ },
+ {
+  "code": "CC24",
+  "page": "Community concerns",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I would want to follow the progress of my complaint online.",
+  "subtitle": ""
+ },
+ {
+  "code": "F1",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to register your visitors or workers online before they arrive?",
+  "subtitle": "They would get a temporary pass to show at the gate."
+ },
+ {
+  "code": "F2",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use a website to ask for permission to hold an event that closes the street?",
+  "subtitle": ""
+ },
+ {
+  "code": "F3",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use online forms to register or authorize your tenant with the HOA?",
+  "subtitle": ""
+ },
+ {
+  "code": "F4",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to register online by sending a photo of your valid ID?",
+  "subtitle": "The HOA Board would check the photo."
+ },
+ {
+  "code": "F5",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to send a request or concern to the HOA online?",
+  "subtitle": "You could also see the status of your request online."
+ },
+ {
+  "code": "F12",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use a website to read HOA announcements and notices?",
+  "subtitle": ""
+ },
+ {
+  "code": "F13",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use text message reminders about HOA rules and notices?",
+  "subtitle": ""
+ },
+ {
+  "code": "F14",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use a website to apply for papers you need from the HOA?",
+  "subtitle": "Examples: clearance, renovation permit, or vehicle sticker."
+ },
+ {
+  "code": "F15",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use a website to reserve an amenity?",
+  "subtitle": "You could see which dates are open."
+ },
+ {
+  "code": "F16",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to get proof of your booking from the website, as a download or printout?",
+  "subtitle": "The proof shows your booking and what you paid."
+ },
+ {
+  "code": "F17",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to submit your construction permit documents online?",
+  "subtitle": "A checklist would show you what is missing."
+ },
+ {
+  "code": "F18",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use a website to apply for IDs and permits for your workers?",
+  "subtitle": "This includes worker IDs and work or overtime permits."
+ },
+ {
+  "code": "F19",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to receive notices of street closures by text message or website?",
+  "subtitle": "The notice would also suggest another route."
+ },
+ {
+  "code": "F20",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to download and print a copy of any of your submitted forms?",
+  "subtitle": ""
+ },
+ {
+  "code": "F21",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use text or email updates on the status of your requests?",
+  "subtitle": ""
+ },
+ {
+  "code": "F22",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to book an appointment time online for steps that must be done at the office?",
+  "subtitle": ""
+ },
+ {
+  "code": "F23",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use a website to file a complaint and follow its progress?",
+  "subtitle": ""
+ },
+ {
+  "code": "F24",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to read HOA announcements on one official page of the website?",
+  "subtitle": "The announcements would be grouped by topic."
+ },
+ {
+  "code": "F25",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use an online community calendar of HOA events?",
+  "subtitle": "It would show assemblies, clubhouse events, and approved street closures."
+ },
+ {
+  "code": "F26",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use an online notice for a general assembly where you can say if you will attend?",
+  "subtitle": "It would also show the agenda and let you name someone to attend for you."
+ },
+ {
+  "code": "F27",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to check on the website whether an amenity is open or taken on a date, without making a booking?",
+  "subtitle": ""
+ },
+ {
+  "code": "F28",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to choose which kinds of HOA notices you receive?",
+  "subtitle": "You could also choose whether they come by text, email, or website."
+ },
+ {
+  "code": "F29",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to use a map that shows the detour when your street is closed?",
+  "subtitle": ""
+ },
+ {
+  "code": "F30",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to search the website for HOA rules and official decisions of the Board?",
+  "subtitle": "This also includes circulars, which are official letters to residents."
+ },
+ {
+  "code": "F31",
+  "page": "Feature interest",
+  "scale": "likelihood",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "How likely are you to add HOA events to your phone calendar from the website?",
+  "subtitle": ""
+ },
+ {
+  "code": "F7",
+  "page": "Feature interest",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "A website with these features would solve some of the problems I face as a resident.",
+  "subtitle": ""
+ }
+]

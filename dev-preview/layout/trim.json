@@ -1,0 +1,141 @@
+{
+ "note": "DEV PREVIEW ONLY. Questions removed and reworded for the preview. Delete this file (or run with NO_TRIM=1) to get the full 334-question draft back.",
+ "remove": [
+  "CL1",
+  "CL2",
+  "CL3",
+  "CL4",
+  "CL5",
+  "CL6",
+  "CL7",
+  "CL8",
+  "CL9",
+  "CL10",
+  "F2",
+  "F19",
+  "F29",
+  "FN7",
+  "A5",
+  "A5b",
+  "CN1",
+  "CN2",
+  "CN3",
+  "CN4",
+  "CN5",
+  "CN6",
+  "CN7",
+  "CN8",
+  "CN9",
+  "CN10",
+  "CN11",
+  "CN12",
+  "CN13",
+  "P5",
+  "P12",
+  "F1_b",
+  "F17",
+  "F18_a",
+  "F18_b",
+  "FN5",
+  "R14",
+  "R15",
+  "R16",
+  "H7",
+  "H8",
+  "HR2c",
+  "P2",
+  "P10",
+  "P3_b",
+  "F1_a",
+  "F3",
+  "F4",
+  "F5",
+  "F12",
+  "F13",
+  "F14",
+  "F15",
+  "F16",
+  "F20",
+  "F21",
+  "F22",
+  "F23_a",
+  "F23_b",
+  "F24",
+  "F25",
+  "F26_a",
+  "F26_b",
+  "F27",
+  "F28_a",
+  "F28_b",
+  "F30",
+  "F31",
+  "A14"
+ ],
+ "reword": {
+  "P3_a": "How convenient or inconvenient is it for you or your guests to leave an ID at the gate?",
+  "FN1": "How important is this feature to you or your household? Feature: Registering visitors online before they arrive."
+ },
+ "rules": {
+  "F6": {
+   "op": "eq",
+   "q": "A4",
+   "value": "yes"
+  },
+  "A11": {
+   "op": "notIn",
+   "q": "A10",
+   "value": [
+    "household_member",
+    "caregiver_or_rep",
+    "owner_or_landlord"
+   ]
+  }
+ },
+ "condSwap": [
+  {
+   "match": {
+    "op": "neq",
+    "q": "A14",
+    "value": "someone_else"
+   },
+   "with": {
+    "op": "notIn",
+    "q": "A10",
+    "value": [
+     "household_member",
+     "caregiver_or_rep",
+     "owner_or_landlord"
+    ]
+   }
+  }
+ ],
+ "dropOptions": {
+  "F8": [
+   "construction",
+   "closure"
+  ],
+  "FN14": [
+   "construction",
+   "closures"
+  ],
+  "H1": [
+   "renovation_permit",
+   "worker_id_permit",
+   "closure_permit"
+  ]
+ },
+ "relabelOptions": {
+  "F8": {
+   "pre_registration": "Registering visitors online before they arrive"
+  },
+  "FN14": {
+   "pre_registration": "Registering visitors online before they arrive"
+  }
+ },
+ "dropCategories": {
+  "O1": [
+   "renovation_permits",
+   "street_event_closures"
+  ]
+ }
+}

@@ -592,3 +592,203 @@ th[aria-sort='descending'] .inq-sort {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Mobile improvements: dialogs, drawers, interview board, filter toggles.
+   Overlays are portaled outside .admin-app, so these rules do not lean on it.
+   ========================================================================== */
+
+/* The page behind a dialog or drawer stops scrolling */
+body:has(.ui-modal__backdrop),
+body:has(.admin-drawer-root) {
+  overflow: hidden;
+}
+
+/* A modal never outgrows a short screen: it scrolls inside itself, clear of notches */
+.ui-modal__backdrop {
+  box-sizing: border-box;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  overscroll-behavior: contain;
+}
+
+.ui-modal__panel {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Drawers follow the dynamic viewport, so the footer is not hidden behind browser chrome */
+.admin-drawer {
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+.admin-drawer__body {
+  overscroll-behavior: contain;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+
+.admin-drawer__sub {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  /* Dialogs sit at the bottom edge, where the thumb is */
+  .ui-modal__backdrop {
+    align-items: flex-end !important;
+  }
+
+  .ui-modal__panel {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 20px 16px !important;
+  }
+
+  .ui-modal__panel button,
+  .ui-modal__panel a {
+    min-height: 44px;
+  }
+
+  /* 16px stops iOS zooming in on focus (drawers and modals sit outside .admin-app) */
+  .ui-modal__panel :is(input:not([type='checkbox']):not([type='radio']), select, textarea),
+  .admin-drawer :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+    font-size: 16px;
+  }
+
+  .admin-drawer {
+    width: 100%;
+    border-left: 0;
+  }
+
+  .admin-drawer__head {
+    padding-top: max(18px, env(safe-area-inset-top));
+  }
+
+  .admin-drawer__close {
+    min-width: 44px;
+    height: 44px;
+  }
+
+  /* Interview board: 44px actions, with room between them */
+  .iv-row__actions {
+    flex-wrap: wrap;
+    gap: 0 4px;
+    margin-left: -8px;
+  }
+
+  .iv-act {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+
+  .iv-row__actions .iv-act--danger {
+    margin-right: -8px;
+  }
+
+  .iv-bulk__danger,
+  .iv-bulk__cancel {
+    min-height: 44px;
+  }
+
+  /* Checkboxes inside the 44px toggle labels get a thumb-sized box too */
+  .admin-app .ws-toggle input {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Availability calendar: month arrows at 44px, tighter day cells so seven columns fit */
+  .iv-cal__nav-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .admin-app.admin-app .iv-cal {
+    padding: 12px;
+  }
+
+  .iv-cal__grid {
+    gap: 2px;
+  }
+
+  .iv-cal__day {
+    padding: 4px;
+  }
+
+  /* Finding note card buttons sit side by side, full 44px tall */
+  .finding-note-card__foot > * {
+    min-height: 44px;
+  }
+
+  /* Inquiry table view keeps its columns and scrolls inside its own box, not the page */
+  .inq-table-wrap {
+    max-height: 70dvh;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ── Polish: focus, hit areas, numbers ─────────────────────────────────── */
+.inq-btn:focus-visible,
+.inq-act:focus-visible,
+.inq-link-btn:focus-visible,
+.inq-sort:focus-visible,
+.inq-email:focus-visible,
+.inq-toolbar__search button:focus-visible,
+.count-ledger .ledger__link--button:focus-visible {
+  outline: 2px solid var(--ws-ink, currentColor);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.inq-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.inq-act,
+.inq-link-btn,
+.inq-sort {
+  position: relative;
+}
+
+/* Text actions are wider than their word: the target reaches 6px either side */
+.inq-act::after,
+.inq-link-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0 -6px;
+}
+
+@media (max-width: 768px) {
+  .inq-act {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  .inq-act::after,
+  .inq-link-btn::after {
+    inset: 0;
+  }
+
+  .inq-actions {
+    gap: 0 4px;
+  }
+
+  .inq-sort {
+    min-width: 44px;
+  }
+}
+
+/* Count-ledger filter buttons: 44px touch target on phones */
+@media (max-width: 768px) {
+  .count-ledger .ledger__link--button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

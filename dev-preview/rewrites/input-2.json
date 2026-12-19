@@ -1,0 +1,551 @@
+[
+ {
+  "code": "P5",
+  "page": "Entrance, visitor, and worker permits",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": false,
+  "text": "Getting my construction or repair workers approved to enter takes too many steps.",
+  "subtitle": ""
+ },
+ {
+  "code": "P6",
+  "page": "Entrance, visitor, and worker permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The steps for letting visitors into the subdivision are clear to me.",
+  "subtitle": ""
+ },
+ {
+  "code": "P7",
+  "page": "Entrance, visitor, and worker permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "My visitors can enter without being turned away because of missing paperwork.",
+  "subtitle": ""
+ },
+ {
+  "code": "P3",
+  "page": "Entrance, visitor, and worker permits",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": true,
+  "text": "Leaving an ID at the gate is inconvenient for my household or guests.",
+  "subtitle": ""
+ },
+ {
+  "code": "P2",
+  "page": "Entrance, visitor, and worker permits",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": true,
+  "text": "Waiting at the gate to get a permit or pass takes too long for my visitors, workers, or drivers.",
+  "subtitle": ""
+ },
+ {
+  "code": "P8",
+  "page": "Entrance, visitor, and worker permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Deliveries and ride-hailing drivers can enter without trouble.",
+  "subtitle": ""
+ },
+ {
+  "code": "P9",
+  "page": "Entrance, visitor, and worker permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I would rather register my visitors before they arrive.",
+  "subtitle": ""
+ },
+ {
+  "code": "P10",
+  "page": "Entrance, visitor, and worker permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Gate guards check visitors the same way every time.",
+  "subtitle": ""
+ },
+ {
+  "code": "P11",
+  "page": "Entrance, visitor, and worker permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I feel secure about who enters the subdivision.",
+  "subtitle": ""
+ },
+ {
+  "code": "P12",
+  "page": "Entrance, visitor, and worker permits",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The documents required for worker permits are reasonable.",
+  "subtitle": ""
+ },
+ {
+  "code": "CL4",
+  "page": "Street and event closures",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I get enough notice before a street closure that affects me.",
+  "subtitle": ""
+ },
+ {
+  "code": "CL5",
+  "page": "Street and event closures",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I know which route to take when my street is closed.",
+  "subtitle": ""
+ },
+ {
+  "code": "CL6",
+  "page": "Street and event closures",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "The steps to get permission for a street event were clear.",
+  "subtitle": ""
+ },
+ {
+  "code": "CL7",
+  "page": "Street and event closures",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "The allowed hours for events were clear to me.",
+  "subtitle": ""
+ },
+ {
+  "code": "CH6",
+  "page": "HOA announcements and channels",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I feel up to date with HOA announcements.",
+  "subtitle": ""
+ },
+ {
+  "code": "CH10",
+  "page": "HOA announcements and channels",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am confident I can tell whether a message that claims to be from the HOA is real.",
+  "subtitle": ""
+ },
+ {
+  "code": "CH16",
+  "page": "HOA announcements and channels",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "HOA announcements are easy to find.",
+  "subtitle": ""
+ },
+ {
+  "code": "CH17",
+  "page": "HOA announcements and channels",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "HOA announcements are posted early enough for me to act on them.",
+  "subtitle": ""
+ },
+ {
+  "code": "CH18",
+  "page": "HOA announcements and channels",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "HOA announcements are written in a way that is easy to understand.",
+  "subtitle": ""
+ },
+ {
+  "code": "CH19",
+  "page": "HOA announcements and channels",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The HOA's Facebook account is easy to use for getting information.",
+  "subtitle": ""
+ },
+ {
+  "code": "CH20",
+  "page": "HOA announcements and channels",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The HOA website is easy to use for finding information.",
+  "subtitle": ""
+ },
+ {
+  "code": "CH21",
+  "page": "HOA announcements and channels",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "HOA announcements reach tenants as well as owners.",
+  "subtitle": ""
+ },
+ {
+  "code": "CH22",
+  "page": "HOA announcements and channels",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "I can ask a question about an announcement and get an answer.",
+  "subtitle": ""
+ },
+ {
+  "code": "CH23",
+  "page": "HOA announcements and channels",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The information on one HOA channel matches the information on the others.",
+  "subtitle": ""
+ },
+ {
+  "code": "TO4",
+  "page": "Moving in as a tenant",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "The orientation I received was clear.",
+  "subtitle": ""
+ },
+ {
+  "code": "TO13",
+  "page": "Moving in as a tenant",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The owner and the tenant of a unit can reach each other quickly when something needs to be fixed or signed.",
+  "subtitle": ""
+ },
+ {
+  "code": "TO14",
+  "page": "Moving in as a tenant",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Tenants are told the subdivision rules before or when they move in.",
+  "subtitle": ""
+ },
+ {
+  "code": "TO12",
+  "page": "Moving in as a tenant",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I feel prepared to follow the subdivision rules.",
+  "subtitle": ""
+ },
+ {
+  "code": "TO15",
+  "page": "Moving in as a tenant",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Getting HOA forms, permits, or passes for a rented unit takes a reasonable number of steps.",
+  "subtitle": ""
+ },
+ {
+  "code": "TO16",
+  "page": "Moving in as a tenant",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The owner's signature or documents for HOA forms can be obtained without long delays.",
+  "subtitle": ""
+ },
+ {
+  "code": "TO17",
+  "page": "Moving in as a tenant",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "The right person, owner or tenant, is the one who receives the notice when a rule is broken in a rented unit.",
+  "subtitle": ""
+ },
+ {
+  "code": "TO18",
+  "page": "Moving in as a tenant",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Tenants are treated the same as owners by neighbors.",
+  "subtitle": ""
+ },
+ {
+  "code": "TO19",
+  "page": "Moving in as a tenant",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "Tenants are treated the same as owners by the HOA.",
+  "subtitle": ""
+ },
+ {
+  "code": "TO20",
+  "page": "Moving in as a tenant",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": true,
+  "text": "A standard HOA orientation sheet would make it easier for owners to orient their tenants.",
+  "subtitle": ""
+ },
+ {
+  "code": "HR1",
+  "page": "House rules awareness",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am familiar with the subdivision's house rules.",
+  "subtitle": ""
+ },
+ {
+  "code": "HR2a",
+  "page": "House rules awareness",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I know what is expected of residents about noise.",
+  "subtitle": ""
+ },
+ {
+  "code": "HR2b",
+  "page": "House rules awareness",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I know what is expected of residents about parking.",
+  "subtitle": ""
+ },
+ {
+  "code": "HR2c",
+  "page": "House rules awareness",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I know what is expected of residents about construction and renovation.",
+  "subtitle": ""
+ },
+ {
+  "code": "HR2d",
+  "page": "House rules awareness",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I know what is expected of residents about visitors and gate entry.",
+  "subtitle": ""
+ },
+ {
+  "code": "HR2e",
+  "page": "House rules awareness",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I know what is expected of residents about pets.",
+  "subtitle": ""
+ },
+ {
+  "code": "HR3a",
+  "page": "House rules awareness",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I know what counts as a violation of the house rules.",
+  "subtitle": ""
+ },
+ {
+  "code": "HR3b",
+  "page": "House rules awareness",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I know how to report a violation.",
+  "subtitle": ""
+ },
+ {
+  "code": "HR3c",
+  "page": "House rules awareness",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I know what happens after a violation is reported.",
+  "subtitle": ""
+ },
+ {
+  "code": "HR6",
+  "page": "House rules awareness",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I can find the house rules easily when I need them.",
+  "subtitle": ""
+ },
+ {
+  "code": "AV1",
+  "page": "Automatic form check",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am comfortable with a computer check that tells me if my form or ID photo is missing something before a person at the HOA looks at it.",
+  "subtitle": ""
+ },
+ {
+  "code": "AV2",
+  "page": "Automatic form check",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I would want to be told right away what is wrong so I can fix it myself.",
+  "subtitle": ""
+ },
+ {
+  "code": "AV3",
+  "page": "Automatic form check",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "A person at the HOA, not a computer, should make the final decision on my application.",
+  "subtitle": ""
+ },
+ {
+  "code": "AV4",
+  "page": "Automatic form check",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": false,
+  "text": "I worry that a computer check could wrongly reject a correct document.",
+  "subtitle": ""
+ },
+ {
+  "code": "SC2",
+  "page": "Updates, representatives, and appointments",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "Choosing an appointment time online would save me a trip to the office.",
+  "subtitle": ""
+ },
+ {
+  "code": "R1",
+  "page": "Registration, ID verification, and data privacy",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am comfortable uploading a photo of my valid ID to a secure online form.",
+  "subtitle": ""
+ },
+ {
+  "code": "R2",
+  "page": "Registration, ID verification, and data privacy",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I trust that only HOA staff who need to see my ID would be able to see it.",
+  "subtitle": ""
+ },
+ {
+  "code": "R4",
+  "page": "Registration, ID verification, and data privacy",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I understand why the HOA needs to check my ID.",
+  "subtitle": ""
+ },
+ {
+  "code": "R5",
+  "page": "Registration, ID verification, and data privacy",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am comfortable giving my name and contact details to register online.",
+  "subtitle": ""
+ },
+ {
+  "code": "R6",
+  "page": "Registration, ID verification, and data privacy",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am confident my personal data would be handled safely.",
+  "subtitle": ""
+ },
+ {
+  "code": "R7",
+  "page": "Registration, ID verification, and data privacy",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I would feel safer if the HOA explained how my data is protected.",
+  "subtitle": ""
+ },
+ {
+  "code": "R8",
+  "page": "Registration, ID verification, and data privacy",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am willing to wait for the HOA Board to check my registration.",
+  "subtitle": ""
+ },
+ {
+  "code": "R9",
+  "page": "Registration, ID verification, and data privacy",
+  "scale": "agreement",
+  "reverseCoded": true,
+  "allowNA": false,
+  "text": "I prefer showing my ID in person instead of uploading it.",
+  "subtitle": ""
+ },
+ {
+  "code": "R12",
+  "page": "Registration, ID verification, and data privacy",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I understand what happens to my ID photo after it is checked.",
+  "subtitle": ""
+ },
+ {
+  "code": "R13",
+  "page": "Registration, ID verification, and data privacy",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am comfortable receiving the result of my ID check by text message or email.",
+  "subtitle": ""
+ },
+ {
+  "code": "R14",
+  "page": "Registration, ID verification, and data privacy",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I am comfortable giving my workers' names, photos, and ID copies through a secure website.",
+  "subtitle": ""
+ },
+ {
+  "code": "R16",
+  "page": "Registration, ID verification, and data privacy",
+  "scale": "agreement",
+  "reverseCoded": false,
+  "allowNA": false,
+  "text": "I know who at the HOA can see my workers' documents.",
+  "subtitle": ""
+ }
+]

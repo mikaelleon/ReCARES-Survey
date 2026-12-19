@@ -74,7 +74,7 @@
 .sc-state {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 14px;
   margin: 0 0 16px;
 }
 
@@ -87,7 +87,7 @@
 
 .sc-state span {
   font-size: 14px;
-  line-height: 20px;
+  line-height: 1.4;
   color: var(--ws-ink-soft);
   text-wrap: pretty;
 }
@@ -136,10 +136,11 @@
   align-items: center;
   justify-content: center;
   min-height: 40px;
-  padding: 0 16px;
+  padding: 0 20px;
   border-radius: 6px;
   font-size: 14px;
   font-weight: 700;
+  line-height: 1.4;
   color: var(--ws-ink-soft);
   cursor: pointer;
   touch-action: manipulation;
@@ -190,7 +191,7 @@
 .sc-note {
   margin: 8px 0 0;
   font-size: 13px;
-  line-height: 20px;
+  line-height: 1.4;
   color: var(--ws-muted);
   text-wrap: pretty;
 }
@@ -228,16 +229,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--ws-hit);
+  /* height = 2 x 1.4 x 13px = 36.4px; the ::after below grows the hit area to 44px */
+  min-height: 36.4px;
   margin: 0;
-  padding: 0 12px;
+  padding: 0 16px;
   border: 1px solid var(--ws-control-border);
   border-radius: 8px;
   background: transparent;
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.4;
   color: var(--ws-ink);
   white-space: nowrap;
   cursor: pointer;
@@ -247,12 +249,12 @@
     border-color 150ms ease-in-out;
 }
 
-/* The target reaches 2px past the box on every side */
+/* The target reaches 4px past the box on every side: 36.4 + 8 = 44px */
 .sc-link::after,
 .sc-reset summary::after {
   content: '';
   position: absolute;
-  inset: -2px;
+  inset: -4px;
 }
 
 .sc-link--quiet {
@@ -358,7 +360,7 @@
 .sc-history__meta {
   margin-top: 2px;
   font-size: 13px;
-  line-height: 20px;
+  line-height: 1.4;
   color: var(--ws-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -642,5 +644,31 @@
 @media (prefers-reduced-motion: reduce) {
   .sc-fold::details-content {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   Mobile improvements: the Open / Paused / Closed switch fits 360px and stays 44px tall.
+   ========================================================================== */
+@media (max-width: 640px) {
+  .sc-seg {
+    max-width: 100%;
+  }
+
+  .sc-seg__opt {
+    min-height: 44px;
+    padding: 0 8px;
+  }
+
+  .sc-fold > summary,
+  .sc-link,
+  .sc-reset summary {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 400px) {
+  .sc-seg {
+    --seg-w: 80px;
   }
 }

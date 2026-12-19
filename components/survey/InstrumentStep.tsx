@@ -1,9 +1,13 @@
 'use client';
 
-import { Fragment, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, memo, useCallback, useMemo, useRef, type ReactNode } from 'react';
 import { InterviewInvitationForm } from '@/components/survey/InterviewInvitationForm';
 import {
+  Card,
+  ChoiceRow,
+  ErrorLine,
   GroupedSingleChoice,
+  Legend,
   QuestionSubtitle,
   LikertChoice,
   MultiChoice,
@@ -11,20 +15,21 @@ import {
   REQUIRED_NOTE,
   SingleChoice,
   TextField,
+  type ChoiceOption,
 } from '@/components/survey/SurveyFields';
 import { optionIcon } from '@/components/survey/optionIcons';
 import { useT } from '@/components/survey/SurveyLanguage';
 import { optionDisabled, toggleMulti } from '@/survey/exclusive';
-import { o1CategoryNote, o1ItemNote } from '@/survey/o1Notes';
-import { optionNote } from '@/survey/optionNotes';
 import { questionSubtitle } from '@/survey/subtitles';
 import {
   NOT_APPLICABLE,
+  conditionRefs,
   evalCondition,
   resolveText,
   visibleOptions,
   visibleQuestions,
   type Answers,
+  type Condition,
   type Instrument,
   type QuestionDef,
   type StepDef,
@@ -88,32 +93,149 @@ function StepGuide({ items }: { items: ReactNode[] }) {
   );
 }
 
-function QuestionField({
-  q,
-  answers,
-  error,
-  errors,
-  onPatch,
-  followUps,
-}: {
+type ViewOption = ChoiceOption & { group?: string };
+
+interface CardProps {
   q: QuestionDef;
-  answers: Answers;
+  text: string;
+  hint?: string;
+  subtitle?: string;
+  required: boolean;
+  options: ViewOption[];
+  value: unknown;
+  details?: Record<string, unknown>;
+  other?: unknown;
   error?: string;
+  otherError?: string;
+  onPatch: (patch: Patch) => void;
+  after?: ReactNode[];
+}
+
+const NO_QUESTIONS: QuestionDef[] = [];
+
+/** Value compare for one answer (scalar, choice list, or nested details). Ignores object identity. */
+function sameVal(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    if (a.length !== b.length) return false;
+    for (let index = 0; index < a.length; index += 1) {
+      if (!Object.is(a[index], b[index])) return false;
+    }
+    return true;
+  }
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    const left = a as Record<string, unknown>;
+    const right = b as Record<string, unknown>;
+    const keys = Object.keys(left);
+    if (keys.length !== Object.keys(right).length) return false;
+    for (const key of keys) {
+      if (!sameVal(left[key], right[key])) return false;
+    }
+    return true;
+  }
+  return false;
+}
+
+function addRefs(cond: Condition | undefined, into: Set<string>) {
+  if (!cond) return;
+  conditionRefs(cond).forEach((ref) => into.add(ref));
+}
+
+const influenceCache = new WeakMap<QuestionDef, readonly string[]>();
+
+/** Answer keys, other than this question's own, that change what the card shows. */
+function influenceOf(q: QuestionDef, step: StepDef): readonly string[] {
+  const cached = influenceCache.get(q);
+  if (cached) return cached;
+  const keys = new Set<string>();
+  q.textVariants?.forEach((variant) => addRefs(variant.when, keys));
+  q.hints?.forEach((hint) => addRefs(hint.when, keys));
+  q.options?.forEach((option) => addRefs(option.showWhen, keys));
+  addRefs(q.attachForm?.when, keys);
+  step.notes?.forEach((note) => {
+    if (note.after === q.code) addRefs(note.when, keys);
+  });
+  keys.delete(q.code);
+  const list = Array.from(keys);
+  influenceCache.set(q, list);
+  return list;
+}
+
+/** This question, its follow-ups, and the other answers that change their wording or choices. */
+function watchCodes(q: QuestionDef, map: Map<string, QuestionDef[]>, step: StepDef): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  const add = (code: string) => {
+    if (seen.has(code)) return;
+    seen.add(code);
+    out.push(code);
+  };
+  const walk = (question: QuestionDef) => {
+    add(question.code);
+    add(`${question.code}_other`);
+    if (question.type === 'nested_multi') add(`${question.code}Details`);
+    for (const key of influenceOf(question, step)) add(key);
+    for (const kid of map.get(question.code) ?? []) walk(kid);
+  };
+  walk(q);
+  return out;
+}
+
+interface QuestionCardProps {
+  q: QuestionDef;
+  step: StepDef;
+  answers: Answers;
   errors: Record<string, string>;
   onPatch: (patch: Patch) => void;
-  followUps?: ReactNode;
-}) {
-  const text = resolveText(q, answers);
-  const hint = hintFor(q, answers);
-  const subtitle = questionSubtitle(q);
-  const required = q.required ?? !(q.type === 'text' || q.type === 'number');
-  const value = answers[q.code];
-  // Each choice carries the sentence shown once it is selected, and an icon where one helps.
-  const options = visibleOptions(q, answers).map((option) => ({
-    ...option,
-    note: option.note ?? optionNote(q.code, option.id),
-    icon: optionIcon(q.code, option.id),
-  }));
+  plain: boolean;
+  childQs: QuestionDef[];
+  childrenByParent: Map<string, QuestionDef[]>;
+  watch: string[];
+}
+
+function errorsEqual(code: string, a: QuestionCardProps, b: QuestionCardProps): boolean {
+  if ((a.errors[code] || '') !== (b.errors[code] || '')) return false;
+  if ((a.errors[`${code}_other`] || '') !== (b.errors[`${code}_other`] || '')) return false;
+  const kids = a.childrenByParent.get(code) ?? [];
+  const other = b.childrenByParent.get(code) ?? [];
+  if (kids.length !== other.length) return false;
+  for (let index = 0; index < kids.length; index += 1) {
+    if (kids[index] !== other[index]) return false;
+    if (!errorsEqual(kids[index]!.code, a, b)) return false;
+  }
+  return true;
+}
+
+/** True when this card's own answer, error, and the answers it displays did not change. */
+function cardsEqual(a: QuestionCardProps, b: QuestionCardProps): boolean {
+  if (a.q !== b.q || a.step !== b.step || a.plain !== b.plain || a.onPatch !== b.onPatch) return false;
+  if (a.watch.length !== b.watch.length || a.childQs.length !== b.childQs.length) return false;
+  for (let index = 0; index < a.watch.length; index += 1) {
+    const key = a.watch[index]!;
+    if (key !== b.watch[index] || !sameVal(a.answers[key], b.answers[key])) return false;
+  }
+  for (let index = 0; index < a.childQs.length; index += 1) {
+    if (a.childQs[index] !== b.childQs[index]) return false;
+  }
+  return errorsEqual(a.q.code, a, b);
+}
+
+function QuestionCardImpl({
+  q,
+  text,
+  hint,
+  subtitle,
+  required,
+  options,
+  value,
+  details,
+  other,
+  error,
+  otherError,
+  onPatch,
+  after,
+}: CardProps) {
+  const followUps = after && after.length ? after : undefined;
 
   if (q.type === 'single') {
     const current = value == null || typeof value === 'object' ? undefined : String(value);
@@ -128,8 +250,8 @@ function QuestionField({
           options={options}
           error={error}
           hint={hint}
-        subtitle={subtitle}
-        after={followUps}
+          subtitle={subtitle}
+          after={followUps}
           className={q.cardClass}
           onChange={choose}
         />
@@ -161,6 +283,8 @@ function QuestionField({
         question={text}
         required={required}
         allowNA={q.allowNA}
+        scaleLabels={q.scaleLabels}
+        naLabel={q.naLabel}
         value={typeof value === 'number' || value === NOT_APPLICABLE ? value : undefined}
         error={error}
         hint={hint}
@@ -232,22 +356,84 @@ function QuestionField({
       subtitle={subtitle}
       after={followUps}
       required={required}
-      answers={answers}
+      selected={Array.isArray(value) ? (value as string[]) : []}
+      details={details ?? {}}
+      other={typeof other === 'string' ? other : ''}
+      extra={options}
       error={error}
-      otherError={errors[`${q.code}_other`]}
+      otherError={otherError}
       onPatch={onPatch}
     />
   );
 }
 
-/** Multi-choice whose choices open their own list of sub-choices. */
+/**
+ * One question card. Compares this question's answer and error, not the answers object.
+ * Follow-ups render inside the card, so their answers are part of the same check.
+ */
+const QuestionCard = memo(function QuestionCard(props: QuestionCardProps) {
+  const { q, step, answers, errors, onPatch, plain, childQs, childrenByParent } = props;
+  const notesHere = (step.notes ?? []).filter((note) => note.after === q.code && evalCondition(note.when, answers));
+  const followUps = [
+    ...childQs.map((child) => (
+      <QuestionCard
+        key={child.code}
+        q={child}
+        step={step}
+        answers={answers}
+        errors={errors}
+        onPatch={onPatch}
+        plain={plain}
+        childQs={childrenByParent.get(child.code) ?? NO_QUESTIONS}
+        childrenByParent={childrenByParent}
+        watch={watchCodes(child, childrenByParent, step)}
+      />
+    )),
+    ...notesHere.map((note, index) => (
+      <Note key={`${q.code}-note-${index}`} text={note.text} kind={note.kind ?? 'hint'} />
+    )),
+    q.attachForm && evalCondition(q.attachForm.when, answers) ? (
+      <InterviewInvitationForm key={`${q.code}-form`} variant="embedded" />
+    ) : null,
+  ].filter(Boolean);
+  const nested = q.type === 'nested_multi';
+  const options: ViewOption[] = visibleOptions(q, answers).map((option) => ({
+    ...option,
+    hint: plain ? undefined : option.hint,
+    group: plain ? undefined : option.group,
+    note: undefined,
+    icon: optionIcon(q.code, option.id),
+  }));
+  return (
+    <QuestionCardImpl
+      q={q}
+      text={resolveText(q, answers)}
+      hint={plain ? undefined : hintFor(q, answers)}
+      subtitle={plain ? undefined : questionSubtitle(q)}
+      required={q.required ?? !(q.type === 'text' || q.type === 'number')}
+      options={options}
+      value={answers[q.code]}
+      details={nested ? ((answers[`${q.code}Details`] as Record<string, unknown> | undefined) ?? undefined) : undefined}
+      other={nested ? answers[`${q.code}_other`] : undefined}
+      error={errors[q.code]}
+      otherError={nested ? errors[`${q.code}_other`] : undefined}
+      onPatch={onPatch}
+      after={followUps.length ? followUps : undefined}
+    />
+  );
+}, cardsEqual);
+
+/** Multi-choice whose choices open their own list of sub-choices (expandable categories). */
 function NestedChoiceField({
   q,
   text,
   subtitle,
   after,
   required,
-  answers,
+  selected,
+  details,
+  other,
+  extra,
   error,
   otherError,
   onPatch,
@@ -257,7 +443,10 @@ function NestedChoiceField({
   subtitle?: string;
   after?: ReactNode;
   required: boolean;
-  answers: Answers;
+  selected: string[];
+  details: Record<string, unknown>;
+  other: string;
+  extra: ChoiceOption[];
   error?: string;
   otherError?: string;
   onPatch: (patch: Patch) => void;
@@ -266,29 +455,23 @@ function NestedChoiceField({
   const detailsCode = `${q.code}Details`;
   const otherCode = `${q.code}_other`;
   const exclusiveId = q.exclusiveId;
-  const selected = Array.isArray(answers[q.code]) ? (answers[q.code] as string[]) : [];
-  const details = (answers[detailsCode] as Record<string, unknown> | undefined) ?? {};
+  const labelId = `${q.code}-label`;
+  const errorId = `${q.code}-error`;
   const categories = q.categories ?? [];
-  const extra = visibleOptions(q, answers);
   const options = [...categories.map((c) => ({ id: c.id, label: c.label })), ...extra];
-
+  const message = error || otherError;
   const setDetails = (next: Record<string, unknown>) => onPatch({ [detailsCode]: next });
 
   return (
-    <div className={error ? 'survey-card survey-card--error' : 'survey-card'}>
-      <div className="na-q" id={`${q.code}-label`}>
-        {t(text)}
-        {required ? (
-          <>
-            {' '}
-            <span style={{ color: 'var(--status-error)' }} aria-hidden="true">
-              *
-            </span>
-          </>
-        ) : null}
-      </div>
-      <QuestionSubtitle id={`${q.code}-label-sub`} text={subtitle} />
-      <div className="na-checks" role="group" aria-labelledby={`${q.code}-label`}>
+    <Card
+      as="fieldset"
+      error={error}
+      after={after}
+      describedBy={[subtitle ? `${labelId}-sub` : '', message ? errorId : ''].filter(Boolean).join(' ') || undefined}
+    >
+      <Legend id={labelId} text={text} required={required} />
+      <QuestionSubtitle id={`${labelId}-sub`} text={subtitle} />
+      <div className="sv-opts">
         {options.map((option) => {
           const checked = selected.includes(option.id);
           const disabled = optionDisabled(selected, option.id, exclusiveId);
@@ -296,64 +479,45 @@ function NestedChoiceField({
           const picks = category && Array.isArray(details[category.id]) ? (details[category.id] as string[]) : [];
           const otherKey = category ? `${category.id}_other` : null;
           return (
-            <div key={option.id}>
-              <label className="na-check">
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  disabled={disabled}
-                  onChange={() => onPatch({ [q.code]: toggleMulti(selected, option.id, exclusiveId) })}
-                />
-                <span className="na-box" aria-hidden="true">
-                  {checked ? '✓' : ''}
-                </span>
-                <span className="na-check-copy">
-                  <span>{t(option.label)}</span>
-                  {checked && category && o1CategoryNote(category.id) ? (
-                    <span className="na-optnote" role="status">
-                      {t(o1CategoryNote(category.id) ?? '')}
-                    </span>
-                  ) : null}
-                </span>
-              </label>
+            <div key={option.id} className={`sv-cat${category ? ' sv-cat--parent' : ''}${checked && category ? ' is-open' : ''}`}>
+              <ChoiceRow
+                type="checkbox"
+                name={q.code}
+                value={option.id}
+                checked={checked}
+                disabled={disabled}
+                exclusive={Boolean(exclusiveId && option.id === exclusiveId)}
+                label={option.label}
+                onPick={(id) => onPatch({ [q.code]: toggleMulti(selected, id, exclusiveId) })}
+              />
               {checked && category ? (
-                <div className="na-sub" style={{ marginLeft: 28 }}>
-                  <div
-                    className="na-sub-grid"
-                    style={{ '--rows': Math.ceil(category.items.length / 2) } as CSSProperties}
-                  >
-                  {category.items.map((item) => {
-                    const itemChecked = picks.includes(item);
-                    return (
-                      <label key={item} className="na-check">
-                        <input
-                          type="checkbox"
-                          checked={itemChecked}
-                          onChange={() => setDetails({ ...details, [category.id]: toggleMulti(picks, item) })}
-                        />
-                        <span className="na-box" aria-hidden="true">
-                          {itemChecked ? '✓' : ''}
-                        </span>
-                        <span className="na-check-copy">
-                          <span>{t(item)}</span>
-                          {itemChecked && item !== 'Other' && o1ItemNote(item) ? (
-                            <span className="na-optnote" role="status">
-                              {t(o1ItemNote(item) ?? '')}
-                            </span>
-                          ) : null}
-                        </span>
-                      </label>
-                    );
-                  })}
+                <div className="sv-sub" role="group" aria-label={t(category.label)}>
+                  <div className="sv-sub__grid">
+                    {category.items.map((item) => (
+                      <ChoiceRow
+                        key={item}
+                        type="checkbox"
+                        name={`${q.code}-${category.id}`}
+                        value={item}
+                        checked={picks.includes(item)}
+                        label={item}
+                        onPick={(id) => setDetails({ ...details, [category.id]: toggleMulti(picks, id) })}
+                      />
+                    ))}
                   </div>
                   {picks.includes('Other') && otherKey ? (
+                    <>
+                    <label className="sv-fieldlabel" htmlFor={`${q.code}-${category.id}-other`}>
+                      {`${t(category.label)}: ${t('Other')}`}
+                    </label>
                     <textarea
-                      className="na-area"
+                      id={`${q.code}-${category.id}-other`}
+                      className="sv-area"
                       maxLength={200}
-                      aria-label={`${t(category.label)} — ${t('Other')}`}
                       value={typeof details[otherKey] === 'string' ? (details[otherKey] as string) : ''}
                       onChange={(event) => setDetails({ ...details, [otherKey]: event.target.value })}
                     />
+                    </>
                   ) : null}
                 </div>
               ) : null}
@@ -362,25 +526,24 @@ function NestedChoiceField({
         })}
       </div>
       {selected.includes('other') ? (
-        <textarea
-          className="na-area"
-          style={{ marginTop: 12 }}
-          maxLength={200}
-          aria-label={t('Other problem')}
-          placeholder={t('Other problem')}
-          value={typeof answers[otherCode] === 'string' ? (answers[otherCode] as string) : ''}
-          onChange={(event) => onPatch({ [otherCode]: event.target.value })}
-        />
+        <>
+          <label className="sv-fieldlabel" htmlFor={`${q.code}-other-input`}>
+            {t('Other problem')}
+          </label>
+          <textarea
+            id={`${q.code}-other-input`}
+            className="sv-area"
+            maxLength={200}
+            value={other}
+            onChange={(event) => onPatch({ [otherCode]: event.target.value })}
+          />
+        </>
       ) : null}
-      {error || otherError ? (
-        <p className="na-error" role="alert">
-          {t(error || otherError || '')}
-        </p>
-      ) : null}
-      {after ? <div className="na-followups">{after}</div> : null}
-    </div>
+      <ErrorLine id={errorId} message={message} />
+    </Card>
   );
 }
+
 
 /**
  * A follow-up question (one that appears only because of a single earlier
@@ -390,19 +553,16 @@ function groupFollowUps(questions: QuestionDef[]): {
   roots: QuestionDef[];
   children: Map<string, QuestionDef[]>;
 } {
-  const parentOf = (q: QuestionDef): string | undefined => {
-    const when = q.showWhen;
-    if (!when || !('q' in when)) return undefined;
-    const index = questions.findIndex((item) => item.code === when.q);
-    return index >= 0 && index < questions.indexOf(q) ? when.q : undefined;
-  };
+  const indexOf = new Map(questions.map((item, index) => [item.code, index]));
   const children = new Map<string, QuestionDef[]>();
   const roots: QuestionDef[] = [];
-  for (const q of questions) {
-    const parent = parentOf(q);
+  questions.forEach((q, position) => {
+    const when = q.showWhen;
+    const parentIndex = when && 'q' in when ? indexOf.get(when.q) : undefined;
+    const parent = when && 'q' in when && parentIndex !== undefined && parentIndex < position ? when.q : undefined;
     if (parent) children.set(parent, [...(children.get(parent) ?? []), q]);
     else roots.push(q);
-  }
+  });
   return { roots, children };
 }
 
@@ -440,22 +600,39 @@ export function InstrumentStep({
   answers,
   errors,
   onPatch,
+  chunk,
+  showIntro = true,
 }: {
   instrument: Instrument;
   step: StepDef;
   answers: Answers;
   errors: Record<string, string>;
   onPatch: (patch: Patch) => void;
+  /** Cards of one split page. Omit to show the whole step. */
+  chunk?: QuestionDef[];
+  /** Intro notes and the guide panel belong to the first page of a step only. */
+  showIntro?: boolean;
 }) {
   const t = useT();
-  const questions = visibleQuestions(instrument, step.id, answers);
-  const { roots, children } = groupFollowUps(questions);
+  const plain = step.id === 'OPEN' || instrument.steps[0]?.id === step.id;
+  // The parent may hand a new function every render; cards get one that never changes.
+  const patchRef = useRef(onPatch);
+  patchRef.current = onPatch;
+  const patch = useCallback((next: Patch) => patchRef.current(next), []);
+
+  // Visible questions are worked out once per answers change.
+  const { roots: allRoots, children } = useMemo(
+    () => groupFollowUps(visibleQuestions(instrument, step.id, answers)),
+    [instrument, step.id, answers],
+  );
+  const roots = chunk ? allRoots.filter((q) => chunk.some((c) => c.code === q.code)) : allRoots;
   const notes = (step.notes ?? []).filter((n) => evalCondition(n.when, answers));
-  const top = notes.filter((n) => !n.after);
-  const guideNotes = top.filter((n) => (n.kind ?? 'intro') === 'intro');
+  const top = showIntro ? notes.filter((n) => !n.after) : [];
+  // The screening page stays plain: no intro notes either.
+  const guideNotes = plain ? [] : top.filter((n) => (n.kind ?? 'intro') === 'intro');
   const otherTop = top.filter((n) => (n.kind ?? 'intro') !== 'intro');
   const guideItems: ReactNode[] = [
-    ...(step.showRequiredNote ? [<WithStar key="required" text={t(REQUIRED_NOTE)} />] : []),
+    ...(step.showRequiredNote && showIntro ? [<WithStar key="required" text={t(REQUIRED_NOTE)} />] : []),
     ...guideNotes.flatMap((n, noteIndex) =>
       n.text
         .split('\n')
@@ -464,32 +641,34 @@ export function InstrumentStep({
     ),
   ];
 
-  // Everything an answer opens (follow-up questions, hints, the interview form)
-  // renders inside the card of the question that opened it.
-  const renderQuestion = (q: QuestionDef): ReactNode => {
-    const followUps = [
-      ...(children.get(q.code) ?? []).map(renderQuestion),
-      ...notes
-        .filter((n) => n.after === q.code)
-        .map((n, index) => <Note key={`${q.code}-note-${index}`} text={n.text} kind={n.kind ?? 'hint'} />),
-      q.attachForm && evalCondition(q.attachForm.when, answers) ? (
-        <InterviewInvitationForm key={`${q.code}-form`} variant="embedded" />
-      ) : null,
-    ].filter(Boolean);
-    return (
-      <QuestionField
+  const items: Item[] = roots.map((q) => {
+    const node = (
+      <QuestionCard
         key={q.code}
         q={q}
+        step={step}
         answers={answers}
-        error={errors[q.code]}
         errors={errors}
-        onPatch={onPatch}
-        followUps={followUps.length ? followUps : undefined}
+        onPatch={patch}
+        plain={plain}
+        childQs={children.get(q.code) ?? NO_QUESTIONS}
+        childrenByParent={children}
+        watch={watchCodes(q, children, step)}
       />
     );
-  };
-
-  const items: Item[] = roots.map((q) => ({ q, node: renderQuestion(q) }));
+    if (!q.sectionTitle) return { q, node };
+    return {
+      q,
+      node: (
+        <Fragment key={q.code}>
+          <h3 className="na-section-title" id={`${q.code}-section`}>
+            {t(q.sectionTitle)}
+          </h3>
+          {node}
+        </Fragment>
+      ),
+    };
+  });
 
   return (
     <>

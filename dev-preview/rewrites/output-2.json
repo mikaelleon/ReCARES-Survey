@@ -1,0 +1,831 @@
+{
+ "P5": {
+  "text": "How easy or difficult is it to get your construction or repair workers approved to enter?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Asks ease directly instead of agreeing to \"too many steps\".",
+  "flip": true
+ },
+ "P6": {
+  "text": "How clear are the steps for letting visitors into the subdivision?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": "I have not had visitors",
+  "note": "Direct clarity question.",
+  "flip": false
+ },
+ "P7": {
+  "text": "In the past 12 months, how often were your visitors turned away at the gate because of missing paperwork?",
+  "labels": [
+   "Very often",
+   "Often",
+   "Sometimes",
+   "Rarely",
+   "Never"
+  ],
+  "na": "I have not had visitors",
+  "note": "Direct frequency; Never is the favorable end.",
+  "flip": false
+ },
+ "P3": {
+  "split": [
+   {
+    "text": "How convenient or inconvenient is it for your household to leave an ID at the gate?",
+    "labels": [
+     "Very inconvenient",
+     "Inconvenient",
+     "Neither",
+     "Convenient",
+     "Very convenient"
+    ],
+    "na": "Does not apply to me",
+    "note": "Household part of the original.",
+    "flip": true
+   },
+   {
+    "text": "How convenient or inconvenient is it for your guests to leave an ID at the gate?",
+    "labels": [
+     "Very inconvenient",
+     "Inconvenient",
+     "Neither",
+     "Convenient",
+     "Very convenient"
+    ],
+    "na": "Does not apply to me",
+    "note": "Guest part of the original.",
+    "flip": true
+   }
+  ],
+  "note": "Split household and guests; each asks one thing."
+ },
+ "P2": {
+  "text": "How long is the wait at the gate for your visitors, workers, or drivers to get a permit or pass?",
+  "labels": [
+   "Very long",
+   "Long",
+   "Neither long nor short",
+   "Short",
+   "Very short"
+  ],
+  "na": "My visitors have not needed one",
+  "note": "Direct wait-time question replaces agreement with \"too long\".",
+  "flip": true
+ },
+ "P8": {
+  "text": "How easily can deliveries and ride-hailing drivers enter the subdivision?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct ease question.",
+  "flip": false
+ },
+ "P9": {
+  "text": "Would you rather register your visitors before they arrive, or at the gate?",
+  "labels": [
+   "Strongly prefer the gate",
+   "Prefer the gate",
+   "No preference",
+   "Prefer before arrival",
+   "Strongly prefer before"
+  ],
+  "na": "I have no visitors",
+  "note": "Direct preference question.",
+  "flip": false
+ },
+ "P10": {
+  "text": "How often do gate guards check visitors the same way?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": "I have not seen it",
+  "note": "Frequency fits consistency.",
+  "flip": false
+ },
+ "P11": {
+  "text": "How secure do you feel about who enters the subdivision?",
+  "labels": [
+   "Not at all secure",
+   "Slightly secure",
+   "Somewhat secure",
+   "Mostly secure",
+   "Very secure"
+  ],
+  "na": "I cannot say",
+  "note": "Direct feeling question.",
+  "flip": false
+ },
+ "P12": {
+  "text": "How reasonable are the documents required for worker permits?",
+  "labels": [
+   "Very unreasonable",
+   "Unreasonable",
+   "Neither",
+   "Reasonable",
+   "Very reasonable"
+  ],
+  "na": "I have not applied for one",
+  "note": "Direct reasonableness question.",
+  "flip": false
+ },
+ "CL4": {
+  "text": "How would you rate the notice you get before a street closure that affects you?",
+  "labels": [
+   "Very poor",
+   "Poor",
+   "Neither good nor poor",
+   "Good",
+   "Very good"
+  ],
+  "na": null,
+  "note": "Rating replaces agreement.",
+  "flip": false
+ },
+ "CL5": {
+  "text": "How well do you know which route to take when your street is closed?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct knowledge question.",
+  "flip": false
+ },
+ "CL6": {
+  "text": "How clear were the steps to get permission for a street event?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": null,
+  "note": "Direct clarity question.",
+  "flip": false
+ },
+ "CL7": {
+  "text": "How clear were the allowed hours for events?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": null,
+  "note": "Direct clarity question.",
+  "flip": false
+ },
+ "CH6": {
+  "text": "How up to date do you feel with HOA announcements?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Mostly",
+   "Fully"
+  ],
+  "na": null,
+  "note": "Direct question on being informed.",
+  "flip": false
+ },
+ "CH10": {
+  "text": "How confident are you that you can tell whether a message that claims to be from the HOA is real?",
+  "labels": [
+   "Not at all confident",
+   "Slightly confident",
+   "Somewhat confident",
+   "Mostly confident",
+   "Very confident"
+  ],
+  "na": null,
+  "note": "Direct confidence question.",
+  "flip": false
+ },
+ "CH16": {
+  "text": "How easy or difficult is it to find HOA announcements?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Direct ease question.",
+  "flip": false
+ },
+ "CH17": {
+  "text": "How often are HOA announcements posted early enough for you to act on them?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": null,
+  "note": "Frequency fits timeliness.",
+  "flip": false
+ },
+ "CH18": {
+  "text": "How easy or difficult is it to understand HOA announcements?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Direct ease question.",
+  "flip": false
+ },
+ "CH19": {
+  "text": "How easy or difficult is it to get information from the HOA's Facebook account?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": "I do not use it",
+  "note": "Direct ease question.",
+  "flip": false
+ },
+ "CH20": {
+  "text": "How easy or difficult is it to find information on the HOA website?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": "I have not used it",
+  "note": "Direct ease question.",
+  "flip": false
+ },
+ "CH21": {
+  "text": "How often do HOA announcements reach tenants as well as owners?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": "I cannot say",
+  "note": "Frequency fits reach.",
+  "flip": false
+ },
+ "CH22": {
+  "text": "When you ask a question about an announcement, how often do you get an answer?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": "I have not asked",
+  "note": "Direct frequency question.",
+  "flip": false
+ },
+ "CH23": {
+  "text": "How often does the information on one HOA channel match the information on the others?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": "I use only one channel",
+  "note": "Frequency fits consistency.",
+  "flip": false
+ },
+ "TO4": {
+  "text": "How clear was the orientation you received?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": null,
+  "note": "Direct clarity question.",
+  "flip": false
+ },
+ "TO13": {
+  "split": [
+   {
+    "text": "When something in a rented unit needs to be fixed, how quickly can the owner and the tenant reach each other?",
+    "labels": [
+     "Very slowly",
+     "Slowly",
+     "Neither fast nor slow",
+     "Quickly",
+     "Very quickly"
+    ],
+    "na": "Does not apply to me",
+    "note": "Repairs part of the original.",
+    "flip": false
+   },
+   {
+    "text": "When something in a rented unit needs to be signed, how quickly can the owner and the tenant reach each other?",
+    "labels": [
+     "Very slowly",
+     "Slowly",
+     "Neither fast nor slow",
+     "Quickly",
+     "Very quickly"
+    ],
+    "na": "Does not apply to me",
+    "note": "Signing part of the original.",
+    "flip": false
+   }
+  ],
+  "note": "Split fixing and signing; each asks one thing."
+ },
+ "TO14": {
+  "text": "How often are tenants told the subdivision rules before or when they move in?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": "I cannot say",
+  "note": "Frequency fits being told.",
+  "flip": false
+ },
+ "TO12": {
+  "text": "How prepared do you feel to follow the subdivision rules?",
+  "labels": [
+   "Not at all prepared",
+   "Slightly prepared",
+   "Somewhat prepared",
+   "Well prepared",
+   "Very well prepared"
+  ],
+  "na": null,
+  "note": "Direct preparedness question.",
+  "flip": false
+ },
+ "TO15": {
+  "text": "How reasonable is the number of steps to get HOA forms, permits, or passes for a rented unit?",
+  "labels": [
+   "Very unreasonable",
+   "Unreasonable",
+   "Neither",
+   "Reasonable",
+   "Very reasonable"
+  ],
+  "na": "I have not needed any",
+  "note": "Direct reasonableness question.",
+  "flip": false
+ },
+ "TO16": {
+  "text": "How long does it take to get the owner's signature or documents for HOA forms?",
+  "labels": [
+   "Very long",
+   "Long",
+   "Neither long nor short",
+   "Short",
+   "Very short"
+  ],
+  "na": "I have not needed them",
+  "note": "Direct wait-time question; short is favorable.",
+  "flip": false
+ },
+ "TO17": {
+  "text": "When a rule is broken in a rented unit, how often does the right person, owner or tenant, receive the notice?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": "No rule was broken",
+  "note": "Frequency fits correct delivery.",
+  "flip": false
+ },
+ "TO18": {
+  "text": "How fairly do neighbors treat tenants compared with owners?",
+  "labels": [
+   "Very unfairly",
+   "Unfairly",
+   "Neither",
+   "Fairly",
+   "Very fairly"
+  ],
+  "na": "I cannot say",
+  "note": "Fairness captures \"treated the same\".",
+  "flip": false
+ },
+ "TO19": {
+  "text": "How fairly does the HOA treat tenants compared with owners?",
+  "labels": [
+   "Very unfairly",
+   "Unfairly",
+   "Neither",
+   "Fairly",
+   "Very fairly"
+  ],
+  "na": "I cannot say",
+  "note": "Fairness captures \"treated the same\".",
+  "flip": false
+ },
+ "TO20": {
+  "text": "How helpful would a standard HOA orientation sheet be for owners orienting their tenants?",
+  "labels": [
+   "Not at all helpful",
+   "Slightly helpful",
+   "Somewhat helpful",
+   "Very helpful",
+   "Extremely helpful"
+  ],
+  "na": "Does not apply to me",
+  "note": "Hypothetical usefulness asked directly.",
+  "flip": false
+ },
+ "HR1": {
+  "text": "How familiar are you with the subdivision's house rules?",
+  "labels": [
+   "Not at all familiar",
+   "Slightly familiar",
+   "Somewhat familiar",
+   "Very familiar",
+   "Extremely familiar"
+  ],
+  "na": null,
+  "note": "Direct familiarity question.",
+  "flip": false
+ },
+ "HR2a": {
+  "text": "How well do you know what is expected of residents about noise?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct knowledge question.",
+  "flip": false
+ },
+ "HR2b": {
+  "text": "How well do you know what is expected of residents about parking?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct knowledge question.",
+  "flip": false
+ },
+ "HR2c": {
+  "text": "How well do you know what is expected of residents about construction and renovation?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct knowledge question.",
+  "flip": false
+ },
+ "HR2d": {
+  "text": "How well do you know what is expected of residents about visitors and gate entry?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct knowledge question.",
+  "flip": false
+ },
+ "HR2e": {
+  "text": "How well do you know what is expected of residents about pets?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct knowledge question.",
+  "flip": false
+ },
+ "HR3a": {
+  "text": "How well do you know what counts as a violation of the house rules?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct knowledge question.",
+  "flip": false
+ },
+ "HR3b": {
+  "text": "How well do you know how to report a violation?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct knowledge question.",
+  "flip": false
+ },
+ "HR3c": {
+  "text": "How well do you know what happens after a violation is reported?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct knowledge question.",
+  "flip": false
+ },
+ "HR6": {
+  "text": "How easy or difficult is it to find the house rules when you need them?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Direct ease question.",
+  "flip": false
+ },
+ "AV1": {
+  "text": "How comfortable are you with a computer check that tells you if your form or ID photo is missing something before a person at the HOA looks at it?",
+  "labels": [
+   "Very uncomfortable",
+   "Uncomfortable",
+   "Neither",
+   "Comfortable",
+   "Very comfortable"
+  ],
+  "na": null,
+  "note": "Direct comfort question.",
+  "flip": false
+ },
+ "AV2": {
+  "text": "If your form has a problem, how much would you want to be told right away so you can fix it yourself?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Very much",
+   "Extremely"
+  ],
+  "na": null,
+  "note": "Direct desire question.",
+  "flip": false
+ },
+ "AV3": {
+  "text": "How important is it to you that a person at the HOA, not a computer, makes the final decision on your application?",
+  "labels": [
+   "Not at all important",
+   "Slightly important",
+   "Somewhat important",
+   "Very important",
+   "Extremely important"
+  ],
+  "na": null,
+  "note": "Importance replaces \"should\" statement.",
+  "flip": false
+ },
+ "AV4": {
+  "text": "How worried are you that a computer check could wrongly reject a correct document?",
+  "labels": [
+   "Not at all worried",
+   "Slightly worried",
+   "Somewhat worried",
+   "Very worried",
+   "Extremely worried"
+  ],
+  "na": null,
+  "note": "Direct worry question; 5 matches agreeing with original.",
+  "flip": false
+ },
+ "SC2": {
+  "text": "How helpful would choosing an appointment time online be in saving you a trip to the office?",
+  "labels": [
+   "Not at all helpful",
+   "Slightly helpful",
+   "Somewhat helpful",
+   "Very helpful",
+   "Extremely helpful"
+  ],
+  "na": null,
+  "note": "Hypothetical usefulness asked directly.",
+  "flip": false
+ },
+ "R1": {
+  "text": "How comfortable are you uploading a photo of your valid ID to a secure online form?",
+  "labels": [
+   "Very uncomfortable",
+   "Uncomfortable",
+   "Neither",
+   "Comfortable",
+   "Very comfortable"
+  ],
+  "na": null,
+  "note": "Direct comfort question.",
+  "flip": false
+ },
+ "R2": {
+  "text": "How much do you trust that only HOA staff who need to see your ID would be able to see it?",
+  "labels": [
+   "No trust",
+   "A little trust",
+   "Some trust",
+   "Much trust",
+   "Complete trust"
+  ],
+  "na": null,
+  "note": "Direct trust question.",
+  "flip": false
+ },
+ "R4": {
+  "text": "How well do you understand why the HOA needs to check your ID?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Mostly",
+   "Completely"
+  ],
+  "na": null,
+  "note": "Direct understanding question.",
+  "flip": false
+ },
+ "R5": {
+  "text": "How comfortable are you giving your name and contact details to register online?",
+  "labels": [
+   "Very uncomfortable",
+   "Uncomfortable",
+   "Neither",
+   "Comfortable",
+   "Very comfortable"
+  ],
+  "na": null,
+  "note": "Direct comfort question.",
+  "flip": false
+ },
+ "R6": {
+  "text": "How confident are you that your personal data would be handled safely?",
+  "labels": [
+   "Not at all confident",
+   "Slightly confident",
+   "Somewhat confident",
+   "Mostly confident",
+   "Very confident"
+  ],
+  "na": null,
+  "note": "Direct confidence question.",
+  "flip": false
+ },
+ "R7": {
+  "text": "How much safer would you feel if the HOA explained how your data is protected?",
+  "labels": [
+   "No safer",
+   "Slightly safer",
+   "Somewhat safer",
+   "Much safer",
+   "Far safer"
+  ],
+  "na": null,
+  "note": "Asks size of the effect directly.",
+  "flip": false
+ },
+ "R8": {
+  "text": "How willing are you to wait for the HOA Board to check your registration?",
+  "labels": [
+   "Very unwilling",
+   "Unwilling",
+   "Neither",
+   "Willing",
+   "Very willing"
+  ],
+  "na": null,
+  "note": "Direct willingness question.",
+  "flip": false
+ },
+ "R9": {
+  "text": "Which do you prefer for showing your ID: in person or uploading it?",
+  "labels": [
+   "Strongly prefer in person",
+   "Prefer in person",
+   "No preference",
+   "Prefer uploading",
+   "Strongly prefer uploading"
+  ],
+  "na": null,
+  "note": "Direct preference; 1 matches agreeing with original.",
+  "flip": true
+ },
+ "R12": {
+  "text": "How well do you understand what happens to your ID photo after it is checked?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Mostly",
+   "Completely"
+  ],
+  "na": null,
+  "note": "Direct understanding question.",
+  "flip": false
+ },
+ "R13": {
+  "text": "How comfortable are you receiving the result of your ID check by text message or email?",
+  "labels": [
+   "Very uncomfortable",
+   "Uncomfortable",
+   "Neither",
+   "Comfortable",
+   "Very comfortable"
+  ],
+  "na": null,
+  "note": "Direct comfort question.",
+  "flip": false
+ },
+ "R14": {
+  "text": "How comfortable are you giving your workers' names, photos, and ID copies through a secure website?",
+  "labels": [
+   "Very uncomfortable",
+   "Uncomfortable",
+   "Neither",
+   "Comfortable",
+   "Very comfortable"
+  ],
+  "na": null,
+  "note": "Direct comfort question.",
+  "flip": false
+ },
+ "R16": {
+  "text": "How well do you know who at the HOA can see your workers' documents?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct knowledge question.",
+  "flip": false
+ }
+}

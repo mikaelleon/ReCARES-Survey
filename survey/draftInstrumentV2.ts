@@ -1,4 +1,6 @@
 import { DEFAULT_INSTRUMENT } from '@/survey/defaultInstrument';
+import { QUESTION_OBJECTIVES } from '@/survey/objectives';
+import { REWORDS_V2 } from '@/survey/rewordsV2';
 import { gateByTransaction, TRANSACTION_GATED_STEPS } from '@/survey/gating';
 import { O1_V2_EXTRA_CATEGORIES } from '@/survey/o1';
 import {
@@ -140,6 +142,13 @@ const ANON_NOTE =
   'Your answers are anonymous and reported in numbers only. Describe what happens, not who does it. Do not name people or addresses.';
 
 const newSteps: Record<string, StepDef> = {
+  s26: {
+    id: 's26',
+    title: 'Other problems you face',
+    subtitle: 'Tell us about problems in the community, including ones we did not ask about.',
+    notes: [{ kind: 'intro', text: 'This part helps us find problems we may have missed. Please do not write names. ' + 'Describe the situation only.' }],
+    review: { code: 'O', title: 'Open problem discovery' },
+  },
   s14: {
     id: 's14',
     title: 'Community concerns',
@@ -240,9 +249,9 @@ const newSteps: Record<string, StepDef> = {
 
 /** Plain-language feature cards, shown above the feature interest questions (F and FN). */
 export const FEATURE_CARDS: ReadonlyArray<[name: string, text: string]> = [
-  ['Visitor and worker pre-registration', 'Register visitors and workers online before they arrive and get a temporary pass the guard can check.'],
+  ['Registering visitors and workers online before they arrive', 'Register visitors and workers online before they arrive and get a temporary pass the guard can check.'],
   ['Tenant and owner forms', "Fill in and submit tenant and owner forms online, with the owner's approval where needed."],
-  ['Online registration with ID', 'Upload a photo of your valid ID. A person on the HOA Board checks it.'],
+  ['Online registration with a photo of your ID', 'Upload a photo of your valid ID. A person on the HOA Board checks it.'],
   ['Requests with status tracking', 'Send a request and see where it is, from received to done.'],
   ['Complaint with progress', 'File a complaint, get a reference number, and see what action was taken.'],
   ['Permits online', 'Apply for a clearance, renovation permit, or vehicle sticker online.'],
@@ -251,11 +260,11 @@ export const FEATURE_CARDS: ReadonlyArray<[name: string, text: string]> = [
   ['Booking and payment confirmation slip', 'After the office records your payment, download or print a slip that confirms the booking. It is not an official receipt.'],
   ['Street closure permits and notices', 'Ask permission for an event that closes the street. Neighbors in the same phase get a notice with a suggested route.'],
   ['Printable copy of your form', 'Download a filled-in PDF of any form you submit. Print it if you need to sign it.'],
-  ['Automatic check', 'The website checks your form and ID photo for missing items and tells you right away. A person at the HOA still makes the decision.'],
+  ['A computer check of your form or ID photo before an HOA person reviews it', 'The website checks your form and ID photo for missing items and tells you right away. A person at the HOA still makes the decision.'],
   ['Updates', 'Get text or email updates when your request changes.'],
-  ['Representative access', 'Allow a family member or another person you trust to submit and track requests for you.'],
-  ['Appointment slots', 'Pick a time online for steps you must do at the office.'],
-  ['Accessible version', 'Larger text, higher contrast, and screen reader support.'],
+  ['Letting a representative use the website for you', 'Allow a family member or another person you trust to submit and track requests for you.'],
+  ['Booking a time online for steps done at the office', 'Pick a time online for steps you must do at the office.'],
+  ['A version of the website that is easier to see and use', 'A version made to be easier to see, read, and use, for example if you have poor eyesight or use a small screen.'],
   ['Announcement board', 'One official place for HOA announcements, sorted by topic, with a "Posted by HOA office" label on every post.'],
   ['Community calendar', 'One calendar for general assemblies, clubhouse events, and approved street closures. You can add an event to your phone calendar.'],
   ['Assembly notice', 'See the date, time, venue, and agenda of a general assembly. Say if you will attend, or name an authorized representative.'],
@@ -1472,6 +1481,10 @@ function applyDefaultAndOptional(questions: QuestionDef[]): QuestionDef[] {
 /** Fix up v1 questions that need a skip code so every hidden question stores a value. */
 function carryOver(q: QuestionDef): QuestionDef {
   const copy: QuestionDef = structuredClone(q);
+  // Sensitive items move to the accessibility step near the end. Problems move before features.
+  if (['A4', 'AC1', 'AC1_other', 'F6'].includes(copy.code)) copy.stepId = 's12';
+  if (copy.code === 'F6') copy.review = { code: 'F', title: 'Feature interest' };
+  if (['O1', 'O2', 'O3'].includes(copy.code)) copy.stepId = 's26';
   // F2 is restored in this revision: the panel asked for closure permits and notices.
   if (copy.code === 'F2') {
     copy.text = 'How likely are you to use a website to ask for permission to hold an event that closes the street?';
@@ -1546,25 +1559,27 @@ function build(): Instrument {
   // The v1 closure step (C1 to C3, step 9) stays retired. The new CL section replaces it, and F2 is restored.
   base.steps = base.steps.filter((step) => step.id !== 's9');
   base.questions = base.questions.filter((q) => q.stepId !== 's9');
-  const stepOrder = base.steps.map((s) => s.id);
-  // CN, CL, AM, AN, DF, AV and the NT/DA/SC step follow the gate and worker permits (s8).
-  // CC, HR, TO, OM and CH sit between the homeowner/tenant step and the accessibility step.
-  const afterPermits = stepOrder.indexOf('s8') + 1;
-  const withPermitSteps = [
-    ...stepOrder.slice(0, afterPermits),
-    's19',
-    's20',
-    's21',
-    's22',
-    's23',
-    's24',
-    's25',
-    ...stepOrder.slice(afterPermits),
+  // Order follows the adviser's guidance and the Harvard question-wording tips:
+  //  1. who you are (profile and screening),
+  //  2. how things are done now (current process),
+  //  3. the problems residents face,
+  //  4. what the system should include (digital readiness, then features),
+  //  5. personal or sensitive items last (ID and privacy, accessibility needs, interview contact).
+  // A step used here must exist in the base instrument or in newSteps.
+  const order = [
+    's1', 's2',
+    's7', 's8', 's19', 's21', 's20', 's23', 's22', 's18', 's11', 's16', 's17',
+    's14', 's15', 's26',
+    's3', 's4', 's5', 's6', 's24', 's25',
+    's10', 's12', 's13',
   ];
-  const at = withPermitSteps.indexOf('s12');
-  const order = [...withPermitSteps.slice(0, at), 's14', 's15', 's16', 's17', 's18', ...withPermitSteps.slice(at)];
 
   const steps: StepDef[] = order.map((id) => newSteps[id] ?? structuredClone(base.steps.find((s) => s.id === id)!));
+  // The open problem questions moved to s26, so the last step is only the interview invitation.
+  const lastStep = steps.find((st) => st.id === 's13')!;
+  lastStep.title = 'Follow-up interview';
+  lastStep.subtitle = 'The last step: you may leave your contact details if you are open to a short interview.';
+  lastStep.notes = [{ kind: 'intro', text: 'This is optional. We will use your contact details only to arrange the interview.' }];
   // Feature cards go above the first feature interest question so F7 and FN1 to FN13 refer to a visible list.
   const featureStep = steps.find((st) => st.id === 's5')!;
   featureStep.notes = [
@@ -1614,6 +1629,20 @@ function build(): Instrument {
       .map(gateGeneralResident),
     baseVersion: base.version,
   };
+  // Plain-language rewording (survey/rewordsV2.ts) and objective codes (survey/objectives.ts).
+  instrument.questions = instrument.questions.map((q) => {
+    const objective = QUESTION_OBJECTIVES[q.code];
+    const reword = REWORDS_V2[q.code];
+    const next: QuestionDef = objective ? { ...q, objective } : { ...q };
+    if (reword) {
+      if (reword.text) next.text = reword.text;
+      if (reword.subtitle) next.subtitle = reword.subtitle;
+      if (reword.options && next.options) {
+        next.options = next.options.map((o) => (reword.options![o.id] ? { ...o, label: reword.options![o.id]! } : o));
+      }
+    }
+    return next;
+  });
   return sortQuestionsByStep(instrument);
 }
 

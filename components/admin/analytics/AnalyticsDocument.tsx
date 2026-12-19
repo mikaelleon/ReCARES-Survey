@@ -48,7 +48,7 @@ function useFigures(records: SampleRecord[]): Record<FigureId, React.ReactNode> 
       phase: <ColumnChart buckets={phaseBuckets(records)} />,
       access: <ScaleBars rows={scaleRows(records, ACCESS_ITEMS)} kind="agreement" />,
       readiness: <ScaleBars rows={scaleRows(records, READINESS_ITEMS)} kind="agreement" />,
-      features: <ScaleBars rows={scaleRows(records, FEATURE_ITEMS)} kind="likelihood" />,
+      features: <ScaleBars rows={scaleRows(records, FEATURE_ITEMS)} kind="scale" />,
       compare: <GroupCompare rows={compare.rows} homeownerCount={compare.homeownerCount} tenantCount={compare.tenantCount} />,
       problems: <HorizontalBars buckets={top} wrapLabels />,
       heat: <Heatmap phases={heat.phases} rows={heat.rows} max={heat.max} />,

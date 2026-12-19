@@ -1,11 +1,12 @@
 'use client';
 
 import { PageHeading } from '@/components/admin/PageHeading';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CountLedger } from '@/components/admin/CountLedger';
 import { AdminAppShell } from '@/components/admin/AdminAppShell';
 import { ConfirmDeleteModal } from '@/components/admin/ConfirmDeleteModal';
 import { AdminOverlayPortal } from '@/components/admin/AdminOverlayPortal';
+import { useDrawerFocus } from '@/components/admin/useDrawerFocus';
 import { FindingNoteDetail } from '@/components/admin/notes/FindingNoteDetail';
 import { FindingNoteForm } from '@/components/admin/notes/FindingNoteForm';
 import { FindingNotesList } from '@/components/admin/notes/FindingNotesList';
@@ -32,6 +33,31 @@ import {
   type FindingTag,
 } from '@/lib/firebase/findingNotes';
 import { useQueryParam } from '@/lib/navigation/useQueryParam';
+
+/** Side drawer shell: focus moves in and stays in, Escape closes, the page behind stops scrolling. */
+function DrawerPanel({
+  onClose,
+  labelledBy,
+  children,
+}: {
+  onClose: () => void;
+  labelledBy?: string;
+  children: ReactNode;
+}) {
+  const [panel, setPanel] = useState<HTMLElement | null>(null);
+  useDrawerFocus(true, panel, onClose);
+  return (
+    <aside
+      ref={setPanel}
+      className="admin-drawer finding-note-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={labelledBy}
+    >
+      {children}
+    </aside>
+  );
+}
 
 function tagFromFilter(label: string): FindingTag | 'all' {
   const hit = (Object.keys(FINDING_TAG_LABELS) as FindingTag[]).find(
@@ -417,7 +443,7 @@ function FindingNotesContent() {
               aria-label="Close detail"
               onClick={() => setSelected(null)}
             />
-            <aside className="admin-drawer finding-note-drawer" role="dialog" aria-modal="true">
+            <DrawerPanel onClose={() => setSelected(null)} labelledBy="finding-detail-title">
               <FindingNoteDetail
                 note={selected}
                 canWrite={canWrite && selected.authorUid === user.uid}
@@ -432,7 +458,7 @@ function FindingNotesContent() {
                 }}
                 onClose={() => setSelected(null)}
               />
-            </aside>
+            </DrawerPanel>
           </div>
         </AdminOverlayPortal>
       ) : null}
@@ -446,12 +472,7 @@ function FindingNotesContent() {
               aria-label="Close form"
               onClick={() => closeForm()}
             />
-            <aside
-              className="admin-drawer finding-note-drawer"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="finding-form-title"
-            >
+            <DrawerPanel onClose={() => closeForm()} labelledBy="finding-form-title">
               <header className="admin-drawer__head">
                 <h2 id="finding-form-title" className="admin-drawer__title">
                   {formMode === 'create' ? 'New finding note' : 'Edit finding note'}
@@ -471,7 +492,7 @@ function FindingNotesContent() {
                   onCancel={closeForm}
                 />
               </div>
-            </aside>
+            </DrawerPanel>
           </div>
         </AdminOverlayPortal>
       ) : null}

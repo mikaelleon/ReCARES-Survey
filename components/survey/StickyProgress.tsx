@@ -1,31 +1,36 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 
 /**
- * The step bar stays at the top while the page scrolls, so any page is one tap away from anywhere.
- * `data-stuck` turns on once it has left its resting place, to draw a hairline under it.
+ * Sticky top bar. One control row, then a 4px progress track.
+ * The row stays a single line: leave, where you are, language and display.
  */
-export function StickyProgress({ children }: { children: ReactNode }) {
-  const sentinel = useRef<HTMLDivElement | null>(null);
-  const [stuck, setStuck] = useState(false);
-
-  useEffect(() => {
-    const el = sentinel.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver(([entry]) => setStuck(!entry!.isIntersecting), {
-      threshold: 0,
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
+export function StickyProgress({
+  children,
+  progress,
+  label,
+}: {
+  children: ReactNode;
+  progress: number | null;
+  label?: string;
+}) {
+  const value = progress == null ? 0 : Math.min(1, Math.max(0, progress));
   return (
-    <>
-      <div ref={sentinel} className="survey-progress__sentinel" aria-hidden="true" />
-      <div className="survey-progress" data-stuck={stuck ? 'true' : 'false'}>
-        {children}
-      </div>
-    </>
+    <div className="sx-topbar">
+      <div className="sx-topbar__row">{children}</div>
+      {progress == null ? null : (
+        <div
+          className="sx-track"
+          role="progressbar"
+          aria-label={label}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(value * 100)}
+        >
+          <span className="sx-track__fill" style={{ transform: `scaleX(${value})` }} />
+        </div>
+      )}
+    </div>
   );
 }

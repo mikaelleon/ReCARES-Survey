@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@/components/ui/Button';
 import { useT } from '@/components/survey/SurveyLanguage';
 import { submitInterviewInvitation } from '@/lib/firebase/firestore';
 import {
@@ -32,6 +31,14 @@ function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 }
 
+function Req() {
+  return (
+    <span style={{ color: 'var(--status-error)' }} aria-hidden="true">
+      *
+    </span>
+  );
+}
+
 export function InterviewInvitationForm({
   variant = 'page',
   onSent,
@@ -56,6 +63,9 @@ export function InterviewInvitationForm({
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const touch = (key: string) =>
+    setTouched((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
 
   const emailOk = isValidEmail(email);
   const formatOk = interviewFormat !== '';
@@ -64,6 +74,12 @@ export function InterviewInvitationForm({
   const clock = to24Hour(hour, minute, meridiem);
   const timeOk = clock != null && isWithinInterviewHours(clock);
   const canSubmit = emailOk && formatOk && dateOk && timeOk && !submitting;
+
+  const emailBad = Boolean(touched.email) && email.trim() !== '' && !emailOk;
+  const dateBad = Boolean(touched.date) && date !== '' && !dateOk;
+  const timeBad =
+    (clock != null && !timeOk) ||
+    (Boolean(touched.time) && clock == null && Boolean(hour || minute || meridiem));
 
   const submit = async () => {
     if (!canSubmit || !interviewFormat || !clock) {
@@ -98,21 +114,22 @@ export function InterviewInvitationForm({
 
   if (sent) {
     return (
-      <div className="survey-card">
+      <div className="survey-card iv-sent" role="status">
+        <p className="iv-sent__title">{t('Thank you. Your interest was saved.')}</p>
         <p className="na-intro" style={{ margin: 0 }}>
           {t('Your interview interest was saved separately from your survey answers.')}
           {embedded ? ` ${t('You can continue to the next screen when ready.')}` : ''}
         </p>
         {!embedded && onSkip ? (
-          <div className="survey-actions" style={{ marginTop: 16 }}>
+          <div className="survey-actions iv-actions">
             {onBack ? (
-              <Button variant="secondary" onClick={onBack}>
+              <button type="button" className="sf-btn sf-btn--secondary" onClick={onBack}>
                 {t('Back')}
-              </Button>
+              </button>
             ) : null}
-            <Button variant="primary" onClick={onSkip}>
-              {t('Continue')}
-            </Button>
+            <button type="button" className="sf-btn sf-btn--primary" onClick={onSkip}>
+              {t('Continue to thank-you page')}
+            </button>
           </div>
         ) : null}
       </div>
@@ -121,7 +138,15 @@ export function InterviewInvitationForm({
 
   return (
     <>
-      <p className="na-intro">{t("Some respondents may be invited to a short follow-up interview to explore certain topics from the survey in more depth. This form is separate from your survey answers — what you provide here cannot be linked to them. Taking part is completely voluntary. Providing your details here doesn't guarantee you'll be selected; participants are chosen based on the study's needs and the overall survey results. If you're interested, we'll email you ahead of time before scheduling anything.")}</p>
+      <div className="na-intro">
+        <p>{t("Some respondents may be invited to a short follow-up interview about topics from the survey.")}</p>
+        <ul className="na-intro__list">
+          <li>{t("This form is separate from your survey answers and cannot be linked to them.")}</li>
+          <li>{t("Taking part is voluntary.")}</li>
+          <li>{t("Sharing your details does not guarantee that you will be selected. Participants are chosen based on the study's needs and the overall survey results.")}</li>
+          <li>{t("If you are interested, we will email you before scheduling anything.")}</li>
+        </ul>
+      </div>
       {embedded ? (
         <p className="na-required-note">{t("Optional. Complete the fields below and save your interest, or continue without them.")}</p>
       ) : (
@@ -133,31 +158,43 @@ export function InterviewInvitationForm({
           embedded ? 'interview-invite-fields' : 'survey-questions interview-invite-fields'
         }
       >
-        <div className="survey-card">
+        <section className="survey-card iv-group" aria-labelledby="iv-contact-h">
+          <h2 className="iv-group__title" id="iv-contact-h">
+            {t('1. How can we reach you?')}
+          </h2>
           <label className="na-q" htmlFor="interview-email">
-            {t('Email address')}{' '}
-            <span style={{ color: 'var(--status-error)' }} aria-hidden="true">
-              *
-            </span>
+            {t('Email address')} <Req />
           </label>
-          <p className="na-hint">{t("Your email is stored separately from your survey answers and is used only to contact you about a possible interview.")}</p>
+          <p className="na-hint" id="interview-email-hint">{t("Your email is stored separately from your survey answers and is used only to contact you about a possible interview.")}</p>
           <input
             id="interview-email"
             className="na-input"
             type="email"
             autoComplete="email"
             inputMode="email"
+            name="email"
+            spellCheck={false}
+            autoCapitalize="none"
+            placeholder="name@example.com"
             value={email}
+            aria-describedby={emailBad ? 'interview-email-hint interview-email-err' : 'interview-email-hint'}
+            aria-invalid={emailBad ? true : undefined}
+            onBlur={() => touch('email')}
             onChange={(event) => setEmail(event.target.value)}
           />
-        </div>
+          {emailBad ? (
+            <p className="na-error" id="interview-email-err" role="alert">
+              {t('Please enter a valid email address, like name@example.com.')}
+            </p>
+          ) : null}
+        </section>
 
-        <div className="survey-card">
+        <section className="survey-card iv-group" aria-labelledby="iv-format-h">
+          <h2 className="iv-group__title" id="iv-format-h">
+            {t('2. How would you like to meet?')}
+          </h2>
           <div className="na-q" id="interview-format-label">
-            {t('Preferred interview format')}{' '}
-            <span style={{ color: 'var(--status-error)' }} aria-hidden="true">
-              *
-            </span>
+            {t('Preferred interview format')} <Req />
           </div>
           <div className="na-radios" role="radiogroup" aria-labelledby="interview-format-label">
             {FORMATS.map((format) => (
@@ -175,33 +212,41 @@ export function InterviewInvitationForm({
               </label>
             ))}
           </div>
-        </div>
+        </section>
 
-        <div className="survey-card">
+        <section className="survey-card iv-group" aria-labelledby="iv-when-h">
+          <h2 className="iv-group__title" id="iv-when-h">
+            {t('3. When works for you?')}
+          </h2>
+          <p className="na-hint">{t('This is only a preference. We will email you to confirm before anything is scheduled.')}</p>
+
           <label className="na-q" htmlFor="preferred-date">
-            {t('Preferred interview date')}{' '}
-            <span style={{ color: 'var(--status-error)' }} aria-hidden="true">
-              *
-            </span>
+            {t('Preferred interview date')} <Req />
           </label>
-          <p className="na-hint">{t('Pick the exact date you can be interviewed. We will email you to confirm before anything is scheduled.')}</p>
+          <p className="na-hint" id="preferred-date-hint">
+            {t('Tap the field to open a calendar. Earliest date: tomorrow.')}
+          </p>
           <input
             id="preferred-date"
             className="na-input na-date"
             type="date"
+            name="preferred-date"
+            autoComplete="off"
             min={minDate}
             value={date}
-            aria-invalid={date && !dateOk ? true : undefined}
+            aria-describedby={dateBad ? 'preferred-date-hint preferred-date-err' : 'preferred-date-hint'}
+            aria-invalid={dateBad ? true : undefined}
+            onBlur={() => touch('date')}
             onChange={(event) => setDate(event.target.value)}
           />
-        </div>
+          {dateBad ? (
+            <p className="na-error" id="preferred-date-err" role="alert">
+              {t('Please pick a date from tomorrow onward.')}
+            </p>
+          ) : null}
 
-        <div className="survey-card">
-          <div className="na-q" id="preferred-time-label">
-            {t('Preferred interview time')}{' '}
-            <span style={{ color: 'var(--status-error)' }} aria-hidden="true">
-              *
-            </span>
+          <div className="na-q iv-when__time" id="preferred-time-label">
+            {t('Preferred interview time')} <Req />
           </div>
           <p className="na-hint">{t('Pick an exact start time between 8:00 AM and 10:00 PM.')}</p>
           <div className="na-time" role="group" aria-labelledby="preferred-time-label">
@@ -209,6 +254,7 @@ export function InterviewInvitationForm({
               className="na-input"
               aria-label={t('Hour')}
               value={hour}
+              onBlur={() => touch('time')}
               onChange={(event) => setHour(event.target.value)}
             >
               <option value="" disabled>
@@ -227,6 +273,7 @@ export function InterviewInvitationForm({
               className="na-input"
               aria-label={t('Minute')}
               value={minute}
+              onBlur={() => touch('time')}
               onChange={(event) => setMinute(event.target.value)}
             >
               <option value="" disabled>
@@ -244,19 +291,29 @@ export function InterviewInvitationForm({
                   key={value}
                   type="button"
                   aria-pressed={meridiem === value}
-                  onClick={() => setMeridiem(value)}
+                  onClick={() => {
+                    setMeridiem(value);
+                    touch('time');
+                  }}
                 >
                   {value}
                 </button>
               ))}
             </div>
           </div>
-          {clock && !timeOk ? (
+          {timeBad ? (
             <p className="na-error" role="alert">
-              {t('Please pick a time between 8:00 AM and 10:00 PM.')}
+              {clock
+                ? t('Please pick a time between 8:00 AM and 10:00 PM.')
+                : t('Please choose the hour, minutes and AM or PM.')}
             </p>
           ) : null}
-        </div>
+          {dateOk && timeOk ? (
+            <p className="iv-summary" role="status">
+              {t('You chose')} {date} {t('at')} {hour}:{minute} {meridiem}
+            </p>
+          ) : null}
+        </section>
       </div>
 
       {error ? (
@@ -266,22 +323,33 @@ export function InterviewInvitationForm({
       ) : null}
 
       <div
-        className={embedded ? 'interview-invite-actions' : 'survey-actions'}
+        className={embedded ? 'interview-invite-actions iv-actions' : 'survey-actions iv-actions'}
       >
         {!embedded && onBack ? (
-          <Button variant="secondary" onClick={onBack}>
+          <button type="button" className="sf-btn sf-btn--secondary" onClick={onBack}>
             {t('Back')}
-          </Button>
+          </button>
         ) : null}
         {!embedded && onSkip ? (
-          <Button variant="secondary" onClick={onSkip}>
-            {t('Skip for now')}
-          </Button>
+          <button type="button" className="sf-btn sf-btn--secondary" onClick={onSkip}>
+            {t('Skip the interview')}
+          </button>
         ) : null}
-        <Button variant="primary" disabled={!canSubmit} onClick={submit}>
+        <button
+          type="button"
+          className="sf-btn sf-btn--primary"
+          data-loading={submitting || undefined}
+          aria-busy={submitting || undefined}
+          onClick={submit}
+        >
           {t('Save interview interest')}
-        </Button>
+        </button>
       </div>
+      <p className="iv-optout">
+        {embedded
+          ? t('Not interested? Leave these fields empty and continue. Your survey is not affected.')
+          : t('Not interested? Choose "Skip the interview". Your survey is not affected.')}
+      </p>
     </>
   );
 }

@@ -1,0 +1,465 @@
+[
+ {
+  "key": "OPEN",
+  "title": "About you and your household",
+  "subtitle": "A few quick questions about your home and how you deal with the HOA. Your answers decide which questions come next.",
+  "sections": [
+   {
+    "title": "About your household",
+    "codes": [
+     "A1",
+     "A3",
+     "A2",
+     "A5",
+     "A5b",
+     "A9",
+     "A12",
+     "A13"
+    ]
+   },
+   {
+    "title": "About you and how you use HOA services",
+    "codes": [
+     "A6",
+     "A7",
+     "A8",
+     "A10",
+     "A11",
+     "A14"
+    ]
+   }
+  ]
+ },
+ {
+  "step": "s7",
+  "subtitle": "How easy is it to reach the HOA today? Answer each question for your unit."
+ },
+ {
+  "key": "GATE",
+  "title": "Visitors and security at the gate",
+  "subtitle": "How visitors and deliveries get in, and how that goes.",
+  "codes": [
+   "P1",
+   "P6",
+   "P7",
+   "P3_a",
+   "P3_b",
+   "P8",
+   "P9",
+   "P4",
+   "P5",
+   "P2",
+   "P10",
+   "P11",
+   "P12"
+  ]
+ },
+ {
+  "key": "M-AMEN",
+  "title": "Amenities",
+  "subtitle": "Booking the clubhouse, court or pool, paying for it, and what goes wrong.",
+  "sections": [
+   {
+    "title": "Using and booking amenities",
+    "codes": [
+     "AM1",
+     "AM2",
+     "AM3",
+     "AM4",
+     "AM5",
+     "AM11",
+     "AM12_a",
+     "AM12_b"
+    ]
+   },
+   {
+    "title": "Amenity payments and problems",
+    "codes": [
+     "AM6",
+     "AM7",
+     "AM8_a",
+     "AM8_b",
+     "AM9",
+     "AM10",
+     "AM13",
+     "AM14"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "DF-AV",
+  "title": "Forms, printing, and the automatic form check",
+  "subtitle": "How you get, print and sign HOA forms, and whether a quick automatic check on your form would help.",
+  "sections": [
+   {
+    "title": "Forms, printing, and signatures",
+    "codes": [
+     "DF1",
+     "DF2",
+     "DF3",
+     "DF4",
+     "DF5",
+     "DF6",
+     "DF7"
+    ]
+   },
+   {
+    "title": "Automatic form check",
+    "codes": [
+     "AV1",
+     "AV2",
+     "AV3",
+     "AV4",
+     "AV5"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "AN-1",
+  "title": "Where you get HOA news",
+  "subtitle": "Tell us which channels you use and how easy it is to find HOA announcements.",
+  "codes": [
+   "AN1",
+   "CH1",
+   "CH2",
+   "CH3",
+   "CH4",
+   "CH5",
+   "CH6",
+   "CH14",
+   "CH15",
+   "CH16",
+   "CH18",
+   "CH19",
+   "CH20"
+  ]
+ },
+ {
+  "key": "AN-2",
+  "title": "Missed and official announcements",
+  "subtitle": "Tell us if announcements reach you in time and whether you can trust them.",
+  "codes": [
+   "AN2",
+   "AN3",
+   "AN4",
+   "CH7",
+   "CH8",
+   "CH9",
+   "CH10",
+   "CH11",
+   "CH12",
+   "CH17",
+   "CH21",
+   "CH22",
+   "CH23"
+  ]
+ },
+ {
+  "key": "AN-3",
+  "title": "Assemblies, events and notice choices",
+  "subtitle": "Tell us about general assemblies, amenity dates and the notices you want.",
+  "codes": [
+   "AN5",
+   "AN6",
+   "AN7_a",
+   "AN7_b",
+   "AN8",
+   "AN9",
+   "AN10",
+   "AN11",
+   "AN12",
+   "AN13",
+   "CH13",
+   "CH13b"
+  ]
+ },
+ {
+  "key": "M-OWNER",
+  "title": "Homeowner matters and renting out your unit",
+  "subtitle": "Questions for homeowners, and for owners who rent out their unit.",
+  "sections": [
+   {
+    "title": "Homeowner matters",
+    "codes": [
+     "H1",
+     "H2",
+     "H3",
+     "H4",
+     "H6",
+     "H7",
+     "H8",
+     "H9",
+     "H13"
+    ]
+   },
+   {
+    "title": "Renting out your unit",
+    "codes": [
+     "OM1",
+     "OM2",
+     "OM3",
+     "OM4",
+     "OM5",
+     "OM6",
+     "OM7",
+     "OM8",
+     "OM9",
+     "OM10",
+     "OM11",
+     "OM12"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "M-TENANT",
+  "title": "Tenant matters and subdivision rules",
+  "subtitle": "Questions for tenants about living here and learning the rules.",
+  "sections": [
+   {
+    "title": "Tenant matters",
+    "codes": [
+     "T1",
+     "T2",
+     "T3",
+     "T4",
+     "T6",
+     "T11",
+     "T12",
+     "T13",
+     "T10_a",
+     "T10_b",
+     "T14",
+     "T15",
+     "T16"
+    ]
+   },
+   {
+    "title": "Learning the subdivision rules",
+    "codes": [
+     "TO1",
+     "TO2",
+     "TO3",
+     "TO4",
+     "TO5",
+     "TO6",
+     "TO7",
+     "TO8",
+     "TO9",
+     "TO10",
+     "TO11"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "TO-2",
+  "title": "Renting and how tenants are treated",
+  "subtitle": "Tell us about dealing with owners, HOA forms, and fair treatment.",
+  "codes": [
+   "TO13_a",
+   "TO13_b",
+   "TO14",
+   "TO12",
+   "TO15",
+   "TO16",
+   "TO17",
+   "TO18",
+   "TO19",
+   "TO20"
+  ]
+ },
+ {
+  "key": "M-CONCERN",
+  "title": "Neighborhood concerns",
+  "subtitle": "What bothers you in the neighborhood and how complaints are handled.",
+  "sections": [
+   {
+    "title": "Concerns in your neighborhood",
+    "codes": [
+     "CC1",
+     "CC2",
+     "CC2b",
+     "CC3",
+     "CC4",
+     "CC5",
+     "CC6",
+     "CC7",
+     "CC8",
+     "CC9",
+     "CC10",
+     "CC11"
+    ]
+   },
+   {
+    "title": "Neighborhood conditions and complaints",
+    "codes": [
+     "CC12",
+     "CC13",
+     "CC14",
+     "CC15",
+     "CC16",
+     "CC17",
+     "CC18",
+     "CC19",
+     "CC20",
+     "CC21",
+     "CC22",
+     "CC23",
+     "CC24"
+    ]
+   }
+  ]
+ },
+ {
+  "step": "s15"
+ },
+ {
+  "key": "M-DIGITAL",
+  "title": "Digital access",
+  "subtitle": "Your devices and internet, and how comfortable you feel online.",
+  "sections": [
+   {
+    "title": "Your devices and internet",
+    "codes": [
+     "B1",
+     "B2",
+     "B3",
+     "B4",
+     "B5",
+     "B6",
+     "B7",
+     "B14",
+     "B15",
+     "B8"
+    ]
+   },
+   {
+    "title": "Comfort and safety online",
+    "codes": [
+     "B10",
+     "B16_a",
+     "B16_b",
+     "B11",
+     "B18",
+     "B13",
+     "B9",
+     "B19",
+     "B20"
+    ]
+   }
+  ]
+ },
+ {
+  "step": "s26"
+ },
+ {
+  "key": "FEAT",
+  "title": "Feature interest",
+  "subtitle": "How much each possible online HOA service would matter to you, and what you would want first.",
+  "sections": [
+   {
+    "title": "How important is each feature?",
+    "codes": [
+     "FN1",
+     "FN2",
+     "FN3",
+     "FN4",
+     "FN6",
+     "FN8",
+     "FN9",
+     "FN10",
+     "FN11",
+     "FN12",
+     "FN13"
+    ]
+   },
+   {
+    "title": "Your priorities",
+    "codes": [
+     "F7",
+     "F8",
+     "F9",
+     "FN14",
+     "FN15",
+     "FN16",
+     "F10"
+    ]
+   }
+  ]
+ },
+ {
+  "step": "s25"
+ },
+ {
+  "key": "M-PRIVACY",
+  "title": "ID checks, registration and data privacy",
+  "subtitle": "How ID and registration would work, and how your data is protected.",
+  "sections": [
+   {
+    "title": "ID checks and registration",
+    "codes": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R8",
+     "R9",
+     "R13"
+    ]
+   },
+   {
+    "title": "Data privacy",
+    "codes": [
+     "R6",
+     "R7",
+     "R12",
+     "R14",
+     "R15",
+     "R16"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "M-ACCESS",
+  "title": "Accessibility needs",
+  "subtitle": "Needs in your household and the support that would help.",
+  "sections": [
+   {
+    "title": "Accessibility needs in your household",
+    "codes": [
+     "A4",
+     "AC1",
+     "AC1_other",
+     "AC2",
+     "AC3",
+     "AC4",
+     "AC5",
+     "AC6",
+     "AC7",
+     "AC8"
+    ]
+   },
+   {
+    "title": "Easier access and support",
+    "codes": [
+     "AC9",
+     "F6",
+     "AC10_a",
+     "AC10_b",
+     "AC11",
+     "AC13",
+     "AC14",
+     "AC15"
+    ]
+   }
+  ]
+ },
+ {
+  "step": "s13"
+ }
+]

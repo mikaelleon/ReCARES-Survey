@@ -100,6 +100,15 @@
   cursor: pointer;
   touch-action: manipulation;
   transition: color 150ms ease-in-out;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Wider hit area than the word itself, without moving the word */
+.mem-act::after {
+  content: '';
+  position: absolute;
+  inset: 0 -6px;
 }
 
 .mem-act--primary {
@@ -254,5 +263,83 @@
 
   .members-drawer .admin-permission-toggle__knob {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   Mobile improvements: sign-in pages, drawer footers.
+   ========================================================================== */
+
+/* A footer with Save / Cancel stays clear of the home indicator and the on-screen keyboard */
+.members-drawer__foot {
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 768px) {
+  /* Sign-in, sign-up and waiting pages: small corner controls become real targets */
+  .auth-page__logout {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .auth-page__tools {
+    padding-block: 2px;
+  }
+
+  .auth-page__session {
+    max-width: 38vw;
+  }
+
+  .admin-authbar__logout {
+    min-height: 44px;
+  }
+
+  .admin-authbar__email {
+    max-width: 50vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .admin-authbar__logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* 16px on every field stops iOS zooming in on focus */
+  .auth-page :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+    font-size: 16px;
+  }
+
+  .members-drawer__foot button {
+    min-height: 44px;
+  }
+
+  /* Row actions: every one is at least 44 wide and tall; the word stays centred */
+  .mem-act {
+    justify-content: center;
+    min-width: 44px;
+    padding: 0 8px;
+  }
+
+  .mem-act::after {
+    inset: 0;
+  }
+
+  .mem-row__actions {
+    gap: 0 4px;
+  }
+
+  .mem-row__actions .mem-act--danger {
+    margin-left: 4px;
+  }
+}
+
+/* Short screens (landscape phones, keyboard open): let the card start at the top and scroll */
+@media (max-height: 560px) {
+  .auth-page {
+    align-items: flex-start;
   }
 }

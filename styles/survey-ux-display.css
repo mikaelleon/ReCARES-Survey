@@ -1,0 +1,83 @@
+/* Display menu: text size, light or dark, colors. One labelled button in the survey top bar. */
+.sx-disp { position: relative; flex: 0 0 auto; }
+.sx-disp__btn {
+  display: inline-grid; place-items: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 8px;
+  background: transparent; color: var(--sx-text);
+  font: 600 16px/1.4 var(--font-sans, system-ui, sans-serif);
+  cursor: pointer; touch-action: manipulation;
+  transition: background-color 80ms ease;
+}
+.sx-disp__btn[aria-expanded='true'] { background: var(--sx-accent-tint); }
+.sx-disp__btn:focus-visible, .sx-disp__opt:focus-visible { outline: 3px solid var(--sx-focus); outline-offset: 2px; }
+@media (hover: hover) {
+  .sx-disp__btn:hover { background: var(--sx-accent-tint); }
+}
+.sx-disp__aa { font-size: 18px; letter-spacing: -0.02em; }
+.sx-disp__scrim { position: fixed; inset: 0; z-index: 90; background: rgba(0, 0, 0, 0.45); }
+.sx-disp__panel {
+  position: fixed; z-index: 91; left: 0; right: 0; bottom: 0;
+  max-height: 85dvh; overflow-y: auto;
+  padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+  border-radius: 16px 16px 0 0; background: var(--sx-card); color: var(--sx-text);
+  /* 3:1 hairline kept for contrast, then the two soft layers, cast upward from the bottom edge */
+  box-shadow:
+    0 0 0 1px var(--sx-line),
+    0 -2px 4px rgb(0 0 0 / 0.06),
+    0 -12px 28px -6px rgb(0 0 0 / 0.16);
+}
+.sx-disp__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sx-disp__title { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25; color: var(--sx-heading); }
+.sx-disp__group { margin: 0 0 20px; padding: 0; border: 0; }
+.sx-disp__legend { padding: 0; margin-bottom: 8px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.sx-disp__seg { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 8px; }
+.sx-disp__opt {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; /* = the smaller font, sample over label */
+  min-height: 56px; padding: 8px; border: 2px solid var(--sx-line-strong, currentColor); border-radius: 12px;
+  background: transparent; color: var(--sx-text); font: 600 16px/1.4 var(--font-sans, system-ui, sans-serif); cursor: pointer;
+}
+.sx-disp__opt[aria-pressed='true'] { background: var(--sx-selected-bg); border-color: var(--sx-selected-line); box-shadow: inset 0 0 0 1px var(--sx-selected-line); color: var(--sx-selected-text, var(--sx-text)); }
+.sx-disp__sample { line-height: 1.1; }
+.sx-disp__opt:nth-child(1) .sx-disp__sample { font-size: 15px; }
+.sx-disp__opt:nth-child(2) .sx-disp__sample { font-size: 19px; }
+.sx-disp__opt:nth-child(3) .sx-disp__sample { font-size: 24px; }
+@media (min-width: 640px) {
+  .sx-disp__scrim { background: transparent; }
+  .sx-disp__panel {
+    position: absolute; top: calc(100% + 8px); right: 0; left: auto; bottom: auto;
+    width: 360px; border-radius: 12px; padding: 20px;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.06),
+      0 2px 4px rgb(0 0 0 / 0.06),
+      0 12px 28px -6px rgb(0 0 0 / 0.16);
+  }
+}
+
+/* Thumb switches */
+.sx-disp__switches { display: flex; flex-direction: column; }
+.sx-disp__switch {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; min-height: 56px; padding: 8px 0;
+  border: 0; border-top: 1px solid var(--sx-rule, var(--sx-line)); background: transparent; color: var(--sx-text);
+  font: inherit; text-align: left; cursor: pointer; touch-action: manipulation;
+}
+.sx-disp__switch:first-child { border-top: 0; }
+.sx-disp__switch:focus-visible { outline: 3px solid var(--sx-focus); outline-offset: 2px; border-radius: 8px; }
+.sx-disp__switch-text { display: flex; flex-direction: column; gap: 2px; }
+.sx-disp__switch-label { font-size: 17px; font-weight: 600; }
+.sx-disp__switch-hint { font-size: 14px; color: var(--sx-muted); line-height: 1.35; }
+.sx-disp__track {
+  position: relative; flex: none; width: 52px; height: 32px; border-radius: 16px;
+  border: 1px solid var(--sx-line-strong); background: transparent;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.sx-disp__thumb {
+  position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--sx-line-strong); transition: transform 140ms cubic-bezier(0.32, 0.72, 0, 1), background-color 120ms ease;
+}
+.sx-disp__switch[aria-checked='true'] .sx-disp__track { background: var(--sx-accent); border-color: var(--sx-accent); }
+.sx-disp__switch[aria-checked='true'] .sx-disp__thumb { transform: translateX(20px); background: var(--sx-on-accent); }
+@media (prefers-reduced-motion: reduce) { .sx-disp__thumb, .sx-disp__track { transition: none; } }
+.sx-disp__opt { border-width: 1px; }
+.sx-disp__opt[aria-pressed='true'] { box-shadow: inset 0 0 0 1px var(--sx-selected-line); }

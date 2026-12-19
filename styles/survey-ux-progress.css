@@ -1,0 +1,255 @@
+/* Survey flow: live counter strip, save note, text size, navigation row, send dialog. */
+
+.sx-track__fill {
+  background: var(--sx-progress, var(--sx-primary));
+  transition: transform 160ms var(--sx-ease, ease-out);
+}
+html[data-sx-contrast='mono'] .sx-track__fill,
+.sx-flow[data-sx-contrast='mono'] .sx-track__fill {
+  background: var(--sx-progress);
+}
+
+/* Slim strip under the progress bar: "Part 2 of 20 · About 41 questions left" and the save note. */
+.sx-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: var(--sx-col, 720px);
+  min-height: 28px;
+  margin: 0 auto;
+  padding: 2px 16px;
+  font-size: calc(13px * var(--sx-scale, 1));
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--sx-muted, var(--sx-text));
+  font-variant-numeric: tabular-nums;
+}
+.sx-count__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sx-count__left {
+  color: var(--sx-text);
+  font-weight: 600; /* the one emphasised value */
+}
+.sx-save {
+  flex: none;
+  font-weight: 400;
+  color: var(--sx-muted, var(--sx-text));
+}
+.sx-save[data-state='saving'] {
+  opacity: 0.7;
+}
+@media (max-width: 420px) {
+  .sx-count__dot {
+    display: none;
+  }
+  .sx-count__left {
+    display: block;
+  }
+  .sx-save {
+    max-width: 62%;
+    text-align: right;
+    white-space: normal;
+  }
+}
+
+/* Text size: three 44px buttons, A A A. */
+.sx-size {
+  display: inline-flex;
+  align-items: center;
+}
+.sx-size__btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--sx-text);
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.sx-size__btn[aria-pressed='true'] {
+  background: var(--sx-accent-tint);
+  box-shadow: inset 0 0 0 2px var(--sx-accent, currentColor);
+}
+.sx-size__btn:focus-visible {
+  outline: 3px solid var(--sx-focus, var(--sx-accent, currentColor));
+  outline-offset: 1px;
+}
+@media (max-width: 420px) {
+  .sx-size__btn {
+    width: 44px;
+  }
+}
+
+/* Text scale reaches the survey body. LOOK's rules may multiply --sx-scale too; this is the fallback. */
+.sx-flow[data-sx-size='large'] .sx-col,
+.sx-flow[data-sx-size='largest'] .sx-col {
+  font-size: calc(1em * var(--sx-scale, 1));
+}
+
+/* Back small on the left, Next wide on the right, never moving between pages. */
+.sx-actions--nav {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 24px;
+}
+.sx-actions--nav .sx-btn--back {
+  flex: 0 0 auto;
+  min-width: 112px;
+}
+.sx-actions--nav .sx-btn--next {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sx-textbtn {
+  align-self: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--sx-text);
+  font: inherit;
+  font-size: calc(16px * var(--sx-scale, 1));
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sx-textbtn:focus-visible {
+  outline: 3px solid var(--sx-focus, var(--sx-accent, currentColor));
+  outline-offset: 2px;
+}
+
+.sx-facts {
+  margin: 0;
+  padding: 20px 24px;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  line-height: 1.5;
+}
+.sx-more > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sx-error-link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Send confirmation */
+.sx-confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.sx-confirm__box {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--sx-card, var(--sx-bg, var(--white)));
+  color: var(--sx-text);
+  box-shadow:
+    0 0 0 1px var(--sx-line, currentColor),
+    0 2px 4px rgb(0 0 0 / 0.06),
+    0 12px 28px -6px rgb(0 0 0 / 0.16);
+}
+.sx-confirm__title {
+  margin: 0 0 8px;
+  font-size: calc(22px * var(--sx-scale, 1));
+  line-height: 1.25;
+}
+.sx-confirm__text {
+  margin: 0 0 20px;
+  font-size: calc(17px * var(--sx-scale, 1));
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-track__fill {
+    transition: none;
+  }
+}
+
+/* Welcome: "How your answers are used" is always open and readable. */
+.survey-flow .sx-privacy {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  text-align: left;
+}
+.survey-flow .sx-privacy__title {
+  margin: 0; /* the card gap sits below: 28px above, 12px below (2x or more, tip 15) */
+  font: 600 20px/1.25 var(--font-sans, system-ui, sans-serif);
+  color: var(--sx-text);
+}
+.survey-flow .sx-privacy__text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--sx-text);
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+@media (max-width: 480px) {
+  .sx-flow .survey-card.sx-privacy:not(.sv-card) { padding: 20px 16px; gap: 10px; }
+  .survey-flow .sx-privacy__title { font-size: 18px; margin-bottom: -2px; } /* 20px above, 8px below */
+}
+
+/* Welcome: one plain intro paragraph. */
+.survey-flow .sx-intro {
+  display: grid;
+  gap: 12px;
+  padding: 20px 24px;
+  text-align: left;
+}
+.survey-flow .sx-intro p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  max-width: 65ch;
+  text-wrap: pretty;
+  color: var(--sx-text);
+}
+.survey-flow .sx-privacy__text a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .survey-flow .sx-intro { padding: 16px; }
+}

@@ -1,0 +1,3419 @@
+[
+ {
+  "code": "A1",
+  "step": "s1",
+  "type": "single",
+  "text": "Which best describes you?",
+  "rule": null,
+  "objective": [
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A3",
+  "step": "s1",
+  "type": "single",
+  "text": "How many people live in the unit?",
+  "rule": null,
+  "objective": [
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A2",
+  "step": "s1",
+  "type": "single",
+  "text": "Which phase do you live in?",
+  "rule": null,
+  "objective": [
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A5",
+  "step": "s1",
+  "type": "single",
+  "text": "In the past 12 months, did outside workers come into the subdivision to repair, renovate, or build something for your household?",
+  "rule": null,
+  "objective": [
+   "O2.3",
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A5b",
+  "step": "s1",
+  "type": "multi",
+  "text": "What kind of work was it? Select all that apply.",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.3",
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A9",
+  "step": "s1",
+  "type": "single",
+  "text": "About how long have you been living in the subdivision?",
+  "rule": null,
+  "objective": [
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A12",
+  "step": "s1",
+  "type": "single",
+  "text": "How long have you been renting or leasing your current unit?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A13",
+  "step": "s1",
+  "type": "single",
+  "text": "Is your unit currently rented out to a tenant or lessee?",
+  "rule": "A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”",
+  "objective": [
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A6",
+  "step": "s2",
+  "type": "single",
+  "text": "What is your age range?",
+  "rule": null,
+  "objective": [
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A7",
+  "step": "s2",
+  "type": "single",
+  "text": "What is your sex?",
+  "rule": null,
+  "objective": [
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A8",
+  "step": "s2",
+  "type": "single",
+  "text": "What is your civil status?",
+  "rule": null,
+  "objective": [
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A10",
+  "step": "s2",
+  "type": "single",
+  "text": "Who usually handles HOA transactions for your household?",
+  "rule": null,
+  "objective": [
+   "O2.1",
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A11",
+  "step": "s2",
+  "type": "single",
+  "text": "Which channel do you mainly use for HOA transactions?",
+  "rule": null,
+  "objective": [
+   "O1",
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "A14",
+  "step": "s2",
+  "type": "single",
+  "text": "Who usually deals with the HOA for your household?",
+  "rule": "A1 is one of “Family or household member of a homeowner”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O-ROUTE"
+  ]
+ },
+ {
+  "code": "S1",
+  "step": "s7",
+  "type": "likert",
+  "text": "How easy or difficult are the HOA office hours for doing your transactions?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "S2",
+  "step": "s7",
+  "type": "likert",
+  "text": "How often do you have to visit the HOA office in person for simple matters?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "S3",
+  "step": "s7",
+  "type": "likert",
+  "text": "How fast does the HOA respond to your concerns?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "S4",
+  "step": "s7",
+  "type": "likert",
+  "text": "How clear is it to you which HOA office or officer to contact for each type of concern?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "S5",
+  "step": "s7",
+  "type": "likert",
+  "text": "How easy or difficult is it to reach the HOA office by phone or message?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "S6",
+  "step": "s7",
+  "type": "likert",
+  "text": "How polite are HOA staff and officers when you deal with them?",
+  "rule": "((S3 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or S5 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "S7",
+  "step": "s7",
+  "type": "likert",
+  "text": "How clear are the instructions you get from the HOA on the documents and steps you need?",
+  "rule": "((S2 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)” or S4 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "S8",
+  "step": "s7",
+  "type": "likert",
+  "text": "How easy or difficult is it to find out what happened to a request you made?",
+  "rule": "((S3 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or S5 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "S9_a",
+  "step": "s7",
+  "type": "likert",
+  "text": "How much time does it cost you to reach the HOA?",
+  "rule": "((S1 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)” or S2 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)”) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "S9_b",
+  "step": "s7",
+  "type": "likert",
+  "text": "How much money does it cost you to reach the HOA?",
+  "rule": "((S1 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)” or S2 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)”) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "S10",
+  "step": "s7",
+  "type": "likert",
+  "text": "Overall, how satisfied are you with how the HOA handles your transactions today?",
+  "rule": "((S1 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)” or S2 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)” or S3 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or S4 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or S5 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "S11",
+  "step": "s7",
+  "type": "likert",
+  "text": "How well do the set days for releasing and signing HOA documents fit your schedule?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "P1",
+  "step": "s8",
+  "type": "multi",
+  "text": "In the past 3 months, who did you or your household need to bring through the gate? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "P4",
+  "step": "s8",
+  "type": "single",
+  "text": "In the past 3 months, about how many minutes did a typical wait at the gate take for the people you brought in?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "P5",
+  "step": "s8",
+  "type": "likert",
+  "text": "How easy or difficult is it to get your construction or repair workers approved to enter?",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "P6",
+  "step": "s8",
+  "type": "likert",
+  "text": "How clear are the steps for letting visitors into the subdivision?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "P7",
+  "step": "s8",
+  "type": "likert",
+  "text": "In the past 12 months, how often were your visitors turned away at the gate because of missing paperwork?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "P3_a",
+  "step": "s8",
+  "type": "likert",
+  "text": "How convenient or inconvenient is it for your household to leave an ID at the gate?",
+  "rule": "P1 does not include “None of these” and (P6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or P7 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "P3_b",
+  "step": "s8",
+  "type": "likert",
+  "text": "How convenient or inconvenient is it for your guests to leave an ID at the gate?",
+  "rule": "P1 does not include “None of these” and (P6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or P7 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "P2",
+  "step": "s8",
+  "type": "likert",
+  "text": "How long is the wait at the gate for your visitors, workers, or drivers to get a permit or pass?",
+  "rule": "P1 does not include “None of these” and (P6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or P7 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "P8",
+  "step": "s8",
+  "type": "likert",
+  "text": "How easily can deliveries and ride-hailing drivers enter the subdivision?",
+  "rule": "(P1 includes “Deliveries” or P1 includes “Ride-hailing or special-trip drivers”) and P7 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”",
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "P9",
+  "step": "s8",
+  "type": "likert",
+  "text": "Would you rather register your visitors before they arrive, or at the gate?",
+  "rule": null,
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "P10",
+  "step": "s8",
+  "type": "likert",
+  "text": "How often do gate guards check visitors the same way?",
+  "rule": null,
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "P11",
+  "step": "s8",
+  "type": "likert",
+  "text": "How secure do you feel about who enters the subdivision?",
+  "rule": null,
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "P12",
+  "step": "s8",
+  "type": "likert",
+  "text": "How reasonable are the documents required for worker permits?",
+  "rule": "A5 is “Yes” and P5 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)”",
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "CN1",
+  "step": "s19",
+  "type": "multi",
+  "text": "Which of these steps did your household or contractor go through for the work? Select all that apply.",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CN2",
+  "step": "s19",
+  "type": "single",
+  "text": "Who handled the HOA paperwork for the work?",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CN3",
+  "step": "s19",
+  "type": "single",
+  "text": "In total, how many trips to the HOA office did the whole process need (permit, worker IDs, inspection, gate pass, and refund)?",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CN4",
+  "step": "s19",
+  "type": "single",
+  "text": "From the time you gave complete documents, how long did the permit approval take?",
+  "rule": "CN1 includes “Construction or renovation permit application”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CN5",
+  "step": "s19",
+  "type": "likert",
+  "text": "How well did you know all the required documents before you started?",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CN6",
+  "step": "s19",
+  "type": "likert",
+  "text": "How well did the days and hours for submitting, releasing, or signing documents fit your schedule?",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CN7",
+  "step": "s19",
+  "type": "likert",
+  "text": "How often did you have to write the same information on several forms?",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CN8",
+  "step": "s19",
+  "type": "likert",
+  "text": "How easy or difficult was it to get your workers' IDs approved on time?",
+  "rule": "CN1 includes “Worker or contractor ID applications”",
+  "objective": [
+   "O2.3",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CN9",
+  "step": "s19",
+  "type": "likert",
+  "text": "How easy or difficult was it to get overtime permits when you needed them?",
+  "rule": "CN1 includes “Work permit or overtime permit”",
+  "objective": [
+   "O2.3",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CN10",
+  "step": "s19",
+  "type": "likert",
+  "text": "How easy or difficult was it to find out the status of your permit or inspection without visiting the office?",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CN11",
+  "step": "s19",
+  "type": "likert",
+  "text": "How clear are the steps to get the construction bond refunded?",
+  "rule": "CN1 includes “Construction bond refund”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CN12",
+  "step": "s19",
+  "type": "likert",
+  "text": "How much did waiting for HOA paperwork delay the work?",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CN13",
+  "step": "s19",
+  "type": "likert",
+  "text": "How helpful would a checklist be that tells you which document is missing before you submit?",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM1",
+  "step": "s21",
+  "type": "multi",
+  "text": "In the past 12 months, which HOA amenities or rentals did your household use or request? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM2",
+  "step": "s21",
+  "type": "single",
+  "text": "In the past 12 months, how did you usually make a reservation?",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM3",
+  "step": "s21",
+  "type": "single",
+  "text": "How many trips to the HOA office did your last reservation need, from request to confirmation?",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM4",
+  "step": "s21",
+  "type": "likert",
+  "text": "How easy or difficult was it to find out which dates and times were open for the facility?",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM5",
+  "step": "s21",
+  "type": "likert",
+  "text": "How clear were the booking rules (how far ahead, who may use it, time limits) before you applied?",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM6",
+  "step": "s21",
+  "type": "likert",
+  "text": "Before your booking was confirmed, how clear was the amount you had to pay?",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM7",
+  "step": "s21",
+  "type": "multi",
+  "text": "Which of these problems happened with an amenity booking? Select all that apply.",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM8_a",
+  "step": "s21",
+  "type": "likert",
+  "text": "How fully did you receive proof of your booking?",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM8_b",
+  "step": "s21",
+  "type": "likert",
+  "text": "How fully did you receive proof of what you paid?",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM9",
+  "step": "s21",
+  "type": "likert",
+  "text": "How confident are you that amenity payments to the HOA are recorded properly?",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM10",
+  "step": "s21",
+  "type": "likert",
+  "text": "How well do you know how the amenity fees collected by the HOA are used?",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM11",
+  "step": "s21",
+  "type": "likert",
+  "text": "As a tenant, how sure are you whether you may reserve the amenities?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM12_a",
+  "step": "s21",
+  "type": "likert",
+  "text": "How easy or difficult is it to arrange the renting of chairs, tables, or other items?",
+  "rule": "(AM1 includes “Chairs or tables for rent” or AM1 includes “Other rented items (ladder, speaker)”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM12_b",
+  "step": "s21",
+  "type": "likert",
+  "text": "How easy or difficult is it to return rented chairs, tables, or other items?",
+  "rule": "(AM1 includes “Chairs or tables for rent” or AM1 includes “Other rented items (ladder, speaker)”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM13",
+  "step": "s21",
+  "type": "single",
+  "text": "How do you usually pay HOA amenity fees?",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AM14",
+  "step": "s21",
+  "type": "likert",
+  "text": "How comfortable are you with HOA staff keeping a record of the amounts you pay for amenities?",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CL1",
+  "step": "s20",
+  "type": "single",
+  "text": "In the past 12 months, did you ask the HOA for permission to hold an event that blocked or closed the street?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.4"
+  ]
+ },
+ {
+  "code": "CL2",
+  "step": "s20",
+  "type": "single",
+  "text": "In the past 12 months, was your street blocked or closed by someone else's event or work?",
+  "rule": null,
+  "objective": [
+   "O2.4"
+  ]
+ },
+ {
+  "code": "CL3",
+  "step": "s20",
+  "type": "multi",
+  "text": "How did you find out about the closure? Select all that apply.",
+  "rule": "CL2 is one of “Often”, “Sometimes”",
+  "objective": [
+   "O2.4",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CL4",
+  "step": "s20",
+  "type": "likert",
+  "text": "How would you rate the notice you get before a street closure that affects you?",
+  "rule": "CL2 is one of “Often”, “Sometimes”",
+  "objective": [
+   "O2.4"
+  ]
+ },
+ {
+  "code": "CL5",
+  "step": "s20",
+  "type": "likert",
+  "text": "How well do you know which route to take when your street is closed?",
+  "rule": "CL2 is one of “Often”, “Sometimes”",
+  "objective": [
+   "O2.4"
+  ]
+ },
+ {
+  "code": "CL6",
+  "step": "s20",
+  "type": "likert",
+  "text": "How clear were the steps to get permission for a street event?",
+  "rule": "CL1 is “Yes”",
+  "objective": [
+   "O2.4"
+  ]
+ },
+ {
+  "code": "CL7",
+  "step": "s20",
+  "type": "likert",
+  "text": "How clear were the allowed hours for events?",
+  "rule": "CL1 is “Yes”",
+  "objective": [
+   "O2.4"
+  ]
+ },
+ {
+  "code": "CL8",
+  "step": "s20",
+  "type": "single",
+  "text": "How soon before a closure would you want to be told?",
+  "rule": null,
+  "objective": [
+   "O2.4",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CL9",
+  "step": "s20",
+  "type": "multi",
+  "text": "How would you want to be told? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O2.4",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CL10",
+  "step": "s20",
+  "type": "single",
+  "text": "When a street is closed, which would help you more?",
+  "rule": null,
+  "objective": [
+   "O2.4"
+  ]
+ },
+ {
+  "code": "DF1",
+  "step": "s23",
+  "type": "single",
+  "text": "How do you usually get HOA forms?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "DF2",
+  "step": "s23",
+  "type": "single",
+  "text": "How do you usually print a form?",
+  "rule": "DF1 is not “I have not used HOA forms” and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "DF3",
+  "step": "s23",
+  "type": "single",
+  "text": "When a form needs a signature, what would you prefer?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "DF4",
+  "step": "s23",
+  "type": "single",
+  "text": "In the past 12 months, how many times did you have to redo a form because of missing or wrong information?",
+  "rule": "DF1 is not “I have not used HOA forms” and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "DF5",
+  "step": "s23",
+  "type": "likert",
+  "text": "How helpful would forms already filled in with your saved details be?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "DF6",
+  "step": "s23",
+  "type": "likert",
+  "text": "How likely are you to keep a digital copy of every form you submit?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "DF7",
+  "step": "s23",
+  "type": "likert",
+  "text": "How useful is a printed copy of your completed form when something needs your signature or thumbmark?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AN1",
+  "step": "s22",
+  "type": "multi",
+  "text": "Where do you usually find out about HOA announcements and events? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN2",
+  "step": "s22",
+  "type": "single",
+  "text": "In the past 12 months, how often did you miss an HOA announcement or event that you wanted to know about?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN3",
+  "step": "s22",
+  "type": "likert",
+  "text": "How easily can you tell which HOA messages and posts are official?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN4",
+  "step": "s22",
+  "type": "likert",
+  "text": "How often do HOA announcements reach you early enough to act on them?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN5",
+  "step": "s22",
+  "type": "multi",
+  "text": "Which kinds of notices do you want to receive? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN6",
+  "step": "s22",
+  "type": "single",
+  "text": "Thinking of the most recent HOA general assembly, did you attend it?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN7_a",
+  "step": "s22",
+  "type": "likert",
+  "text": "Before the most recent general assembly, how well did you know the date, time, and place?",
+  "rule": "AN6 is not “Not applicable”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN7_b",
+  "step": "s22",
+  "type": "likert",
+  "text": "Before the most recent general assembly, how well did you know the topics to be discussed?",
+  "rule": "AN6 is not “Not applicable”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN8",
+  "step": "s22",
+  "type": "likert",
+  "text": "If you could not attend a general assembly, how much would you want to choose someone to attend for you, using the website?",
+  "rule": "A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”, “Family or household member of a homeowner” and AN6 is one of “No, I knew but could not attend”, “No, I chose not to attend”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN9",
+  "step": "s22",
+  "type": "multi",
+  "text": "How do you find out whether an amenity is free on a date you want? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O2.1",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN10",
+  "step": "s22",
+  "type": "single",
+  "text": "In the past 12 months, how many times did you find an amenity reserved or closed when you wanted to use it, without being told beforehand?",
+  "rule": "(AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”)",
+  "objective": [
+   "O2.1",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN11",
+  "step": "s22",
+  "type": "likert",
+  "text": "How okay is it for you that an amenity marked \"Reserved\" or \"Closed\" does not show the household's name?",
+  "rule": null,
+  "objective": [
+   "O2.1",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN12",
+  "step": "s22",
+  "type": "single",
+  "text": "How would you prefer to see upcoming HOA events and assemblies?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "AN13",
+  "step": "s22",
+  "type": "likert",
+  "text": "How much do you want to choose which kinds of notices you receive?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH1",
+  "step": "s18",
+  "type": "single",
+  "text": "Do you know that the HOA has a Facebook account?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH2",
+  "step": "s18",
+  "type": "single",
+  "text": "Do you know that the HOA has a website?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH3",
+  "step": "s18",
+  "type": "multi",
+  "text": "Which do you use to get HOA information? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH4",
+  "step": "s18",
+  "type": "single",
+  "text": "Which one do you rely on most?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH5",
+  "step": "s18",
+  "type": "single",
+  "text": "In the past 3 months, how often did you check HOA announcements?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH6",
+  "step": "s18",
+  "type": "likert",
+  "text": "How up to date do you feel with HOA announcements?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH7",
+  "step": "s18",
+  "type": "single",
+  "text": "In the past 12 months, did you miss an announcement you later wished you had seen?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH8",
+  "step": "s18",
+  "type": "multi",
+  "text": "What did you miss? Select all that apply.",
+  "rule": "CH7 is one of “Once”, “Several times”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH9",
+  "step": "s18",
+  "type": "single",
+  "text": "How did you find out you had missed it?",
+  "rule": "CH7 is one of “Once”, “Several times”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH10",
+  "step": "s18",
+  "type": "likert",
+  "text": "How confident are you that you can tell whether a message that claims to be from the HOA is real?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH11",
+  "step": "s18",
+  "type": "single",
+  "text": "Have you ever been unsure whether an announcement was official?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH12",
+  "step": "s18",
+  "type": "single",
+  "text": "How would you check whether an announcement is official?",
+  "rule": "CH11 is one of “Once”, “Several times”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH13",
+  "step": "s18",
+  "type": "single",
+  "text": "In the past 12 months, did you send a message to the HOA and not get a reply?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.5",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CH13b",
+  "step": "s18",
+  "type": "single",
+  "text": "How long did you wait?",
+  "rule": "CH13 is “Yes”",
+  "objective": [
+   "O2.5",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CH14",
+  "step": "s18",
+  "type": "single",
+  "text": "Were you told how to get HOA announcements when you moved in?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH15",
+  "step": "s18",
+  "type": "single",
+  "text": "In the past 3 months, did you receive HOA announcements directly or through someone else?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH16",
+  "step": "s18",
+  "type": "likert",
+  "text": "How easy or difficult is it to find HOA announcements?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH17",
+  "step": "s18",
+  "type": "likert",
+  "text": "How often are HOA announcements posted early enough for you to act on them?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH18",
+  "step": "s18",
+  "type": "likert",
+  "text": "How easy or difficult is it to understand HOA announcements?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH19",
+  "step": "s18",
+  "type": "likert",
+  "text": "How easy or difficult is it to get information from the HOA's Facebook account?",
+  "rule": "CH1 is one of “Yes, and I follow it”, “Yes, but I do not follow it”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH20",
+  "step": "s18",
+  "type": "likert",
+  "text": "How easy or difficult is it to find information on the HOA website?",
+  "rule": "CH2 is “Yes, and I have visited it”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH21",
+  "step": "s18",
+  "type": "likert",
+  "text": "How often do HOA announcements reach tenants as well as owners?",
+  "rule": "CH6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or CH16 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "CH22",
+  "step": "s18",
+  "type": "likert",
+  "text": "When you ask a question about an announcement, how often do you get an answer?",
+  "rule": "CH10 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or CH18 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”",
+  "objective": [
+   "O2.5",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CH23",
+  "step": "s18",
+  "type": "likert",
+  "text": "How often does the information on one HOA channel match the information on the others?",
+  "rule": "CH10 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or CH17 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "H1",
+  "step": "s11",
+  "type": "multi",
+  "text": "Which HOA transactions did your household do in the past 12 months? Select all that apply.",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”, “Family or household member of a homeowner” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "H2",
+  "step": "s11",
+  "type": "likert",
+  "text": "Compared with what you expected, how many office visits did it take to complete HOA clearances, forms, and permits?",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”, “Family or household member of a homeowner” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "H3",
+  "step": "s11",
+  "type": "likert",
+  "text": "How easy or difficult is it to get your tenant registered or approved with the HOA?",
+  "rule": "((A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and H1 includes “Tenant registration or authorization”) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "H4",
+  "step": "s11",
+  "type": "text",
+  "text": "Describe one HOA transaction that took the longest, and why.",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”, “Family or household member of a homeowner” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T1",
+  "step": "s11",
+  "type": "multi",
+  "text": "Which HOA requirements did your household deal with as tenants in the past 12 months? Select all that apply.",
+  "rule": "(A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T2",
+  "step": "s11",
+  "type": "likert",
+  "text": "How clear are the HOA's forms and requirements for tenants?",
+  "rule": "(A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T3",
+  "step": "s11",
+  "type": "likert",
+  "text": "How many steps does it take to complete HOA requirements as a tenant, such as getting the owner's documents or signature?",
+  "rule": "(A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T4",
+  "step": "s11",
+  "type": "text",
+  "text": "Which HOA requirement was hardest for your household as a tenant?",
+  "rule": "(A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "H6",
+  "step": "s11",
+  "type": "likert",
+  "text": "How easy or difficult is it to get a clearance or certificate from the HOA?",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”, “Family or household member of a homeowner” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "H7",
+  "step": "s11",
+  "type": "likert",
+  "text": "How reasonable is the time it takes to process renovation permits?",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”, “Family or household member of a homeowner” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "H8",
+  "step": "s11",
+  "type": "likert",
+  "text": "How clear are the requirements for a renovation permit?",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”, “Family or household member of a homeowner” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "H9",
+  "step": "s11",
+  "type": "likert",
+  "text": "How easy or difficult is it to apply for a vehicle sticker?",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”, “Family or household member of a homeowner” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "H13",
+  "step": "s11",
+  "type": "likert",
+  "text": "How well do you know how long a clearance or permit will take before you apply?",
+  "rule": "((A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”, “Family or household member of a homeowner” and (H2 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)” or H6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T6",
+  "step": "s11",
+  "type": "likert",
+  "text": "How easy or difficult is it to register as a tenant with the HOA?",
+  "rule": "(A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T11",
+  "step": "s11",
+  "type": "likert",
+  "text": "How clear is it to you who to contact at the HOA about tenant concerns?",
+  "rule": "(A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T12",
+  "step": "s11",
+  "type": "likert",
+  "text": "How fast is your move-in clearance processed?",
+  "rule": "((A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and T1 includes “Move-in clearance”) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T13",
+  "step": "s11",
+  "type": "likert",
+  "text": "How easy or difficult is it to find the list of HOA requirements for tenants without asking someone?",
+  "rule": "(A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T10_a",
+  "step": "s11",
+  "type": "likert",
+  "text": "How easy or difficult is it to get vehicle stickers as a tenant?",
+  "rule": "((A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and (T6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or T13 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T10_b",
+  "step": "s11",
+  "type": "likert",
+  "text": "How easy or difficult is it to get visitor passes as a tenant?",
+  "rule": "((A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and (T6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or T13 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T14",
+  "step": "s11",
+  "type": "likert",
+  "text": "How many trips to the HOA office do you need to finish your tenant registration?",
+  "rule": "((A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and (T3 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)” or T6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T15",
+  "step": "s11",
+  "type": "likert",
+  "text": "How well do you understand which HOA requirements are yours as a tenant and which are the owner's?",
+  "rule": "((A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and T2 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "T16",
+  "step": "s11",
+  "type": "likert",
+  "text": "How reasonable are the documents the HOA asks tenants to provide?",
+  "rule": "((A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and (T3 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)” or T1 includes “Forms needing the owner's signature or documents”)) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO1",
+  "step": "s16",
+  "type": "single",
+  "text": "Before you moved in, did the owner of your unit explain the subdivision rules to you?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO2",
+  "step": "s16",
+  "type": "multi",
+  "text": "How did the owner explain the rules? Select all that apply.",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and TO1 is one of “Yes, fully”, “Yes, partly”",
+  "objective": [
+   "O2.1",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "TO3",
+  "step": "s16",
+  "type": "multi",
+  "text": "Which areas were covered? Select all that apply.",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and TO1 is one of “Yes, fully”, “Yes, partly”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO4",
+  "step": "s16",
+  "type": "likert",
+  "text": "How clear was the orientation you received?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and TO1 is one of “Yes, fully”, “Yes, partly”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO5",
+  "step": "s16",
+  "type": "multi",
+  "text": "Did anyone else explain the rules to you? Select all that apply.",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and TO1 is one of “Yes, partly”, “No”, “Not sure”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO6",
+  "step": "s16",
+  "type": "multi",
+  "text": "How did you learn the rules? Select all that apply.",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and TO1 is one of “Yes, partly”, “No”, “Not sure”",
+  "objective": [
+   "O2.1",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "TO7",
+  "step": "s16",
+  "type": "single",
+  "text": "Since you moved in, did you learn a rule only after a warning, notice, or complaint?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and TO1 is one of “Yes, partly”, “No”, “Not sure”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO8",
+  "step": "s16",
+  "type": "single",
+  "text": "Since you moved in, did you ever break a rule without knowing it?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and TO1 is one of “Yes, partly”, “No”, “Not sure”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO9",
+  "step": "s16",
+  "type": "multi",
+  "text": "What would have helped you learn the rules sooner? Select all that apply.",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and TO1 is one of “Yes, partly”, “No”, “Not sure”",
+  "objective": [
+   "O2.1",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "TO10",
+  "step": "s16",
+  "type": "single",
+  "text": "Has the HOA ever given you the rules directly?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO11",
+  "step": "s16",
+  "type": "single",
+  "text": "Whose job should it be to inform tenants of the rules?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O2.1",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "TO13_a",
+  "step": "s16",
+  "type": "likert",
+  "text": "When something in a rented unit needs to be fixed, how quickly can the owner and the tenant reach each other?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO13_b",
+  "step": "s16",
+  "type": "likert",
+  "text": "When something in a rented unit needs to be signed, how quickly can the owner and the tenant reach each other?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO14",
+  "step": "s16",
+  "type": "likert",
+  "text": "How often are tenants told the subdivision rules before or when they move in?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O2.1",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "TO12",
+  "step": "s16",
+  "type": "likert",
+  "text": "How prepared do you feel to follow the subdivision rules?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and (TO1 is one of “Yes, partly”, “No”, “Not sure” or TO14 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO15",
+  "step": "s16",
+  "type": "likert",
+  "text": "How reasonable is the number of steps to get HOA forms, permits, or passes for a rented unit?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO16",
+  "step": "s16",
+  "type": "likert",
+  "text": "How long does it take to get the owner's signature or documents for HOA forms?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO17",
+  "step": "s16",
+  "type": "likert",
+  "text": "When a rule is broken in a rented unit, how often does the right person, owner or tenant, receive the notice?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO18",
+  "step": "s16",
+  "type": "likert",
+  "text": "How fairly do neighbors treat tenants compared with owners?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and (TO13 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or TO14 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or TO15 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or TO16 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or TO17 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO19",
+  "step": "s16",
+  "type": "likert",
+  "text": "How fairly does the HOA treat tenants compared with owners?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and (TO13 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or TO14 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or TO15 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or TO16 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or TO17 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "TO20",
+  "step": "s16",
+  "type": "likert",
+  "text": "How helpful would a standard HOA orientation sheet be for owners orienting their tenants?",
+  "rule": "A1 is one of “Tenant or lessee”, “Family or household member of a tenant or lessee” and (TO13 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or TO14 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or TO15 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or TO16 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or TO17 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O2.1",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "OM1",
+  "step": "s17",
+  "type": "single",
+  "text": "When you take in a new tenant, how often do you explain the subdivision rules to them?",
+  "rule": "A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and A13 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "OM2",
+  "step": "s17",
+  "type": "multi",
+  "text": "How do you explain the rules to them? Select all that apply.",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and A13 is “Yes”) and OM1 is one of “Always”, “Sometimes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "OM3",
+  "step": "s17",
+  "type": "likert",
+  "text": "How quickly can the owner and the tenant reach each other when something needs to be fixed or signed?",
+  "rule": "A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and A13 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "OM4",
+  "step": "s17",
+  "type": "likert",
+  "text": "How well are tenants told the subdivision rules before or when they move in?",
+  "rule": "A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and A13 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "OM5",
+  "step": "s17",
+  "type": "likert",
+  "text": "How reasonable is the number of steps to get HOA forms, permits, or passes for a rented unit?",
+  "rule": "A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and A13 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "OM6",
+  "step": "s17",
+  "type": "likert",
+  "text": "How long are the delays in getting the owner's signature or documents for HOA forms?",
+  "rule": "A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and A13 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "OM7",
+  "step": "s17",
+  "type": "likert",
+  "text": "How often does the right person, owner or tenant, receive the notice when a rule is broken in a rented unit?",
+  "rule": "A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and A13 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "OM8",
+  "step": "s17",
+  "type": "likert",
+  "text": "Compared with owners, how are tenants treated by neighbors?",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and A13 is “Yes”) and (OM3 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or OM4 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or OM5 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or OM6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or OM7 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "OM9",
+  "step": "s17",
+  "type": "likert",
+  "text": "Compared with owners, how are tenants treated by the HOA?",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and A13 is “Yes”) and (OM3 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or OM4 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or OM5 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or OM6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or OM7 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "OM10",
+  "step": "s17",
+  "type": "likert",
+  "text": "How helpful would a standard HOA orientation sheet be for owners to orient their tenants?",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and A13 is “Yes”) and (OM3 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or OM4 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or OM5 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or OM6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or OM7 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "OM11",
+  "step": "s17",
+  "type": "likert",
+  "text": "How well do you understand your responsibilities as the owner of a rented unit?",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and A13 is “Yes”) and (OM1 is one of “Sometimes”, “Never” or OM7 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "OM12",
+  "step": "s17",
+  "type": "likert",
+  "text": "How sure are you that your tenant knows the subdivision rules?",
+  "rule": "(A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner” and A13 is “Yes”) and (OM1 is one of “Sometimes”, “Never” or OM4 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC1",
+  "step": "s14",
+  "type": "multi",
+  "text": "In the past 12 months, which of these concerns have you experienced in your neighborhood? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC2",
+  "step": "s14",
+  "type": "multi",
+  "text": "Which of these are the most serious for you? Select up to 3.",
+  "rule": "CC1 does not include “None of these”",
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC2b",
+  "step": "s14",
+  "type": "single",
+  "text": "Which one is the most serious? The next questions are about this one.",
+  "rule": "CC2 has an answer",
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC3",
+  "step": "s14",
+  "type": "single",
+  "text": "How often has this concern happened in the past 12 months?",
+  "rule": "CC2b has an answer",
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC4",
+  "step": "s14",
+  "type": "single",
+  "text": "In the past 12 months, did you report this concern to anyone?",
+  "rule": "CC2b has an answer",
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC5",
+  "step": "s14",
+  "type": "multi",
+  "text": "Who did you report it to? Select all that apply.",
+  "rule": "CC2b has an answer and CC4 is “Yes”",
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC6",
+  "step": "s14",
+  "type": "multi",
+  "text": "Why did you not report it? Select all that apply.",
+  "rule": "CC2b has an answer and CC4 is “No”",
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC7",
+  "step": "s14",
+  "type": "single",
+  "text": "How long did it take to get a response?",
+  "rule": "CC2b has an answer and CC4 is “Yes”",
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC8",
+  "step": "s14",
+  "type": "single",
+  "text": "Was the concern resolved?",
+  "rule": "CC2b has an answer and CC4 is “Yes”",
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC9",
+  "step": "s14",
+  "type": "likert",
+  "text": "How satisfied are you with how your report was handled?",
+  "rule": "CC2b has an answer and CC4 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC10",
+  "step": "s14",
+  "type": "likert",
+  "text": "How likely is it that an advance notice or reminder would have prevented this concern?",
+  "rule": "CC2b has an answer",
+  "objective": [
+   "O2.5",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "CC11",
+  "step": "s14",
+  "type": "text",
+  "text": "Is there any other concern about the HOA or the neighborhood that was not on the list?",
+  "rule": null,
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "CC12",
+  "step": "s14",
+  "type": "likert",
+  "text": "How comfortable do you feel reporting a concern to the HOA?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC13",
+  "step": "s14",
+  "type": "likert",
+  "text": "How seriously does the HOA take concerns reported to it?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC14",
+  "step": "s14",
+  "type": "likert",
+  "text": "How well is noise in your neighborhood kept at a reasonable level?",
+  "rule": null,
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "CC15",
+  "step": "s14",
+  "type": "likert",
+  "text": "How well is parking in your neighborhood kept in order?",
+  "rule": null,
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "CC16",
+  "step": "s14",
+  "type": "likert",
+  "text": "How well are garbage and sanitation managed in your neighborhood?",
+  "rule": null,
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "CC17",
+  "step": "s14",
+  "type": "likert",
+  "text": "How well are pets in your neighborhood kept under control?",
+  "rule": "CC1 includes “Pets” or CC16 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”",
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "CC18",
+  "step": "s14",
+  "type": "likert",
+  "text": "How reasonable are the hours of construction and repair work near your home?",
+  "rule": "CC1 includes “Construction or renovation” or CC14 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”",
+  "objective": [
+   "O2.4",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "CC19",
+  "step": "s14",
+  "type": "likert",
+  "text": "How respectfully do visitors to your neighborhood behave?",
+  "rule": "CC1 includes “Visitors or loitering” or CC15 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”",
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "CC20",
+  "step": "s14",
+  "type": "single",
+  "text": "How did you send your last complaint to the HOA?",
+  "rule": "CC4 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC21",
+  "step": "s14",
+  "type": "likert",
+  "text": "How well were you told what action was taken on your complaint?",
+  "rule": "CC4 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC22",
+  "step": "s14",
+  "type": "likert",
+  "text": "How clear was it who was handling your complaint?",
+  "rule": "CC4 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC23",
+  "step": "s14",
+  "type": "likert",
+  "text": "How much did having to name the other person and give their address make you hesitate to file?",
+  "rule": "CC4 is “Yes” or CC6 has an answer",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "CC24",
+  "step": "s14",
+  "type": "likert",
+  "text": "How much would you want to follow the progress of your complaint online?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "HR1",
+  "step": "s15",
+  "type": "likert",
+  "text": "How familiar are you with the subdivision's house rules?",
+  "rule": null,
+  "objective": [
+   "O2.4",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "HR2a",
+  "step": "s15",
+  "type": "likert",
+  "text": "How well do you know what is expected of residents about noise?",
+  "rule": "HR1 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or CC1 includes “Noise”",
+  "objective": [
+   "O2.4",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "HR2b",
+  "step": "s15",
+  "type": "likert",
+  "text": "How well do you know what is expected of residents about parking?",
+  "rule": "HR1 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or CC1 includes “Parking or blocked driveways”",
+  "objective": [
+   "O2.4",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "HR2c",
+  "step": "s15",
+  "type": "likert",
+  "text": "How well do you know what is expected of residents about construction and renovation?",
+  "rule": "HR1 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or CC1 includes “Construction or renovation” or A5 is “Yes”",
+  "objective": [
+   "O2.4",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "HR2d",
+  "step": "s15",
+  "type": "likert",
+  "text": "How well do you know what is expected of residents about visitors and gate entry?",
+  "rule": "HR1 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or P1 does not include “None of these” or CC1 includes “Visitors or loitering”",
+  "objective": [
+   "O2.3",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "HR2e",
+  "step": "s15",
+  "type": "likert",
+  "text": "How well do you know what is expected of residents about pets?",
+  "rule": "HR1 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or CC1 includes “Pets”",
+  "objective": [
+   "O2.4",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "HR3a",
+  "step": "s15",
+  "type": "likert",
+  "text": "How well do you know what counts as a violation of the house rules?",
+  "rule": null,
+  "objective": [
+   "O2.4",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "HR3b",
+  "step": "s15",
+  "type": "likert",
+  "text": "How well do you know how to report a violation?",
+  "rule": null,
+  "objective": [
+   "O2.4",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "HR3c",
+  "step": "s15",
+  "type": "likert",
+  "text": "How well do you know what happens after a violation is reported?",
+  "rule": null,
+  "objective": [
+   "O2.4",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "HR4",
+  "step": "s15",
+  "type": "multi",
+  "text": "Where did you learn the house rules? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "HR6",
+  "step": "s15",
+  "type": "likert",
+  "text": "How easy or difficult is it to find the house rules when you need them?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "O1",
+  "step": "s26",
+  "type": "nested_multi",
+  "text": "Besides what was asked, which of these HOA-related problems have you experienced? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "O2",
+  "step": "s26",
+  "type": "text",
+  "text": "Is there any other problem with HOA services that you would like us to know about?",
+  "rule": null,
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "O3",
+  "step": "s26",
+  "type": "text",
+  "text": "What other problems do you and your household face in the community, even if they have nothing to do with the HOA?",
+  "rule": null,
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "B1",
+  "step": "s3",
+  "type": "multi",
+  "text": "Which devices do you use regularly? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B2",
+  "step": "s3",
+  "type": "single",
+  "text": "What kind of phone do you mainly use?",
+  "rule": "B1 does not include “None of these”",
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B3",
+  "step": "s3",
+  "type": "single",
+  "text": "How do you mainly get online?",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B4",
+  "step": "s3",
+  "type": "single",
+  "text": "In the past 3 months, how often did you go online?",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B5",
+  "step": "s3",
+  "type": "single",
+  "text": "In the past 12 months, how often did you send forms, book, or order things online?",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B6",
+  "step": "s4",
+  "type": "single",
+  "text": "About how much do you spend on mobile data or internet each month, in pesos?",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B7",
+  "step": "s4",
+  "type": "likert",
+  "text": "How often is your internet connection stable enough to finish an online form without interruption?",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B14",
+  "step": "s4",
+  "type": "likert",
+  "text": "How often can you use a website without asking someone for help?",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B10",
+  "step": "s4",
+  "type": "likert",
+  "text": "How comfortable are you filling out a form on your phone?",
+  "rule": "B1 does not include “None of these” and (B14 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or B7 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B15",
+  "step": "s4",
+  "type": "likert",
+  "text": "How easy or difficult is it to afford enough mobile data or Wi-Fi to use online services?",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B8",
+  "step": "s4",
+  "type": "likert",
+  "text": "How often do you avoid installing new apps because of limited phone storage or mobile data?",
+  "rule": "B1 does not include “None of these” and (B15 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or B7 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B16_a",
+  "step": "s4",
+  "type": "likert",
+  "text": "How safe do you feel sending forms online?",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B16_b",
+  "step": "s4",
+  "type": "likert",
+  "text": "How safe do you feel making payments online?",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B11",
+  "step": "s4",
+  "type": "likert",
+  "text": "How easy or difficult is it to read text on your phone screen?",
+  "rule": "B1 does not include “None of these” and (B14 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or B16 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O1",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "B18",
+  "step": "s4",
+  "type": "likert",
+  "text": "How often do you check your phone or email to see important notices?",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B13",
+  "step": "s4",
+  "type": "likert",
+  "text": "How well do you know how to upload a file or photo to a website?",
+  "rule": "B1 does not include “None of these” and (B14 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or B18 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B9",
+  "step": "s4",
+  "type": "likert",
+  "text": "How comfortable are you opening a website on your phone browser instead of installing an app?",
+  "rule": "B1 does not include “None of these” and (B14 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or B18 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”)",
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B19",
+  "step": "s4",
+  "type": "likert",
+  "text": "How easy or difficult is it to open and save a document file, such as a form, on your phone?",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "B20",
+  "step": "s4",
+  "type": "single",
+  "text": "Who usually prints documents for your household?",
+  "rule": null,
+  "objective": [
+   "O1"
+  ]
+ },
+ {
+  "code": "F1_a",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to register your visitors online before they arrive?",
+  "rule": null,
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "F1_b",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to register your workers online before they arrive?",
+  "rule": null,
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "F2",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use a website to ask for permission to hold an event that closes the street?",
+  "rule": null,
+  "objective": [
+   "O2.4"
+  ]
+ },
+ {
+  "code": "F3",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use online forms to register or authorize your tenant with the HOA?",
+  "rule": "A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F4",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to register online by sending a photo of your valid ID?",
+  "rule": null,
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "F5",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to send a request or concern to the HOA online?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F12",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use a website to read HOA announcements and notices?",
+  "rule": "F1 is one of “4 (Likely)”, “5 (Very likely)” or F5 is one of “4 (Likely)”, “5 (Very likely)”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "F13",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use text message reminders about HOA rules and notices?",
+  "rule": "F1 is one of “4 (Likely)”, “5 (Very likely)” or F5 is one of “4 (Likely)”, “5 (Very likely)”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "F14",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use a website to apply for papers you need from the HOA?",
+  "rule": "F1 is one of “4 (Likely)”, “5 (Very likely)” or F3 is one of “4 (Likely)”, “5 (Very likely)” or F4 is one of “4 (Likely)”, “5 (Very likely)” or F5 is one of “4 (Likely)”, “5 (Very likely)”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F15",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use a website to reserve an amenity?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F16",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to get proof of your booking from the website, as a download or printout?",
+  "rule": "F15 is one of “4 (Likely)”, “5 (Very likely)”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F17",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to submit your construction permit documents online?",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F18_a",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use a website to apply for IDs for your workers?",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.3",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F18_b",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use a website to apply for work or overtime permits for your workers?",
+  "rule": "A5 is “Yes”",
+  "objective": [
+   "O2.3",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F19",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to receive notices of street closures by text message or website?",
+  "rule": null,
+  "objective": [
+   "O2.4",
+   "O2.5"
+  ]
+ },
+ {
+  "code": "F20",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to download and print a copy of any of your submitted forms?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F21",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use text or email updates on the status of your requests?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F22",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to book an appointment time online for steps that must be done at the office?",
+  "rule": "F1 is one of “4 (Likely)”, “5 (Very likely)” or F3 is one of “4 (Likely)”, “5 (Very likely)” or F4 is one of “4 (Likely)”, “5 (Very likely)” or F5 is one of “4 (Likely)”, “5 (Very likely)”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F23_a",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use a website to file a complaint?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F23_b",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use a website to follow the progress of a complaint?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F24",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to read HOA announcements on one official page of the website?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "F25",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use an online community calendar of HOA events?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "F26_a",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use an online notice for a general assembly to say if you will attend?",
+  "rule": "A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”, “Family or household member of a homeowner”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "F26_b",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use an online notice for a general assembly to name someone to attend for you?",
+  "rule": "A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”, “Family or household member of a homeowner”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "F27",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to check on the website whether an amenity is open or taken on a date, without making a booking?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F28_a",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to choose which kinds of HOA notices you receive?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "F28_b",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to choose whether HOA notices come by text, email, or website?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "F29",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to use a map that shows the detour when your street is closed?",
+  "rule": null,
+  "objective": [
+   "O2.4"
+  ]
+ },
+ {
+  "code": "F30",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to search the website for HOA rules and official decisions of the Board?",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "F31",
+  "step": "s5",
+  "type": "likert",
+  "text": "How likely are you to add HOA events to your phone calendar from the website?",
+  "rule": "F25 is one of “4 (Likely)”, “5 (Very likely)”",
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "F7",
+  "step": "s6",
+  "type": "likert",
+  "text": "How much would a website with these features help solve the problems you face as a resident?",
+  "rule": null,
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "F8",
+  "step": "s6",
+  "type": "multi",
+  "text": "Which of these would you want available first? Select up to 3.",
+  "rule": null,
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F9",
+  "step": "s6",
+  "type": "multi",
+  "text": "What might keep you from using this website? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O1",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "F10",
+  "step": "s6",
+  "type": "text",
+  "text": "Is there another feature or service you would want from this kind of website?",
+  "rule": null,
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "FN1",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: Registering visitors and workers online before they arrive.",
+  "rule": null,
+  "objective": [
+   "O2.3"
+  ]
+ },
+ {
+  "code": "FN2",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: Online owner and tenant forms.",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "FN3",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: Online registration with a photo of your ID.",
+  "rule": null,
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "FN4",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: Requests and complaints with status tracking.",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "FN5",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: Construction permits, worker IDs, and work permits.",
+  "rule": null,
+  "objective": [
+   "O2.1",
+   "O2.3"
+  ]
+ },
+ {
+  "code": "FN6",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: Amenity reservations and availability calendar.",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "FN7",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: Street closure permits, notices, and detour.",
+  "rule": null,
+  "objective": [
+   "O2.4"
+  ]
+ },
+ {
+  "code": "FN8",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: Announcement board, community calendar, and assembly notices.",
+  "rule": null,
+  "objective": [
+   "O2.5"
+  ]
+ },
+ {
+  "code": "FN9",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: Printable copies of forms.",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "FN10",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: A computer check of your form or ID photo before an HOA person reviews it.",
+  "rule": null,
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "FN11",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: Letting a representative use the website for you.",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "FN12",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: Booking a time online for steps done at the office.",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "FN13",
+  "step": "s6",
+  "type": "single",
+  "text": "How important is this feature to you or your household? Feature: A version of the website that is easier to see and use.",
+  "rule": null,
+  "objective": [
+   "O2.1",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "FN14",
+  "step": "s6",
+  "type": "multi",
+  "text": "Which of these would you not want to use? Select up to 3.",
+  "rule": null,
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "FN15",
+  "step": "s6",
+  "type": "text",
+  "text": "Which feature, if any, worries you most? Why? (optional, short answer)",
+  "rule": null,
+  "objective": [
+   "O-GEN",
+   "O1"
+  ]
+ },
+ {
+  "code": "FN16",
+  "step": "s6",
+  "type": "text",
+  "text": "Is there an HOA service problem that none of these features would solve? (optional, short answer)",
+  "rule": null,
+  "objective": [
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "AV1",
+  "step": "s24",
+  "type": "likert",
+  "text": "How comfortable are you with a computer check that tells you if your form or ID photo is missing something before a person at the HOA looks at it?",
+  "rule": null,
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "AV2",
+  "step": "s24",
+  "type": "likert",
+  "text": "If your form has a problem, how much would you want to be told right away so you can fix it yourself?",
+  "rule": "AV1 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)”",
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "AV3",
+  "step": "s24",
+  "type": "likert",
+  "text": "How important is it to you that a person at the HOA, not a computer, makes the final decision on your application?",
+  "rule": null,
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "AV4",
+  "step": "s24",
+  "type": "likert",
+  "text": "How worried are you that a computer check could wrongly reject a correct document?",
+  "rule": null,
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "AV5",
+  "step": "s24",
+  "type": "single",
+  "text": "If the check finds a problem, how would you want to be told?",
+  "rule": "AV1 is one of “3 (Neutral)”, “4 (Agree)”, “5 (Strongly agree)”",
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "NT1",
+  "step": "s25",
+  "type": "multi",
+  "text": "How would you want updates on your requests? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "NT2",
+  "step": "s25",
+  "type": "single",
+  "text": "When would you want to be told?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "NT3",
+  "step": "s25",
+  "type": "likert",
+  "text": "How much would you want to see the full history of your requests in one place?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "DA1",
+  "step": "s25",
+  "type": "multi",
+  "text": "Who would you allow to act for you on the website? Select all that apply.",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "DA2",
+  "step": "s25",
+  "type": "multi",
+  "text": "Which tasks would you allow them to do? Select all that apply.",
+  "rule": "DA1 does not include “No one”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "DA3",
+  "step": "s25",
+  "type": "likert",
+  "text": "How important is it to you to be able to cancel or change who can act for you at any time?",
+  "rule": "DA1 does not include “No one”",
+  "objective": [
+   "O2.1",
+   "O1"
+  ]
+ },
+ {
+  "code": "DA4",
+  "step": "s25",
+  "type": "likert",
+  "text": "How much would you want to be told when your representative submits something for you?",
+  "rule": "DA1 does not include “No one”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "DA5",
+  "step": "s25",
+  "type": "likert",
+  "text": "How much effort does it take to get a signed letter that allows your representative to act for you?",
+  "rule": "A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "SC1",
+  "step": "s25",
+  "type": "multi",
+  "text": "Which times would you most want for in-person steps such as ID pickup, inspection, or signing? Select up to 2.",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "SC2",
+  "step": "s25",
+  "type": "likert",
+  "text": "How helpful would choosing an appointment time online be in saving you a trip to the office?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "R1",
+  "step": "s10",
+  "type": "likert",
+  "text": "How comfortable are you uploading a photo of your valid ID to a secure online form?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "R2",
+  "step": "s10",
+  "type": "likert",
+  "text": "How much do you trust that only HOA staff who need to see your ID would be able to see it?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.2",
+   "O1"
+  ]
+ },
+ {
+  "code": "R3",
+  "step": "s10",
+  "type": "single",
+  "text": "After my ID has been checked, how long should it be kept?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.2",
+   "O1"
+  ]
+ },
+ {
+  "code": "R4",
+  "step": "s10",
+  "type": "likert",
+  "text": "How well do you understand why the HOA needs to check your ID?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "R5",
+  "step": "s10",
+  "type": "likert",
+  "text": "How comfortable are you giving your name and contact details to register online?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "R6",
+  "step": "s10",
+  "type": "likert",
+  "text": "How confident are you that your personal data would be handled safely?",
+  "rule": "A11 is not “I have not done any HOA transaction” and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.2",
+   "O1"
+  ]
+ },
+ {
+  "code": "R7",
+  "step": "s10",
+  "type": "likert",
+  "text": "How much safer would you feel if the HOA explained how your data is protected?",
+  "rule": "((R6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or R2 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.2",
+   "O1"
+  ]
+ },
+ {
+  "code": "R8",
+  "step": "s10",
+  "type": "likert",
+  "text": "How willing are you to wait for the HOA Board to check your registration?",
+  "rule": "(R1 is one of “4 (Agree)”, “5 (Strongly agree)” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "R9",
+  "step": "s10",
+  "type": "likert",
+  "text": "Which do you prefer for showing your ID: in person or uploading it?",
+  "rule": "(R1 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "R12",
+  "step": "s10",
+  "type": "likert",
+  "text": "How well do you understand what happens to your ID photo after it is checked?",
+  "rule": "((R2 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)” or R6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.2",
+   "O1"
+  ]
+ },
+ {
+  "code": "R13",
+  "step": "s10",
+  "type": "likert",
+  "text": "How comfortable are you receiving the result of your ID check by text message or email?",
+  "rule": "((R1 is one of “4 (Agree)”, “5 (Strongly agree)” or R5 is one of “4 (Agree)”, “5 (Strongly agree)”) and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.2"
+  ]
+ },
+ {
+  "code": "R14",
+  "step": "s10",
+  "type": "likert",
+  "text": "How comfortable are you giving your workers' names, photos, and ID copies through a secure website?",
+  "rule": "(A5 is “Yes” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.3",
+   "O2.2"
+  ]
+ },
+ {
+  "code": "R15",
+  "step": "s10",
+  "type": "single",
+  "text": "How long should my workers' documents be kept?",
+  "rule": "(A5 is “Yes” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.3",
+   "O2.2"
+  ]
+ },
+ {
+  "code": "R16",
+  "step": "s10",
+  "type": "likert",
+  "text": "How well do you know who at the HOA can see your workers' documents?",
+  "rule": "(A5 is “Yes” and A11 is not “I have not done any HOA transaction”) and A14 is not “Someone else in the household does”",
+  "objective": [
+   "O2.3",
+   "O1"
+  ]
+ },
+ {
+  "code": "A4",
+  "step": "s12",
+  "type": "single",
+  "text": "Right now, does anyone in your household, including you, have a disability or a condition that limits movement?",
+  "rule": null,
+  "objective": [
+   "O-ROUTE",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC1",
+  "step": "s12",
+  "type": "multi",
+  "text": "What kind of difficulty applies to you or the household member? Select all that apply.",
+  "rule": "A4 is “Yes”",
+  "objective": [
+   "O-ROUTE",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC1_other",
+  "step": "s12",
+  "type": "text",
+  "text": "Other",
+  "rule": "AC1 includes “Other”",
+  "objective": [
+   "O-ROUTE",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "F6",
+  "step": "s12",
+  "type": "likert",
+  "text": "How likely are you to use a version of the website that is made to be easier to see and use?",
+  "rule": "A4 is “Yes” or (F1 is one of “4 (Likely)”, “5 (Very likely)” or F3 is one of “4 (Likely)”, “5 (Very likely)” or F4 is one of “4 (Likely)”, “5 (Very likely)” or F5 is one of “4 (Likely)”, “5 (Very likely)”)",
+  "objective": [
+   "O2.1",
+   "O-GEN"
+  ]
+ },
+ {
+  "code": "AC2",
+  "step": "s12",
+  "type": "likert",
+  "text": "How difficult is it for you or someone in your household to go to the HOA office in person?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC3",
+  "step": "s12",
+  "type": "likert",
+  "text": "How helpful would a website that is easier to see, read, and hear be to you or someone in your household using an online form?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC4",
+  "step": "s12",
+  "type": "single",
+  "text": "If an online service were available, who would use it for the household member who needs help?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC5",
+  "step": "s12",
+  "type": "likert",
+  "text": "How easy or difficult are HOA forms to read and understand?",
+  "rule": null,
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC6",
+  "step": "s12",
+  "type": "likert",
+  "text": "How well can people in your household who need help use a website on their own?",
+  "rule": null,
+  "objective": [
+   "O1",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC7",
+  "step": "s12",
+  "type": "likert",
+  "text": "How helpful would words that are easier to read on a small screen be to you or someone in your household using an online form?",
+  "rule": "AC3 is one of “4 (Agree)”, “5 (Strongly agree)” or AC1 includes “Difficulty seeing” or AC1 includes “Difficulty reading or understanding forms”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC8",
+  "step": "s12",
+  "type": "likert",
+  "text": "How helpful would words and buttons that are easier to see for people with weak eyesight be to you or someone in your household using an online form?",
+  "rule": "AC3 is one of “4 (Agree)”, “5 (Strongly agree)” or AC1 includes “Difficulty seeing”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC9",
+  "step": "s12",
+  "type": "likert",
+  "text": "How helpful would it be to have the form read out loud for you or someone in your household using an online form?",
+  "rule": "AC3 is one of “4 (Agree)”, “5 (Strongly agree)” or AC1 includes “Difficulty seeing”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC10_a",
+  "step": "s12",
+  "type": "likert",
+  "text": "How easy or difficult is it to enter the HOA office and common areas?",
+  "rule": null,
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC10_b",
+  "step": "s12",
+  "type": "likert",
+  "text": "How easy or difficult is it to move around inside the HOA office and common areas?",
+  "rule": null,
+  "objective": [
+   "O-GEN",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC11",
+  "step": "s12",
+  "type": "likert",
+  "text": "How much would you trust a family member or representative to submit forms for you online?",
+  "rule": "AC6 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC13",
+  "step": "s12",
+  "type": "likert",
+  "text": "How helpful would instructions in simple words and short steps be to you or someone in your household using an online service?",
+  "rule": "AC5 is one of “1 (Strongly disagree)”, “2 (Disagree)”, “3 (Neutral)”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC14",
+  "step": "s12",
+  "type": "likert",
+  "text": "How helpful would a printed copy that is easier to read be to you or someone in your household?",
+  "rule": "A4 is “Yes”",
+  "objective": [
+   "O2.1"
+  ]
+ },
+ {
+  "code": "AC15",
+  "step": "s12",
+  "type": "likert",
+  "text": "How easy or difficult is it for you to read and use a map?",
+  "rule": null,
+  "objective": [
+   "O2.4",
+   "O2.1"
+  ]
+ },
+ {
+  "code": "IV1",
+  "step": "s13",
+  "type": "single",
+  "text": "Would you be open to being contacted for a possible follow-up interview?",
+  "rule": null,
+  "objective": [
+   "O-ROUTE"
+  ]
+ }
+]

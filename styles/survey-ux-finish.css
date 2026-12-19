@@ -1,0 +1,668 @@
+/* survey UX: finish (review summary, interview invitation, thank-you) */
+
+/* ---------- Review summary ---------- */
+.review-intro {
+  display: grid;
+  gap: 8px;
+}
+.review-intro p {
+  margin: 0;
+}
+.review-intro__lead {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--sx-text);
+}
+.review-intro__stat {
+  font-size: 15px;
+  color: var(--sx-muted);
+}
+.review-intro__warn {
+  color: color-mix(in srgb, var(--sx-text) 80%, var(--sx-card));
+}
+.review-intro__privacy {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sx-muted);
+}
+
+.review-missing {
+  border-color: var(--sx-error);
+  box-shadow: inset 4px 0 0 var(--sx-error);
+}
+.review-missing__title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--sx-heading);
+}
+.review-missing__list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.review-missing__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--sx-rule, var(--sx-line));
+}
+.review-missing__list li:first-child {
+  border-top: 0;
+}
+.review-missing__n {
+  color: var(--sx-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.review-missing__q {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--sx-text);
+  overflow-wrap: anywhere;
+}
+.review-link {
+  flex: none;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--sx-heading);
+  font: 700 15px var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.review-link:focus-visible {
+  outline: 2px solid var(--sx-focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.review-flag {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sx-error);
+}
+.review-list {
+  margin: 0;
+}
+.review-list .survey-review-row {
+  margin-top: 0;
+}
+.review-list .survey-review-row:first-child {
+  margin-top: 10px;
+}
+.review-list dt,
+.review-list dd {
+  margin: 0;
+}
+.review-submit-note {
+  background: var(--sx-accent-tint);
+}
+.review-submit-note p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--sx-text);
+}
+
+/* ---------- Interview invitation ---------- */
+.iv-page-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.iv-group {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.iv-group > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.iv-group__title {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sx-muted);
+}
+.iv-group .na-input,
+.iv-group .na-date {
+  min-height: 48px;
+  font-size: 16px;
+}
+.iv-group .na-input[aria-invalid='true'] {
+  border-color: var(--sx-error);
+}
+.iv-group .na-meridiem button {
+  min-height: 48px;
+  min-width: 56px;
+}
+.iv-when__time {
+  margin-top: 16px !important;
+  padding-top: 16px;
+  border-top: 1px solid var(--sx-rule, var(--sx-line));
+}
+.iv-summary {
+  margin: 4px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--sx-accent-tint);
+  color: var(--sx-heading);
+  font-size: 15px;
+  font-weight: 700;
+}
+.iv-optout {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sx-muted);
+}
+.iv-sent__title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--sx-heading);
+}
+
+/* ---------- Thank-you ---------- */
+.ty-sheet .ty-badge {
+  margin-inline: auto;
+}
+.ty-sheet .ty-title,
+.ty-sheet .ty-lead {
+  text-align: center;
+}
+.ty-sheet .ty-lead {
+  max-width: 56ch;
+  margin-inline: auto;
+}
+.ty-sheet .ty-notice {
+  max-width: 56ch;
+  margin-inline: auto;
+}
+.ty-sheet .ty-section {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 0;
+}
+.ty-steps__icon {
+  font-weight: 700;
+  font-size: 16px;
+}
+.ty-steps li > div {
+  min-width: 0;
+}
+.ty-steps li:not(:last-child)::before {
+  top: 46px;
+}
+.ty-sheet .ty-list a {
+  display: inline-block;
+  min-height: 24px;
+  color: var(--sx-heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ty-sheet .ty-list a:focus-visible {
+  outline: 2px solid var(--sx-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  .review-missing__list li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+  .review-link {
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ty-sheet .ty-badge,
+  .ty-sheet .ty-title,
+  .ty-sheet .ty-lead,
+  .ty-sheet .ty-notice,
+  .ty-sheet .ty-steps li {
+    animation: none !important;
+  }
+}
+
+/* ---------- Finish: shared buttons ---------- */
+.sf-btn,
+.sf-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 100ms ease;
+}
+.sf-btn {
+  min-height: 52px;
+  min-width: 44px;
+  padding: 0 24px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+.sf-btn--primary {
+  background: var(--sx-primary);
+  border-color: var(--sx-primary-line);
+  color: var(--sx-on-primary);
+}
+.sf-btn--secondary {
+  background: transparent;
+  color: var(--sx-heading);
+  border-color: var(--sx-line-strong);
+}
+.sf-btn:active,
+.sf-edit:active {
+  transform: scale(0.97);
+}
+.sf-btn:focus-visible,
+.sf-edit:focus-visible {
+  outline: 2px solid var(--sx-focus);
+  outline-offset: 2px;
+}
+.sf-btn[data-loading] {
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sf-btn[data-loading]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 40%;
+  background: currentColor;
+  opacity: 0.6;
+  animation: sfBar 1s ease-in-out infinite alternate;
+}
+@keyframes sfBar {
+  from { transform: translateX(0); }
+  to { transform: translateX(150%); }
+}
+@media (hover: hover) {
+  .sf-btn--primary:hover {
+    background: var(--sx-primary-hover);
+  }
+  .sf-btn--secondary:hover,
+  .sf-edit:hover {
+    background: var(--sx-accent-tint);
+  }
+}
+
+/* ---------- Finish: review ---------- */
+.review-section .survey-review-head {
+  align-items: center;
+}
+.review-section__title {
+  margin: 0;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--sx-heading);
+  overflow-wrap: anywhere;
+}
+.sf-edit {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sx-heading);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.review-list .survey-review-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 12px 0;
+}
+.review-list .survey-review-row__q {
+  font-size: 14px;
+  color: var(--sx-muted);
+}
+.review-list .survey-review-row__a {
+  font-size: 16px;
+  font-weight: 500;
+  white-space: pre-line;
+  color: var(--sx-text);
+}
+.review-list .survey-review-row__a.is-empty {
+  font-weight: 400;
+  color: var(--sx-muted);
+}
+
+/* ---------- Finish: interview ---------- */
+.iv-page-wrap.sx-flow {
+  max-width: var(--sx-col);
+  margin: 0 auto;
+  padding: 16px var(--sx-gutter) calc(40px + env(safe-area-inset-bottom)) !important;
+}
+.iv-page-title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--sx-heading);
+  outline: none;
+}
+
+.iv-group .na-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.iv-group .na-radio {
+  min-height: 48px;
+}
+.iv-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+.iv-actions .sf-btn {
+  width: 100%;
+}
+@media (min-width: 560px) {
+  .iv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .iv-actions .sf-btn {
+    width: auto;
+  }
+}
+.iv-group .na-time {
+  flex-wrap: wrap;
+}
+.iv-sent {
+  display: grid;
+  gap: 8px;
+}
+
+/* ---------- Finish: thank-you ---------- */
+.ty-title {
+  outline: none;
+}
+.ty-check__ring,
+.ty-check__tick {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ty-check__tick {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  animation: tyDraw 200ms ease-out 120ms forwards;
+}
+.ty-sheet .ty-badge {
+  animation: tyScale 200ms ease-out both;
+}
+@keyframes tyDraw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes tyScale {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.ty-next {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ty-next li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--sx-text);
+}
+.ty-next svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--sx-heading);
+}
+.ty-sheet .ty-actions {
+  justify-content: center;
+}
+.ty-sheet .ty-actions .sf-btn {
+  min-width: 220px;
+}
+@media (max-width: 640px) {
+  .ty-sheet .ty-actions .sf-btn {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ty-check__tick {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .ty-sheet .ty-badge {
+    animation: none;
+  }
+  .sf-btn[data-loading]::after {
+    animation: none;
+  }
+  .sf-btn,
+  .sf-edit {
+    transition: none;
+  }
+  .sf-btn:active,
+  .sf-edit:active {
+    transform: none;
+  }
+}
+
+/* ---------- Finish: shared palette and spacing (restored original colorway through --sx-* tokens) ---------- */
+.ty-page.sx-flow,
+.iv-page-wrap.sx-flow {
+  background: var(--sx-bg);
+  color: var(--sx-text);
+}
+.ty-page.sx-flow .survey-body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--sx-col);
+  margin: 0 auto;
+  padding: 16px var(--sx-gutter) calc(40px + env(safe-area-inset-bottom));
+}
+.ty-page.sx-flow .survey-toolbar {
+  max-width: var(--sx-col);
+  margin: 0 auto;
+  padding: 8px var(--sx-gutter) 0;
+}
+.sx-flow .survey-card:not(.sv-card),
+.sx-flow .ty-sheet {
+  padding: var(--sx-pad);
+  border: 1px solid var(--sx-line);
+  border-radius: 12px;
+  background: var(--sx-card);
+  color: var(--sx-text);
+  box-shadow: none;
+  animation: none;
+}
+.sx-flow .ty-sheet > .ty-badge,
+.sx-flow .ty-sheet .ty-rule { color: var(--sx-accent); }
+.sx-flow .ty-sheet .ty-title,
+.sx-flow .ty-sheet .ty-heading,
+.sx-flow .iv-group__title {
+  color: var(--sx-heading);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.sx-flow .ty-sheet .ty-title { font-size: 30px; line-height: 1.2; font-weight: 700; }
+.sx-flow .ty-sheet .ty-heading { font-size: 18px; font-weight: 700; }
+.sx-flow .ty-lead,
+.sx-flow .ty-body,
+.sx-flow .ty-list,
+.sx-flow .ty-notice,
+.sx-flow .na-intro,
+.sx-flow .na-q { color: var(--sx-text); line-height: 1.6; }
+.sx-flow .na-hint,
+.sx-flow .na-required-note { color: var(--sx-muted); }
+.sx-flow .iv-group__title { font-size: 18px; margin-bottom: 8px; }
+.sx-flow .ty-copy {
+  min-height: 48px;
+  border: 2px solid var(--sx-line-strong);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--sx-text);
+}
+.sx-flow .iv-group .na-input,
+.sx-flow .iv-group .na-date {
+  border: 2px solid var(--sx-line-strong);
+  border-radius: 10px;
+  background: var(--sx-card);
+  color: var(--sx-text);
+}
+.sx-flow .iv-group .na-input:focus-visible {
+  outline: 3px solid var(--sx-focus);
+  outline-offset: 2px;
+}
+.sx-flow .iv-group .na-input[aria-invalid='true'] { border-width: 3px; border-color: var(--sx-error); }
+.sx-flow .iv-group .na-radio { color: var(--sx-text); }
+.sx-flow .review-missing { border: var(--sx-err-w) solid var(--sx-error); box-shadow: none; }
+.sx-flow .review-list .survey-review-row { border-top: 0; }
+.sx-flow .survey-review-head { border-bottom: 0; }
+.survey-flow.sx-flow .survey-questions.review-summary { gap: var(--sx-gap); }
+
+/* ---------- Finish: design-tips pass ---------- */
+/* Tips 6, 18: body line-height 1.5; stacked big-over-small gap = smaller font size */
+.sx-flow .review-intro__lead,
+.sx-flow .review-submit-note p { line-height: 1.5; }
+.sx-flow .ty-lead,
+.sx-flow .ty-body,
+.sx-flow .ty-list,
+.sx-flow .ty-notice,
+.sx-flow .na-intro,
+.sx-flow .na-q { line-height: 1.5; }
+.sx-flow .review-list .survey-review-row { gap: 14px; padding: 10px 0; }
+.sx-flow .iv-sent { gap: 16px; }
+.sx-flow .iv-sent__title { margin: 0; }
+/* Tip 3: body weight 400 */
+.sx-flow .review-list .survey-review-row__a { font-weight: 400; }
+/* Tip 1: left-align multi-line text, heading matches */
+.sx-flow .ty-sheet .ty-title,
+.sx-flow .ty-sheet .ty-lead { text-align: left; }
+.sx-flow .ty-sheet .ty-lead,
+.sx-flow .ty-sheet .ty-notice { margin-inline: 0; }
+.sx-flow .ty-sheet .ty-badge { margin-inline: 0; }
+.sx-flow .ty-sheet .ty-actions { justify-content: flex-start; }
+/* Tip 15: space above heading >= 2x below; next element has zero top margin */
+.sx-flow .ty-sheet .ty-section { margin-top: 28px; padding-top: 24px; }
+.sx-flow .ty-sheet .ty-heading { margin: 0 0 16px; line-height: 1.25; }
+.sx-flow .ty-sheet .ty-next,
+.sx-flow .ty-sheet .ty-list,
+.sx-flow .ty-sheet .ty-body { margin-top: 0; }
+.sx-flow .iv-group__title { line-height: 1.25; }
+/* Tips 2, 13: button text ~half height at line-height 1.4, side padding 2x vertical */
+.sf-btn { padding: 12px 24px; line-height: 1.4; }
+.sx-flow .sf-edit,
+.sx-flow .review-link { padding: 10px 20px; line-height: 1.4; }
+.sx-flow .ty-copy { padding: 10px 20px; line-height: 1.4; }
+@media (max-width: 640px) {
+  .sx-flow .review-link { padding-left: 0; }
+}
+/* Tip 7: 3-layer shadow on raised surfaces */
+.sx-flow .review-summary .survey-card,
+.sx-flow .iv-group,
+.sx-flow .iv-sent,
+.sx-flow .ty-sheet {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 2px 4px rgb(0 0 0 / 0.06),
+    0 12px 28px -6px rgb(0 0 0 / 0.16);
+}
+.sx-flow .review-summary .review-missing { box-shadow: none; }
+
+/* ---------- Colour pass: thank-you highlights, stripe, badge, copy border ---------- */
+/* Light-mode bold phrases match welcome/review (dark keeps amber --sx-mark; mono keeps inherit) */
+html:not([data-theme='dark']):not([data-sx-contrast='mono']) .sx-flow:not([data-sx-contrast='mono']) .ty-sheet strong {
+  color: var(--sx-heading);
+  font-weight: 700;
+}
+@media not (forced-colors: active) {
+  /* Stripe: one green ramp (inline colours need !important); other pages untouched */
+  .sx-flow .ty-sheet .notice__rule i:nth-child(1) { background: #13693F !important; }
+  .sx-flow .ty-sheet .notice__rule i:nth-child(2) { background: #288F5E !important; }
+  .sx-flow .ty-sheet .notice__rule i:nth-child(3) { background: #5BB385 !important; }
+  .sx-flow .ty-sheet .notice__rule i:nth-child(4) { background: #96D5B2 !important; }
+  [data-theme='dark'] .sx-flow:not([data-sx-contrast='mono']) .ty-sheet .notice__rule i:nth-child(1) { background: #91E2B9 !important; }
+  [data-theme='dark'] .sx-flow:not([data-sx-contrast='mono']) .ty-sheet .notice__rule i:nth-child(2) { background: #58BB89 !important; }
+  [data-theme='dark'] .sx-flow:not([data-sx-contrast='mono']) .ty-sheet .notice__rule i:nth-child(3) { background: #3F8C63 !important; }
+  [data-theme='dark'] .sx-flow:not([data-sx-contrast='mono']) .ty-sheet .notice__rule i:nth-child(4) { background: #266040 !important; }
+  /* Dark badge: tinted green disc instead of flat grey */
+  html[data-theme='dark'] .sx-flow:not([data-sx-contrast='mono']) .ty-sheet .ty-badge {
+    background: #183525;
+    color: #8EE4B5;
+    box-shadow: 0 0 0 8px #07180F;
+  }
+  /* Copy button: softer 2px border, label stays full ink */
+  .sx-flow:not([data-sx-contrast='mono']) .ty-copy { border-color: #7B807E; }
+  [data-theme='dark'] .sx-flow:not([data-sx-contrast='mono']) .ty-copy { border-color: #7F8683; }
+}
+
+/* Interview invitation: the explanation reads as a short lead and four points, not one paragraph. */
+.sx-flow .na-intro__list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 20px;
+  padding: 0 0 0 22px;
+  list-style: disc;
+  line-height: 1.5;
+}
+.sx-flow .na-intro__list li {
+  padding-left: 2px;
+  line-height: 1.5;
+}
+.sx-flow .na-intro__list li::marker {
+  color: var(--sx-muted);
+}
+
+/* Inside the survey step the form's groups are not cards (they sit in the question's own card), so
+   they take no padding of their own: the lead, the bullets, the note and every field share one left edge. */
+.sx-flow .na-followups .interview-invite-fields .iv-group {
+  padding: 0;
+}

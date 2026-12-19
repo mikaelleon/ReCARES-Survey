@@ -1,0 +1,886 @@
+{
+ "S1": {
+  "text": "How easy or difficult are the HOA office hours for doing your transactions?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": "I have not dealt with them",
+  "note": "Direct difficulty question replaces negative statement.",
+  "flip": true
+ },
+ "S2": {
+  "text": "How often do you have to visit the HOA office in person for simple matters?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": "I have not needed the HOA",
+  "note": "Frequency replaces agreement; higher means more visits.",
+  "flip": false
+ },
+ "S3": {
+  "text": "How fast does the HOA respond to your concerns?",
+  "labels": [
+   "Very slow",
+   "Slow",
+   "Neither slow nor fast",
+   "Fast",
+   "Very fast"
+  ],
+  "na": "I have not sent a concern",
+  "note": "Direct speed question.",
+  "flip": false
+ },
+ "S4": {
+  "text": "How clear is it to you which HOA office or officer to contact for each type of concern?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": "I have not dealt with them",
+  "note": "Direct clarity question.",
+  "flip": false
+ },
+ "S5": {
+  "text": "How easy or difficult is it to reach the HOA office by phone or message?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": "I have not tried to reach them",
+  "note": "Direct ease question.",
+  "flip": false
+ },
+ "S6": {
+  "text": "How polite are HOA staff and officers when you deal with them?",
+  "labels": [
+   "Very rude",
+   "Somewhat rude",
+   "Neither rude nor polite",
+   "Somewhat polite",
+   "Very polite"
+  ],
+  "na": "I have not dealt with them",
+  "note": "Direct politeness question.",
+  "flip": false
+ },
+ "S7": {
+  "text": "How clear are the instructions you get from the HOA on the documents and steps you need?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": "I have not dealt with them",
+  "note": "Direct clarity question.",
+  "flip": false
+ },
+ "S8": {
+  "text": "How easy or difficult is it to find out what happened to a request you made?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": "I have not made a request",
+  "note": "Direct ease question.",
+  "flip": false
+ },
+ "S9": {
+  "split": [
+   {
+    "text": "How much time does it cost you to reach the HOA?",
+    "labels": [
+     "A great deal",
+     "A lot",
+     "Some",
+     "A little",
+     "Almost none"
+    ],
+    "na": "I have not dealt with them",
+    "note": "",
+    "flip": false
+   },
+   {
+    "text": "How much money does it cost you to reach the HOA?",
+    "labels": [
+     "A great deal",
+     "A lot",
+     "Some",
+     "A little",
+     "Almost none"
+    ],
+    "na": "I have not dealt with them",
+    "note": "",
+    "flip": false
+   }
+  ],
+  "note": "Split time and money."
+ },
+ "S10": {
+  "text": "Overall, how satisfied are you with how the HOA handles your transactions today?",
+  "labels": [
+   "Very dissatisfied",
+   "Dissatisfied",
+   "Neither satisfied nor dissatisfied",
+   "Satisfied",
+   "Very satisfied"
+  ],
+  "na": "I have not dealt with them",
+  "note": "Direct satisfaction question.",
+  "flip": false
+ },
+ "S11": {
+  "text": "How well do the set days for releasing and signing HOA documents fit your schedule?",
+  "labels": [
+   "Very poorly",
+   "Poorly",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct fit question.",
+  "flip": false
+ },
+ "DF5": {
+  "text": "How helpful would forms already filled in with your saved details be?",
+  "labels": [
+   "Not helpful",
+   "Slightly helpful",
+   "Somewhat helpful",
+   "Very helpful",
+   "Extremely helpful"
+  ],
+  "na": null,
+  "note": "Direct helpfulness; keeps time-saving purpose.",
+  "flip": false
+ },
+ "DF6": {
+  "text": "How likely are you to keep a digital copy of every form you submit?",
+  "labels": [
+   "Very unlikely",
+   "Unlikely",
+   "Not sure",
+   "Likely",
+   "Very likely"
+  ],
+  "na": null,
+  "note": "Direct likelihood replaces 'I would'.",
+  "flip": false
+ },
+ "DF7": {
+  "text": "How useful is a printed copy of your completed form when something needs your signature or thumbmark?",
+  "labels": [
+   "Not at all useful",
+   "Slightly useful",
+   "Somewhat useful",
+   "Very useful",
+   "Extremely useful"
+  ],
+  "na": null,
+  "note": "Direct usefulness question.",
+  "flip": false
+ },
+ "AN3": {
+  "text": "How easily can you tell which HOA messages and posts are official?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Direct ease question.",
+  "flip": false
+ },
+ "AN4": {
+  "text": "How often do HOA announcements reach you early enough to act on them?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": null,
+  "note": "Frequency replaces 'usually'.",
+  "flip": false
+ },
+ "AN7": {
+  "split": [
+   {
+    "text": "Before the most recent general assembly, how well did you know the date, time, and place?",
+    "labels": [
+     "Not at all",
+     "Slightly",
+     "Somewhat",
+     "Mostly",
+     "Completely"
+    ],
+    "na": null,
+    "note": "",
+    "flip": false
+   },
+   {
+    "text": "Before the most recent general assembly, how well did you know the topics to be discussed?",
+    "labels": [
+     "Not at all",
+     "Slightly",
+     "Somewhat",
+     "Mostly",
+     "Completely"
+    ],
+    "na": null,
+    "note": "",
+    "flip": false
+   }
+  ],
+  "note": "Split logistics from topics."
+ },
+ "AN8": {
+  "text": "If you could not attend a general assembly, how much would you want to choose someone to attend for you, using the website?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Quite a bit",
+   "Very much"
+  ],
+  "na": null,
+  "note": "Direct desire question.",
+  "flip": false
+ },
+ "AN11": {
+  "text": "How okay is it for you that an amenity marked \"Reserved\" or \"Closed\" does not show the household's name?",
+  "labels": [
+   "Not at all okay",
+   "A little okay",
+   "Somewhat okay",
+   "Mostly okay",
+   "Completely okay"
+  ],
+  "na": null,
+  "note": "Direct acceptability question.",
+  "flip": false
+ },
+ "AN13": {
+  "text": "How much do you want to choose which kinds of notices you receive?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Quite a bit",
+   "Very much"
+  ],
+  "na": null,
+  "note": "Direct desire question.",
+  "flip": false
+ },
+ "T2": {
+  "text": "How clear are the HOA's forms and requirements for tenants?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct clarity question.",
+  "flip": false
+ },
+ "T3": {
+  "text": "How many steps does it take to complete HOA requirements as a tenant, such as getting the owner's documents or signature?",
+  "labels": [
+   "Far too many",
+   "Too many",
+   "About right",
+   "Fairly few",
+   "Very few"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct count question replaces negative statement.",
+  "flip": true
+ },
+ "T6": {
+  "text": "How easy or difficult is it to register as a tenant with the HOA?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct ease question.",
+  "flip": false
+ },
+ "T11": {
+  "text": "How clear is it to you who to contact at the HOA about tenant concerns?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct clarity question.",
+  "flip": false
+ },
+ "T12": {
+  "text": "How fast is your move-in clearance processed?",
+  "labels": [
+   "Very slow",
+   "Slow",
+   "Neither slow nor fast",
+   "Fast",
+   "Very fast"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct speed question.",
+  "flip": false
+ },
+ "T13": {
+  "text": "How easy or difficult is it to find the list of HOA requirements for tenants without asking someone?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct ease question.",
+  "flip": false
+ },
+ "T10": {
+  "split": [
+   {
+    "text": "How easy or difficult is it to get vehicle stickers as a tenant?",
+    "labels": [
+     "Very difficult",
+     "Difficult",
+     "Neither easy nor difficult",
+     "Easy",
+     "Very easy"
+    ],
+    "na": "Does not apply to me",
+    "note": "",
+    "flip": false
+   },
+   {
+    "text": "How easy or difficult is it to get visitor passes as a tenant?",
+    "labels": [
+     "Very difficult",
+     "Difficult",
+     "Neither easy nor difficult",
+     "Easy",
+     "Very easy"
+    ],
+    "na": "Does not apply to me",
+    "note": "",
+    "flip": false
+   }
+  ],
+  "note": "Split stickers and passes."
+ },
+ "T14": {
+  "text": "How many trips to the HOA office do you need to finish your tenant registration?",
+  "labels": [
+   "Very many",
+   "Many",
+   "A moderate number",
+   "Few",
+   "Very few"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct count question.",
+  "flip": false
+ },
+ "T15": {
+  "text": "How well do you understand which HOA requirements are yours as a tenant and which are the owner's?",
+  "labels": [
+   "Not at all",
+   "Slightly",
+   "Somewhat",
+   "Mostly",
+   "Completely"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct understanding question.",
+  "flip": false
+ },
+ "T16": {
+  "text": "How reasonable are the documents the HOA asks tenants to provide?",
+  "labels": [
+   "Not at all reasonable",
+   "Slightly reasonable",
+   "Somewhat reasonable",
+   "Mostly reasonable",
+   "Very reasonable"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct reasonableness question.",
+  "flip": false
+ },
+ "CC9": {
+  "text": "How satisfied are you with how your report was handled?",
+  "labels": [
+   "Very dissatisfied",
+   "Dissatisfied",
+   "Neither satisfied nor dissatisfied",
+   "Satisfied",
+   "Very satisfied"
+  ],
+  "na": null,
+  "note": "Direct satisfaction question.",
+  "flip": false
+ },
+ "CC10": {
+  "text": "How likely is it that an advance notice or reminder would have prevented this concern?",
+  "labels": [
+   "Very unlikely",
+   "Unlikely",
+   "Not sure",
+   "Likely",
+   "Very likely"
+  ],
+  "na": null,
+  "note": "Direct likelihood question.",
+  "flip": false
+ },
+ "CC12": {
+  "text": "How comfortable do you feel reporting a concern to the HOA?",
+  "labels": [
+   "Very uncomfortable",
+   "Uncomfortable",
+   "Neither comfortable nor uncomfortable",
+   "Comfortable",
+   "Very comfortable"
+  ],
+  "na": "I have not reported a concern",
+  "note": "Direct comfort question.",
+  "flip": false
+ },
+ "CC13": {
+  "text": "How seriously does the HOA take concerns reported to it?",
+  "labels": [
+   "Not seriously at all",
+   "Not very seriously",
+   "Somewhat seriously",
+   "Quite seriously",
+   "Very seriously"
+  ],
+  "na": "I have not reported a concern",
+  "note": "Direct question.",
+  "flip": false
+ },
+ "CC14": {
+  "text": "How well is noise in your neighborhood kept at a reasonable level?",
+  "labels": [
+   "Very poorly",
+   "Poorly",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct question.",
+  "flip": false
+ },
+ "CC15": {
+  "text": "How well is parking in your neighborhood kept in order?",
+  "labels": [
+   "Very poorly",
+   "Poorly",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct question.",
+  "flip": false
+ },
+ "CC16": {
+  "text": "How well are garbage and sanitation managed in your neighborhood?",
+  "labels": [
+   "Very poorly",
+   "Poorly",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct question.",
+  "flip": false
+ },
+ "CC17": {
+  "text": "How well are pets in your neighborhood kept under control?",
+  "labels": [
+   "Very poorly",
+   "Poorly",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct question.",
+  "flip": false
+ },
+ "CC18": {
+  "text": "How reasonable are the hours of construction and repair work near your home?",
+  "labels": [
+   "Very unreasonable",
+   "Unreasonable",
+   "Neither reasonable nor unreasonable",
+   "Reasonable",
+   "Very reasonable"
+  ],
+  "na": null,
+  "note": "Direct question.",
+  "flip": false
+ },
+ "CC19": {
+  "text": "How respectfully do visitors to your neighborhood behave?",
+  "labels": [
+   "Not at all respectfully",
+   "Slightly respectfully",
+   "Somewhat respectfully",
+   "Mostly respectfully",
+   "Very respectfully"
+  ],
+  "na": null,
+  "note": "Direct question.",
+  "flip": false
+ },
+ "CC21": {
+  "text": "How well were you told what action was taken on your complaint?",
+  "labels": [
+   "Not at all",
+   "Slightly",
+   "Somewhat",
+   "Mostly",
+   "Completely"
+  ],
+  "na": null,
+  "note": "Direct question.",
+  "flip": false
+ },
+ "CC22": {
+  "text": "How clear was it who was handling your complaint?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": null,
+  "note": "Direct clarity question.",
+  "flip": false
+ },
+ "CC23": {
+  "text": "How much did having to name the other person and give their address make you hesitate to file?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Quite a bit",
+   "Very much"
+  ],
+  "na": null,
+  "note": "Direct question; higher means more hesitation.",
+  "flip": false
+ },
+ "CC24": {
+  "text": "How much would you want to follow the progress of your complaint online?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Quite a bit",
+   "Very much"
+  ],
+  "na": null,
+  "note": "Direct desire question.",
+  "flip": false
+ },
+ "F1": {
+  "split": [
+   {
+    "text": "How likely are you to register your visitors online before they arrive?",
+    "labels": [
+     "Very unlikely",
+     "Unlikely",
+     "Not sure",
+     "Likely",
+     "Very likely"
+    ],
+    "na": null,
+    "flip": false
+   },
+   {
+    "text": "How likely are you to register your workers online before they arrive?",
+    "labels": [
+     "Very unlikely",
+     "Unlikely",
+     "Not sure",
+     "Likely",
+     "Very likely"
+    ],
+    "na": null,
+    "flip": false
+   }
+  ],
+  "note": "Split visitors and workers."
+ },
+ "F2": {
+  "keep": true,
+  "text": "How likely are you to use a website to ask for permission to hold an event that closes the street?",
+  "note": "Already a clear likelihood question."
+ },
+ "F3": {
+  "keep": true,
+  "text": "How likely are you to use online forms to register or authorize your tenant with the HOA?",
+  "note": "Already a clear likelihood question."
+ },
+ "F4": {
+  "keep": true,
+  "text": "How likely are you to register online by sending a photo of your valid ID?",
+  "note": "Already a clear likelihood question."
+ },
+ "F5": {
+  "keep": true,
+  "text": "How likely are you to send a request or concern to the HOA online?",
+  "note": "Already a clear likelihood question."
+ },
+ "F12": {
+  "keep": true,
+  "text": "How likely are you to use a website to read HOA announcements and notices?",
+  "note": "Already a clear likelihood question."
+ },
+ "F13": {
+  "keep": true,
+  "text": "How likely are you to use text message reminders about HOA rules and notices?",
+  "note": "Already a clear likelihood question."
+ },
+ "F14": {
+  "keep": true,
+  "text": "How likely are you to use a website to apply for papers you need from the HOA?",
+  "note": "Already a clear likelihood question."
+ },
+ "F15": {
+  "keep": true,
+  "text": "How likely are you to use a website to reserve an amenity?",
+  "note": "Already a clear likelihood question."
+ },
+ "F16": {
+  "keep": true,
+  "text": "How likely are you to get proof of your booking from the website, as a download or printout?",
+  "note": "Already a clear likelihood question."
+ },
+ "F17": {
+  "keep": true,
+  "text": "How likely are you to submit your construction permit documents online?",
+  "note": "Already a clear likelihood question."
+ },
+ "F18": {
+  "split": [
+   {
+    "text": "How likely are you to use a website to apply for IDs for your workers?",
+    "labels": [
+     "Very unlikely",
+     "Unlikely",
+     "Not sure",
+     "Likely",
+     "Very likely"
+    ],
+    "na": null,
+    "flip": false
+   },
+   {
+    "text": "How likely are you to use a website to apply for work or overtime permits for your workers?",
+    "labels": [
+     "Very unlikely",
+     "Unlikely",
+     "Not sure",
+     "Likely",
+     "Very likely"
+    ],
+    "na": null,
+    "flip": false
+   }
+  ],
+  "note": "Split IDs and permits."
+ },
+ "F19": {
+  "keep": true,
+  "text": "How likely are you to receive notices of street closures by text message or website?",
+  "note": "Already a clear likelihood question."
+ },
+ "F20": {
+  "keep": true,
+  "text": "How likely are you to download and print a copy of any of your submitted forms?",
+  "note": "Already a clear likelihood question."
+ },
+ "F21": {
+  "keep": true,
+  "text": "How likely are you to use text or email updates on the status of your requests?",
+  "note": "Already a clear likelihood question."
+ },
+ "F22": {
+  "keep": true,
+  "text": "How likely are you to book an appointment time online for steps that must be done at the office?",
+  "note": "Already a clear likelihood question."
+ },
+ "F23": {
+  "split": [
+   {
+    "text": "How likely are you to use a website to file a complaint?",
+    "labels": [
+     "Very unlikely",
+     "Unlikely",
+     "Not sure",
+     "Likely",
+     "Very likely"
+    ],
+    "na": null,
+    "flip": false
+   },
+   {
+    "text": "How likely are you to use a website to follow the progress of a complaint?",
+    "labels": [
+     "Very unlikely",
+     "Unlikely",
+     "Not sure",
+     "Likely",
+     "Very likely"
+    ],
+    "na": null,
+    "flip": false
+   }
+  ],
+  "note": "Split filing and following."
+ },
+ "F24": {
+  "keep": true,
+  "text": "How likely are you to read HOA announcements on one official page of the website?",
+  "note": "Already a clear likelihood question."
+ },
+ "F25": {
+  "keep": true,
+  "text": "How likely are you to use an online community calendar of HOA events?",
+  "note": "Already a clear likelihood question."
+ },
+ "F26": {
+  "split": [
+   {
+    "text": "How likely are you to use an online notice for a general assembly to say if you will attend?",
+    "labels": [
+     "Very unlikely",
+     "Unlikely",
+     "Not sure",
+     "Likely",
+     "Very likely"
+    ],
+    "na": null,
+    "flip": false
+   },
+   {
+    "text": "How likely are you to use an online notice for a general assembly to name someone to attend for you?",
+    "labels": [
+     "Very unlikely",
+     "Unlikely",
+     "Not sure",
+     "Likely",
+     "Very likely"
+    ],
+    "na": null,
+    "flip": false
+   }
+  ],
+  "note": "Split RSVP and proxy."
+ },
+ "F27": {
+  "keep": true,
+  "text": "How likely are you to check on the website whether an amenity is open or taken on a date, without making a booking?",
+  "note": "Already a clear likelihood question."
+ },
+ "F28": {
+  "split": [
+   {
+    "text": "How likely are you to choose which kinds of HOA notices you receive?",
+    "labels": [
+     "Very unlikely",
+     "Unlikely",
+     "Not sure",
+     "Likely",
+     "Very likely"
+    ],
+    "na": null,
+    "flip": false
+   },
+   {
+    "text": "How likely are you to choose whether HOA notices come by text, email, or website?",
+    "labels": [
+     "Very unlikely",
+     "Unlikely",
+     "Not sure",
+     "Likely",
+     "Very likely"
+    ],
+    "na": null,
+    "flip": false
+   }
+  ],
+  "note": "Split kinds and delivery channel."
+ },
+ "F29": {
+  "keep": true,
+  "text": "How likely are you to use a map that shows the detour when your street is closed?",
+  "note": "Already a clear likelihood question."
+ },
+ "F30": {
+  "keep": true,
+  "text": "How likely are you to search the website for HOA rules and official decisions of the Board?",
+  "note": "Already a clear likelihood question."
+ },
+ "F31": {
+  "keep": true,
+  "text": "How likely are you to add HOA events to your phone calendar from the website?",
+  "note": "Already a clear likelihood question."
+ },
+ "F7": {
+  "text": "How much would a website with these features help solve the problems you face as a resident?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Quite a bit",
+   "A great deal"
+  ],
+  "na": null,
+  "note": "Direct helpfulness question.",
+  "flip": false
+ }
+}

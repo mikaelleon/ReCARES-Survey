@@ -12,6 +12,11 @@ import '@/styles/reviews.css';
 import '@/styles/admin-polish.css';
 import '@/styles/analytics-polish.css';
 import '@/styles/admin-motion.css';
+import '@/styles/survey-ux-shell.css';
+import '@/styles/survey-ux-fields.css';
+import '@/styles/survey-ux-finish.css';
+import '@/styles/survey-ux-progress.css';
+import '@/styles/survey-ux-display.css';
 
 const lato = Lato({
   subsets: ['latin'],

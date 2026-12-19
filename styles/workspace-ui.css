@@ -195,14 +195,33 @@
     .admin-toolbar__dir,
     .admin-empty__btn,
     .dash-quick__btn
-  ):hover:not(:disabled) {
-  background: var(--ws-tint);
-  border-color: var(--ws-fill);
-  color: var(--ws-ink);
+  ):focus-visible {
+  outline: 2px solid var(--border-focus, currentColor);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .admin-app.admin-app :is(
+      .ws-btn,
+      .admin-kanban-icon-btn,
+      .survey-control__tool,
+      .survey-preview__btn,
+      .rt-toggle,
+      .rt-dir,
+      .rt-clear,
+      .rt-filter-toggle,
+      .admin-toolbar__dir,
+      .admin-empty__btn,
+      .dash-quick__btn
+    ):hover:not(:disabled) {
+    background: var(--ws-tint);
+    border-color: var(--ws-fill);
+    color: var(--ws-ink);
+  }
 }
 
 .admin-app.admin-app :is(.ws-btn, .admin-kanban-icon-btn, .survey-control__tool, .rt-toggle, .rt-dir, .dash-quick__btn):active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .admin-app.admin-app :is(.ws-btn, .admin-kanban-icon-btn, .survey-control__tool, .survey-preview__btn, .rt-toggle, .rt-dir, .rt-clear, .admin-toolbar__dir, .admin-empty__btn, .dash-quick__btn):disabled {
@@ -231,11 +250,26 @@
     .survey-preview__btn:not(.survey-preview__btn--ghost),
     .admin-toolbar__dir,
     .dash-quick__btn--primary
-  ):hover:not(:disabled) {
+  ):focus-visible:not(:disabled) {
   background: var(--ws-fill-hover);
   border-color: var(--ws-fill-hover);
   color: var(--ws-on-fill);
-  box-shadow: 0 6px 14px rgba(19, 105, 63, 0.22);
+}
+
+@media (hover: hover) {
+  .admin-app.admin-app :is(
+      .ws-btn--primary,
+      .admin-kanban-icon-btn--primary,
+      .survey-control__tool--primary,
+      .survey-preview__btn:not(.survey-preview__btn--ghost),
+      .admin-toolbar__dir,
+      .dash-quick__btn--primary
+    ):hover:not(:disabled) {
+    background: var(--ws-fill-hover);
+    border-color: var(--ws-fill-hover);
+    color: var(--ws-on-fill);
+    box-shadow: 0 6px 14px rgba(19, 105, 63, 0.22);
+  }
 }
 
 [data-theme='dark'] .admin-app.admin-app :is(.ws-btn--primary, .admin-kanban-icon-btn--primary, .survey-control__tool--primary, .dash-quick__btn--primary) {
@@ -254,9 +288,11 @@
   color: color-mix(in srgb, var(--error-red) 40%, white);
 }
 
-.admin-app.admin-app :is(.ws-btn--danger, .admin-kanban-icon-btn--danger, .members-bulk__danger, .members-col-danger):hover:not(:disabled) {
-  background: color-mix(in srgb, var(--error-red) 10%, transparent);
-  border-color: var(--error-red);
+@media (hover: hover) {
+  .admin-app.admin-app :is(.ws-btn--danger, .admin-kanban-icon-btn--danger, .members-bulk__danger, .members-col-danger):hover:not(:disabled) {
+    background: color-mix(in srgb, var(--error-red) 10%, transparent);
+    border-color: var(--error-red);
+  }
 }
 
 /* Round icon buttons */
@@ -275,7 +311,26 @@
   cursor: pointer;
 }
 
-.admin-app.admin-app :is(.ws-icon-btn, .row-menu__trigger, .gf-pager__btn, .overflow-menu__btn):hover:not(:disabled),
+.admin-app.admin-app :is(.ws-icon-btn, .row-menu__trigger, .gf-pager__btn, .overflow-menu__btn):not(:disabled) {
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.admin-app.admin-app :is(.ws-icon-btn, .row-menu__trigger, .gf-pager__btn, .overflow-menu__btn):active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.admin-app.admin-app :is(.ws-icon-btn, .row-menu__trigger, .gf-pager__btn, .overflow-menu__btn):focus-visible {
+  outline: 2px solid var(--border-focus, currentColor);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .admin-app.admin-app :is(.ws-icon-btn, .row-menu__trigger, .gf-pager__btn, .overflow-menu__btn):hover:not(:disabled) {
+    background: var(--ws-tint);
+    border-color: var(--ws-fill);
+  }
+}
+
 .admin-app.admin-app :is(.row-menu__trigger, .overflow-menu__btn)[aria-expanded='true'] {
   background: var(--ws-tint);
   border-color: var(--ws-fill);
@@ -300,11 +355,23 @@
   text-transform: none;
   cursor: pointer;
   touch-action: manipulation;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
-.admin-app.admin-app :is(.ws-chip, .members-toolbar__chip, .survey-chip):hover {
-  border-color: var(--ws-fill);
-  background: var(--ws-tint);
+.admin-app.admin-app :is(.ws-chip, .members-toolbar__chip, .survey-chip):active {
+  transform: scale(0.97);
+}
+
+.admin-app.admin-app :is(.ws-chip, .members-toolbar__chip, .survey-chip):focus-visible {
+  outline: 2px solid var(--border-focus, currentColor);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .admin-app.admin-app :is(.ws-chip, .members-toolbar__chip, .survey-chip):hover {
+    border-color: var(--ws-fill);
+    background: var(--ws-tint);
+  }
 }
 
 .admin-app.admin-app :is(.ws-chip, .members-toolbar__chip, .survey-chip):is(.is-active, .is-selected, [aria-pressed='true']) {
@@ -523,8 +590,15 @@
   touch-action: manipulation;
 }
 
-.admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn, .dash-view-toggle__btn):hover:not(.is-active) {
-  background: color-mix(in srgb, var(--text-caption) 12%, transparent);
+.admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn, .dash-view-toggle__btn):focus-visible {
+  outline: 2px solid var(--border-focus, currentColor);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn, .dash-view-toggle__btn):hover:not(.is-active) {
+    background: color-mix(in srgb, var(--text-caption) 12%, transparent);
+  }
 }
 
 .admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn, .dash-view-toggle__btn).is-active {
@@ -627,5 +701,25 @@
   .ui-modal__backdrop,
   .ui-modal__panel {
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   Mobile improvements (phones, 360-768px). The shared hit-area token reaches 44px up to
+   768px (it already did on touch devices and under 640px), so every control built on it
+   follows without its own rule.
+   ========================================================================== */
+@media (max-width: 768px) {
+  .admin-app {
+    --ws-hit: var(--touch-target-min);
+  }
+
+  .admin-app.admin-app :is(.ws-btn, .ws-seg button, .ws-seg__btn, .members-view__btn) {
+    min-height: var(--touch-target-min);
+  }
+
+  /* Status toasts clear the home bar */
+  .admin-app.admin-app .rr-toast-region {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }

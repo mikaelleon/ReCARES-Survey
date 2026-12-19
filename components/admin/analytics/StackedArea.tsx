@@ -2,12 +2,11 @@
 
 import { useSlidingThumb } from '@/lib/ui/useSlidingThumb';
 import { useMemo, useState } from 'react';
+import { useChartWidth } from '@/components/admin/analytics/useChartWidth';
 import type { ResidentSeries } from '@/lib/admin/dataAnalytics';
 
 type Mode = 'daily' | 'total';
 
-const W = 640;
-const H = 250;
 const PAD = { top: 16, right: 16, bottom: 28, left: 36 };
 
 function niceMax(value: number): number {
@@ -35,6 +34,8 @@ export function StackedArea({
   const [mode, setMode] = useState<Mode>(initialMode);
   const segRef = useSlidingThumb<HTMLDivElement>(mode);
   const [active, setActive] = useState<number | null>(null);
+  const [wrapRef, W] = useChartWidth(640);
+  const H = W >= 640 ? 250 : Math.max(190, Math.round(W * 0.55));
   const { points, groups } = series;
 
   const stacks = useMemo(() => {
@@ -81,7 +82,7 @@ export function StackedArea({
   const shown = active != null ? points[active]! : null;
 
   return (
-    <div className="an-trend an-stack">
+    <div className="an-trend an-stack" ref={wrapRef}>
       {readOnly ? null : (
         <div className="an-trend__bar">
           <div ref={segRef} className="an-seg" role="group" aria-label="Chart type">
@@ -104,7 +105,7 @@ export function StackedArea({
                 ))}
               </>
             ) : (
-              <span>Hover the chart to read a day</span>
+              <span>Tap or hover the chart to read a day</span>
             )}
           </p>
         </div>

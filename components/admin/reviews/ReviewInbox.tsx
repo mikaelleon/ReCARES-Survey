@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CountLedger } from '@/components/admin/CountLedger';
 import { CommentForm, type ReviewNoteOption } from '@/components/admin/reviews/CommentForm';
 import styles from '@/components/admin/reviews/styles';
@@ -100,6 +100,9 @@ export function ReviewInbox({
   const [sortBy, setSortBy] = useState('Newest');
   const [mineOnly, setMineOnly] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  /** True after a tap on a thread row; on a phone the thread sits below the list, so bring it into view. */
+  const pickedByTap = useRef(false);
   const [busy, setBusy] = useState(false);
 
   const [deleteTarget, setDeleteTarget] = useState<FeedbackComment | null>(null);
@@ -234,6 +237,14 @@ export function ReviewInbox({
   }, [compact, selectedId, threadParam, roots]);
 
   const selected = roots.find((row) => row.id === selectedId) ?? null;
+
+  useEffect(() => {
+    if (!pickedByTap.current || !selectedId) return;
+    pickedByTap.current = false;
+    if (compact || !window.matchMedia('(max-width: 900px)').matches) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    panelRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }, [selectedId, compact]);
   const replies = useMemo(() => {
     if (!selected) return [];
     return comments
@@ -549,10 +560,13 @@ export function ReviewInbox({
               targetLabel={targetLabelFor}
               replyCounts={replyCounts}
               showTarget={!fixedTarget}
-              onSelect={setSelectedId}
+              onSelect={(id) => {
+                pickedByTap.current = true;
+                setSelectedId(id);
+              }}
             />
           </div>
-          <div className={styles.panel}>
+          <div className={styles.panel} ref={panelRef}>
             {selected ? (
               <ThreadPanel
                 root={selected}

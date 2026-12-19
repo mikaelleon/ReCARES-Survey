@@ -1,0 +1,474 @@
+/* survey UX: fields, revision 2 (plain, roomy, high contrast). Loads after globals.css.
+   Colors come ONLY from --sx-* tokens defined on .sx-flow (monochrome mode overrides them). */
+
+.sx-flow, .survey-flow {
+  /* Local aliases, never colors of their own */
+  --sv-accent: var(--sx-accent, currentColor);
+  --sv-error: var(--sx-error, currentColor);
+  --sv-mark: var(--sx-line-strong, currentColor);
+  --sv-card-pad: var(--sx-pad, 20px);
+  --sv-card-gap: var(--sx-gap, 20px);
+  --sv-row-gap: 12px;
+}
+
+.survey-flow .survey-questions { gap: var(--sv-card-gap); }
+
+/* Plain notes between cards */
+.survey-flow .na-hint,
+.survey-flow .na-intro { margin: 0; font-size: calc(16px * var(--sx-scale)); line-height: 1.5; max-width: 70ch; color: var(--sx-muted, inherit); }
+
+/* ---------- Card: title, optional one-line help, choices ---------- */
+.survey-flow .sv-card {
+  position: relative;
+  min-width: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--sv-card-pad);
+  border: 1px solid var(--sx-line, transparent);
+  border-radius: 12px;
+  background: var(--sx-card, transparent);
+  color: var(--sx-text, inherit);
+  box-shadow: none;
+  animation: none;
+  scroll-margin-top: calc(var(--sx-bar-h, 56px) + 16px);
+  scroll-margin-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  /* No content-visibility here: skipped cards reported a 260px guess, so a tall
+     card (sub-choices, follow-ups) changed height mid-scroll and fought the
+     smooth scroll-into-view, which can hang or kill the tab. */
+}
+.survey-flow .sv-card:focus-within:not(.survey-card--error) {
+  border-color: var(--sx-line-strong, currentColor);
+}
+.survey-flow .sv-card.survey-card--error {
+  border-color: var(--sx-error, currentColor);
+  box-shadow: inset 0 0 0 1px var(--sx-error, currentColor);
+}
+@media (min-width: 720px) {
+  .survey-flow { --sv-card-pad: var(--sx-pad, 28px); --sv-card-gap: var(--sx-gap, 28px); }
+}
+
+/* Follow-ups sit inside their parent card, plain, just spaced */
+.survey-flow .na-followups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sv-card-gap);
+  margin-top: var(--sv-card-gap);
+  padding: 0;
+  border: 0;
+  animation: none;
+}
+.survey-flow .na-followups .sv-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  content-visibility: visible;
+}
+.survey-flow .na-followups .sv-card.survey-card--error {
+  border: 0;
+  padding: 0;
+}
+
+/* ---------- Title and one-line help ---------- */
+.survey-flow .sv-q {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: calc(20px * var(--sx-scale));
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--sx-heading, var(--sx-text, inherit));
+  overflow-wrap: anywhere;
+}
+/* Stacked text: the gap between two lines of text equals the smaller font size */
+.survey-flow .sv-q:has(+ .sv-help, + .sv-hint) { margin-bottom: calc(16px * var(--sx-scale)); }
+.survey-flow legend.sv-q { float: left; width: 100%; }
+.survey-flow legend.sv-q + * { clear: both; }
+.survey-flow .sv-req { color: var(--sx-text, inherit); font-weight: 700; }
+.survey-flow .sv-help,
+.survey-flow .sv-hint {
+  margin: 0 0 8px;
+  max-width: 70ch;
+  font-size: calc(16px * var(--sx-scale));
+  line-height: 1.5;
+  color: var(--sx-muted, inherit);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.survey-flow .sv-help:has(+ .sv-hint) { margin-bottom: calc(16px * var(--sx-scale)); }
+
+/* Sub-section heading: plain bold caps, space above, no rule */
+.survey-flow .na-section-title {
+  /* space above (this margin plus the stack gap) is 2x the gap below */
+  margin: var(--sv-card-gap) 0 0;
+  padding: 0;
+  border: 0;
+  font-size: calc(16px * var(--sx-scale));
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--sx-heading, var(--sx-text, inherit));
+  overflow-wrap: anywhere;
+}
+.survey-flow .na-section-title:first-child { margin-top: 0; }
+
+/* ---------- Choice rows (single and multi) ---------- */
+.survey-flow .sv-opts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sv-row-gap);
+  margin-top: 16px;
+}
+@media (min-width: 720px) {
+  .survey-flow .sv-opts--2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sv-row-gap); }
+}
+.survey-flow .sv-opt,
+.survey-flow .sv-lk {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: var(--sx-row-h, 56px);
+  margin: 0;
+  /* sides 2x top/bottom; the leading control takes 3px less on its side */
+  padding: 0.6em 1.2em 0.6em calc(1.2em - 3px);
+  border: 1px solid var(--sx-line, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--sx-text, inherit);
+  font-size: calc(18px * var(--sx-scale));
+  line-height: 1.4;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 80ms ease, border-color 80ms ease;
+}
+.survey-flow .sv-opt:active,
+.survey-flow .sv-lk:active {
+  transform: none;
+}
+.survey-flow .sv-opt.is-checked,
+.survey-flow .sv-lk.is-checked {
+  background: var(--sx-selected-bg, transparent);
+  border-color: var(--sx-selected-line, currentColor);
+  box-shadow: inset 0 0 0 1px var(--sx-selected-line, currentColor);
+}
+@media (hover: hover) {
+  .survey-flow .sv-opt:not(.is-disabled):not(.is-checked):hover,
+  .survey-flow .sv-lk:not(.is-checked):hover { border-color: var(--sx-line-strong, currentColor); }
+}
+.survey-flow .sv-opt.is-disabled { opacity: 0.55; cursor: not-allowed; }
+/* "None of the above" is just another row, a little further away */
+.survey-flow .sv-opt--exclusive { margin-top: 8px; }
+
+/* Native input drawn as a 22px radio or checkbox, 2px outline */
+.survey-flow .sv-opt input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border: 2px solid var(--sx-line-strong, currentColor);
+  background-color: var(--sx-card, transparent);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px;
+  cursor: inherit;
+}
+.survey-flow .sv-opt input[type='radio'] { border-radius: 50%; }
+.survey-flow .sv-opt input[type='checkbox'] { border-radius: 6px; }
+.survey-flow .sv-opt input[type='radio']:checked {
+  border-color: var(--sx-selected-line, currentColor);
+  background-image: radial-gradient(circle, var(--sx-accent, currentColor) 0 6.5px, transparent 7px);
+}
+.survey-flow .sv-opt input[type='checkbox']:checked {
+  border-color: var(--sx-selected-line, currentColor);
+  background-color: var(--sx-accent, currentColor);
+}
+/* Check mark drawn with the on-primary token, so it works in every color mode */
+.survey-flow .sv-opt input[type='checkbox']::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: var(--sx-on-accent, Canvas);
+  clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 8%, 38% 72%);
+  transform: scale(0);
+  transition: transform 100ms ease;
+}
+.survey-flow .sv-opt input[type='checkbox']:checked::before { transform: scale(1); }
+.survey-flow .sv-opt input:focus-visible,
+.survey-flow .sv-lk:has(input:focus-visible) {
+  outline: 3px solid var(--sx-focus, currentColor);
+  outline-offset: 2px;
+}
+.survey-flow .sv-opt__copy { display: flex; flex-direction: column; gap: calc(15px * var(--sx-scale)); min-width: 0; flex: 1 1 auto; }
+.survey-flow .sv-opt__label { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.survey-flow .sv-opt__icon { flex: none; color: var(--sx-muted, inherit); }
+.survey-flow .sv-opt__hint {
+  display: block;
+  font-size: calc(15px * var(--sx-scale));
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--sx-muted, inherit);
+  overflow-wrap: anywhere;
+}
+
+/* Legacy .na-check / .na-radio rows: label text follows body ink, not the emerald link-like --text-body */
+.sx-flow .na-check,
+.survey-flow .na-check,
+.survey-flow .na-check-copy { color: var(--sx-text, inherit); }
+
+/* Dark unchecked marks: #8A918D on #030504 is Lc 42 (globals border was ~Lc 21). Not in mono mode.
+   :where() keeps specificity under the hover and checked rules in globals.css. */
+:where([data-theme='dark']:not([data-sx-contrast='mono'])) :where(.sx-flow:not([data-sx-contrast='mono'])) .na-check input:not(:checked) + .na-box,
+:where([data-theme='dark']:not([data-sx-contrast='mono'])) :where(.sx-flow:not([data-sx-contrast='mono'])) .na-radio input:not(:checked) + .na-dot {
+  border-color: #8A918D;
+}
+
+/* Grouped single choice: bold plain legend, extra space above, no lines */
+.survey-flow .sv-group { display: flex; flex-direction: column; gap: var(--sv-row-gap); margin-top: 12px; padding: 0; border: 0; }
+.survey-flow .sv-group:first-child { margin-top: 0; }
+.survey-flow .sv-group__title {
+  margin: 0;
+  font-size: calc(16px * var(--sx-scale));
+  font-weight: 700;
+  color: var(--sx-text, inherit);
+}
+
+/* ---------- Likert: rows on phones, 5-cell grid from 640px ---------- */
+.survey-flow .sv-likert { display: flex; flex-direction: column; gap: var(--sv-row-gap); margin-top: 16px; }
+.survey-flow .sv-lk input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.survey-flow .sv-lk__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--sx-line-strong, currentColor);
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.survey-flow .sv-lk.is-checked .sv-lk__num {
+  border-color: var(--sx-accent, currentColor);
+  background: var(--sx-accent, currentColor);
+  color: var(--sx-on-accent, inherit);
+}
+.survey-flow .sv-lk__word { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+/* Not applicable is another row, only spaced */
+.survey-flow .sv-likert-na { margin-top: var(--sv-row-gap); }
+.survey-flow .sv-lk--na::before {
+  content: '';
+  flex: none;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  border: 2px solid var(--sx-line-strong, currentColor);
+  border-radius: 50%;
+}
+.survey-flow .sv-lk--na.is-checked::before {
+  border-color: var(--sx-selected-line, currentColor);
+  background: radial-gradient(circle, var(--sx-accent, currentColor) 0 6.5px, transparent 7px);
+}
+
+@media (min-width: 640px) {
+  .survey-flow .sv-likert { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sv-row-gap); }
+  .survey-flow .sv-likert .sv-lk {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 72px;
+    padding: 12px;
+    text-align: center;
+    border-color: var(--sx-line-strong, currentColor);
+  }
+  .survey-flow .sv-likert .sv-lk.is-checked { border-color: var(--sx-selected-line, currentColor); box-shadow: inset 0 0 0 1px var(--sx-selected-line, currentColor); }
+  .survey-flow .sv-likert .sv-lk__word { font-size: 15px; line-height: 1.4; }
+}
+
+/* ---------- Text, number, select ---------- */
+.survey-flow .sv-input,
+.survey-flow .sv-area {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  /* 2 x 1.4 x font size = 50.4px */
+  min-height: calc(50.4px * var(--sx-scale));
+  margin-top: 16px;
+  padding: 0.6em 1.2em;
+  border: 1px solid var(--sx-line-strong, currentColor);
+  border-radius: 10px;
+  background: var(--sx-card, transparent);
+  color: var(--sx-text, inherit);
+  caret-color: var(--sx-text, auto);
+  font-family: var(--font-sans);
+  font-size: calc(18px * var(--sx-scale));
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.survey-flow select.sv-input { -webkit-appearance: menulist; appearance: auto; }
+.survey-flow .sv-area { min-height: 112px; resize: vertical; }
+.survey-flow .sv-input::placeholder,
+.survey-flow .sv-area::placeholder { color: var(--sx-muted, inherit); opacity: 1; }
+.survey-flow .sv-input:focus,
+.survey-flow .sv-area:focus {
+  outline: 3px solid var(--sx-focus, currentColor);
+  outline-offset: 2px;
+  border-color: var(--sx-text, currentColor);
+}
+.survey-flow .sv-input[aria-invalid='true'],
+.survey-flow .sv-area[aria-invalid='true'] {
+  border-color: var(--sx-error, currentColor);
+  box-shadow: inset 0 0 0 1px var(--sx-error, currentColor);
+}
+.survey-flow .sv-fieldlabel {
+  display: block;
+  margin: 16px 0 8px;
+  font-size: calc(16px * var(--sx-scale));
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sx-text, inherit);
+  overflow-wrap: anywhere;
+}
+.survey-flow .sv-fieldlabel + .sv-area { margin-top: 0; }
+.survey-flow .sv-counter {
+  margin: 6px 0 0;
+  font-size: calc(15px * var(--sx-scale));
+  text-align: right;
+  color: var(--sx-muted, inherit);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Error: icon plus bold words, thick border above; space is reserved ---------- */
+.survey-flow .sv-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 0 0;
+  min-height: 24px;
+  font-size: calc(16px * var(--sx-scale));
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sx-error, currentColor);
+  animation: none;
+}
+.survey-flow .sv-error__icon { flex: none; margin-top: 1px; }
+
+/* ---------- Nested multi (O1): expandable categories ---------- */
+.survey-flow .sv-cat--parent > .sv-opt { padding-right: 44px; }
+.survey-flow .sv-cat--parent > .sv-opt.is-checked { padding-right: 43px; }
+.survey-flow .sv-cat--parent > .sv-opt::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -6px;
+  border-right: 2px solid var(--sx-line-strong, currentColor);
+  border-bottom: 2px solid var(--sx-line-strong, currentColor);
+  transform: rotate(45deg);
+}
+.survey-flow .sv-cat--parent.is-open > .sv-opt::after { margin-top: -2px; transform: rotate(-135deg); }
+.survey-flow .sv-sub { margin: var(--sv-row-gap) 0 0 11px; padding-left: 16px; border-left: 1px solid var(--sx-line, currentColor); }
+.survey-flow .sv-sub__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sv-row-gap); }
+.survey-flow .sv-sub .sv-area { margin-top: var(--sv-row-gap); }
+@media (min-width: 720px) {
+  .survey-flow .sv-sub__grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Large and largest type: single column, rows only */
+.sx-flow[data-sx-size='large'] .sv-opts--2,
+.sx-flow[data-sx-size='largest'] .sv-opts--2,
+.sx-flow[data-sx-size='large'] .sv-sub__grid,
+.sx-flow[data-sx-size='largest'] .sv-sub__grid { display: flex; flex-direction: column; }
+.sx-flow[data-sx-size='large'] .sv-likert,
+.sx-flow[data-sx-size='largest'] .sv-likert { display: flex; flex-direction: column; }
+.sx-flow[data-sx-size='large'] .sv-likert .sv-lk,
+.sx-flow[data-sx-size='largest'] .sv-likert .sv-lk { flex-direction: row; justify-content: flex-start; text-align: left; min-height: var(--sx-row-h); padding: 0.6em 1.2em 0.6em calc(1.2em - 3px); }
+.sx-flow[data-sx-size='large'] .sv-likert .sv-lk__word,
+.sx-flow[data-sx-size='largest'] .sv-likert .sv-lk__word { font-size: calc(18px * var(--sx-scale)); }
+
+@media (min-width: 1024px) {
+  .survey-flow .na-section-title {
+    margin-top: var(--sv-card-gap);
+  }
+  .survey-flow .sv-opts,
+  .survey-flow .sv-likert {
+    margin-top: 12px;
+  }
+}
+
+/* ---------- Motion and contrast preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .survey-flow .sv-card,
+  .survey-flow .sv-opt,
+  .survey-flow .sv-lk,
+  .survey-flow .sv-input,
+  .survey-flow .sv-area { transition: none; }
+}
+@media (forced-colors: active) {
+  .survey-flow .sv-opt.is-checked,
+  .survey-flow .sv-lk.is-checked { border-color: Highlight; }
+  .survey-flow .sv-opt input[type='radio']:checked,
+  .survey-flow .sv-opt input[type='checkbox']:checked { forced-color-adjust: none; border-color: Highlight; background-color: Highlight; }
+}
+
+/* ---------- No frames inside a question: spacing only ----------
+   Follow-up groups, sub-choice groups and the rule above follow-ups lose their borders and stripes.
+   Controls (option rows, marks, text fields), error edges, focus rings, mono and forced-colors keep theirs. */
+@media not (forced-colors: active) {
+  html:not([data-sx-contrast='mono']) .sx-flow:not([data-sx-contrast='mono']) .na-followups,
+  html:not([data-sx-contrast='mono']) .survey-flow:not([data-sx-contrast='mono']) .na-followups,
+  html:not([data-sx-contrast='mono']) .sx-flow:not([data-sx-contrast='mono']) .na-followups .na-followups {
+    border: 0;
+    border-top: 0;
+    box-shadow: none;
+    background: transparent;
+    padding-top: 0;
+    margin-top: max(24px, var(--sv-card-gap));
+    gap: max(24px, var(--sv-card-gap));
+  }
+  html:not([data-sx-contrast='mono']) .sx-flow:not([data-sx-contrast='mono']) .na-followups .sv-card:not(.survey-card--error),
+  html:not([data-sx-contrast='mono']) .sx-flow:not([data-sx-contrast='mono']) .na-followups .survey-card:not(.survey-card--error),
+  html:not([data-sx-contrast='mono']) .sx-flow:not([data-sx-contrast='mono']) .na-followups .sv-card:not(.survey-card--error):focus-within {
+    border: 0;
+    border-color: transparent;
+    box-shadow: none;
+    background: transparent;
+    outline: 0;
+  }
+  html:not([data-sx-contrast='mono']) .sx-flow:not([data-sx-contrast='mono']) .na-sub,
+  html:not([data-sx-contrast='mono']) .sx-flow:not([data-sx-contrast='mono']) .sv-group,
+  html:not([data-sx-contrast='mono']) .sx-flow:not([data-sx-contrast='mono']) .sv-cat {
+    border-color: transparent;
+    box-shadow: none;
+    background: transparent;
+  }
+  html:not([data-sx-contrast='mono']) .sx-flow:not([data-sx-contrast='mono']) .sv-sub {
+    border-left: 0;
+    padding-left: 0;
+    margin-left: 0;
+  }
+}

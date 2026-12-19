@@ -1,0 +1,147 @@
+[
+  {
+    "key": "F-1",
+    "title": "Feature interest: visitors, registration and requests",
+    "subtitle": "How likely you are to use online registration, forms, requests and complaints.",
+    "codes": [
+      "F1_a",
+      "F1_b",
+      "F3",
+      "F4",
+      "F5",
+      "F23_a",
+      "F23_b",
+      "FN1",
+      "FN2",
+      "FN3",
+      "FN4"
+    ]
+  },
+  {
+    "key": "F-2",
+    "title": "Feature interest: permits, documents and appointments",
+    "subtitle": "How likely you are to use online permits, papers, status updates and appointments.",
+    "codes": [
+      "F14",
+      "F17",
+      "F18_a",
+      "F18_b",
+      "F20",
+      "F21",
+      "F22",
+      "FN5",
+      "FN9",
+      "FN10",
+      "FN12"
+    ]
+  },
+  {
+    "key": "F-3",
+    "title": "Feature interest: street closures and amenities",
+    "subtitle": "How likely you are to use online event permits, detour maps and amenity booking.",
+    "codes": [
+      "F2",
+      "F19",
+      "F29",
+      "FN7",
+      "F15",
+      "F16",
+      "F27",
+      "FN6"
+    ]
+  },
+  {
+    "key": "F-4",
+    "title": "Feature interest: announcements, events and notices",
+    "subtitle": "How likely you are to use online announcements, calendars, assembly notices and alerts.",
+    "codes": [
+      "F12",
+      "F13",
+      "F24",
+      "F25",
+      "F26_a",
+      "F26_b",
+      "F28_a",
+      "F28_b",
+      "F30",
+      "F31",
+      "FN8"
+    ]
+  },
+  {
+    "key": "F-5",
+    "title": "Feature interest: priorities and concerns",
+    "subtitle": "Which website features matter most to you and what might hold you back.",
+    "codes": [
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "FN11",
+      "FN13",
+      "FN14",
+      "FN15",
+      "FN16"
+    ]
+  },
+  {
+    "key": "R-1",
+    "title": "ID checks and registration",
+    "subtitle": "How you feel about showing your ID and registering online.",
+    "codes": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R8",
+      "R9",
+      "R13"
+    ]
+  },
+  {
+    "key": "R-2",
+    "title": "Data privacy and workers' documents",
+    "subtitle": "How safe you feel about your personal data and your workers' documents.",
+    "codes": [
+      "R6",
+      "R7",
+      "R12",
+      "R14",
+      "R15",
+      "R16"
+    ]
+  },
+  {
+    "key": "AC-1",
+    "title": "Accessibility needs in your household",
+    "subtitle": "Whether anyone in your household needs extra help using HOA services.",
+    "codes": [
+      "A4",
+      "AC1",
+      "AC1_other",
+      "AC2",
+      "AC3",
+      "AC4",
+      "AC5",
+      "AC6",
+      "AC7",
+      "AC8"
+    ]
+  },
+  {
+    "key": "AC-2",
+    "title": "Easier access and support",
+    "subtitle": "What would make forms, the office and the website easier to use.",
+    "codes": [
+      "AC9",
+      "F6",
+      "AC10_a",
+      "AC10_b",
+      "AC11",
+      "AC13",
+      "AC14",
+      "AC15"
+    ]
+  }
+]

@@ -418,3 +418,444 @@
 .admin-app.admin-app .an-seg[data-thumb]::before {
   border-radius: var(--seg-r);
 }
+
+/* ==========================================================================
+   Mobile improvements (phones, 360-768px). Desktop is untouched: everything below sits
+   inside a max-width query. Touch targets 44px, text 12px minimum, no page-level sideways
+   scroll, the drawer respects the notch and home bar.
+   ========================================================================== */
+
+/* ── Drawer + top bar: safe areas, 44px controls ─────────────────────────────────────── */
+@media (max-width: 900px) {
+  .admin-sidebar,
+  .admin-sidebar.is-collapsed {
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: 14px;
+    padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 44px);
+    overscroll-behavior: contain;
+  }
+
+  .admin-sidebar__logo {
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .admin-sidebar__icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .admin-sidebar__popover-action,
+  .admin-sidebar__notify-toggle,
+  .admin-sidebar__notify-link {
+    min-height: 44px;
+  }
+
+  .admin-sidebar__notify-toggle {
+    min-width: 44px;
+  }
+
+  .admin-sidebar__group-label {
+    font-size: 12px;
+  }
+
+  .admin-topbar--mobile-only {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    min-width: 0;
+  }
+
+  .admin-topbar__mobile-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .admin-app__content {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-app__content {
+    padding-left: max(12px, env(safe-area-inset-left, 0px));
+    padding-right: max(12px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* ── Controls: 44px tall on phones (the 36px rule above is for mice) ─────────────────── */
+@media (max-width: 768px) {
+  .admin-app.admin-app .admin-app__main :is(
+      .date-range__preset,
+      .gf-card__copy,
+      .gf-card__remove,
+      .dash-view-toggle__btn,
+      .an-seg button,
+      .rt-toggle,
+      .rt-dir,
+      .rt-clear,
+      .dash-quick__btn,
+      .gf-pager__select,
+      .inq-toolbar .inq-btn,
+      .inq-toolbar__reset
+    ) {
+    min-height: 44px;
+  }
+
+  .admin-app.admin-app .admin-app__main :is(.gf-card__copy, .gf-card__remove, .gf-pager__btn) {
+    min-width: 44px;
+  }
+
+  /* Text links that are the only way to a detail view get a full-height tap area */
+  .admin-app.admin-app .admin-app__main :is(
+      .dash-insight__link,
+      .dash-recent-panel__link,
+      .dash-activity__link,
+      .ledger__link
+    ) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .admin-app.admin-app .admin-app__main :is(.dash-recent-panel__item, .dash-activity__item) {
+    min-height: 44px;
+  }
+
+  .admin-app.admin-app .admin-app__main .gf-answers__head {
+    min-height: 44px;
+  }
+
+  /* The "i" buttons keep their 18px look; the hit area grows to 44px around them */
+  .field-code-hint__btn::after {
+    inset: -13px;
+  }
+
+  /* Focus rings stay visible on every control we just grew */
+  .admin-app.admin-app .admin-app__main :is(
+      .date-range__preset,
+      .gf-card__copy,
+      .gf-card__remove,
+      .dash-view-toggle__btn,
+      .rt-toggle,
+      .rt-dir,
+      .rt-clear,
+      .dash-quick__btn,
+      .field-code-hint__btn
+    ):focus-visible {
+    outline: 2px solid var(--border-focus, currentColor);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Header + date range: wrap into rows, never clip "Custom" ────────────────────────── */
+@media (max-width: 768px) {
+  .admin-app.admin-app .dash-page__header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .admin-app.admin-app .dash-page__header > * {
+    min-width: 0;
+  }
+
+  .admin-app.admin-app .dash-page__tools {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .admin-app.admin-app .dash-page__filter-open {
+    flex: 1 1 100%;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    max-height: none;
+    overflow: visible;
+    padding: 6px;
+  }
+
+  .admin-app.admin-app :is(.dash-page__filter-open, .rt-trailing) .date-range {
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+
+  .admin-app.admin-app .date-range__presets,
+  .admin-app.admin-app .dash-page__filter-open .date-range__presets {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .admin-app.admin-app .date-range__preset,
+  .admin-app.admin-app .dash-page__filter-open .date-range__preset {
+    flex: 1 1 auto;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .admin-app.admin-app .date-range__custom-fields {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .admin-app.admin-app .date-range__custom label {
+    flex: 1 1 140px;
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  .admin-app.admin-app .date-range__custom input {
+    width: 100%;
+    min-height: 44px;
+    min-width: 0;
+  }
+
+  .admin-app.admin-app .dash-view-toggle {
+    flex: 1 1 100%;
+  }
+
+  .admin-app.admin-app .dash-view-toggle__btn {
+    flex: 1 1 0;
+  }
+}
+
+/* Four presets as a tidy 2 x 2 on the narrowest phones */
+@media (max-width: 480px) {
+  .admin-app.admin-app .date-range__presets,
+  .admin-app.admin-app .dash-page__filter-open .date-range__presets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── Text floor: nothing people read sits under 12px ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .admin-app.admin-app :is(
+      .dash-simple__card-kicker,
+      .dash-simple__rank-num,
+      .dash-activity__time,
+      .dash-recent-panel__sub,
+      .dash-stat__caption,
+      .dash-stat__note,
+      .dash-caution,
+      .dash-health__title,
+      .dash-health__chip em,
+      .dash-health__group-label,
+      .dash-insight__hint,
+      .dash-insight__caption,
+      .dash-composite--dense .gf-pie__legend-item,
+      .dash-insight .gf-hbar__label,
+      .dash-insight .gf-hbar__value,
+      .dash-tile__badge,
+      .dash-gate-tiles__count,
+      .dash-tile__cta-label,
+      .phase-bars__label,
+      .dash-recent__table th,
+      .dash-recent__status,
+      .ledger__note
+    ) {
+    font-size: 12px;
+  }
+}
+
+/* ── Recent submissions: a stacked card per row instead of a four-column table ───────── */
+@media (max-width: 640px) {
+  .admin-app.admin-app .dash-recent__table-wrap {
+    overflow-x: visible;
+  }
+
+  .admin-app.admin-app .dash-recent__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .admin-app.admin-app .dash-recent__table,
+  .admin-app.admin-app .dash-recent__table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .admin-app.admin-app .dash-recent__table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 12px;
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .admin-app.admin-app .dash-recent__table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .admin-app.admin-app .dash-recent__table td {
+    display: block;
+    padding: 2px 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .admin-app.admin-app .dash-recent__table td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    font-weight: 700;
+    color: var(--text-headline);
+    overflow-wrap: anywhere;
+  }
+
+  .admin-app.admin-app .dash-recent__table td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 12px;
+    color: var(--text-caption);
+  }
+
+  .admin-app.admin-app .dash-recent__table td:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .admin-app.admin-app .dash-recent__table td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+}
+
+/* ── Responses view tabs: full labels on phones ──────────────────────────────────────────
+   Tabs take the whole row as a segmented control (each tab flex: 1, 44px tall); "Add widget"
+   and the "..." menu drop to their own row, right-aligned. Desktop keeps the 3-column bar. */
+@media (max-width: 720px) {
+  .admin-app.admin-app .gf-panel__bar {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .admin-app.admin-app .gf-panel__bar .gf-tabs {
+    grid-column: 1;
+    width: 100%;
+    overflow: visible;
+    justify-content: stretch;
+  }
+
+  .admin-app.admin-app .gf-panel__bar .gf-tabs__tab {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 14px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .admin-app.admin-app .gf-panel__bar .gf-panel__actions {
+    grid-column: 1;
+    justify-self: stretch;
+    justify-content: flex-end;
+    padding-bottom: 8px;
+  }
+
+  .admin-app.admin-app .gf-panel__bar .gf-panel__menu-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ── Findings Log on phones: 44px "New note", toolbar fields fill the row ─────────────── */
+@media (max-width: 640px) {
+  .admin-app.admin-app .finding-notes-page .dash-page__tools > button {
+    min-height: 44px;
+    flex: 1 1 100%;
+  }
+
+  .admin-app.admin-app .finding-notes-toolbar :is(input:not([type='checkbox']):not([type='radio']), select) {
+    min-height: 44px;
+    max-width: 100%;
+    font-size: 16px !important;
+  }
+
+  .admin-app.admin-app .finding-notes-toolbar label:has(input[type='checkbox']) {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .admin-app.admin-app .finding-notes-empty .admin-empty__btn {
+    min-height: 44px;
+  }
+}
+
+.admin-app.admin-app :is(.admin-drawer__close, .admin-sidebar__icon-btn, .admin-sidebar__notify-toggle, .admin-empty__btn):focus-visible {
+  outline: 2px solid var(--border-focus, currentColor);
+  outline-offset: 2px;
+}
+
+/* ── Tabs, pills and icon buttons: neutral focus, press feedback, hover only with a mouse ─ */
+.admin-app.admin-app .gf-tabs__tab:focus-visible,
+.admin-app.admin-app .gf-panel__menu-btn:focus-visible,
+.admin-app.admin-app .gf-panel__menu button:focus-visible {
+  outline: 2px solid var(--border-focus, currentColor);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.admin-app.admin-app .gf-tabs__tab:active {
+  transform: scale(0.97);
+}
+
+.admin-app.admin-app .gf-tabs__tab {
+  transition: color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+/* Counts, percentages and chart readouts keep their digit width so neighbours never jiggle */
+.admin-app.admin-app :is(
+    .dash-stat__value,
+    .dash-stat__caption,
+    .dash-insight__hint,
+    .dash-gate-tiles__count,
+    .dash-tile__badge,
+    .dash-activity__time,
+    .dash-recent__table td,
+    .ledger__figure,
+    .ledger__note,
+    .gf-hbar__value,
+    .gf-pie__legend-item,
+    .gf-card__count,
+    .gf-pager,
+    .phase-bars__label
+  ) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Motion: nothing new here animates; keep it that way when reduced ────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .admin-sidebar,
+  .admin-sidebar__backdrop {
+    transition: none;
+    animation: none;
+  }
+
+  .admin-app.admin-app .gf-tabs__tab:active,
+  .admin-app.admin-app .gf-panel__menu-btn:active {
+    transform: none;
+  }
+}

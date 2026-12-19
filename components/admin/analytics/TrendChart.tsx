@@ -2,12 +2,11 @@
 
 import { useSlidingThumb } from '@/lib/ui/useSlidingThumb';
 import { useId, useMemo, useState } from 'react';
+import { useChartWidth } from '@/components/admin/analytics/useChartWidth';
 import type { DayPoint } from '@/lib/admin/dataAnalytics';
 
 type Mode = 'daily' | 'total';
 
-const W = 640;
-const H = 230;
 const PAD = { top: 16, right: 16, bottom: 28, left: 36 };
 
 function niceMax(value: number): number {
@@ -26,6 +25,8 @@ export function TrendChart({ points, readOnly = false }: { points: DayPoint[]; r
   const segRef = useSlidingThumb<HTMLDivElement>(mode);
   const [active, setActive] = useState<number | null>(null);
   const gradientId = useId();
+  const [wrapRef, W] = useChartWidth(640);
+  const H = W >= 640 ? 230 : Math.max(180, Math.round(W * 0.5));
 
   const values = useMemo(() => points.map((p) => (mode === 'daily' ? p.count : p.total)), [points, mode]);
   const max = niceMax(Math.max(...values, 1));
@@ -51,7 +52,7 @@ export function TrendChart({ points, readOnly = false }: { points: DayPoint[]; r
   };
 
   return (
-    <div className="an-trend">
+    <div className="an-trend" ref={wrapRef}>
       {readOnly ? null : (
       <div className="an-trend__bar">
         <div ref={segRef} className="an-seg" role="group" aria-label="Chart type">
@@ -69,7 +70,7 @@ export function TrendChart({ points, readOnly = false }: { points: DayPoint[]; r
               {mode === 'daily' ? (shown.count === 1 ? 'response' : 'responses') : 'responses so far'} · {shown.label}
             </>
           ) : (
-            <span>Hover the chart to read a day</span>
+            <span>Tap or hover the chart to read a day</span>
           )}
         </p>
       </div>

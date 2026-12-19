@@ -1,0 +1,1350 @@
+{
+ "flags": {
+  "GENERAL": {
+   "op": "or",
+   "args": [
+    {
+     "op": "eq",
+     "q": "A11",
+     "value": "no_transaction_yet"
+    },
+    {
+     "op": "eq",
+     "q": "A14",
+     "value": "someone_else"
+    }
+   ]
+  },
+  "HANDLER": {
+   "op": "and",
+   "args": [
+    {
+     "op": "neq",
+     "q": "A11",
+     "value": "no_transaction_yet"
+    },
+    {
+     "op": "neq",
+     "q": "A14",
+     "value": "someone_else"
+    }
+   ]
+  },
+  "OWNER": {
+   "op": "in",
+   "q": "A1",
+   "value": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "OWNER_CORE": {
+   "op": "in",
+   "q": "A1",
+   "value": [
+    1,
+    2,
+    3
+   ]
+  },
+  "TENANT": {
+   "op": "in",
+   "q": "A1",
+   "value": [
+    5,
+    6
+   ]
+  },
+  "RENTS_OUT": {
+   "op": "and",
+   "args": [
+    {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "op": "eq",
+     "q": "A13",
+     "value": "yes"
+    }
+   ]
+  },
+  "HAD_WORK": {
+   "op": "eq",
+   "q": "A5",
+   "value": "yes"
+  },
+  "HAS_DISABILITY": {
+   "op": "eq",
+   "q": "A4",
+   "value": "yes"
+  },
+  "HAS_DEVICE": {
+   "op": "notIncludes",
+   "q": "B1",
+   "value": "none"
+  },
+  "HAS_CONCERNS": {
+   "op": "notIncludes",
+   "q": "CC1",
+   "value": "none"
+  }
+ },
+ "note": "Every leftover rule that reads an earlier answer from the same page (e.g. a parent question) need not repeat the audience conjuncts, because the parent is already hidden for non-audience residents.",
+ "pages": [
+  {
+   "page": 12,
+   "audience": "Shown to every resident type. AN3, AN4, CH10, CH17 apply to everyone including general residents. AN2, CH7, CH11 apply only to HANDLERs (someone who actually dealt with the HOA). CH8/CH9 follow CH7, CH12 follows CH11; CH21-23 are follow-ups on frequency scores from this and page 11.",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "AN2",
+     "rule": {
+      "flag": "HANDLER"
+     },
+     "why": "HANDLER only"
+    },
+    {
+     "code": "CH7",
+     "rule": {
+      "flag": "HANDLER"
+     },
+     "why": "HANDLER only"
+    },
+    {
+     "code": "CH11",
+     "rule": {
+      "flag": "HANDLER"
+     },
+     "why": "HANDLER only"
+    }
+   ],
+   "issues": [
+    "Page mixes GENERAL-visible (AN3, AN4, CH10, CH17) and HANDLER-only (AN2, CH7, CH11) questions with no stated reason; CH10/CH17 look like the same experience family as CH7/CH11 yet are ungated.",
+    "CH8, CH9, CH12 are gated only by their parent (CH7/CH11); fine, implicit HANDLER via parent.",
+    "CH21/CH22/CH23 read CH6, CH16, CH18 from page 11: cross-page dependencies; CH22 and CH23 both read CH10 with overlapping partner (CH18 vs CH17), check intent."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 13,
+   "audience": "Everyone sees AN5, AN6, AN9, AN11, AN12, AN13. AN7_a/b follow AN6 (unless not_applicable). AN8 is OWNER-only (A1 1-4) and only when AN6 says could not / chose not. CH13 and AN10 are HANDLER-only; CH13b follows CH13 yes.",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "AN7_a",
+     "rule": {
+      "op": "neq",
+      "q": "AN6",
+      "value": "not_applicable"
+     },
+     "why": "follow-up"
+    },
+    {
+     "code": "AN7_b",
+     "rule": {
+      "op": "neq",
+      "q": "AN6",
+      "value": "not_applicable"
+     },
+     "why": "follow-up"
+    },
+    {
+     "code": "AN8",
+     "rule": {
+      "op": "and",
+      "args": [
+       {
+        "flag": "OWNER"
+       },
+       {
+        "op": "in",
+        "q": "AN6",
+        "value": [
+         "knew_could_not",
+         "chose_not"
+        ]
+       }
+      ]
+     },
+     "why": "owner side only"
+    },
+    {
+     "code": "AN10",
+     "rule": {
+      "op": "and",
+      "args": [
+       {
+        "op": "notIncludes",
+        "q": "AM1",
+        "value": "none"
+       },
+       {
+        "op": "notIncludes",
+        "q": "AM1",
+        "value": "did_not_know"
+       },
+       {
+        "flag": "HANDLER"
+       }
+      ]
+     },
+     "why": "HANDLER"
+    },
+    {
+     "code": "CH13",
+     "rule": {
+      "flag": "HANDLER"
+     },
+     "why": "HANDLER only"
+    },
+    {
+     "code": "CH13b",
+     "rule": {
+      "op": "eq",
+      "q": "CH13",
+      "value": "yes"
+     },
+     "why": "follow-up"
+    }
+   ],
+   "issues": [
+    "AN10 and CH13 each inline the full HANDLER condition (duplicate).",
+    "CH13 (an HOA-experience question) sits on an awareness page; only HANDLER-gated sibling besides AN10.",
+    "AN8 inlines A1 in [1..4] while page 14 uses the same list: replace with OWNER flag."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 14,
+   "audience": "Owner side (A1 1-4) who are HANDLERs. Nobody else sees any question. H3 narrower: A1 1-3 and H1 includes tenant_registration. H13 narrower: H2 in 3-5 or H6 in 1-3.",
+   "gate": {
+    "op": "and",
+    "args": [
+     {
+      "flag": "OWNER"
+     },
+     {
+      "flag": "HANDLER"
+     }
+    ]
+   },
+   "exceptions": [
+    {
+     "code": "H3",
+     "rule": {
+      "op": "and",
+      "args": [
+       {
+        "flag": "OWNER_CORE"
+       },
+       {
+        "op": "includes",
+        "q": "H1",
+        "value": "tenant_registration"
+       }
+      ]
+     },
+     "why": "A1=4 excluded; child of H1 (HANDLER implicit)"
+    },
+    {
+     "code": "H13",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "H2",
+        "value": [
+         3,
+         4,
+         5
+        ]
+       },
+       {
+        "op": "in",
+        "q": "H6",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "child of H2/H6 (gate implicit)"
+    }
+   ],
+   "issues": [
+    "Gate repeated verbatim on all 9 questions; H3 and H13 restate it and the HANDLER conjunct again though they depend on shown questions.",
+    "H3 uses A1 1-3 while siblings use 1-4: A1=4 can never see H3 (intentional only if household members can't be involved in tenant registration).",
+    "GENERAL residents see nothing here; page skipped entirely for them and for tenants. Page must be skipped, not empty."
+   ],
+   "rulesRemoved": 7
+  },
+  {
+   "page": 15,
+   "audience": "Tenants (A1 5 or 6) who are HANDLERs. Narrower: T12 needs T1 includes move_in_clearance; T10_a/b need T6 or T13 in 1-3; T14 needs T3 in 4-5 or T6 1-3; T15 needs T2 in 1-3; T16 needs T3 in 3-5 or T1 includes owner_docs_needed.",
+   "gate": {
+    "op": "and",
+    "args": [
+     {
+      "flag": "TENANT"
+     },
+     {
+      "flag": "HANDLER"
+     }
+    ]
+   },
+   "exceptions": [
+    {
+     "code": "T12",
+     "rule": {
+      "op": "includes",
+      "q": "T1",
+      "value": "move_in_clearance"
+     },
+     "why": "child of T1"
+    },
+    {
+     "code": "T10_a",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "T6",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "T13",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "T10_b",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "T6",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "T13",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "T14",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "T3",
+        "value": [
+         3,
+         4,
+         5
+        ]
+       },
+       {
+        "op": "in",
+        "q": "T6",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "T15",
+     "rule": {
+      "op": "in",
+      "q": "T2",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "T16",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "T3",
+        "value": [
+         3,
+         4,
+         5
+        ]
+       },
+       {
+        "op": "includes",
+        "q": "T1",
+        "value": "owner_docs_needed"
+       }
+      ]
+     },
+     "why": "child"
+    }
+   ],
+   "issues": [
+    "The same 3-clause audience block is copy-pasted on all 13 questions.",
+    "T3 value 3-5 appears in T14 as [3,4,5] and in T16 as [3,4,5]; T14 and T16 share overlapping T3 triggers, check one is not a typo.",
+    "Tenants who are GENERAL see nothing here but still see TO pages 16-17 (not HANDLER-gated): inconsistent with this page if intended."
+   ],
+   "rulesRemoved": 7
+  },
+  {
+   "page": 16,
+   "audience": "All tenants (A1 5 or 6), including GENERAL tenants. TO2-TO4 only if TO1 is yes_fully/yes_partly; TO5-TO9 only if TO1 is yes_partly/no/not_sure.",
+   "gate": {
+    "flag": "TENANT"
+   },
+   "exceptions": [
+    {
+     "code": "TO2",
+     "rule": {
+      "op": "in",
+      "q": "TO1",
+      "value": [
+       "yes_fully",
+       "yes_partly"
+      ]
+     },
+     "why": "child of TO1"
+    },
+    {
+     "code": "TO3",
+     "rule": {
+      "op": "in",
+      "q": "TO1",
+      "value": [
+       "yes_fully",
+       "yes_partly"
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "TO4",
+     "rule": {
+      "op": "in",
+      "q": "TO1",
+      "value": [
+       "yes_fully",
+       "yes_partly"
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "TO5",
+     "rule": {
+      "op": "in",
+      "q": "TO1",
+      "value": [
+       "yes_partly",
+       "no",
+       "not_sure"
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "TO6",
+     "rule": {
+      "op": "in",
+      "q": "TO1",
+      "value": [
+       "yes_partly",
+       "no",
+       "not_sure"
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "TO7",
+     "rule": {
+      "op": "in",
+      "q": "TO1",
+      "value": [
+       "yes_partly",
+       "no",
+       "not_sure"
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "TO8",
+     "rule": {
+      "op": "in",
+      "q": "TO1",
+      "value": [
+       "yes_partly",
+       "no",
+       "not_sure"
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "TO9",
+     "rule": {
+      "op": "in",
+      "q": "TO1",
+      "value": [
+       "yes_partly",
+       "no",
+       "not_sure"
+      ]
+     },
+     "why": "child"
+    }
+   ],
+   "issues": [
+    "A1 in [5,6] repeated on all 11 questions even for children of TO1 (already tenant-only).",
+    "yes_partly appears in both branches: partial knowers see TO2-TO9 (intended?).",
+    "Knowledge questions are tenant-wide while page 15 experience questions are HANDLER-only: consistent with GENERAL design only if intended."
+   ],
+   "rulesRemoved": 3
+  },
+  {
+   "page": 17,
+   "audience": "All tenants. TO12 when TO1 not fully yes or TO14 in 1-3. TO18-TO20 when any of TO13, TO14-17 in 1-3.",
+   "gate": {
+    "flag": "TENANT"
+   },
+   "exceptions": [
+    {
+     "code": "TO12",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "TO1",
+        "value": [
+         "yes_partly",
+         "no",
+         "not_sure"
+        ]
+       },
+       {
+        "op": "in",
+        "q": "TO14",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "TO18",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "TO13_a",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "TO13_b",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "TO14",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "TO15",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "TO16",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "TO17",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "child; fixed split code"
+    },
+    {
+     "code": "TO19",
+     "rule": "same as TO18",
+     "why": "child"
+    },
+    {
+     "code": "TO20",
+     "rule": "same as TO18",
+     "why": "child"
+    }
+   ],
+   "issues": [
+    "TO18-TO20 read TO13, which no longer exists (now TO13_a/TO13_b): the TO13 clause can never be true; fix to include both.",
+    "TO12 reads TO1 from page 16 and TO14 from this page; TO14 order after TO12 is a forward dependency within the page.",
+    "TO18-TO20 triplicate the same 5-way OR: extract to a flag TREATED_BADLY."
+   ],
+   "rulesRemoved": 6
+  },
+  {
+   "page": 18,
+   "audience": "Owners A1 1-3 whose unit is rented out (A13 yes). Not household members (A1=4). OM2 needs OM1 always/sometimes; OM8-10 need any OM3-7 in 1-3; OM11 needs OM1 sometimes/never or OM7 1-3; OM12 needs OM1 sometimes/never or OM4 1-3.",
+   "gate": {
+    "flag": "RENTS_OUT"
+   },
+   "exceptions": [
+    {
+     "code": "OM2",
+     "rule": {
+      "op": "in",
+      "q": "OM1",
+      "value": [
+       "always",
+       "sometimes"
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "OM8",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "OM3",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "OM4",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "OM5",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "OM6",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "OM7",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "OM9",
+     "rule": "same as OM8",
+     "why": "child"
+    },
+    {
+     "code": "OM10",
+     "rule": "same as OM8",
+     "why": "child"
+    },
+    {
+     "code": "OM11",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "OM1",
+        "value": [
+         "sometimes",
+         "never"
+        ]
+       },
+       {
+        "op": "in",
+        "q": "OM7",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "child"
+    },
+    {
+     "code": "OM12",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "OM1",
+        "value": [
+         "sometimes",
+         "never"
+        ]
+       },
+       {
+        "op": "in",
+        "q": "OM4",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "child"
+    }
+   ],
+   "issues": [
+    "Full audience rule (A1 1-3 and A13 yes) nested into 6 rules; A1=4 household members of landlords never see this page and are not asked A13-driven items.",
+    "OM8-OM10 identical 5-way OR repeated 3 times.",
+    "Not HANDLER-gated: GENERAL owners who rent out still see it (landlord role, probably intended)."
+   ],
+   "rulesRemoved": 6
+  },
+  {
+   "page": 19,
+   "audience": "Everyone. CC1 and CC11 for all; CC2 only if CC1 is not none; CC2b/CC3/CC4/CC10 only after CC2b answered (a chain from CC1); CC5,7,8,9 when CC4 yes; CC6 when CC4 no.",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "CC2",
+     "rule": {
+      "flag": "HAS_CONCERNS"
+     },
+     "why": "concern exists"
+    },
+    {
+     "code": "CC2b",
+     "rule": {
+      "op": "answered",
+      "q": "CC2"
+     },
+     "why": "chain"
+    },
+    {
+     "code": "CC3",
+     "rule": {
+      "op": "answered",
+      "q": "CC2b"
+     },
+     "why": "chain"
+    },
+    {
+     "code": "CC4",
+     "rule": {
+      "op": "answered",
+      "q": "CC2b"
+     },
+     "why": "chain"
+    },
+    {
+     "code": "CC10",
+     "rule": {
+      "op": "answered",
+      "q": "CC2b"
+     },
+     "why": "chain"
+    },
+    {
+     "code": "CC5",
+     "rule": {
+      "op": "eq",
+      "q": "CC4",
+      "value": "yes"
+     },
+     "why": "child"
+    },
+    {
+     "code": "CC6",
+     "rule": {
+      "op": "eq",
+      "q": "CC4",
+      "value": "no"
+     },
+     "why": "child"
+    }
+   ],
+   "issues": [
+    "CC3-CC10 all hide behind 'answered CC2b' repeated 8 times; replace with a single HAS_CONCERNS block (CC1 not none) if CC2 is required, saving the chain; if CC2/CC2b are optional, 'answered' silently drops CC3-CC10 when skipped.",
+    "CC5,CC7,CC8,CC9 repeat 'answered CC2b AND CC4 yes' while CC4 is already hidden without CC2b: first conjunct redundant.",
+    "Concern questions are not HANDLER-gated, correct for general residents."
+   ],
+   "rulesRemoved": 5
+  },
+  {
+   "page": 20,
+   "audience": "Everyone sees CC14, CC15, CC16, CC24. CC12/CC13 HANDLER only. CC17-19 appear if CC1 selects the topic or the matching frequency 1-3. CC20-22 if CC4 yes; CC23 if CC4 yes or CC6 answered.",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "CC12",
+     "rule": {
+      "flag": "HANDLER"
+     },
+     "why": "HANDLER only"
+    },
+    {
+     "code": "CC13",
+     "rule": {
+      "flag": "HANDLER"
+     },
+     "why": "HANDLER only"
+    },
+    {
+     "code": "CC17",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "includes",
+        "q": "CC1",
+        "value": "pets"
+       },
+       {
+        "op": "in",
+        "q": "CC16",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "topic follow-up"
+    },
+    {
+     "code": "CC18",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "includes",
+        "q": "CC1",
+        "value": "construction"
+       },
+       {
+        "op": "in",
+        "q": "CC14",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "topic follow-up"
+    },
+    {
+     "code": "CC19",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "includes",
+        "q": "CC1",
+        "value": "visitors"
+       },
+       {
+        "op": "in",
+        "q": "CC15",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "topic follow-up"
+    },
+    {
+     "code": "CC20",
+     "rule": {
+      "op": "eq",
+      "q": "CC4",
+      "value": "yes"
+     },
+     "why": "complaint follow-up"
+    },
+    {
+     "code": "CC21",
+     "rule": {
+      "op": "eq",
+      "q": "CC4",
+      "value": "yes"
+     },
+     "why": "complaint follow-up"
+    },
+    {
+     "code": "CC22",
+     "rule": {
+      "op": "eq",
+      "q": "CC4",
+      "value": "yes"
+     },
+     "why": "complaint follow-up"
+    },
+    {
+     "code": "CC23",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "eq",
+        "q": "CC4",
+        "value": "yes"
+       },
+       {
+        "op": "answered",
+        "q": "CC6"
+       }
+      ]
+     },
+     "why": "both CC4 branches"
+    }
+   ],
+   "issues": [
+    "CC17-CC19 are visible even when CC1 is none if CC14-16 are 1-3: consistent only if CC14-16 are independent frequency items.",
+    "CC20-CC22 repeat CC4 yes three times; CC23 effectively means 'answered CC4' (yes or no branch) so could read CC4 answered.",
+    "CC12/CC13 are the only HANDLER-gated items on a page where siblings are ungated; check this is an HOA-response question."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 21,
+   "audience": "Everyone. HR1, HR3a-c, HR4, HR6, O1-O3 for all. HR2a-e appear if HR1 in 1-3 or the matching concern in CC1 (noise, parking, construction or A5 work, visitors/P1, pets).",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "HR2a",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "HR1",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "includes",
+        "q": "CC1",
+        "value": "noise"
+       }
+      ]
+     },
+     "why": "topic follow-up"
+    },
+    {
+     "code": "HR2b",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "HR1",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "includes",
+        "q": "CC1",
+        "value": "parking"
+       }
+      ]
+     },
+     "why": "topic follow-up"
+    },
+    {
+     "code": "HR2c",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "HR1",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "includes",
+        "q": "CC1",
+        "value": "construction"
+       },
+       {
+        "flag": "HAD_WORK"
+       }
+      ]
+     },
+     "why": "HAD_WORK flag"
+    },
+    {
+     "code": "HR2d",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "HR1",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "notIncludes",
+        "q": "P1",
+        "value": "none_of_these"
+       },
+       {
+        "op": "includes",
+        "q": "CC1",
+        "value": "visitors"
+       }
+      ]
+     },
+     "why": "topic follow-up"
+    },
+    {
+     "code": "HR2e",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "HR1",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "includes",
+        "q": "CC1",
+        "value": "pets"
+       }
+      ]
+     },
+     "why": "topic follow-up"
+    }
+   ],
+   "issues": [
+    "HR2a-e all begin with 'HR1 in 1-3' (duplicated 5 times): any low HR1 rating shows all five HR2s regardless of topic, so the topic arm is redundant for those people.",
+    "HR2d uses notIncludes P1 none_of_these, which is true when P1 is unanswered or skipped: likely over-triggers; confirm intended.",
+    "A4 (disability) never gates anything on this or any page in 12-23; A5 gates only HR2c."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 22,
+   "audience": "Everyone. B2 only if B1 is not none (has a device); B8 also needs B15 or B7 in 1-3.",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "B2",
+     "rule": {
+      "flag": "HAS_DEVICE"
+     },
+     "why": "has device"
+    },
+    {
+     "code": "B8",
+     "rule": {
+      "op": "and",
+      "args": [
+       {
+        "flag": "HAS_DEVICE"
+       },
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "in",
+          "q": "B15",
+          "value": [
+           1,
+           2,
+           3
+          ]
+         },
+         {
+          "op": "in",
+          "q": "B7",
+          "value": [
+           1,
+           2,
+           3
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "has device + friction"
+    }
+   ],
+   "issues": [
+    "B3-B7, B14, B15 ungated though B1=none (no device) makes some irrelevant: B2 is the only sibling that checks B1.",
+    "B8 repeats the B1 check, which equals B2's gate (redundant if both are children of the same parent).",
+    "Device and internet are asked of all residents, correct."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 23,
+   "audience": "Everyone. B16_a, B16_b, B18, B19, B20 for all. B10, B11, B13, B9 need a device (B1 not none) plus a trigger answer: B10 B14 or B7; B11 B14 or B16; B13/B9 B14 or B18, in 1-3.",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "B10",
+     "rule": {
+      "op": "and",
+      "args": [
+       {
+        "flag": "HAS_DEVICE"
+       },
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "in",
+          "q": "B14",
+          "value": [
+           1,
+           2,
+           3
+          ]
+         },
+         {
+          "op": "in",
+          "q": "B7",
+          "value": [
+           1,
+           2,
+           3
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "device + friction"
+    },
+    {
+     "code": "B11",
+     "rule": {
+      "op": "and",
+      "args": [
+       {
+        "flag": "HAS_DEVICE"
+       },
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "in",
+          "q": "B14",
+          "value": [
+           1,
+           2,
+           3
+          ]
+         },
+         {
+          "op": "in",
+          "q": "B16_a",
+          "value": [
+           1,
+           2,
+           3
+          ]
+         },
+         {
+          "op": "in",
+          "q": "B16_b",
+          "value": [
+           1,
+           2,
+           3
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "fixed split code"
+    },
+    {
+     "code": "B13",
+     "rule": {
+      "op": "and",
+      "args": [
+       {
+        "flag": "HAS_DEVICE"
+       },
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "in",
+          "q": "B14",
+          "value": [
+           1,
+           2,
+           3
+          ]
+         },
+         {
+          "op": "in",
+          "q": "B18",
+          "value": [
+           1,
+           2,
+           3
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "device + friction"
+    },
+    {
+     "code": "B9",
+     "rule": "same as B13",
+     "why": "device + friction"
+    }
+   ],
+   "issues": [
+    "B11 reads B16, which no longer exists (now B16_a/B16_b): the B16 clause can never be true, leaving only B14.",
+    "B13 and B9 have identical conditions; B9 is listed after B13, so code order is not question order.",
+    "B16_a/B16_b/B18-B20 ungated even for B1 none, while B10/B11/B13/B9 require a device: inconsistent."
+   ],
+   "rulesRemoved": 0
+  }
+ ]
+}

@@ -158,7 +158,7 @@
 .qx-btn--primary {
   border-color: transparent;
   background: var(--harvest-orange);
-  color: var(--black);
+  color: var(--text-on-accent);
 }
 
 @media (hover: hover) {
@@ -209,10 +209,42 @@
   padding: 0;
   list-style: none;
   border: 0;
-  border-top: 1px solid var(--ws-ink-soft);
+  border-top: 1px solid var(--ws-card-border);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+  max-height: none;
+  overflow: visible;
+}
+
+/* Issue rows read like the notes around them: 14px, readable red/amber, whole row is the target */
+.sb-page .sb-issues__item button {
+  min-height: var(--ws-hit);
+  padding: 8px 0;
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ws-ink-soft);
+}
+
+.sb-page .sb-issues__item--error button {
+  color: color-mix(in srgb, var(--error-red) 70%, var(--black));
+}
+
+.sb-page .sb-issues__item--warning button {
+  color: #b45309;
+}
+
+[data-theme='dark'] .sb-page .sb-issues__item--error button {
+  color: color-mix(in srgb, var(--error-red) 40%, var(--white));
+}
+
+[data-theme='dark'] .sb-page .sb-issues__item--warning button {
+  color: #f0b36a;
+}
+
+.sb-page .sb-issues__item strong {
+  font-weight: 700;
 }
 
 /* ── Workspace: the list, and the inspector as its margin note ───────────── */
@@ -907,3 +939,575 @@
     flex: 1 1 auto;
   }
 }
+
+/* ==========================================================================
+   Mobile and preview improvements
+   The preview is portaled to <body>, so its rules are scoped by .sb-preview, not .sb-page.
+   ========================================================================== */
+
+.sb-preview {
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overscroll-behavior: contain;
+}
+
+.sb-preview__panel {
+  min-width: 0;
+  max-height: 100%;
+  color: var(--sb-ink);
+}
+
+.sb-preview__head {
+  align-items: flex-start;
+  padding: 10px 8px 10px 16px;
+}
+
+.sb-preview__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.sb-preview__note {
+  font-size: 13px;
+  color: var(--sb-muted);
+}
+
+.sb-preview__close,
+.sb-preview__reset {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  color: var(--sb-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sb-preview__close {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Start over is a separate row from Close, in its own quiet outlined style */
+.sb-preview__reset {
+  flex: none;
+  padding: 0 16px;
+  border: 1px solid var(--sb-border);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sb-preview__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--sb-border);
+}
+
+.sb-preview__jump {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sb-soft);
+}
+
+.sb-preview__jump select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--sb-border);
+  border-radius: 10px;
+  background: var(--sb-card);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--sb-ink);
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) {
+  .sb-preview__close:hover,
+  .sb-preview__reset:hover {
+    background: var(--sb-soft-bg);
+  }
+}
+
+.sb-preview__close:focus-visible,
+.sb-preview__reset:focus-visible,
+.sb-preview__jump select:focus-visible,
+.sb-preview__answers summary:focus-visible {
+  outline: 2px solid var(--sb-fill);
+  outline-offset: 2px;
+}
+
+.sb-preview__scroll {
+  min-height: 0;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sb-preview__flow {
+  box-sizing: border-box;
+  max-width: 720px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 8px 16px 32px;
+}
+
+.sb-preview__flow label,
+.sb-preview__flow legend,
+.sb-preview__flow p,
+.sb-preview__flow h1,
+.sb-preview__flow span {
+  overflow-wrap: anywhere;
+}
+
+.sb-preview__flow table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.sb-preview__answers {
+  margin-top: 24px;
+  font-size: 13px;
+}
+
+.sb-preview__answers summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--sb-soft);
+}
+
+.sb-preview__answers pre {
+  margin: 0;
+  max-width: 100%;
+  max-height: 240px;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--sb-border);
+  border-radius: 8px;
+  background: var(--sb-soft-bg);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--sb-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .sb-preview {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .sb-preview__panel {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .sb-preview__head {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+  }
+
+  .sb-preview__tools {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  /* Jump select and Start over share one row on phones to save vertical space */
+  .sb-preview__jump {
+    flex: 1 1 0;
+  }
+
+  .sb-preview__reset {
+    flex: 0 0 auto;
+  }
+
+  .sb-preview__flow {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-bottom: 16px;
+  }
+
+  /* Back and Continue stay reachable while a long step scrolls underneath */
+  .sb-preview__flow .sb-preview__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 24px -16px 0;
+    padding: 12px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    border-top: 1px solid var(--sb-border);
+    background: var(--page-bg, var(--sb-card));
+  }
+
+  .sb-preview__flow .sb-preview__actions > button {
+    flex: 1 1 0;
+    min-width: 0 !important;
+    padding-inline: 12px !important;
+  }
+}
+
+/* ── Builder screen on phones ────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .sbx-bar {
+    gap: 12px;
+  }
+
+  .sbx-bar__lead {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .sbx-pick,
+  .sbx-pick .sb-input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sbx-bar__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .sbx-bar__actions .sbx-btn,
+  .qx-foot__actions .qx-btn {
+    min-height: 44px;
+    white-space: normal;
+    line-height: 1.2;
+    padding-block: 6px;
+  }
+
+  /* Main action first and full width: Publish (or Edit as draft), then a dirty Save */
+  .sbx-bar__actions .sbx-btn:last-child {
+    order: -2;
+    grid-column: 1 / -1;
+  }
+
+  .sbx-bar__actions .sbx-btn--primary:not(:last-child) {
+    order: -1;
+    grid-column: 1 / -1;
+  }
+
+  .qx-toolbar .inq-toolbar__sort {
+    flex: 1 1 100%;
+  }
+
+  .qx-foot__actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .qx-foot__actions .qx-btn {
+    flex: 1 1 0;
+  }
+
+  .qx-icon,
+  .qx-actions .overflow-menu__btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .qxs__name {
+    min-height: 44px;
+  }
+
+  /* The editor sheet: roomy back bar, respects the notch and home indicator */
+  .sb-side.is-open {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: env(safe-area-inset-bottom);
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .sb-side__bar {
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .sb-side__bar .sb-link {
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  /* Dialogs raised from the builder: fit a 375px screen, 44px buttons */
+  .ui-modal__panel:has(.sb-field),
+  .ui-modal__panel:has(.sb-publish) {
+    box-sizing: border-box;
+    width: calc(100% - 24px) !important;
+    max-width: 420px !important;
+    max-height: calc(100dvh - 24px);
+    padding: 20px !important;
+    overflow-y: auto;
+  }
+
+  .ui-modal__panel:has(.sb-field) button,
+  .ui-modal__panel:has(.sb-publish) button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 1000px) {
+  /* Step headings stay readable and tappable when the list is long */
+  .qxs__head {
+    min-height: 44px;
+  }
+}
+
+/* ==========================================================================
+   Touch pass (<= 768px): every control in the list, the issues panel and the editor
+   sheet is at least 44px tall, and icon buttons 44px wide. Values are explicit rather than
+   leaning on --ws-hit, so the sheet (a fixed layer) cannot fall back to the 40px desktop size.
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Readiness count: its own 44px row beside the status words, not a 20px inline link */
+  .sbx-state {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .sbx-state > span[aria-hidden='true'] {
+    display: none;
+  }
+
+  .sbx-issues {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: 12px;
+    padding: 0 4px;
+  }
+
+  .sbx-issues::after {
+    inset: 0;
+  }
+
+  /* Problems list: the whole row jumps to the question or step */
+  .sb-page .sb-issues__item button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 4px;
+    text-align: left;
+    touch-action: manipulation;
+  }
+
+  /* Question rows: the title button spans the row's height, and the row itself opens it */
+  .qx {
+    cursor: pointer;
+  }
+
+  .qx-title {
+    position: relative;
+  }
+
+  .qx-title::after {
+    content: '';
+    position: absolute;
+    inset: -12px -4px -12px -4px;
+  }
+
+  .qxs__name {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Editor sheet: controls */
+  .sb-page .sb-input,
+  .sb-page select.sb-input {
+    min-height: 44px;
+  }
+
+  .sb-page .sb-input--inline {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .sb-page .sb-icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    height: 44px;
+  }
+
+  .sb-page .sb-link,
+  .sb-page .sb-btn {
+    min-height: 44px;
+  }
+
+  .sb-page .sb-section__head {
+    min-height: 44px;
+  }
+
+  .sb-page .sb-check,
+  .sb-page .sb-check--switch {
+    min-height: 44px;
+  }
+
+  .sb-page .sb-check--switch {
+    width: 100%;
+  }
+
+  .sb-page .sb-rule__multi .sb-check {
+    padding-block: 2px;
+  }
+
+  /* Condition editor: remove button keeps its 44px column, pickers fill the sheet */
+  .sb-page .sb-rule > .sb-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .sb-page .sb-rule > .sb-input,
+  .sb-page .sb-group__head .sb-input {
+    width: 100%;
+  }
+
+  .sb-page .sb-group__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .sb-page .sb-group__actions .sb-link,
+  .sb-page .sb-cond-empty .sb-link {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .sb-page .sb-cond-empty {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The grip is hidden here; the three columns are code, question, 44px menu */
+  .qx {
+    grid-template-columns: 52px minmax(0, 1fr) 44px;
+  }
+
+  .qxs__head {
+    grid-template-columns: 52px minmax(0, 1fr) 44px 44px;
+  }
+
+  .qxs__head > .qx-actions {
+    min-width: 44px;
+  }
+
+  /* Side-by-side pairs (type/step, code/order) stack so each control is full width */
+  .sb-page .sb-grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Answers: code, then label, then a 44px action row (if / up / down / delete) */
+  .sb-page .sb-option__row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sb-page .sb-option__row .sb-input,
+  .sb-page .sb-option__row .sb-input--id {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Category rows have a single delete button: it sits at the end of its own row */
+  .sb-page .sb-option__row > .sb-icon-btn {
+    margin-left: auto;
+  }
+
+  .sb-page .sb-option__tools {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .sb-page .sb-option__tools .sb-icon-btn {
+    width: 100%;
+    border: 1px solid var(--ws-control-border);
+  }
+
+  .sb-page .sb-option__tools .sb-icon-btn.is-on {
+    border-color: var(--ws-fill);
+    background: var(--ws-tint);
+  }
+
+  /* Order controls: up, down and the position note on one 44px row */
+  .sb-page .sb-row {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .sb-page .sb-row .sb-icon-btn {
+    border: 1px solid var(--ws-control-border);
+  }
+
+  .sb-page .sb-row .sb-muted {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Touch tablets (641-1000px): dragging is a mouse gesture, so the menu is the way to reorder */
+@media (pointer: coarse) and (min-width: 641px) {
+  .qx-grip {
+    display: none;
+  }
+
+  .qx {
+    grid-template-columns: 76px minmax(0, 1fr) 44px;
+  }
+
+  .qxs__head {
+    grid-template-columns: 76px minmax(0, 1fr) auto auto auto;
+  }
+}
+
+/* Likert custom wording: five stacked inputs */
+.sb-scale-labels { display: grid; gap: 6px; }

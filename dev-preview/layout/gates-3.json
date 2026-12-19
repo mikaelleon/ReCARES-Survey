@@ -1,0 +1,857 @@
+{
+ "flags": {
+  "HOUSEHOLD_MEMBER": {
+   "op": "in",
+   "q": "A1",
+   "value": [
+    4,
+    6
+   ]
+  },
+  "OWNER": {
+   "op": "in",
+   "q": "A1",
+   "value": [
+    1,
+    2,
+    3
+   ]
+  },
+  "HOMEOWNER_ANY": {
+   "op": "in",
+   "q": "A1",
+   "value": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "TENANT": {
+   "op": "in",
+   "q": "A1",
+   "value": [
+    5,
+    6
+   ]
+  },
+  "GENERAL": {
+   "op": "or",
+   "args": [
+    {
+     "op": "eq",
+     "q": "A11",
+     "value": "no_transaction_yet"
+    },
+    {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        4,
+        6
+       ]
+      },
+      {
+       "op": "eq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   ]
+  },
+  "HANDLER": {
+   "op": "and",
+   "args": [
+    {
+     "op": "neq",
+     "q": "A11",
+     "value": "no_transaction_yet"
+    },
+    {
+     "op": "neq",
+     "q": "A14",
+     "value": "someone_else"
+    }
+   ]
+  },
+  "RENTS_OUT": {
+   "op": "and",
+   "args": [
+    {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "op": "eq",
+     "q": "A13",
+     "value": "yes"
+    }
+   ]
+  },
+  "HAD_WORK": {
+   "op": "eq",
+   "q": "A5",
+   "value": "yes"
+  },
+  "HAS_DISABILITY": {
+   "op": "eq",
+   "q": "A4",
+   "value": "yes"
+  }
+ },
+ "pages": [
+  {
+   "page": 24,
+   "audience": "Everyone: owners, tenants, household members, general residents and handlers. Only F3 (online forms/authorization) narrows to owners (A1 1-3).",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "F3",
+     "rule": {
+      "op": "in",
+      "q": "A1",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "why": "Owner-only authorization forms; tenants and household members are not asked."
+    }
+   ],
+   "issues": [
+    "Ten of eleven questions are ungated, correct for feature interest.",
+    "F3 is owner-only (A1 1-3) while F26_a/b on page 27 use A1 1-4 and DA5 uses 1-3; the owner/household-member cut is inconsistent. Tenants never see F3 though they may need to register/authorize too.",
+    "FN1-FN4 importance items are not conditional on the matching F-item (e.g. FN for a feature rated low); acceptable but check they are not shown for features the respondent was never shown (F3 hidden for tenants)."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 25,
+   "audience": "Everyone, except F17, F18_a, F18_b which need A5=yes (household had outside work done) and F14/F22 which depend on high interest (4-5) in page 24 items.",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "F14",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "in",
+          "q": "F1_a",
+          "value": [
+           4,
+           5
+          ]
+         },
+         {
+          "op": "in",
+          "q": "F1_b",
+          "value": [
+           4,
+           5
+          ]
+         }
+        ]
+       },
+       {
+        "op": "in",
+        "q": "F3",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "in",
+        "q": "F4",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "in",
+        "q": "F5",
+        "value": [
+         4,
+         5
+        ]
+       }
+      ]
+     },
+     "why": "Shown only if any registration/request feature rated 4-5; uses F1 (dead)."
+    },
+    {
+     "code": "F22",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "in",
+          "q": "F1_a",
+          "value": [
+           4,
+           5
+          ]
+         },
+         {
+          "op": "in",
+          "q": "F1_b",
+          "value": [
+           4,
+           5
+          ]
+         }
+        ]
+       },
+       {
+        "op": "in",
+        "q": "F3",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "in",
+        "q": "F4",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "in",
+        "q": "F5",
+        "value": [
+         4,
+         5
+        ]
+       }
+      ]
+     },
+     "why": "Same condition as F14, duplicated."
+    },
+    {
+     "code": "F17",
+     "rule": {
+      "flag": "HAD_WORK"
+     },
+     "why": "Construction permit documents: only households with work."
+    },
+    {
+     "code": "F18_a",
+     "rule": {
+      "flag": "HAD_WORK"
+     },
+     "why": "Worker IDs: only households with work."
+    },
+    {
+     "code": "F18_b",
+     "rule": {
+      "flag": "HAD_WORK"
+     },
+     "why": "Worker passes: only households with work."
+    }
+   ],
+   "issues": [
+    "F14 and F22 carry an identical 4-clause OR, duplicated; replace with a named flag INTERESTED_IN_ONLINE (any of F1_a, F1_b, F3, F4, F5 in 4-5).",
+    "Rule references q F1, but page 24 only has F1_a and F1_b; F1 is never answered, so that clause is always false (dead branch). Same bug in F14, F22 and page 33 F6.",
+    "F17/F18_a/F18_b: HAD_WORK gates feature-interest questions; a household that has not had work yet may still care (feature interest should usually be asked of everyone). Over-gated; consider asking all or only showing FN5/FN9/FN10/FN12 conditionally.",
+    "FN5, FN9, FN10, FN12 (importance of features) are ungated even when the paired F17/F18 is hidden for non-work households; mismatch."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 26,
+   "audience": "Everyone. Only F16 (booking proof) narrows to people who rated F15 (reserve an amenity) 4-5.",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "F16",
+     "rule": {
+      "op": "in",
+      "q": "F15",
+      "value": [
+       4,
+       5
+      ]
+     },
+     "why": "Follow-up to F15 on same page."
+    }
+   ],
+   "issues": [
+    "Clean. No screener used; F16 depends on within-page F15 only.",
+    "F27 (check amenity availability) is asked even if F15 interest is low, while F16 is gated; inconsistent but harmless."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 27,
+   "audience": "Everyone, except F12/F13 (need interest 4-5 in F1 or F5), F26_a/b (homeowner types 1-4 only: tenants excluded), F31 (needs F25 4-5).",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "F12",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "F1",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "in",
+        "q": "F5",
+        "value": [
+         4,
+         5
+        ]
+       }
+      ]
+     },
+     "why": "Interest gate; F1 is dead."
+    },
+    {
+     "code": "F13",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "F1",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "in",
+        "q": "F5",
+        "value": [
+         4,
+         5
+        ]
+       }
+      ]
+     },
+     "why": "Duplicate of F12."
+    },
+    {
+     "code": "F26_a",
+     "rule": {
+      "flag": "HOMEOWNER_ANY"
+     },
+     "why": "General assembly notice: tenants excluded."
+    },
+    {
+     "code": "F26_b",
+     "rule": {
+      "flag": "HOMEOWNER_ANY"
+     },
+     "why": "Same."
+    },
+    {
+     "code": "F31",
+     "rule": {
+      "op": "in",
+      "q": "F25",
+      "value": [
+       4,
+       5
+      ]
+     },
+     "why": "Follow-up to F25."
+    }
+   ],
+   "issues": [
+    "F12 and F13 are announcements/reminders but gated on registration/request interest, not on announcement interest; a resident wanting announcements but not registering is never asked. Over-gated; likely should be asked of everyone.",
+    "Rule references q F1, but page 24 only has F1_a and F1_b; F1 is never answered, so that clause is always false (dead branch).",
+    "F12 and F13 duplicate the same OR; F26_a and F26_b duplicate the same A1 1-4 rule; define HOMEOWNER_ANY once.",
+    "F26 excludes tenants (A1 5,6) though tenants are also informed of assemblies; confirm intentional. Also A1 1-4 differs from page 24 F3 and page 29 DA5 (1-3)."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 28,
+   "audience": "Everyone. All 9 questions ungated.",
+   "gate": null,
+   "exceptions": [],
+   "issues": [
+    "Clean. FN14 and FN15 are not conditional on whether the respondent was shown the related features (e.g. F3 hidden for tenants), so list options may include features never shown; ensure option lists match."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 29,
+   "audience": "Everyone. DA2-DA4 apply only if DA1 is not no_one; DA5 (signed letter effort) only owners (A1 1-3).",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "DA2",
+     "rule": {
+      "op": "notIncludes",
+      "q": "DA1",
+      "value": "no_one"
+     },
+     "why": "Needs a representative."
+    },
+    {
+     "code": "DA3",
+     "rule": {
+      "op": "notIncludes",
+      "q": "DA1",
+      "value": "no_one"
+     },
+     "why": "Same."
+    },
+    {
+     "code": "DA4",
+     "rule": {
+      "op": "notIncludes",
+      "q": "DA1",
+      "value": "no_one"
+     },
+     "why": "Same."
+    },
+    {
+     "code": "DA5",
+     "rule": {
+      "flag": "OWNER"
+     },
+     "why": "Owner-only experience of authorizing letters; asks about effort so is experience-like and arguably should also skip GENERAL."
+    }
+   ],
+   "issues": [
+    "DA2/DA3/DA4 share one identical notIncludes no_one rule; define REP_ALLOWED once or put them in a group.",
+    "DA5 asks about effort getting a signed letter (a past experience) yet is not HANDLER-gated, so general owners who never did HOA transactions are asked about it; add HANDLER or accept hypothetical wording.",
+    "NT3 and SC2 are feature-style; fine ungated. A13 (RENTS_OUT) never gates anything on pages 24-34: owners who rent out and tenants have no tailored rep/appointment questions."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 30,
+   "audience": "HANDLERs only (had an HOA transaction and not a household member whose other person deals with the HOA). GENERAL residents skip the whole page. R8, R9, R13 are narrower: depend on R1/R5 comfort.",
+   "gate": {
+    "op": "and",
+    "args": [
+     {
+      "op": "neq",
+      "q": "A11",
+      "value": "no_transaction_yet"
+     },
+     {
+      "op": "neq",
+      "q": "A14",
+      "value": "someone_else"
+     }
+    ]
+   },
+   "exceptions": [
+    {
+     "code": "R8",
+     "rule": {
+      "op": "in",
+      "q": "R1",
+      "value": [
+       4,
+       5
+      ]
+     },
+     "why": "Leftover rule after gate."
+    },
+    {
+     "code": "R9",
+     "rule": {
+      "op": "in",
+      "q": "R1",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "why": "Leftover rule after gate."
+    },
+    {
+     "code": "R13",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "R1",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "in",
+        "q": "R5",
+        "value": [
+         4,
+         5
+        ]
+       }
+      ]
+     },
+     "why": "Leftover rule after gate."
+    }
+   ],
+   "issues": [
+    "All 8 questions repeat the full 2-clause HANDLER rule; R8/R9/R13 nest it again inside extra and-wrappers, so the same clause is repeated 8 times.",
+    "Questions are attitude/hypothetical (comfort uploading ID, trust, retention) not experience; gating out GENERAL residents may be over-gated if ID registration is a feature. Confirm intent.",
+    "Equivalence: HANDLER is not-GENERAL only if A11 is always answered; for non-household respondents A14 is unanswered and neq someone_else is true.",
+    "R10, R11 codes are absent from the page (gaps), check nothing was dropped.",
+    "R8 (R1 4-5) and R9 (R1 1-3) are complementary and fine; R1 is only gated by HANDLER so these always resolve."
+   ],
+   "rulesRemoved": 8
+  },
+  {
+   "page": 31,
+   "audience": "HANDLERs only. R14, R15, R16 (workers documents) additionally need HAD_WORK (A5=yes). R7 and R12 depend on low R2/R6 scores.",
+   "gate": {
+    "op": "and",
+    "args": [
+     {
+      "op": "neq",
+      "q": "A11",
+      "value": "no_transaction_yet"
+     },
+     {
+      "op": "neq",
+      "q": "A14",
+      "value": "someone_else"
+     }
+    ]
+   },
+   "exceptions": [
+    {
+     "code": "R7",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "R6",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "R2",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "Leftover rule after gate."
+    },
+    {
+     "code": "R12",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "R2",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "op": "in",
+        "q": "R6",
+        "value": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "why": "Same as R7 with OR terms swapped."
+    },
+    {
+     "code": "R14",
+     "rule": {
+      "flag": "HAD_WORK"
+     },
+     "why": "Workers documents."
+    },
+    {
+     "code": "R15",
+     "rule": {
+      "flag": "HAD_WORK"
+     },
+     "why": "Same."
+    },
+    {
+     "code": "R16",
+     "rule": {
+      "flag": "HAD_WORK"
+     },
+     "why": "Same."
+    }
+   ],
+   "issues": [
+    "R7 and R12 have logically identical conditions (OR of R2/R6 in 1-3 with clauses swapped); merge into one flag LOW_DATA_TRUST.",
+    "R14/R15/R16 share one HAD_WORK rule; R14-16 also all repeat HANDLER.",
+    "R2 (page 30) feeds R7/R12; if a respondent skips page 30 they skip here too, so no dangling reference.",
+    "Privacy opinion questions (R6, R7) are gated away from GENERAL residents; trust in data handling does not need an HOA transaction."
+   ],
+   "rulesRemoved": 6
+  },
+  {
+   "page": 32,
+   "audience": "Everyone. AC1 needs A4=yes (screener answered on this page); AC1_other needs AC1 includes other; AC7 and AC8 depend on AC3 high or specific AC1 difficulties.",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "AC1",
+     "rule": {
+      "flag": "HAS_DISABILITY"
+     },
+     "why": "Type of difficulty."
+    },
+    {
+     "code": "AC1_other",
+     "rule": {
+      "op": "includes",
+      "q": "AC1",
+      "value": "other"
+     },
+     "why": "Free text."
+    },
+    {
+     "code": "AC7",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "AC3",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "includes",
+        "q": "AC1",
+        "value": "difficulty_seeing"
+       },
+       {
+        "op": "includes",
+        "q": "AC1",
+        "value": "difficulty_reading_forms"
+       }
+      ]
+     },
+     "why": "Reading help."
+    },
+    {
+     "code": "AC8",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "AC3",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "includes",
+        "q": "AC1",
+        "value": "difficulty_seeing"
+       }
+      ]
+     },
+     "why": "Seeing help."
+    }
+   ],
+   "issues": [
+    "A4 is a screener but only A4 itself, AC1 and AC14/F6 consume it; AC2-AC6 are asked of everyone even if A4=no, so \"household member with difficulty\" questions appear to non-disabled households. Likely they should require HAS_DISABILITY (AC2, AC4, AC6) while AC3/AC5 can stay general.",
+    "AC8 condition is a subset of AC7; AC7 and AC8 share AC3 4-5 and difficulty_seeing; define VISUAL_NEED flag.",
+    "AC1 is gated on A4=yes, but AC2/AC4/AC6 are not: inconsistent with page siblings.",
+    "A4 appears late (page 32) yet is a screening question; F6 on page 33 depends on it, fine, but any earlier page needing it cannot."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 33,
+   "audience": "Everyone; narrower: F6 (interest or A4=yes), AC9 and AC14 (A4 yes / AC3 / AC1 follow-ups), AC11 (AC6 low), AC13 (AC5 low). AC14 only HAS_DISABILITY.",
+   "gate": null,
+   "exceptions": [
+    {
+     "code": "F6",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "eq",
+        "q": "A4",
+        "value": "yes"
+       },
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "in",
+            "q": "F1_a",
+            "value": [
+             4,
+             5
+            ]
+           },
+           {
+            "op": "in",
+            "q": "F1_b",
+            "value": [
+             4,
+             5
+            ]
+           }
+          ]
+         },
+         {
+          "op": "in",
+          "q": "F3",
+          "value": [
+           4,
+           5
+          ]
+         },
+         {
+          "op": "in",
+          "q": "F4",
+          "value": [
+           4,
+           5
+          ]
+         },
+         {
+          "op": "in",
+          "q": "F5",
+          "value": [
+           4,
+           5
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "Simplified version mobile site."
+    },
+    {
+     "code": "AC9",
+     "rule": {
+      "op": "or",
+      "args": [
+       {
+        "op": "in",
+        "q": "AC3",
+        "value": [
+         4,
+         5
+        ]
+       },
+       {
+        "op": "includes",
+        "q": "AC1",
+        "value": "difficulty_seeing"
+       }
+      ]
+     },
+     "why": "Same visual condition as AC8."
+    },
+    {
+     "code": "AC11",
+     "rule": {
+      "op": "in",
+      "q": "AC6",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "why": "Follow-up."
+    },
+    {
+     "code": "AC13",
+     "rule": {
+      "op": "in",
+      "q": "AC5",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "why": "Follow-up."
+    },
+    {
+     "code": "AC14",
+     "rule": {
+      "flag": "HAS_DISABILITY"
+     },
+     "why": "Printed copy."
+    }
+   ],
+   "issues": [
+    "F6 is a feature-interest question gated by A4 or interest in other features (dead F1 clause); over-gated: a feature that should be asked of all.",
+    "AC9 duplicates AC8 condition (VISUAL_NEED flag).",
+    "AC14 asks about printed readable copy only to A4=yes but AC13/AC11 follow-ups to anyone with low AC5/AC6 regardless of A4; AC10_a/b and AC15 ungated: inconsistent.",
+    "Rule references q F1, but page 24 only has F1_a and F1_b; F1 is never answered, so that clause is always false (dead branch)."
+   ],
+   "rulesRemoved": 0
+  },
+  {
+   "page": 34,
+   "audience": "Everyone. IV1 ungated.",
+   "gate": null,
+   "exceptions": [],
+   "issues": [
+    "Clean. A13 (rents out) and A14 never gate anything on pages 24-34 beyond HANDLER; RENTS_OUT and TENANT flags are unused here."
+   ],
+   "rulesRemoved": 0
+  }
+ ]
+}

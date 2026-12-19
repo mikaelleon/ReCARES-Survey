@@ -13,6 +13,7 @@ import {
   residentSeries,
   scaleRows,
   type ScaleRow,
+  itemScore,
 } from '@/lib/admin/dataAnalytics';
 import { parseSubmittedAt } from '@/lib/admin/dateRange';
 import { digitalFeasibility, scaleScore } from '@/lib/admin/extendedWidgets';
@@ -598,7 +599,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
   results.push({ kind: 'figure', label: 'Figure 4', title: 'Distribution of Answers to Statements About Reaching the HOA', id: 'access', note: 'Note. Segments show the share of scored answers at each point.' });
   results.push({ kind: 'h3', text: 'Interpretation' });
   const disabilityS2 = (() => {
-    const scores = disability.map((r) => scaleScore((r.answers as Record<string, unknown> | undefined)?.S2)).filter((v): v is number => v != null);
+    const scores = disability.map((r) => itemScore(r, { code: 'S2' })).filter((v): v is number => v != null);
     return scores.length >= 3 ? { m: mean(scores), n: scores.length } : null;
   })();
   results.push({
@@ -658,8 +659,8 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
   // ---- 6.4 features ----
   results.push({ kind: 'h3', text: 'Interest in Proposed Features' });
   const featureTests = FEATURE_ITEMS.map((item) => {
-    const a = owners.map((r) => scaleScore((r.answers as Record<string, unknown> | undefined)?.[item.code])).filter((v): v is number => v != null);
-    const b = tenants.map((r) => scaleScore((r.answers as Record<string, unknown> | undefined)?.[item.code])).filter((v): v is number => v != null);
+    const a = owners.map((r) => itemScore(r, item)).filter((v): v is number => v != null);
+    const b = tenants.map((r) => itemScore(r, item)).filter((v): v is number => v != null);
     return { item, test: welch(a, b), nA: a.length, nB: b.length, mA: a.length ? mean(a) : null, mB: b.length ? mean(b) : null };
   });
   results.push({
@@ -679,7 +680,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
     head: ['Rank', 'Feature', 'n', 'M', 'SD', '% likely', 'Verbal interpretation'],
     align: ['c', 'l', 'r', 'r', 'r', 'r', 'l'],
     rows: rankedFeatures.map((r, i) => [String(i + 1), r.label, String(r.n), fmt(r.meanExact), fmt(r.sd), `${topTwo(r)}%`, verb(r, 'likelihood')]),
-    note: 'Note. % likely is the share of scored answers at 4 (Likely) or 5 (Very Likely).',
+    note: 'Note. % likely is the share of scored answers at 4 or 5 (Likely or Very Likely in survey versions 2 and 3; Very important or Essential in version 4).',
   });
   results.push({ kind: 'figure', label: 'Figure 6', title: 'Distribution of Answers on Likelihood of Using Each Feature', id: 'features', note: 'Note. Segments show the share of scored answers at each point.' });
   results.push({

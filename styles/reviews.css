@@ -56,6 +56,11 @@
   transform: scale(0.96);
 }
 
+.rv-btn:focus-visible {
+  outline: 2px solid var(--ws-ink, currentColor);
+  outline-offset: 2px;
+}
+
 .rv-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -369,5 +374,35 @@
 
   .rv-btn:active:not(:disabled) {
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   Mobile improvements: a picked thread scrolls into view, actions stay tappable.
+   ========================================================================== */
+
+/* Stacked layout: leave room under the sticky top bar when the thread is scrolled to */
+.rv-panel {
+  scroll-margin-top: 72px;
+}
+
+@media (max-width: 900px) {
+  .rv-thread-btn {
+    min-height: 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rv-actions > .rv-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  .rv-btn {
+    min-height: 44px;
+  }
+
+  .rv-composer-head .rv-btn {
+    flex: none;
   }
 }

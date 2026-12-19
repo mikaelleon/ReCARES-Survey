@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AdminPageTransition } from '@/components/admin/AdminPageTransition';
 import { AdminTopBar } from '@/components/dashboard/AdminTopBar';
 import { SidebarNav } from '@/components/dashboard/SidebarNav';
@@ -36,6 +36,7 @@ export function AdminAppShell({
       return false;
     }
   });
+  const mainRef = useRef<HTMLDivElement | null>(null);
   const onOpenChange = useCallback((open: boolean) => setNavOpen(open), []);
 
   useEffect(() => {
@@ -44,6 +45,15 @@ export function AdminAppShell({
     root.classList.add('admin-fit-viewport');
     return () => root.classList.remove('admin-fit-viewport');
   }, [fitViewport]);
+
+  // While the phone drawer is open, the page behind it is out of reach for keyboards and screen readers.
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+    if (navOpen) main.setAttribute('inert', '');
+    else main.removeAttribute('inert');
+    return () => main.removeAttribute('inert');
+  }, [navOpen]);
 
   const onCollapsedChange = useCallback((next: boolean) => {
     setCollapsed(next);
@@ -69,8 +79,8 @@ export function AdminAppShell({
         collapsed={collapsed}
         onCollapsedChange={onCollapsedChange}
       />
-      <div className="admin-app__main">
-        <AdminTopBar onOpenNav={() => setNavOpen(true)} />
+      <div className="admin-app__main" ref={mainRef}>
+        <AdminTopBar onOpenNav={() => setNavOpen(true)} navOpen={navOpen} />
         <div className="admin-app__content">
           {firestoreError ? (
             <div style={{ maxWidth: 720, margin: '0 0 16px' }}>

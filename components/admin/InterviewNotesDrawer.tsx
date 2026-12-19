@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import { AdminOverlayPortal } from '@/components/admin/AdminOverlayPortal';
+import { useDrawerFocus } from '@/components/admin/useDrawerFocus';
 import { Button } from '@/components/ui/Button';
 import { Textarea } from '@/components/ui/Textarea';
 import type { InterviewInviteRow } from '@/lib/firebase/interviewManage';
@@ -36,6 +37,8 @@ export function InterviewNotesDrawer({
   onAddNote: (text: string) => void;
 }) {
   const [text, setText] = useState('');
+  const [panel, setPanel] = useState<HTMLElement | null>(null);
+  useDrawerFocus(Boolean(row), panel);
 
   useEffect(() => {
     setText('');
@@ -70,7 +73,7 @@ export function InterviewNotesDrawer({
     <AdminOverlayPortal>
       <div className="admin-drawer-root" role="presentation">
         <button type="button" className="admin-drawer__backdrop" aria-label="Close notes" onClick={onClose} />
-        <aside className="admin-drawer" role="dialog" aria-modal="true" aria-labelledby="interview-notes-title">
+        <aside ref={setPanel} className="admin-drawer" role="dialog" aria-modal="true" aria-labelledby="interview-notes-title">
           <header className="admin-drawer__head">
             <div>
               <h2 id="interview-notes-title" className="admin-drawer__title">

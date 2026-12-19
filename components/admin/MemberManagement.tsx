@@ -3,6 +3,7 @@
 import { PageHeading } from '@/components/admin/PageHeading';
 import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { AdminOverlayPortal } from '@/components/admin/AdminOverlayPortal';
+import { useDrawerFocus } from '@/components/admin/useDrawerFocus';
 import { ConfirmDeleteModal } from '@/components/admin/ConfirmDeleteModal';
 import { CountLedger } from '@/components/admin/CountLedger';
 import { Button } from '@/components/ui/Button';
@@ -416,6 +417,8 @@ function MembersDrawer({
       document.body.style.overflow = prev;
     };
   }, [rendered]);
+  const [panel, setPanel] = useState<HTMLElement | null>(null);
+  useDrawerFocus(rendered && !exiting, panel);
 
   if (!rendered) return null;
 
@@ -432,6 +435,7 @@ function MembersDrawer({
           onClick={onClose}
         />
         <aside
+          ref={setPanel}
           className={`admin-drawer members-drawer${danger ? ' members-drawer--danger' : ''}${exiting ? ' is-exiting' : ''}`}
           role="dialog"
           aria-modal="true"

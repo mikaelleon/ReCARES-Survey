@@ -1,0 +1,885 @@
+{
+ "CN5": {
+  "text": "How well did you know all the required documents before you started?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Mostly",
+   "Completely"
+  ],
+  "na": null,
+  "note": "Direct knowledge question instead of agreement",
+  "flip": false
+ },
+ "CN6": {
+  "text": "How well did the days and hours for submitting, releasing, or signing documents fit your schedule?",
+  "labels": [
+   "Very poorly",
+   "Poorly",
+   "Neither well nor poorly",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Asks fit directly",
+  "flip": false
+ },
+ "CN7": {
+  "text": "How often did you have to write the same information on several forms?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": null,
+  "note": "Frequency replaces agreement with negative statement",
+  "flip": false
+ },
+ "CN8": {
+  "text": "How easy or difficult was it to get your workers' IDs approved on time?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Direct ease question",
+  "flip": false
+ },
+ "CN9": {
+  "text": "How easy or difficult was it to get overtime permits when you needed them?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": "I did not need an overtime permit",
+  "note": "Direct ease question",
+  "flip": false
+ },
+ "CN10": {
+  "text": "How easy or difficult was it to find out the status of your permit or inspection without visiting the office?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Direct ease question",
+  "flip": false
+ },
+ "CN11": {
+  "text": "How clear are the steps to get the construction bond refunded?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": "I have not dealt with the bond",
+  "note": "Direct clarity question",
+  "flip": false
+ },
+ "CN12": {
+  "text": "How much did waiting for HOA paperwork delay the work?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "A lot",
+   "Very much"
+  ],
+  "na": null,
+  "note": "Amount of delay replaces agreement",
+  "flip": false
+ },
+ "CN13": {
+  "text": "How helpful would a checklist be that tells you which document is missing before you submit?",
+  "labels": [
+   "Not helpful",
+   "Slightly helpful",
+   "Somewhat helpful",
+   "Very helpful",
+   "Extremely helpful"
+  ],
+  "na": null,
+  "note": "Asks usefulness of proposed feature",
+  "flip": false
+ },
+ "AM4": {
+  "text": "How easy or difficult was it to find out which dates and times were open for the facility?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Direct ease question",
+  "flip": false
+ },
+ "AM5": {
+  "text": "How clear were the booking rules (how far ahead, who may use it, time limits) before you applied?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": null,
+  "note": "Direct clarity question",
+  "flip": false
+ },
+ "AM6": {
+  "text": "Before your booking was confirmed, how clear was the amount you had to pay?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": null,
+  "note": "Direct clarity question",
+  "flip": false
+ },
+ "AM8": {
+  "split": [
+   {
+    "text": "How fully did you receive proof of your booking?",
+    "labels": [
+     "Not at all",
+     "Barely",
+     "Partly",
+     "Mostly",
+     "Fully"
+    ],
+    "na": null,
+    "note": "Booking proof",
+    "flip": false
+   },
+   {
+    "text": "How fully did you receive proof of what you paid?",
+    "labels": [
+     "Not at all",
+     "Barely",
+     "Partly",
+     "Mostly",
+     "Fully"
+    ],
+    "na": null,
+    "note": "Payment proof",
+    "flip": false
+   }
+  ],
+  "note": "Two documents split into two questions"
+ },
+ "AM9": {
+  "text": "How confident are you that amenity payments to the HOA are recorded properly?",
+  "labels": [
+   "Not at all confident",
+   "Slightly confident",
+   "Somewhat confident",
+   "Mostly confident",
+   "Very confident"
+  ],
+  "na": null,
+  "note": "Confidence asked directly",
+  "flip": false
+ },
+ "AM10": {
+  "text": "How well do you know how the amenity fees collected by the HOA are used?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct knowledge question",
+  "flip": false
+ },
+ "AM11": {
+  "text": "As a tenant, how sure are you whether you may reserve the amenities?",
+  "labels": [
+   "Not at all sure",
+   "Slightly sure",
+   "Somewhat sure",
+   "Mostly sure",
+   "Completely sure"
+  ],
+  "na": null,
+  "note": "Direct certainty question",
+  "flip": false
+ },
+ "AM12": {
+  "split": [
+   {
+    "text": "How easy or difficult is it to arrange the renting of chairs, tables, or other items?",
+    "labels": [
+     "Very difficult",
+     "Difficult",
+     "Neither easy nor difficult",
+     "Easy",
+     "Very easy"
+    ],
+    "na": null,
+    "note": "Arranging",
+    "flip": false
+   },
+   {
+    "text": "How easy or difficult is it to return rented chairs, tables, or other items?",
+    "labels": [
+     "Very difficult",
+     "Difficult",
+     "Neither easy nor difficult",
+     "Easy",
+     "Very easy"
+    ],
+    "na": null,
+    "note": "Returning",
+    "flip": false
+   }
+  ],
+  "note": "Arrange and return are two ideas"
+ },
+ "AM14": {
+  "text": "How comfortable are you with HOA staff keeping a record of the amounts you pay for amenities?",
+  "labels": [
+   "Very uncomfortable",
+   "Uncomfortable",
+   "Neither",
+   "Comfortable",
+   "Very comfortable"
+  ],
+  "na": null,
+  "note": "Direct comfort question",
+  "flip": false
+ },
+ "H2": {
+  "text": "Compared with what you expected, how many office visits did it take to complete HOA clearances, forms, and permits?",
+  "labels": [
+   "Far fewer",
+   "Fewer",
+   "About what I expected",
+   "More",
+   "Far more"
+  ],
+  "na": "I have not needed any",
+  "note": "Compares visits with expectation; far more matches agreement",
+  "flip": false
+ },
+ "H3": {
+  "text": "How easy or difficult is it to get your tenant registered or approved with the HOA?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Direct ease question",
+  "flip": false
+ },
+ "H6": {
+  "text": "How easy or difficult is it to get a clearance or certificate from the HOA?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": "I have not requested one",
+  "note": "Direct ease question",
+  "flip": false
+ },
+ "H7": {
+  "text": "How reasonable is the time it takes to process renovation permits?",
+  "labels": [
+   "Very unreasonable",
+   "Unreasonable",
+   "Neither reasonable nor unreasonable",
+   "Reasonable",
+   "Very reasonable"
+  ],
+  "na": "I have not applied for one",
+  "note": "Direct reasonableness question",
+  "flip": false
+ },
+ "H8": {
+  "text": "How clear are the requirements for a renovation permit?",
+  "labels": [
+   "Not at all clear",
+   "Slightly clear",
+   "Somewhat clear",
+   "Mostly clear",
+   "Very clear"
+  ],
+  "na": "I have not applied for one",
+  "note": "Direct clarity question",
+  "flip": false
+ },
+ "H9": {
+  "text": "How easy or difficult is it to apply for a vehicle sticker?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": "I have not applied for one",
+  "note": "Direct ease question",
+  "flip": false
+ },
+ "H13": {
+  "text": "How well do you know how long a clearance or permit will take before you apply?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": "I have not applied for one",
+  "note": "Direct knowledge question",
+  "flip": false
+ },
+ "OM3": {
+  "text": "How quickly can the owner and the tenant reach each other when something needs to be fixed or signed?",
+  "labels": [
+   "Very slowly",
+   "Slowly",
+   "Neither quickly nor slowly",
+   "Quickly",
+   "Very quickly"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct speed question",
+  "flip": false
+ },
+ "OM4": {
+  "text": "How well are tenants told the subdivision rules before or when they move in?",
+  "labels": [
+   "Not at all",
+   "Poorly",
+   "Fairly",
+   "Well",
+   "Very well"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct quality question",
+  "flip": false
+ },
+ "OM5": {
+  "text": "How reasonable is the number of steps to get HOA forms, permits, or passes for a rented unit?",
+  "labels": [
+   "Very unreasonable",
+   "Unreasonable",
+   "Neither reasonable nor unreasonable",
+   "Reasonable",
+   "Very reasonable"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct reasonableness question",
+  "flip": false
+ },
+ "OM6": {
+  "text": "How long are the delays in getting the owner's signature or documents for HOA forms?",
+  "labels": [
+   "Very long",
+   "Long",
+   "Moderate",
+   "Short",
+   "No delay"
+  ],
+  "na": "Does not apply to me",
+  "note": "Delay length asked directly",
+  "flip": false
+ },
+ "OM7": {
+  "text": "How often does the right person, owner or tenant, receive the notice when a rule is broken in a rented unit?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": "Does not apply to me",
+  "note": "Frequency replaces agreement",
+  "flip": false
+ },
+ "OM8": {
+  "text": "Compared with owners, how are tenants treated by neighbors?",
+  "labels": [
+   "Much worse",
+   "Somewhat worse",
+   "The same",
+   "Somewhat better",
+   "Much better"
+  ],
+  "na": "Does not apply to me",
+  "note": "Comparison asked directly; middle is the ideal",
+  "flip": false
+ },
+ "OM9": {
+  "text": "Compared with owners, how are tenants treated by the HOA?",
+  "labels": [
+   "Much worse",
+   "Somewhat worse",
+   "The same",
+   "Somewhat better",
+   "Much better"
+  ],
+  "na": "Does not apply to me",
+  "note": "Comparison asked directly; middle is the ideal",
+  "flip": false
+ },
+ "OM10": {
+  "text": "How helpful would a standard HOA orientation sheet be for owners to orient their tenants?",
+  "labels": [
+   "Not helpful",
+   "Slightly helpful",
+   "Somewhat helpful",
+   "Very helpful",
+   "Extremely helpful"
+  ],
+  "na": "Does not apply to me",
+  "note": "Asks usefulness of proposed item",
+  "flip": false
+ },
+ "OM11": {
+  "text": "How well do you understand your responsibilities as the owner of a rented unit?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct knowledge question",
+  "flip": false
+ },
+ "OM12": {
+  "text": "How sure are you that your tenant knows the subdivision rules?",
+  "labels": [
+   "Not at all sure",
+   "Slightly sure",
+   "Somewhat sure",
+   "Mostly sure",
+   "Completely sure"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct certainty question",
+  "flip": false
+ },
+ "B7": {
+  "text": "How often is your internet connection stable enough to finish an online form without interruption?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": "I do not use the internet",
+  "note": "Frequency replaces agreement",
+  "flip": false
+ },
+ "B14": {
+  "text": "How often can you use a website without asking someone for help?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": null,
+  "note": "Frequency replaces agreement",
+  "flip": false
+ },
+ "B10": {
+  "text": "How comfortable are you filling out a form on your phone?",
+  "labels": [
+   "Very uncomfortable",
+   "Uncomfortable",
+   "Neither",
+   "Comfortable",
+   "Very comfortable"
+  ],
+  "na": null,
+  "note": "Direct comfort question",
+  "flip": false
+ },
+ "B15": {
+  "text": "How easy or difficult is it to afford enough mobile data or Wi-Fi to use online services?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Direct ease question",
+  "flip": false
+ },
+ "B8": {
+  "text": "How often do you avoid installing new apps because of limited phone storage or mobile data?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": null,
+  "note": "Frequency replaces agreement; always matches agree",
+  "flip": false
+ },
+ "B16": {
+  "split": [
+   {
+    "text": "How safe do you feel sending forms online?",
+    "labels": [
+     "Very unsafe",
+     "Unsafe",
+     "Neither safe nor unsafe",
+     "Safe",
+     "Very safe"
+    ],
+    "na": null,
+    "note": "Forms",
+    "flip": false
+   },
+   {
+    "text": "How safe do you feel making payments online?",
+    "labels": [
+     "Very unsafe",
+     "Unsafe",
+     "Neither safe nor unsafe",
+     "Safe",
+     "Very safe"
+    ],
+    "na": null,
+    "note": "Payments",
+    "flip": false
+   }
+  ],
+  "note": "Forms and payments carry different risk"
+ },
+ "B11": {
+  "text": "How easy or difficult is it to read text on your phone screen?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Direct ease question",
+  "flip": false
+ },
+ "B18": {
+  "text": "How often do you check your phone or email to see important notices?",
+  "labels": [
+   "Never",
+   "Rarely",
+   "Sometimes",
+   "Often",
+   "Always"
+  ],
+  "na": "I do not use a phone or email",
+  "note": "Frequency replaces agreement",
+  "flip": false
+ },
+ "B13": {
+  "text": "How well do you know how to upload a file or photo to a website?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": null,
+  "note": "Direct skill question",
+  "flip": false
+ },
+ "B9": {
+  "text": "How comfortable are you opening a website on your phone browser instead of installing an app?",
+  "labels": [
+   "Very uncomfortable",
+   "Uncomfortable",
+   "Neither",
+   "Comfortable",
+   "Very comfortable"
+  ],
+  "na": null,
+  "note": "Direct comfort question",
+  "flip": false
+ },
+ "B19": {
+  "text": "How easy or difficult is it to open and save a document file, such as a form, on your phone?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Direct ease question",
+  "flip": false
+ },
+ "NT3": {
+  "text": "How much would you want to see the full history of your requests in one place?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Quite a bit",
+   "Very much"
+  ],
+  "na": null,
+  "note": "Direct desire question",
+  "flip": false
+ },
+ "DA3": {
+  "text": "How important is it to you to be able to cancel or change who can act for you at any time?",
+  "labels": [
+   "Not at all important",
+   "Slightly important",
+   "Somewhat important",
+   "Very important",
+   "Extremely important"
+  ],
+  "na": null,
+  "note": "Direct importance question",
+  "flip": false
+ },
+ "DA4": {
+  "text": "How much would you want to be told when your representative submits something for you?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Quite a bit",
+   "Very much"
+  ],
+  "na": null,
+  "note": "Direct desire question",
+  "flip": false
+ },
+ "DA5": {
+  "text": "How much effort does it take to get a signed letter that allows your representative to act for you?",
+  "labels": [
+   "Very little",
+   "A little",
+   "Some",
+   "A lot",
+   "Far too much"
+  ],
+  "na": null,
+  "note": "Effort asked directly; high effort matches agree",
+  "flip": false
+ },
+ "F6": {
+  "keep": true,
+  "text": "How likely are you to use a version of the website that is made to be easier to see and use?",
+  "note": "Already a clear likelihood question"
+ },
+ "AC2": {
+  "text": "How difficult is it for you or someone in your household to go to the HOA office in person?",
+  "labels": [
+   "Not at all difficult",
+   "A little difficult",
+   "Somewhat difficult",
+   "Very difficult",
+   "Extremely difficult"
+  ],
+  "na": "Does not apply to me",
+  "note": "Difficulty asked directly; high matches agree",
+  "flip": false
+ },
+ "AC3": {
+  "text": "How helpful would a website that is easier to see, read, and hear be to you or someone in your household using an online form?",
+  "labels": [
+   "Not helpful",
+   "Slightly helpful",
+   "Somewhat helpful",
+   "Very helpful",
+   "Extremely helpful"
+  ],
+  "na": "Does not apply to me",
+  "note": "Asks usefulness of proposed feature",
+  "flip": false
+ },
+ "AC5": {
+  "text": "How easy or difficult are HOA forms to read and understand?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": "I have not used HOA forms",
+  "note": "Direct ease question",
+  "flip": false
+ },
+ "AC6": {
+  "text": "How well can people in your household who need help use a website on their own?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Well",
+   "Very well"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct ability question",
+  "flip": false
+ },
+ "AC7": {
+  "text": "How helpful would words that are easier to read on a small screen be to you or someone in your household using an online form?",
+  "labels": [
+   "Not helpful",
+   "Slightly helpful",
+   "Somewhat helpful",
+   "Very helpful",
+   "Extremely helpful"
+  ],
+  "na": "Does not apply to me",
+  "note": "Asks usefulness of proposed feature",
+  "flip": false
+ },
+ "AC8": {
+  "text": "How helpful would words and buttons that are easier to see for people with weak eyesight be to you or someone in your household using an online form?",
+  "labels": [
+   "Not helpful",
+   "Slightly helpful",
+   "Somewhat helpful",
+   "Very helpful",
+   "Extremely helpful"
+  ],
+  "na": "Does not apply to me",
+  "note": "Asks usefulness of proposed feature",
+  "flip": false
+ },
+ "AC9": {
+  "text": "How helpful would it be to have the form read out loud for you or someone in your household using an online form?",
+  "labels": [
+   "Not helpful",
+   "Slightly helpful",
+   "Somewhat helpful",
+   "Very helpful",
+   "Extremely helpful"
+  ],
+  "na": "Does not apply to me",
+  "note": "Asks usefulness of proposed feature",
+  "flip": false
+ },
+ "AC10": {
+  "split": [
+   {
+    "text": "How easy or difficult is it to enter the HOA office and common areas?",
+    "labels": [
+     "Very difficult",
+     "Difficult",
+     "Neither easy nor difficult",
+     "Easy",
+     "Very easy"
+    ],
+    "na": "Does not apply to me",
+    "note": "Entering",
+    "flip": false
+   },
+   {
+    "text": "How easy or difficult is it to move around inside the HOA office and common areas?",
+    "labels": [
+     "Very difficult",
+     "Difficult",
+     "Neither easy nor difficult",
+     "Easy",
+     "Very easy"
+    ],
+    "na": "Does not apply to me",
+    "note": "Moving around",
+    "flip": false
+   }
+  ],
+  "note": "Entering and moving around are two ideas"
+ },
+ "AC11": {
+  "text": "How much would you trust a family member or representative to submit forms for you online?",
+  "labels": [
+   "Not at all",
+   "A little",
+   "Somewhat",
+   "Mostly",
+   "Completely"
+  ],
+  "na": "Does not apply to me",
+  "note": "Direct trust question",
+  "flip": false
+ },
+ "AC13": {
+  "text": "How helpful would instructions in simple words and short steps be to you or someone in your household using an online service?",
+  "labels": [
+   "Not helpful",
+   "Slightly helpful",
+   "Somewhat helpful",
+   "Very helpful",
+   "Extremely helpful"
+  ],
+  "na": "Does not apply to me",
+  "note": "Asks usefulness of proposed feature",
+  "flip": false
+ },
+ "AC14": {
+  "text": "How helpful would a printed copy that is easier to read be to you or someone in your household?",
+  "labels": [
+   "Not helpful",
+   "Slightly helpful",
+   "Somewhat helpful",
+   "Very helpful",
+   "Extremely helpful"
+  ],
+  "na": null,
+  "note": "Asks usefulness of proposed feature",
+  "flip": false
+ },
+ "AC15": {
+  "text": "How easy or difficult is it for you to read and use a map?",
+  "labels": [
+   "Very difficult",
+   "Difficult",
+   "Neither easy nor difficult",
+   "Easy",
+   "Very easy"
+  ],
+  "na": null,
+  "note": "Direct ease question",
+  "flip": false
+ }
+}

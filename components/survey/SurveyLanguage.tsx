@@ -1,8 +1,8 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ThemeToggle } from '@/components/layout/ThemeToggle';
-import { useTheme } from '@/lib/theme/ThemeProvider';
+import { DisplayMenu } from '@/components/survey/DisplayMenu';
+import type { TextSize } from '@/components/survey/TextSizeControl';
 import { translate, type SurveyLang } from '@/survey/i18n';
 
 const STORAGE_KEY = 'recares-survey-lang';
@@ -117,38 +117,37 @@ export function useT(): (text: string) => string {
   return useContext(SurveyLanguageContext).t;
 }
 
-/** EN / Tagalog switch shown at the top of every survey screen. */
-export function SurveyLanguageToggle() {
+/** Compact EN | TL switch and theme toggle for the survey top bar. */
+export function SurveyLanguageToggle({ size, onSize }: { size?: TextSize; onSize?: (next: TextSize) => void } = {}) {
   const { lang, setLang } = useSurveyLanguage();
-  const { toggleTheme, themeLabel } = useTheme();
-  const options: Array<{ id: SurveyLang; label: string }> = [
-    { id: 'EN', label: 'English' },
-    { id: 'FIL', label: 'Tagalog' },
+  const options: Array<{ id: SurveyLang; short: string; label: string }> = [
+    { id: 'EN', short: 'EN', label: 'English' },
+    { id: 'FIL', short: 'TL', label: 'Tagalog' },
   ];
   return (
-    <div className="survey-controls">
-    <div className="survey-lang" role="group" aria-label="Language / Wika">
-      <div className="lang-switch" data-lang={lang}>
-        <span className="lang-switch__thumb" aria-hidden="true" />
-        {options.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            lang={option.id === 'FIL' ? 'fil' : 'en'}
-            aria-pressed={lang === option.id}
-            onClick={() => setLang(option.id)}
-          >
-            {option.label}
-          </button>
-        ))}
+    <div className="sx-controls">
+      <div className="sx-langwrap">
+        <button
+          type="button"
+          role="switch"
+          className="sx-lang"
+          aria-checked={lang === 'FIL'}
+          aria-label="Show survey in Tagalog / Wika"
+          data-lang={lang}
+          onClick={() => setLang(lang === 'FIL' ? 'EN' : 'FIL')}
+        >
+          {options.map((option) => (
+            <span key={option.id} className="sx-lang__opt" lang={option.id === 'FIL' ? 'fil' : 'en'} aria-hidden="true">
+              {option.short}
+            </span>
+          ))}
+          <span className="sx-lang__thumb" aria-hidden="true" />
+        </button>
+        <span className="visually-hidden" role="status" aria-live="polite">
+          {lang === 'FIL' ? 'Wika: Tagalog' : 'Language: English'}
+        </span>
       </div>
-      <span className="visually-hidden" role="status" aria-live="polite">
-        {lang === 'FIL' ? 'Wika: Tagalog' : 'Language: English'}
-      </span>
-    </div>
-    <span className="survey-theme">
-      <ThemeToggle aria-label={themeLabel} onClick={toggleTheme} />
-    </span>
+      <DisplayMenu size={size} onSize={onSize} />
     </div>
   );
 }

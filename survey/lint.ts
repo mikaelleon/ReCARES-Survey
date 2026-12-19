@@ -14,8 +14,8 @@ export interface LintIssue {
   target?: string;
 }
 
-/** Core codes a specific version has chosen to retire. None now: draft v2 restores F2 for closure permits. */
-const RETIRED_CORE_BY_VERSION: Record<string, string[]> = {};
+/** Core codes a specific version has chosen to retire. v4 replaces the F1 to F5 likelihood items with one feature-importance page (FN) and the F7 to F10 priorities. */
+const RETIRED_CORE_BY_VERSION: Record<string, string[]> = { v4: ['F1', 'F2', 'F3', 'F4', 'F5'] };
 
 const CODE_PATTERN = /^[A-Za-z][A-Za-z0-9_]{0,29}$/;
 

@@ -1,0 +1,206 @@
+{
+  "flagNotes": "A1 codes inferred from rules: 1,2,3 = owner who lives in unit (A13 asked only of these); 4 = owner's household member; 5 = tenant; 6 = tenant's household member (A12 asked of 5,6; A14 asked of 4,6). Unanswered A11/A14 makes HANDLER true (neq passes on unanswered).",
+  "flags": {
+    "HANDLER": {"op":"and","args":[{"op":"neq","q":"A11","value":"no_transaction_yet"},{"op":"neq","q":"A14","value":"someone_else"}]},
+    "GENERAL": {"op":"or","args":[{"op":"eq","q":"A11","value":"no_transaction_yet"},{"op":"eq","q":"A14","value":"someone_else"}]},
+    "OWNER": {"op":"in","q":"A1","value":[1,2,3]},
+    "TENANT": {"op":"in","q":"A1","value":[5,6]},
+    "HH_MEMBER": {"op":"in","q":"A1","value":[4,6]},
+    "RENTS_OUT": {"op":"and","args":[{"op":"in","q":"A1","value":[1,2,3]},{"op":"eq","q":"A13","value":"yes"}]},
+    "HAD_WORK": {"op":"eq","q":"A5","value":"yes"},
+    "HAS_DISABILITY": {"op":"eq","q":"A4","value":"yes"},
+    "AMENITY_USER": {"op":"and","args":[{"op":"ref","flag":"HANDLER"},{"op":"notIncludes","q":"AM1","value":"none"},{"op":"notIncludes","q":"AM1","value":"did_not_know"}]}
+  },
+  "pages": [
+    {
+      "page": 1,
+      "audience": "Everyone, any resident type, general or handler. Inside the page: A5b only if A5=yes; A12 (renting duration) only tenants and tenant household members (A1 5,6); A13 (unit rented out) only owner-residents (A1 1,2,3). A1, A2, A3, A5, A9 are unconditional.",
+      "gate": null,
+      "exceptions": [
+        {"code":"A5b","rule":{"op":"ref","flag":"HAD_WORK"},"why":"Follow-up to A5."},
+        {"code":"A12","rule":{"op":"ref","flag":"TENANT"},"why":"Tenant-only; same rule as CH14/CH15 on page 11."},
+        {"code":"A13","rule":{"op":"ref","flag":"OWNER"},"why":"Owner-only; leads to RENTS_OUT used on page 18."}
+      ],
+      "issues": [
+        "A2 (phase), A3 (household size), A9 (years in subdivision) and A12 (renting duration) are never used in any showWhen across all 34 pages; they are descriptive only.",
+        "A5 is asked before A11/A14 (page 2), so general status is unknown here. A5=yes then opens A5b, P5 and the whole construction page 6 to general residents, who are meant to skip experience questions (see pages 5-6).",
+        "A13 gates only page 18 (via RENTS_OUT). A4 (disability) does not appear on pages 1-11 at all; it is asked on page 32 and gates only pages 32-33."
+      ],
+      "rulesRemoved": 0
+    },
+    {
+      "page": 2,
+      "audience": "Everyone. A14 (who deals with the HOA) only household members (A1 4 or 6). A11 is what decides GENERAL for most residents; A14 decides it for household members.",
+      "gate": null,
+      "exceptions": [
+        {"code":"A14","rule":{"op":"ref","flag":"HH_MEMBER"},"why":"Asked only of household members."}
+      ],
+      "issues": [
+        "A10 (who usually handles HOA transactions) and A14 (who usually deals with the HOA) ask nearly the same thing. A10 is shown to all and gates nothing anywhere; A14 gates 14 pages. One of them is likely redundant.",
+        "A11 and A14 are on the same page as the questions that precede them (A6-A8, A10); fine, but until A11 is answered HANDLER evaluates true for everyone (neq on unanswered).",
+        "A14's rule does not check A11: a household member who answered A11=no_transaction_yet is already GENERAL, so A14 is still asked (harmless but redundant)."
+      ],
+      "rulesRemoved": 0
+    },
+    {
+      "page": 3,
+      "audience": "Handlers only (not GENERAL); general residents skip the whole page. Six core items (S1-S5, S11) for all handlers; S6-S10 are follow-ups that appear only when the earlier ratings were poor: S6 and S8 when S3 or S5 is poor (1-3), S7 when S2 is frequent (3-5) or S4 is unclear (1-3), S9_a/b when S1 or S2 is poor (3-5), S10 when any of S1-S5 is poor.",
+      "gate": {"op":"ref","flag":"HANDLER"},
+      "exceptions": [
+        {"code":"S6","rule":{"op":"or","args":[{"op":"in","q":"S3","value":[1,2,3]},{"op":"in","q":"S5","value":[1,2,3]}]},"why":"Follow-up on slow response or hard-to-reach phone."},
+        {"code":"S8","rule":{"op":"or","args":[{"op":"in","q":"S3","value":[1,2,3]},{"op":"in","q":"S5","value":[1,2,3]}]},"why":"Same trigger as S6."},
+        {"code":"S7","rule":{"op":"or","args":[{"op":"in","q":"S2","value":[3,4,5]},{"op":"in","q":"S4","value":[1,2,3]}]},"why":"Follow-up on many visits or unclear contact."},
+        {"code":"S9_a","rule":{"op":"or","args":[{"op":"in","q":"S1","value":[3,4,5]},{"op":"in","q":"S2","value":[3,4,5]}]},"why":"Cost of reaching HOA, only if hours or visits are a problem."},
+        {"code":"S9_b","rule":{"op":"or","args":[{"op":"in","q":"S1","value":[3,4,5]},{"op":"in","q":"S2","value":[3,4,5]}]},"why":"Same as S9_a."},
+        {"code":"S10","rule":{"op":"or","args":[{"op":"in","q":"S1","value":[3,4,5]},{"op":"in","q":"S2","value":[3,4,5]},{"op":"in","q":"S3","value":[1,2,3]},{"op":"in","q":"S4","value":[1,2,3]},{"op":"in","q":"S5","value":[1,2,3]}]},"why":"Overall satisfaction follow-up, any poor rating."}
+      ],
+      "issues": [
+        "The 'and A11 != no_transaction_yet and A14 != someone_else' block is copied into all 12 rules; 6 of them are exactly that and nothing else. The other 6 repeat it nested inside a longer and/or tree.",
+        "S6 and S8 share one trigger (S3 or S5 poor) and S9_a/S9_b share another; each pair could be a named sub-group instead of repeated trees.",
+        "Scale direction differs between items (S1/S2 poor = 3-5, S3/S4/S5 poor = 1-3); easy to mistype, worth a named scale note.",
+        "Follow-ups S6-S10 depend on answers that are only present for handlers, so the handler term inside them is redundant once the page gate exists."
+      ],
+      "rulesRemoved": 6
+    },
+    {
+      "page": 4,
+      "audience": "Everyone sees P1 (who needed to enter) and P9 (register visitors ahead). Handlers only: P6 (steps for visitors), P7 (visitors turned away), and the follow-ups P3_a/P3_b (convenience leaving, shown when P1 is not 'none' and P6 or P7 poor) and P8 (deliveries/drivers, only if P1 has deliveries or drivers and P7 poor).",
+      "gate": {"op":"ref","flag":"HANDLER"},
+      "exceptions": [
+        {"code":"P1","rule":null,"why":"Unconditional: shown to general residents too."},
+        {"code":"P9","rule":null,"why":"Unconditional preference question for everyone."},
+        {"code":"P3_a","rule":{"op":"and","args":[{"op":"notIncludes","q":"P1","value":"none_of_these"},{"op":"or","args":[{"op":"in","q":"P6","value":[1,2,3]},{"op":"in","q":"P7","value":[1,2,3]}]}]},"why":"Follow-up; handler term already implied by P6/P7 existing."},
+        {"code":"P3_b","rule":{"op":"and","args":[{"op":"notIncludes","q":"P1","value":"none_of_these"},{"op":"or","args":[{"op":"in","q":"P6","value":[1,2,3]},{"op":"in","q":"P7","value":[1,2,3]}]}]},"why":"Same as P3_a."},
+        {"code":"P8","rule":{"op":"and","args":[{"op":"or","args":[{"op":"includes","q":"P1","value":"deliveries"},{"op":"includes","q":"P1","value":"drivers"}]},{"op":"in","q":"P7","value":[1,2,3]}]},"why":"Follow-up for delivery/driver entry."}
+      ],
+      "issues": [
+        "Mixed page: P1 and P9 are unconditional while P6 and P7 are handler-only, so the page cannot be skipped for general residents. P1 gates nothing for general residents (only P3/P8, which they never reach).",
+        "P6 and P7 are not gated on P1, but P3_a/b require P1 not 'none_of_these'; a respondent who said no visitors still gets P6/P7 (ratings of a process they never used).",
+        "P3_a/P3_b share one 4-node tree and P8's gate depends on P7 (turn-aways), not on delivery-specific data; P7 poor is a weak reason to ask how easily deliveries enter.",
+        "P3, P8 and page 5's P2 reuse rules that depend on handler-only answers; stale answers remain if a respondent changes A11/A14 after answering."
+      ],
+      "rulesRemoved": 2
+    },
+    {
+      "page": 5,
+      "audience": "Mixed. Everyone: P10 (consistency of guard checks) and P11 (feeling secure). Handlers only: P4 (gate wait in minutes). People whose household had outside work (A5=yes): P5 (ease of getting a worker pass), plus P12 if P5 is hard (3-5). P2 (wait for visitors/workers) only if P6 or P7 on page 4 were poor and P1 is not 'none'.",
+      "gate": null,
+      "exceptions": [
+        {"code":"P4","rule":{"op":"ref","flag":"HANDLER"},"why":"Handler-only experience."},
+        {"code":"P5","rule":{"op":"ref","flag":"HAD_WORK"},"why":"Depends on A5, not on handler status."},
+        {"code":"P2","rule":{"op":"and","args":[{"op":"notIncludes","q":"P1","value":"none_of_these"},{"op":"or","args":[{"op":"in","q":"P6","value":[1,2,3]},{"op":"in","q":"P7","value":[1,2,3]}]}]},"why":"Same follow-up trigger as P3_a/b on page 4."},
+        {"code":"P12","rule":{"op":"and","args":[{"op":"ref","flag":"HAD_WORK"},{"op":"in","q":"P5","value":[3,4,5]}]},"why":"Follow-up to P5."}
+      ],
+      "issues": [
+        "P5 and P12 use HAD_WORK only, not HANDLER: a general resident who says yes to A5 is asked how easy it was to get worker permits, an experience question that general residents are supposed to skip.",
+        "P2 duplicates P3_a/P3_b's exact condition from page 4; the same 4-node tree appears three times (P3_a, P3_b, P2).",
+        "No single shared condition on this page (2 unconditional, 1 handler, 1 HAD_WORK, 2 derived), so no page gate is proposed."
+      ],
+      "rulesRemoved": 0
+    },
+    {
+      "page": 6,
+      "audience": "Only households where outside workers did work in the past 12 months (A5=yes), any resident type, handler or general. Within the page: CN4 only if the step list CN1 includes 'permit', CN8 if it includes 'worker_id', CN9 if 'work_permit', CN11 if 'bond_refund'.",
+      "gate": {"op":"ref","flag":"HAD_WORK"},
+      "exceptions": [
+        {"code":"CN4","rule":{"op":"includes","q":"CN1","value":"permit"},"why":"Only if a construction permit step was done."},
+        {"code":"CN8","rule":{"op":"includes","q":"CN1","value":"worker_id"},"why":"Only if worker IDs were obtained."},
+        {"code":"CN9","rule":{"op":"includes","q":"CN1","value":"work_permit"},"why":"Only if overtime/work permit was obtained."},
+        {"code":"CN11","rule":{"op":"includes","q":"CN1","value":"bond_refund"},"why":"Only if a bond refund step was done."}
+      ],
+      "issues": [
+        "9 of 13 questions carry the identical rule A5=yes; the whole page is skipped when A5 is not yes, so a page gate removes all of it.",
+        "No handler check anywhere: the page is built from HOA paperwork experience (trips to HOA, waiting, paperwork) but a general resident who answered A5=yes still sees all of it. Likely should be HAD_WORK AND HANDLER, or A5=yes should itself imply a transaction.",
+        "CN4/CN8/CN9/CN11 rely on CN1 answers, which exist only if A5=yes, so their A5 term is implicit; they are correctly written without it."
+      ],
+      "rulesRemoved": 9
+    },
+    {
+      "page": 7,
+      "audience": "AM1 (which amenities used) is shown to everyone. Everything else only handlers. Of those: AM2-AM5 only if AM1 shows a real use (not 'none' or 'did_not_know'); AM11 only tenants and tenant household members (A1 5,6); AM12_a/b only if AM1 includes chairs_tables or other_rentals.",
+      "gate": {"op":"ref","flag":"HANDLER"},
+      "subgate": {"name":"AMENITY_USER","covers":["AM2","AM3","AM4","AM5"],"rule":{"op":"ref","flag":"AMENITY_USER"}},
+      "exceptions": [
+        {"code":"AM1","rule":null,"why":"Unconditional: general residents answer it too."},
+        {"code":"AM11","rule":{"op":"ref","flag":"TENANT"},"why":"Tenants only (handler term implied by page gate)."},
+        {"code":"AM12_a","rule":{"op":"or","args":[{"op":"includes","q":"AM1","value":"chairs_tables"},{"op":"includes","q":"AM1","value":"other_rentals"}]},"why":"Only if rentals were used (handler term implied by page gate)."},
+        {"code":"AM12_b","rule":{"op":"or","args":[{"op":"includes","q":"AM1","value":"chairs_tables"},{"op":"includes","q":"AM1","value":"other_rentals"}]},"why":"Same as AM12_a."}
+      ],
+      "issues": [
+        "No question's whole rule equals HANDLER; every handler-only question also has a narrower condition, so the saving is 7 repeated handler blocks (and 4 full rules if AMENITY_USER becomes a named sub-gate, shared with page 8).",
+        "AM1 asks general residents which amenities they used in the past 12 months, even though general residents are defined as having had no HOA transaction; it feeds nothing for them.",
+        "AM2-AM5 use 'notIncludes none' and 'notIncludes did_not_know', which are TRUE while AM1 is unanswered, so these show before AM1 is answered. Better to require AM1 answered (op answered).",
+        "AM11 (tenant eligibility to reserve) is handler-only and also not gated on AM1, unlike its siblings; likely intended, but a tenant who is GENERAL never learns whether they may reserve.",
+        "AM12 handler term sits next to an OR of AM1 values; the AM2-5 tree is written differently (and-in-and) from AM12 although the handler block is identical."
+      ],
+      "rulesRemoved": 0,
+      "rulesRemovedWithSubgate": 4
+    },
+    {
+      "page": 8,
+      "audience": "Handlers who actually used an amenity (AM1 not 'none' or 'did_not_know'). General residents and non-users skip the whole page.",
+      "gate": {"op":"ref","flag":"AMENITY_USER"},
+      "exceptions": [],
+      "issues": [
+        "All 8 questions have the identical AMENITY_USER rule (a 4-node tree repeated 8 times, also repeated on page 7 for AM2-AM5). A page-level gate eliminates all 8.",
+        "Same unanswered-AM1 weakness as page 7: notIncludes passes when AM1 is empty.",
+        "AM7 asks which problems happened and AM8-AM10, AM13, AM14 are not conditioned on AM7 or on a confirmed booking: respondents who used amenities without booking (e.g. only visited the pool) still get payment and proof-of-booking questions."
+      ],
+      "rulesRemoved": 8
+    },
+    {
+      "page": 9,
+      "audience": "Everyone except CL1 (asked permission for a street event), which is handlers only. CL3-CL5 only if street closures happened often or sometimes (CL2); CL6-CL7 only if the household asked for event permission (CL1=yes). CL2, CL8, CL9, CL10 are unconditional.",
+      "gate": null,
+      "exceptions": [
+        {"code":"CL1","rule":{"op":"ref","flag":"HANDLER"},"why":"Handler-only experience question."},
+        {"code":"CL3","rule":{"op":"in","q":"CL2","value":["often","sometimes"]},"why":"Closure experienced."},
+        {"code":"CL4","rule":{"op":"in","q":"CL2","value":["often","sometimes"]},"why":"Closure experienced."},
+        {"code":"CL5","rule":{"op":"in","q":"CL2","value":["often","sometimes"]},"why":"Closure experienced."},
+        {"code":"CL6","rule":{"op":"eq","q":"CL1","value":"yes"},"why":"Requested event permission."},
+        {"code":"CL7","rule":{"op":"eq","q":"CL1","value":"yes"},"why":"Requested event permission."}
+      ],
+      "issues": [
+        "Unconditional questions are 4 of 10; no shared page condition. CL3-5 repeat one tree and CL6-7 repeat another; each could be a named sub-group (CLOSURE_SEEN, EVENT_PERMISSION).",
+        "CL3-CL5 (how you found out, notice rating, know the route) need only CL2 often/sometimes. If CL2 has a 'rarely' option it is excluded; check the option list.",
+        "CL6/CL7 depend on CL1 (handler-only), so they are handler-only by implication but have no handler term; fine until stale answers exist."
+      ],
+      "rulesRemoved": 0
+    },
+    {
+      "page": 10,
+      "audience": "Everyone sees DF1, DF5, DF6, DF7, AV1, AV3, AV4. Handlers only: DF3 (signature preference); DF2 (printing) and DF4 (redo count) only handlers who do not answer DF1 'not_used'. AV2 and AV5 only if AV1 comfort answer is 3-5.",
+      "gate": null,
+      "exceptions": [
+        {"code":"DF2","rule":{"op":"and","args":[{"op":"neq","q":"DF1","value":"not_used"},{"op":"ref","flag":"HANDLER"}]},"why":"Printing method for handlers who use forms."},
+        {"code":"DF4","rule":{"op":"and","args":[{"op":"neq","q":"DF1","value":"not_used"},{"op":"ref","flag":"HANDLER"}]},"why":"Redo count for handlers who use forms."},
+        {"code":"DF3","rule":{"op":"ref","flag":"HANDLER"},"why":"Handler-only."},
+        {"code":"AV2","rule":{"op":"in","q":"AV1","value":[3,4,5]},"why":"Follow-up to AV1."},
+        {"code":"AV5","rule":{"op":"in","q":"AV1","value":[3,4,5]},"why":"Follow-up to AV1."}
+      ],
+      "issues": [
+        "DF3 is a preference question (like DF5-DF7, which are shown to everyone) yet it is the only preference question gated to handlers: inconsistent for no clear reason.",
+        "DF2 and DF4 repeat the same 2-term rule; the handler part overlaps with DF1 'not_used' (a general resident presumably answers not_used), so one of the two terms may be redundant.",
+        "AV2 and AV5 share one rule; check scale direction of AV1 (3-5 is treated as the 'follow-up' side). AV4 (worry about wrong rejection) is shown to everyone, including those who are uncomfortable with the check."
+      ],
+      "rulesRemoved": 0
+    },
+    {
+      "page": 11,
+      "audience": "Everyone, general or handler: no screening question limits this page except resident type for two items. CH14 (told how to get announcements when moving in) and CH15 (received announcements directly) only tenants and tenant household members (A1 5,6). CH19 only if the HOA's Facebook account is known (CH1 yes), CH20 only if the website was visited (CH2 yes_visited).",
+      "gate": null,
+      "exceptions": [
+        {"code":"CH14","rule":{"op":"ref","flag":"TENANT"},"why":"Tenant-only (same rule as A12, AM11)."},
+        {"code":"CH15","rule":{"op":"ref","flag":"TENANT"},"why":"Tenant-only."},
+        {"code":"CH19","rule":{"op":"in","q":"CH1","value":["yes_follow","yes_not_follow"]},"why":"Knows the Facebook account."},
+        {"code":"CH20","rule":{"op":"eq","q":"CH2","value":"yes_visited"},"why":"Visited the website."}
+      ],
+      "issues": [
+        "No handler/general gating at all: general residents answer the whole page, which is consistent with channel and preference questions, so no gate is needed.",
+        "CH14 and CH15 apply only to tenants; owners also 'moved in' and might receive announcements, so check whether the omission is intentional. The same A1 in [5,6] tree is repeated on page 1 (A12), page 7 (AM11, with handler) and here.",
+        "CH19/CH20 follow knowledge/usage answers; CH19 includes 'yes_not_follow' (knows but does not follow) while CH20 requires an actual visit, a stricter test."
+      ],
+      "rulesRemoved": 0
+    }
+  ]
+}

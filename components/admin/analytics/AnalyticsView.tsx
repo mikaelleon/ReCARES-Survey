@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Download, FileText } from 'lucide-react';
 import { downloadReportDocx } from '@/lib/admin/downloadDocx';
 import { AnalyticsDocument } from '@/components/admin/analytics/AnalyticsDocument';
@@ -116,6 +116,32 @@ export function AnalyticsView({
   const [phase, setPhase] = useState('all');
   const [resident, setResident] = useState('all');
   const [tab, setTab] = useState<TabId>('overview');
+  const tabsRef = useRef<HTMLDivElement | null>(null);
+
+  // Phones: the tab strip scrolls sideways. Keep the chosen tab in view and tell CSS which
+  // edges still hide tabs, so a fade (not a cut-off label) hints that there is more.
+  useEffect(() => {
+    const strip = tabsRef.current;
+    if (!strip) return;
+    const sync = () => {
+      const max = strip.scrollWidth - strip.clientWidth;
+      strip.dataset.start = strip.scrollLeft > 4 ? 'more' : 'edge';
+      strip.dataset.end = strip.scrollLeft < max - 4 ? 'more' : 'edge';
+    };
+    const active = strip.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (active && strip.scrollWidth > strip.clientWidth) {
+      const target = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2;
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      strip.scrollTo({ left: Math.max(0, target), behavior: calm ? 'auto' : 'smooth' });
+    }
+    sync();
+    strip.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    return () => {
+      strip.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+    };
+  }, [tab]);
 
   useEffect(() => {
     setDateRange(loadStoredDateRange());
@@ -428,7 +454,7 @@ export function AnalyticsView({
         </aside>
       </div>
 
-      <div className="an-tabs" role="tablist" aria-label="Analytics sections">
+      <div ref={tabsRef} className="an-tabs" role="tablist" aria-label="Analytics sections">
         {TABS.map((t, index) => (
           <button
             key={t.id}
@@ -480,7 +506,7 @@ export function AnalyticsView({
         {tab === 'features' ? (
           <>
             <Card title="Which features residents want" hint="Share of answers, from very unlikely to very likely." className="an-span-7" loading={loading}>
-              <ScaleBars rows={featureRows} kind="likelihood" />
+              <ScaleBars rows={featureRows} kind="scale" />
             </Card>
             <Card title="Homeowners and tenants compared" hint="Average likelihood to use each feature, out of 5." className="an-span-5" loading={loading}>
               <GroupCompare rows={compare.rows} homeownerCount={compare.homeownerCount} tenantCount={compare.tenantCount} />

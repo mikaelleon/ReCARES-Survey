@@ -60,11 +60,39 @@ export function dailySeries(records: SampleRecord[], maxDays = 45): DayPoint[] {
 
 // ---- scale questions --------------------------------------------------------
 
-export type ScaleKind = 'agreement' | 'likelihood';
+/** 'scale' = neutral 1 (lowest) to 5 (highest) legend, used when rows mix questions worded differently. */
+export type ScaleKind = 'agreement' | 'likelihood' | 'scale';
 
 export interface ScaleDef {
   code: string;
   label: string;
+  /** Codes that replaced this question in a newer survey version (read when `code` is absent). */
+  alt?: string[];
+}
+
+/**
+ * Questions whose v4 direct-question scale runs opposite to the old agreement wording
+ * (the old statement was unfavourable, so 5 meant a problem). Scores from v4+ responses are
+ * mirrored so every response reads the same way in the charts: higher = agrees with the old statement.
+ */
+export const V4_MIRRORED_CODES: ReadonlySet<string> = new Set(['S1', 'T3', 'P3', 'P2', 'P5', 'R9']);
+
+function versionNumber(version: string | undefined): number {
+  const m = /(\d+)/.exec(version ?? '');
+  return m ? Number(m[1]) : 0;
+}
+
+/** Score 1 to 5 for one record on one question (or its replacement code), or null when it was not asked. */
+export function itemScore(record: SampleRecord, def: Pick<ScaleDef, 'code' | 'alt'>): number | null {
+  const answers = record.answers as Record<string, unknown> | undefined;
+  if (!answers) return null;
+  for (const code of [def.code, ...(def.alt ?? [])]) {
+    const score = scaleScore(answers[code]);
+    if (score == null) continue;
+    const mirrored = V4_MIRRORED_CODES.has(code) && versionNumber(record.instrumentVersion) >= 4;
+    return mirrored ? 6 - score : score;
+  }
+  return null;
 }
 
 export interface ScaleRow {
@@ -83,12 +111,13 @@ export interface ScaleRow {
 }
 
 export const FEATURE_ITEMS: ScaleDef[] = [
-  { code: 'F1', label: 'Visitor and worker pre-registration' },
-  { code: 'F2', label: 'Street and event closure permits' },
-  { code: 'F3', label: 'Tenant registration forms (homeowners)' },
-  { code: 'F4', label: 'Online registration with ID' },
-  { code: 'F5', label: 'Requests with status tracking' },
-  { code: 'F6', label: 'Accessible version of the website' },
+  // v2/v3 asked likelihood (F1 to F6); v4 asks importance (FN1 to FN13). Both are read on 1 to 5.
+  { code: 'F1', label: 'Visitor and worker pre-registration', alt: ['FN1'] },
+  { code: 'F2', label: 'Street and event closure permits', alt: ['FN7'] },
+  { code: 'F3', label: 'Tenant registration forms (homeowners)', alt: ['FN2'] },
+  { code: 'F4', label: 'Online registration with ID', alt: ['FN3'] },
+  { code: 'F5', label: 'Requests with status tracking', alt: ['FN4'] },
+  { code: 'F6', label: 'Accessible version of the website', alt: ['FN13'] },
 ];
 
 export const ACCESS_ITEMS: ScaleDef[] = [
@@ -106,16 +135,17 @@ export const READINESS_ITEMS: ScaleDef[] = [
 ];
 
 export function scaleRows(records: SampleRecord[], items: ScaleDef[]): ScaleRow[] {
-  return items.map(({ code, label }) => {
+  return items.map((def) => {
+    const { code, label } = def;
     const counts: [number, number, number, number, number] = [0, 0, 0, 0, 0];
     let notApplicable = 0;
     for (const r of records) {
-      const raw = (r.answers as Record<string, unknown> | undefined)?.[code];
-      if (raw === 'not_applicable') {
+      const answers = r.answers as Record<string, unknown> | undefined;
+      if ([code, ...(def.alt ?? [])].some((c) => answers?.[c] === 'not_applicable')) {
         notApplicable += 1;
         continue;
       }
-      const score = scaleScore(raw);
+      const score = itemScore(r, def);
       if (score != null) counts[score - 1]! += 1;
     }
     const n = counts.reduce((a, b) => a + b, 0);
@@ -225,6 +255,19 @@ export function averageFeatureInterest(records: SampleRecord[]): { mean: number;
   return { mean: n ? round1(sum / n) : 0, n };
 }
 
+/**
+ * A10 is the HOA-handler screener (A14 is gone). Non-handler = household member, caregiver or
+ * representative, or owner/landlord handles it; A11 "no transaction yet" also counts. Unanswered = handler.
+ */
+export function isNonHandler(record: Pick<SampleRecord, 'answers'>): boolean {
+  const a = record.answers as Record<string, unknown> | undefined;
+  return (
+    ['household_member', 'caregiver_or_rep', 'owner_or_landlord'].includes(String(a?.A10)) ||
+    a?.A11 === 'no_transaction_yet' ||
+    a?.A14 === 'someone_else' // responses from before A10 existed
+  );
+}
+
 export function interviewShare(records: SampleRecord[]): { yes: number; pct: number } {
   const yes = records.filter((r) => r.answers?.IV1 === 'yes').length;
   return { yes, pct: pct(yes, records.length) };
@@ -275,7 +318,7 @@ export function featureByResidentGroup(records: SampleRecord[]): {
     label: item.label,
     homeowner: { mean: ownerRows[i]!.n ? ownerRows[i]!.mean : null, n: ownerRows[i]!.n },
     tenant: { mean: tenantRows[i]!.n ? tenantRows[i]!.mean : null, n: tenantRows[i]!.n },
-  }));
+  })).filter((row) => row.homeowner.n > 0 || row.tenant.n > 0); // features no longer asked drop out
   return { rows, homeownerCount: homeowners.length, tenantCount: tenants.length };
 }
 

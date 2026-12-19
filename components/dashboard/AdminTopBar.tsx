@@ -6,7 +6,13 @@ import { Menu } from 'lucide-react';
  * Mobile-only chrome: opens the sidebar drawer.
  * Account, notifications, and theme live in SidebarNav footer.
  */
-export function AdminTopBar({ onOpenNav }: { onOpenNav: () => void }) {
+export function AdminTopBar({
+  onOpenNav,
+  navOpen = false,
+}: {
+  onOpenNav: () => void;
+  navOpen?: boolean;
+}) {
   return (
     <header className="admin-topbar admin-topbar--mobile-only">
       <button
@@ -14,6 +20,7 @@ export function AdminTopBar({ onOpenNav }: { onOpenNav: () => void }) {
         className="admin-topbar__menu"
         aria-label="Open menu"
         aria-controls="admin-sidebar-panel"
+        aria-expanded={navOpen}
         onClick={onOpenNav}
       >
         <Menu size={22} strokeWidth={2.2} aria-hidden="true" />

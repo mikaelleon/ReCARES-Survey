@@ -1,6 +1,7 @@
 'use client';
 
 import { Plus, Trash2 } from 'lucide-react';
+import { scaleLabelsOf } from '@/survey/model';
 import type { Condition, Instrument, Primitive, QuestionDef } from '@/survey/model';
 
 type Leaf = Exclude<Condition, { args: Condition[] }>;
@@ -36,10 +37,7 @@ function opsFor(q: QuestionDef | undefined): Array<[Leaf['op'], string]> {
 export function valueChoices(q: QuestionDef | undefined): Array<{ id: string; label: string }> {
   if (!q) return [];
   if (q.type === 'likert') {
-    const labels =
-      q.scale === 'likelihood'
-        ? ['Very unlikely', 'Unlikely', 'Not sure', 'Likely', 'Very likely']
-        : ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'];
+    const labels = scaleLabelsOf(q);
     return labels.map((label, i) => ({ id: String(i + 1), label: `${i + 1} — ${label}` }));
   }
   if (q.type === 'nested_multi') {

@@ -1,0 +1,549 @@
+{
+ "total": 334,
+ "pages": [
+  {
+   "n": 1,
+   "title": "About your household",
+   "count": 8,
+   "codes": [
+    "A1",
+    "A3",
+    "A2",
+    "A5",
+    "A5b",
+    "A9",
+    "A12",
+    "A13"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "About you and how you use HOA services",
+   "count": 6,
+   "codes": [
+    "A6",
+    "A7",
+    "A8",
+    "A10",
+    "A11",
+    "A14"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Current HOA service access",
+   "count": 12,
+   "codes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9_a",
+    "S9_b",
+    "S10",
+    "S11"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Visitors, workers and security at the gate",
+   "count": 13,
+   "codes": [
+    "P1",
+    "P6",
+    "P7",
+    "P3_a",
+    "P3_b",
+    "P8",
+    "P9",
+    "P4",
+    "P5",
+    "P2",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Construction permits, worker IDs, and work permits",
+   "count": 13,
+   "codes": [
+    "CN1",
+    "CN2",
+    "CN3",
+    "CN4",
+    "CN5",
+    "CN6",
+    "CN7",
+    "CN8",
+    "CN9",
+    "CN10",
+    "CN11",
+    "CN12",
+    "CN13"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Amenities",
+   "count": 16,
+   "codes": [
+    "AM1",
+    "AM2",
+    "AM3",
+    "AM4",
+    "AM5",
+    "AM11",
+    "AM12_a",
+    "AM12_b",
+    "AM6",
+    "AM7",
+    "AM8_a",
+    "AM8_b",
+    "AM9",
+    "AM10",
+    "AM13",
+    "AM14"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Street and event closures",
+   "count": 10,
+   "codes": [
+    "CL1",
+    "CL2",
+    "CL3",
+    "CL4",
+    "CL5",
+    "CL6",
+    "CL7",
+    "CL8",
+    "CL9",
+    "CL10"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Forms, printing, and the automatic form check",
+   "count": 12,
+   "codes": [
+    "DF1",
+    "DF2",
+    "DF3",
+    "DF4",
+    "DF5",
+    "DF6",
+    "DF7",
+    "AV1",
+    "AV2",
+    "AV3",
+    "AV4",
+    "AV5"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Where you get HOA news",
+   "count": 13,
+   "codes": [
+    "AN1",
+    "CH1",
+    "CH2",
+    "CH3",
+    "CH4",
+    "CH5",
+    "CH6",
+    "CH14",
+    "CH15",
+    "CH16",
+    "CH18",
+    "CH19",
+    "CH20"
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Missed and official announcements",
+   "count": 13,
+   "codes": [
+    "AN2",
+    "AN3",
+    "AN4",
+    "CH7",
+    "CH8",
+    "CH9",
+    "CH10",
+    "CH11",
+    "CH12",
+    "CH17",
+    "CH21",
+    "CH22",
+    "CH23"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Assemblies, events and notice choices",
+   "count": 12,
+   "codes": [
+    "AN5",
+    "AN6",
+    "AN7_a",
+    "AN7_b",
+    "AN8",
+    "AN9",
+    "AN10",
+    "AN11",
+    "AN12",
+    "AN13",
+    "CH13",
+    "CH13b"
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Homeowner matters and renting out your unit",
+   "count": 21,
+   "codes": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H6",
+    "H7",
+    "H8",
+    "H9",
+    "H13",
+    "OM1",
+    "OM2",
+    "OM3",
+    "OM4",
+    "OM5",
+    "OM6",
+    "OM7",
+    "OM8",
+    "OM9",
+    "OM10",
+    "OM11",
+    "OM12"
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Tenant matters and subdivision rules",
+   "count": 24,
+   "codes": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T6",
+    "T11",
+    "T12",
+    "T13",
+    "T10_a",
+    "T10_b",
+    "T14",
+    "T15",
+    "T16",
+    "TO1",
+    "TO2",
+    "TO3",
+    "TO4",
+    "TO5",
+    "TO6",
+    "TO7",
+    "TO8",
+    "TO9",
+    "TO10",
+    "TO11"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Renting and how tenants are treated",
+   "count": 10,
+   "codes": [
+    "TO13_a",
+    "TO13_b",
+    "TO14",
+    "TO12",
+    "TO15",
+    "TO16",
+    "TO17",
+    "TO18",
+    "TO19",
+    "TO20"
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Neighborhood concerns",
+   "count": 25,
+   "codes": [
+    "CC1",
+    "CC2",
+    "CC2b",
+    "CC3",
+    "CC4",
+    "CC5",
+    "CC6",
+    "CC7",
+    "CC8",
+    "CC9",
+    "CC10",
+    "CC11",
+    "CC12",
+    "CC13",
+    "CC14",
+    "CC15",
+    "CC16",
+    "CC17",
+    "CC18",
+    "CC19",
+    "CC20",
+    "CC21",
+    "CC22",
+    "CC23",
+    "CC24"
+   ]
+  },
+  {
+   "n": 16,
+   "title": "House rules and anything else",
+   "count": 14,
+   "codes": [
+    "HR1",
+    "HR2a",
+    "HR2b",
+    "HR2c",
+    "HR2d",
+    "HR2e",
+    "HR3a",
+    "HR3b",
+    "HR3c",
+    "HR4",
+    "HR6",
+    "O1",
+    "O2",
+    "O3"
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Digital access",
+   "count": 19,
+   "codes": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B14",
+    "B15",
+    "B8",
+    "B10",
+    "B16_a",
+    "B16_b",
+    "B11",
+    "B18",
+    "B13",
+    "B9",
+    "B19",
+    "B20"
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Feature interest: visitors, registration and requests",
+   "count": 11,
+   "codes": [
+    "F1_a",
+    "F1_b",
+    "F3",
+    "F4",
+    "F5",
+    "F23_a",
+    "F23_b",
+    "FN1",
+    "FN2",
+    "FN3",
+    "FN4"
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Feature interest: permits, documents and appointments",
+   "count": 11,
+   "codes": [
+    "F14",
+    "F17",
+    "F18_a",
+    "F18_b",
+    "F20",
+    "F21",
+    "F22",
+    "FN5",
+    "FN9",
+    "FN10",
+    "FN12"
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Feature interest: street closures and amenities",
+   "count": 8,
+   "codes": [
+    "F2",
+    "F19",
+    "F29",
+    "FN7",
+    "F15",
+    "F16",
+    "F27",
+    "FN6"
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Feature interest: announcements, events and notices",
+   "count": 11,
+   "codes": [
+    "F12",
+    "F13",
+    "F24",
+    "F25",
+    "F26_a",
+    "F26_b",
+    "F28_a",
+    "F28_b",
+    "F30",
+    "F31",
+    "FN8"
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Feature interest: priorities and concerns",
+   "count": 9,
+   "codes": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "FN11",
+    "FN13",
+    "FN14",
+    "FN15",
+    "FN16"
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Updates, representatives, and appointments",
+   "count": 10,
+   "codes": [
+    "NT1",
+    "NT2",
+    "NT3",
+    "DA1",
+    "DA2",
+    "DA3",
+    "DA4",
+    "DA5",
+    "SC1",
+    "SC2"
+   ]
+  },
+  {
+   "n": 24,
+   "title": "ID checks, registration and data privacy",
+   "count": 14,
+   "codes": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R8",
+    "R9",
+    "R13",
+    "R6",
+    "R7",
+    "R12",
+    "R14",
+    "R15",
+    "R16"
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Accessibility needs",
+   "count": 18,
+   "codes": [
+    "A4",
+    "AC1",
+    "AC1_other",
+    "AC2",
+    "AC3",
+    "AC4",
+    "AC5",
+    "AC6",
+    "AC7",
+    "AC8",
+    "AC9",
+    "F6",
+    "AC10_a",
+    "AC10_b",
+    "AC11",
+    "AC13",
+    "AC14",
+    "AC15"
+   ]
+  },
+  {
+   "n": 26,
+   "title": "Follow-up interview",
+   "count": 1,
+   "codes": [
+    "IV1"
+   ]
+  }
+ ],
+ "cats": {
+  "A": 15,
+  "S": 12,
+  "P": 13,
+  "CN": 13,
+  "AM": 16,
+  "CL": 10,
+  "DF": 7,
+  "AV": 5,
+  "AN": 14,
+  "CH": 24,
+  "H": 9,
+  "OM": 12,
+  "T": 13,
+  "TO": 21,
+  "CC": 25,
+  "HR": 11,
+  "O": 3,
+  "B": 19,
+  "F": 35,
+  "FN": 16,
+  "NT": 3,
+  "DA": 5,
+  "SC": 2,
+  "R": 14,
+  "AC": 16,
+  "IV": 1
+ }
+}

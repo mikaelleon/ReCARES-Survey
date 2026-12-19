@@ -906,6 +906,41 @@ html.admin-fit-viewport body {
   white-space: nowrap;
 }
 
+/* What is waiting behind a link: a quiet pill, so the bell badge stays the one loud mark */
+.admin-sidebar__count {
+  flex-shrink: 0;
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Icon-only rail: the count becomes a dot on the icon's corner */
+.admin-sidebar.is-collapsed .admin-sidebar__count {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  min-width: 0;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  background: var(--harvest-orange);
+  box-shadow: 0 0 0 2px var(--dark-emerald);
+}
+
+.admin-sidebar.is-collapsed .admin-sidebar__count > span[aria-hidden] {
+  display: none;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .admin-sidebar__link:hover {
     background: rgba(255, 255, 255, 0.1);
@@ -9283,7 +9318,7 @@ html.admin-fit-viewport body {
   border-radius: 999px;
   background: var(--harvest-orange);
   box-shadow: 0 0 0 2px var(--dark-emerald);
-  color: var(--black);
+  color: var(--text-on-accent);
   font-size: 10px;
   font-weight: 600;
   line-height: 16px;

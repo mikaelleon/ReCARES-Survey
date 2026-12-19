@@ -1,28 +1,34 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
+import { SurveyLanguageProvider, SurveyLanguageToggle } from '@/components/survey/SurveyLanguage';
 import { InterviewInvitationForm } from '@/components/survey/InterviewInvitationForm';
 
 /** Standalone fallback. Primary path is embedded on Open problem discovery when IV1 = Yes. */
 export default function InterviewPage() {
   const router = useRouter();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: true });
+  }, []);
 
   return (
     <div
-      className="survey-flow"
-      style={{
-        maxWidth: 720,
-        margin: '0 auto',
-        padding: 'clamp(24px, 5vw, 48px) clamp(16px, 4vw, 32px) clamp(48px, 8vw, 96px)',
-      }}
+      className="survey-flow iv-page-wrap sx-flow"
     >
-      <h1 className="survey-title" style={{ margin: 0 }}>
-        Interview Invitation
-      </h1>
-      <InterviewInvitationForm
-        onSent={() => router.push('/survey/thank-you?interview=sent')}
-        onSkip={() => router.push('/survey/thank-you')}
-      />
+      <SurveyLanguageProvider>
+        <div className="iv-page-bar">
+          <h1 className="survey-title iv-page-title" ref={headingRef} tabIndex={-1}>
+            Interview invitation
+          </h1>
+          <SurveyLanguageToggle />
+        </div>
+        <InterviewInvitationForm
+          onSent={() => router.push('/survey/thank-you?interview=sent')}
+          onSkip={() => router.push('/survey/thank-you')}
+        />
+      </SurveyLanguageProvider>
     </div>
   );
 }

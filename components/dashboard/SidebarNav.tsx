@@ -49,6 +49,17 @@ function isActivePath(pathname: string, href: string): boolean {
   return normalized === target;
 }
 
+/** How many unread notifications point at this page. Quiet by design: the bell stays the loud one. */
+function WaitingCount({ count, label }: { count: number; label: string }) {
+  if (count <= 0) return null;
+  return (
+    <span className="admin-sidebar__count">
+      <span aria-hidden="true">{count > 9 ? '9+' : count}</span>
+      <span className="visually-hidden">{`, ${count} new in ${label}`}</span>
+    </span>
+  );
+}
+
 function initials(name?: string, email?: string): string {
   const base = (name || email || '?').trim();
   const parts = base.split(/\s+/).filter(Boolean);
@@ -90,6 +101,7 @@ export function SidebarNav({
   // Keep the popover mounted for its exit animation.
   const [bellMounted, setBellMounted] = useState(false);
   const bellRef = useRef<HTMLDivElement | null>(null);
+  const asideRef = useRef<HTMLElement | null>(null);
   const [passwordOpen, setPasswordOpen] = useState(false);
 
   useEffect(() => {
@@ -115,16 +127,54 @@ export function SidebarNav({
     return () => mq.removeEventListener('change', onChange);
   }, [onOpenChange]);
 
+  // Drawer behaviour (phones): Escape closes, Tab stays inside the drawer, the page behind
+  // does not scroll, and focus goes back to the menu button when it closes.
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onOpenChange(false);
-    };
+    const aside = asideRef.current;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const focusables = () =>
+      aside
+        ? Array.from(
+            aside.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            ),
+          ).filter((el) => el.getClientRects().length > 0)
+        : [];
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onOpenChange(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0]!;
+      const last = items[items.length - 1]!;
+      const current = document.activeElement;
+      if (event.shiftKey && (current === first || !aside?.contains(current))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (current === last || !aside?.contains(current))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener('keydown', onKey);
+    const raf = window.requestAnimationFrame(() => {
+      const target =
+        aside?.querySelector<HTMLElement>('.admin-sidebar__close') ?? focusables()[0];
+      target?.focus({ preventScroll: true });
+    });
     return () => {
-      document.body.style.overflow = '';
+      window.cancelAnimationFrame(raf);
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKey);
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
     };
   }, [open, onOpenChange]);
 
@@ -157,18 +207,21 @@ export function SidebarNav({
 
   if (!user) return null;
 
+  /** Unread notifications grouped by the page they point at, so each link can say what waits there. */
+  const waiting = new Map<string, number>();
+  for (const item of notifications) {
+    if (item.read) continue;
+    const key = (item.href.split('?')[0] ?? '').replace(/\/$/, '');
+    waiting.set(key, (waiting.get(key) ?? 0) + 1);
+  }
+  const waitingFor = (href: string) => waiting.get(href.replace(/\/$/, '')) ?? 0;
+
   const primaryLinks: { href: string; label: string; Icon: IconType; show: boolean }[] = [
     { href: '/admin/dashboard/', label: 'Dashboard', Icon: LayoutDashboard, show: true },
     {
       href: '/admin/analytics/',
       label: 'Data Analytics',
       Icon: ChartNoAxesCombined,
-      show: can('responsesDashboard'),
-    },
-    {
-      href: '/admin/responses/',
-      label: 'Responses',
-      Icon: BarChart3,
       show: can('responsesDashboard'),
     },
     {
@@ -184,6 +237,12 @@ export function SidebarNav({
       show: can('findingNotes'),
     },
     { href: '/admin/reviews/', label: 'Reviews', Icon: MessageSquare, show: true },
+    {
+      href: '/admin/responses/',
+      label: 'Responses',
+      Icon: BarChart3,
+      show: can('responsesDashboard'),
+    },
   ];
 
   const manageLinks: { href: string; label: string; Icon: IconType; show: boolean }[] = [
@@ -218,6 +277,7 @@ export function SidebarNav({
       />
 
       <aside
+        ref={asideRef}
         id="admin-sidebar-panel"
         className={`admin-sidebar${open ? ' is-open' : ''}${collapsed ? ' is-collapsed' : ''}`}
         aria-label="Admin navigation"
@@ -285,6 +345,7 @@ export function SidebarNav({
                 >
                   <Icon className="admin-sidebar__icon" size={18} strokeWidth={1.5} aria-hidden="true" />
                   <span className="admin-sidebar__link-label">{label}</span>
+                  <WaitingCount count={waitingFor(href)} label={label} />
                 </AdminNavLink>
               );
             })}
@@ -307,6 +368,7 @@ export function SidebarNav({
               >
                 <Icon className="admin-sidebar__icon" size={18} strokeWidth={1.5} aria-hidden="true" />
                 <span className="admin-sidebar__link-label">{label}</span>
+                <WaitingCount count={waitingFor(href)} label={label} />
               </AdminNavLink>
             );
           })}

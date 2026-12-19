@@ -1,0 +1,8 @@
+[
+{"key":"TO-1","title":"Learning the subdivision rules","subtitle":"Tell us how the rules were explained to you when you moved in.","codes":["TO1","TO2","TO3","TO4","TO5","TO6","TO7","TO8","TO9","TO10","TO11"]},
+{"key":"TO-2","title":"Renting and how tenants are treated","subtitle":"Tell us about dealing with owners, HOA forms, and fair treatment.","codes":["TO13_a","TO13_b","TO14","TO12","TO15","TO16","TO17","TO18","TO19","TO20"]},
+{"key":"CC-1","title":"Concerns in your neighborhood","subtitle":"Tell us which concerns you have had and what you did about the most serious one.","codes":["CC1","CC2","CC2b","CC3","CC4","CC5","CC6","CC7","CC8","CC9","CC10","CC11"]},
+{"key":"CC-2","title":"Neighborhood conditions and complaints","subtitle":"Tell us how well things are kept in order and how complaints are handled.","codes":["CC12","CC13","CC14","CC15","CC16","CC17","CC18","CC19","CC20","CC21","CC22","CC23","CC24"]},
+{"key":"B-1","title":"Your devices and internet","subtitle":"Tell us what devices and internet you use and how well they work for you.","codes":["B1","B2","B3","B4","B5","B6","B7","B14","B15","B8"]},
+{"key":"B-2","title":"Comfort and safety online","subtitle":"Tell us how comfortable and safe you feel using online services.","codes":["B10","B16_a","B16_b","B11","B18","B13","B9","B19","B20"]}
+]

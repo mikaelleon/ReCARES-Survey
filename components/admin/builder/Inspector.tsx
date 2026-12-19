@@ -4,7 +4,12 @@ import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Lock, Plus, Trash2 } fro
 import { useEffect, useState, type ReactNode } from 'react';
 import { ConditionEditor } from '@/components/admin/builder/ConditionEditor';
 import { isCoreCode } from '@/survey/lint';
+import { AGREEMENT_LABELS, LIKELIHOOD_LABELS } from '@/survey/model';
 import type { Instrument, OptionDef, QuestionDef, StepDef, StepNote } from '@/survey/model';
+
+function defaultScaleLabels(q: QuestionDef): string[] {
+  return (q.scale === 'likelihood' ? LIKELIHOOD_LABELS : AGREEMENT_LABELS).slice(1);
+}
 
 export type Edit = (fn: (draft: Instrument) => void) => void;
 
@@ -500,6 +505,15 @@ function QuestionInspector({
           />
           <span>Respondents must answer before continuing</span>
         </label>
+        <Field label="Section heading" hint="Optional. Starts a sub-section with this heading above the question">
+          <input
+            className="sb-input"
+            value={q.sectionTitle ?? ''}
+            disabled={disabled}
+            maxLength={120}
+            onChange={(e) => patch((t) => (t.sectionTitle = e.target.value || undefined))}
+          />
+        </Field>
         <div className="sb-grid2">
           <Field label="Step">
             <select
@@ -562,6 +576,56 @@ function QuestionInspector({
               <option value="likelihood">Very unlikely … Very likely</option>
             </select>
           </Field>
+        ) : null}
+        {q.type === 'likert' ? (
+          <>
+            <Field label="Custom scale wording" hint="Optional. Fill all five, low to high. Leave all empty for the default wording">
+              <div className="sb-scale-labels">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <input
+                    key={i}
+                    className="sb-input"
+                    aria-label={`Scale label ${i + 1} of 5`}
+                    placeholder={defaultScaleLabels(q)[i]}
+                    value={q.scaleLabels?.[i] ?? ''}
+                    disabled={disabled}
+                    maxLength={80}
+                    onChange={(e) =>
+                      patch((t) => {
+                        const next = [0, 1, 2, 3, 4].map((k) => (k === i ? e.target.value : t.scaleLabels?.[k] ?? ''));
+                        t.scaleLabels = next.some((v) => v.trim()) ? next : undefined;
+                      })
+                    }
+                  />
+                ))}
+              </div>
+              {q.scaleLabels && q.scaleLabels.some((v) => !v.trim()) ? (
+                <p className="sb-hint">Fill every box, or clear them all, or the default wording is used.</p>
+              ) : null}
+            </Field>
+            <label className="sb-check sb-check--switch">
+              <input
+                type="checkbox"
+                role="switch"
+                checked={Boolean(q.allowNA)}
+                disabled={disabled}
+                onChange={(e) => patch((t) => (t.allowNA = e.target.checked || undefined))}
+              />
+              <span>Offer a Not applicable choice</span>
+            </label>
+            {q.allowNA ? (
+              <Field label="Not applicable wording" hint="Optional. Default is Not applicable">
+                <input
+                  className="sb-input"
+                  value={q.naLabel ?? ''}
+                  placeholder="Not applicable"
+                  disabled={disabled}
+                  maxLength={80}
+                  onChange={(e) => patch((t) => (t.naLabel = e.target.value || undefined))}
+                />
+              </Field>
+            ) : null}
+          </>
         ) : null}
         {hasOptions ? <OptionsEditor q={q} inst={inst} lockedIds={lockedIds} disabled={disabled} edit={edit} /> : null}
         {q.type === 'single' ? (

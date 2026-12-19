@@ -92,6 +92,11 @@ export const BRANCH_SCREENING = [
     question: 'Devices used regularly? (unlocks B2 / B8 / B9)',
   },
   {
+    code: 'A10',
+    plainLabel: 'Who usually handles HOA transactions for your household?',
+    question: 'HOA handler screener (survey v4+). A household member, caregiver or representative, or owner/landlord who handles it makes the respondent a general resident: A11 and the transaction questions are skipped. Replaces A14.',
+  },
+  {
     code: 'A11',
     plainLabel: 'How do you mainly deal with the HOA?',
     question: 'Main channel for HOA transactions? (“I have not done any HOA transaction” hides Current HOA service access, Registration and ID verification, and the Homeowner / Tenant step)',

@@ -47,7 +47,7 @@ export const firestoreBackend: BuilderBackend = {
   remove: deleteDraft,
 };
 import { DEFAULT_INSTRUMENT } from '@/survey/defaultInstrument';
-import { DRAFT_INSTRUMENT_V2 } from '@/survey/draftInstrumentV2';
+import { DRAFT_INSTRUMENT_V4 } from '@/survey/draftInstrumentV4';
 import { lintInstrument, blankQuestion, isCoreCode, nextQuestionCode, nextStepId } from '@/survey/lint';
 import {
   cloneInstrument,
@@ -430,7 +430,7 @@ export function BuilderWorkbench({
 
   const confirmBuiltin = () =>
     run(async () => {
-      const base = builtinBase === 'v1' ? DEFAULT_INSTRUMENT : DRAFT_INSTRUMENT_V2;
+      const base = builtinBase === 'v1' ? DEFAULT_INSTRUMENT : DRAFT_INSTRUMENT_V4;
       const draft = await backend.create(structuredClone(base), copyVersion, by);
       setBuiltinOpen(false);
       await refresh();
@@ -765,7 +765,7 @@ export function BuilderWorkbench({
           <fieldset className="sb-field" style={{ border: 0, padding: 0, margin: '0 0 14px' }}>
             <legend className="sb-field__label">Start from</legend>
             {([
-              ['v2', 'Built-in v2: 17 steps, English only'],
+              ['v2', 'Built-in v4: 20 pages, 265 questions, English only'],
               ['v1', 'Built-in v1: 13 steps, English and Tagalog'],
             ] as const).map(([value, label]) => (
               <label key={value} style={{ display: 'flex', alignItems: 'center', gap: 10, minHeight: 44, cursor: 'pointer' }}>

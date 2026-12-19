@@ -6,8 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react';
 
@@ -49,31 +48,55 @@ function systemTheme(): Theme {
   }
 }
 
+/**
+ * The painted `data-theme` on <html> is the single source of truth. The inline script in
+ * app/layout.tsx sets it before first paint, and this store reads it back, so the switch in the
+ * display menu can never say "dark" while the page is light (or the reverse). A copy kept in React
+ * state could drift from the attribute whenever something else rewrote it.
+ */
+function readDomTheme(): Theme {
+  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+}
+
+function subscribeDomTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  return () => observer.disconnect();
+}
+
+function applyTheme(next: Theme) {
+  document.documentElement.setAttribute('data-theme', next);
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
-  const themeRef = useRef<Theme>('light');
-  themeRef.current = theme;
+  const theme = useSyncExternalStore<Theme>(subscribeDomTheme, readDomTheme, () => 'light');
 
   useEffect(() => {
-    const initial = readChoice() ?? systemTheme();
-    setTheme(initial);
-    document.documentElement.setAttribute('data-theme', initial);
+    /* Settle the attribute once on mount: a saved choice wins, then the device setting. This also
+       repairs a page restored from the back-forward cache or rewritten by a later render. */
+    const settle = () => {
+      const wanted = readChoice() ?? systemTheme();
+      if (readDomTheme() !== wanted) applyTheme(wanted);
+    };
+    settle();
+    window.addEventListener('pageshow', settle);
 
     // Follow the device while the visitor has not picked a mode themselves.
     const media = window.matchMedia?.(DARK_QUERY);
-    if (!media) return;
     const onChange = () => {
       if (readChoice() !== null) return;
-      const next: Theme = media.matches ? 'dark' : 'light';
-      setTheme(next);
-      document.documentElement.setAttribute('data-theme', next);
+      applyTheme(media?.matches ? 'dark' : 'light');
     };
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
+    media?.addEventListener('change', onChange);
+    return () => {
+      window.removeEventListener('pageshow', settle);
+      media?.removeEventListener('change', onChange);
+    };
   }, []);
 
   const toggleTheme = useCallback(() => {
-    const next: Theme = themeRef.current === 'dark' ? 'light' : 'dark';
+    // Flip what is actually painted, not a remembered value.
+    const next: Theme = readDomTheme() === 'dark' ? 'light' : 'dark';
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -86,8 +109,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
        fades at its own speed (see globals.css). Two frames later they are back. */
     const root = document.documentElement;
     root.setAttribute('data-theme-switching', '');
-    setTheme(next);
-    root.setAttribute('data-theme', next);
+    applyTheme(next);
     requestAnimationFrame(() =>
       requestAnimationFrame(() => root.removeAttribute('data-theme-switching')),
     );

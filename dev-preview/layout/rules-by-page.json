@@ -1,0 +1,6144 @@
+[
+ {
+  "page": 1,
+  "title": "About your household",
+  "questions": [
+   {
+    "code": "A1",
+    "text": "Which best describes you?",
+    "showWhen": null
+   },
+   {
+    "code": "A3",
+    "text": "How many people live in the unit?",
+    "showWhen": null
+   },
+   {
+    "code": "A2",
+    "text": "Which phase do you live in?",
+    "showWhen": null
+   },
+   {
+    "code": "A5",
+    "text": "In the past 12 months, did outside workers come into the subdivision to repair, renovate, or build something for your household?",
+    "showWhen": null
+   },
+   {
+    "code": "A5b",
+    "text": "What kind of work was it? Select all that apply.",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "A9",
+    "text": "About how long have you been living in the subdivision?",
+    "showWhen": null
+   },
+   {
+    "code": "A12",
+    "text": "How long have you been renting or leasing your current unit?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "code": "A13",
+    "text": "Is your unit currently rented out to a tenant or lessee?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 2,
+  "title": "About you and how you use HOA services",
+  "questions": [
+   {
+    "code": "A6",
+    "text": "What is your age range?",
+    "showWhen": null
+   },
+   {
+    "code": "A7",
+    "text": "What is your sex?",
+    "showWhen": null
+   },
+   {
+    "code": "A8",
+    "text": "What is your civil status?",
+    "showWhen": null
+   },
+   {
+    "code": "A10",
+    "text": "Who usually handles HOA transactions for your household?",
+    "showWhen": null
+   },
+   {
+    "code": "A11",
+    "text": "Which channel do you mainly use for HOA transactions?",
+    "showWhen": null
+   },
+   {
+    "code": "A14",
+    "text": "Who usually deals with the HOA for your household?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      4,
+      6
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 3,
+  "title": "Current HOA service access",
+  "questions": [
+   {
+    "code": "S1",
+    "text": "How easy or difficult are the HOA office hours for doing your transactions?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "S2",
+    "text": "How often do you have to visit the HOA office in person for simple matters?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "S3",
+    "text": "How fast does the HOA respond to your concerns?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "S4",
+    "text": "How clear is it to you which HOA office or officer to contact for each type of concern?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "S5",
+    "text": "How easy or difficult is it to reach the HOA office by phone or message?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "S6",
+    "text": "How polite are HOA staff and officers when you deal with them?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "in",
+           "q": "S3",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          },
+          {
+           "op": "in",
+           "q": "S5",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "S7",
+    "text": "How clear are the instructions you get from the HOA on the documents and steps you need?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "in",
+           "q": "S2",
+           "value": [
+            3,
+            4,
+            5
+           ]
+          },
+          {
+           "op": "in",
+           "q": "S4",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "S8",
+    "text": "How easy or difficult is it to find out what happened to a request you made?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "in",
+           "q": "S3",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          },
+          {
+           "op": "in",
+           "q": "S5",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "S9_a",
+    "text": "How much time does it cost you to reach the HOA?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "in",
+           "q": "S1",
+           "value": [
+            3,
+            4,
+            5
+           ]
+          },
+          {
+           "op": "in",
+           "q": "S2",
+           "value": [
+            3,
+            4,
+            5
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "S9_b",
+    "text": "How much money does it cost you to reach the HOA?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "in",
+           "q": "S1",
+           "value": [
+            3,
+            4,
+            5
+           ]
+          },
+          {
+           "op": "in",
+           "q": "S2",
+           "value": [
+            3,
+            4,
+            5
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "S10",
+    "text": "Overall, how satisfied are you with how the HOA handles your transactions today?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "in",
+           "q": "S1",
+           "value": [
+            3,
+            4,
+            5
+           ]
+          },
+          {
+           "op": "in",
+           "q": "S2",
+           "value": [
+            3,
+            4,
+            5
+           ]
+          },
+          {
+           "op": "in",
+           "q": "S3",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          },
+          {
+           "op": "in",
+           "q": "S4",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          },
+          {
+           "op": "in",
+           "q": "S5",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "S11",
+    "text": "How well do the set days for releasing and signing HOA documents fit your schedule?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 4,
+  "title": "Visitors and deliveries at the gate",
+  "questions": [
+   {
+    "code": "P1",
+    "text": "In the past 3 months, who did you or your household need to bring through the gate? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "P6",
+    "text": "How clear are the steps for letting visitors into the subdivision?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "P7",
+    "text": "In the past 12 months, how often were your visitors turned away at the gate because of missing paperwork?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "P3_a",
+    "text": "How convenient or inconvenient is it for your household to leave an ID at the gate?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "notIncludes",
+       "q": "P1",
+       "value": "none_of_these"
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "P6",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "P7",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "P3_b",
+    "text": "How convenient or inconvenient is it for your guests to leave an ID at the gate?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "notIncludes",
+       "q": "P1",
+       "value": "none_of_these"
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "P6",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "P7",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "P8",
+    "text": "How easily can deliveries and ride-hailing drivers enter the subdivision?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "includes",
+         "q": "P1",
+         "value": "deliveries"
+        },
+        {
+         "op": "includes",
+         "q": "P1",
+         "value": "drivers"
+        }
+       ]
+      },
+      {
+       "op": "in",
+       "q": "P7",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "P9",
+    "text": "Would you rather register your visitors before they arrive, or at the gate?",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 5,
+  "title": "Waiting, workers and security",
+  "questions": [
+   {
+    "code": "P4",
+    "text": "In the past 3 months, about how many minutes did a typical wait at the gate take for the people you brought in?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "P5",
+    "text": "How easy or difficult is it to get your construction or repair workers approved to enter?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "P2",
+    "text": "How long is the wait at the gate for your visitors, workers, or drivers to get a permit or pass?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "notIncludes",
+       "q": "P1",
+       "value": "none_of_these"
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "P6",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "P7",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "P10",
+    "text": "How often do gate guards check visitors the same way?",
+    "showWhen": null
+   },
+   {
+    "code": "P11",
+    "text": "How secure do you feel about who enters the subdivision?",
+    "showWhen": null
+   },
+   {
+    "code": "P12",
+    "text": "How reasonable are the documents required for worker permits?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "eq",
+       "q": "A5",
+       "value": "yes"
+      },
+      {
+       "op": "in",
+       "q": "P5",
+       "value": [
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 6,
+  "title": "Construction permits, worker IDs, and work permits",
+  "questions": [
+   {
+    "code": "CN1",
+    "text": "Which of these steps did your household or contractor go through for the work? Select all that apply.",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CN2",
+    "text": "Who handled the HOA paperwork for the work?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CN3",
+    "text": "In total, how many trips to the HOA office did the whole process need (permit, worker IDs, inspection, gate pass, and refund)?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CN4",
+    "text": "From the time you gave complete documents, how long did the permit approval take?",
+    "showWhen": {
+     "op": "includes",
+     "q": "CN1",
+     "value": "permit"
+    }
+   },
+   {
+    "code": "CN5",
+    "text": "How well did you know all the required documents before you started?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CN6",
+    "text": "How well did the days and hours for submitting, releasing, or signing documents fit your schedule?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CN7",
+    "text": "How often did you have to write the same information on several forms?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CN8",
+    "text": "How easy or difficult was it to get your workers' IDs approved on time?",
+    "showWhen": {
+     "op": "includes",
+     "q": "CN1",
+     "value": "worker_id"
+    }
+   },
+   {
+    "code": "CN9",
+    "text": "How easy or difficult was it to get overtime permits when you needed them?",
+    "showWhen": {
+     "op": "includes",
+     "q": "CN1",
+     "value": "work_permit"
+    }
+   },
+   {
+    "code": "CN10",
+    "text": "How easy or difficult was it to find out the status of your permit or inspection without visiting the office?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CN11",
+    "text": "How clear are the steps to get the construction bond refunded?",
+    "showWhen": {
+     "op": "includes",
+     "q": "CN1",
+     "value": "bond_refund"
+    }
+   },
+   {
+    "code": "CN12",
+    "text": "How much did waiting for HOA paperwork delay the work?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CN13",
+    "text": "How helpful would a checklist be that tells you which document is missing before you submit?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   }
+  ]
+ },
+ {
+  "page": 7,
+  "title": "Using and booking amenities",
+  "questions": [
+   {
+    "code": "AM1",
+    "text": "In the past 12 months, which HOA amenities or rentals did your household use or request? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "AM2",
+    "text": "In the past 12 months, how did you usually make a reservation?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM3",
+    "text": "How many trips to the HOA office did your last reservation need, from request to confirmation?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM4",
+    "text": "How easy or difficult was it to find out which dates and times were open for the facility?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM5",
+    "text": "How clear were the booking rules (how far ahead, who may use it, time limits) before you applied?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM11",
+    "text": "As a tenant, how sure are you whether you may reserve the amenities?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM12_a",
+    "text": "How easy or difficult is it to arrange the renting of chairs, tables, or other items?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "includes",
+         "q": "AM1",
+         "value": "chairs_tables"
+        },
+        {
+         "op": "includes",
+         "q": "AM1",
+         "value": "other_rentals"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM12_b",
+    "text": "How easy or difficult is it to return rented chairs, tables, or other items?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "includes",
+         "q": "AM1",
+         "value": "chairs_tables"
+        },
+        {
+         "op": "includes",
+         "q": "AM1",
+         "value": "other_rentals"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 8,
+  "title": "Amenity payments and problems",
+  "questions": [
+   {
+    "code": "AM6",
+    "text": "Before your booking was confirmed, how clear was the amount you had to pay?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM7",
+    "text": "Which of these problems happened with an amenity booking? Select all that apply.",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM8_a",
+    "text": "How fully did you receive proof of your booking?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM8_b",
+    "text": "How fully did you receive proof of what you paid?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM9",
+    "text": "How confident are you that amenity payments to the HOA are recorded properly?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM10",
+    "text": "How well do you know how the amenity fees collected by the HOA are used?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM13",
+    "text": "How do you usually pay HOA amenity fees?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AM14",
+    "text": "How comfortable are you with HOA staff keeping a record of the amounts you pay for amenities?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 9,
+  "title": "Street and event closures",
+  "questions": [
+   {
+    "code": "CL1",
+    "text": "In the past 12 months, did you ask the HOA for permission to hold an event that blocked or closed the street?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "CL2",
+    "text": "In the past 12 months, was your street blocked or closed by someone else's event or work?",
+    "showWhen": null
+   },
+   {
+    "code": "CL3",
+    "text": "How did you find out about the closure? Select all that apply.",
+    "showWhen": {
+     "op": "in",
+     "q": "CL2",
+     "value": [
+      "often",
+      "sometimes"
+     ]
+    }
+   },
+   {
+    "code": "CL4",
+    "text": "How would you rate the notice you get before a street closure that affects you?",
+    "showWhen": {
+     "op": "in",
+     "q": "CL2",
+     "value": [
+      "often",
+      "sometimes"
+     ]
+    }
+   },
+   {
+    "code": "CL5",
+    "text": "How well do you know which route to take when your street is closed?",
+    "showWhen": {
+     "op": "in",
+     "q": "CL2",
+     "value": [
+      "often",
+      "sometimes"
+     ]
+    }
+   },
+   {
+    "code": "CL6",
+    "text": "How clear were the steps to get permission for a street event?",
+    "showWhen": {
+     "op": "eq",
+     "q": "CL1",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CL7",
+    "text": "How clear were the allowed hours for events?",
+    "showWhen": {
+     "op": "eq",
+     "q": "CL1",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CL8",
+    "text": "How soon before a closure would you want to be told?",
+    "showWhen": null
+   },
+   {
+    "code": "CL9",
+    "text": "How would you want to be told? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "CL10",
+    "text": "When a street is closed, which would help you more?",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 10,
+  "title": "Forms, printing, and the automatic form check",
+  "questions": [
+   {
+    "code": "DF1",
+    "text": "How do you usually get HOA forms?",
+    "showWhen": null
+   },
+   {
+    "code": "DF2",
+    "text": "How do you usually print a form?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "DF1",
+       "value": "not_used"
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "DF3",
+    "text": "When a form needs a signature, what would you prefer?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "DF4",
+    "text": "In the past 12 months, how many times did you have to redo a form because of missing or wrong information?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "DF1",
+       "value": "not_used"
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "DF5",
+    "text": "How helpful would forms already filled in with your saved details be?",
+    "showWhen": null
+   },
+   {
+    "code": "DF6",
+    "text": "How likely are you to keep a digital copy of every form you submit?",
+    "showWhen": null
+   },
+   {
+    "code": "DF7",
+    "text": "How useful is a printed copy of your completed form when something needs your signature or thumbmark?",
+    "showWhen": null
+   },
+   {
+    "code": "AV1",
+    "text": "How comfortable are you with a computer check that tells you if your form or ID photo is missing something before a person at the HOA looks at it?",
+    "showWhen": null
+   },
+   {
+    "code": "AV2",
+    "text": "If your form has a problem, how much would you want to be told right away so you can fix it yourself?",
+    "showWhen": {
+     "op": "in",
+     "q": "AV1",
+     "value": [
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   {
+    "code": "AV3",
+    "text": "How important is it to you that a person at the HOA, not a computer, makes the final decision on your application?",
+    "showWhen": null
+   },
+   {
+    "code": "AV4",
+    "text": "How worried are you that a computer check could wrongly reject a correct document?",
+    "showWhen": null
+   },
+   {
+    "code": "AV5",
+    "text": "If the check finds a problem, how would you want to be told?",
+    "showWhen": {
+     "op": "in",
+     "q": "AV1",
+     "value": [
+      3,
+      4,
+      5
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 11,
+  "title": "Where you get HOA news",
+  "questions": [
+   {
+    "code": "AN1",
+    "text": "Where do you usually find out about HOA announcements and events? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "CH1",
+    "text": "Do you know that the HOA has a Facebook account?",
+    "showWhen": null
+   },
+   {
+    "code": "CH2",
+    "text": "Do you know that the HOA has a website?",
+    "showWhen": null
+   },
+   {
+    "code": "CH3",
+    "text": "Which do you use to get HOA information? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "CH4",
+    "text": "Which one do you rely on most?",
+    "showWhen": null
+   },
+   {
+    "code": "CH5",
+    "text": "In the past 3 months, how often did you check HOA announcements?",
+    "showWhen": null
+   },
+   {
+    "code": "CH6",
+    "text": "How up to date do you feel with HOA announcements?",
+    "showWhen": null
+   },
+   {
+    "code": "CH14",
+    "text": "Were you told how to get HOA announcements when you moved in?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "code": "CH15",
+    "text": "In the past 3 months, did you receive HOA announcements directly or through someone else?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "code": "CH16",
+    "text": "How easy or difficult is it to find HOA announcements?",
+    "showWhen": null
+   },
+   {
+    "code": "CH18",
+    "text": "How easy or difficult is it to understand HOA announcements?",
+    "showWhen": null
+   },
+   {
+    "code": "CH19",
+    "text": "How easy or difficult is it to get information from the HOA's Facebook account?",
+    "showWhen": {
+     "op": "in",
+     "q": "CH1",
+     "value": [
+      "yes_follow",
+      "yes_not_follow"
+     ]
+    }
+   },
+   {
+    "code": "CH20",
+    "text": "How easy or difficult is it to find information on the HOA website?",
+    "showWhen": {
+     "op": "eq",
+     "q": "CH2",
+     "value": "yes_visited"
+    }
+   }
+  ]
+ },
+ {
+  "page": 12,
+  "title": "Missed and official announcements",
+  "questions": [
+   {
+    "code": "AN2",
+    "text": "In the past 12 months, how often did you miss an HOA announcement or event that you wanted to know about?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "AN3",
+    "text": "How easily can you tell which HOA messages and posts are official?",
+    "showWhen": null
+   },
+   {
+    "code": "AN4",
+    "text": "How often do HOA announcements reach you early enough to act on them?",
+    "showWhen": null
+   },
+   {
+    "code": "CH7",
+    "text": "In the past 12 months, did you miss an announcement you later wished you had seen?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "CH8",
+    "text": "What did you miss? Select all that apply.",
+    "showWhen": {
+     "op": "in",
+     "q": "CH7",
+     "value": [
+      "once",
+      "several_times"
+     ]
+    }
+   },
+   {
+    "code": "CH9",
+    "text": "How did you find out you had missed it?",
+    "showWhen": {
+     "op": "in",
+     "q": "CH7",
+     "value": [
+      "once",
+      "several_times"
+     ]
+    }
+   },
+   {
+    "code": "CH10",
+    "text": "How confident are you that you can tell whether a message that claims to be from the HOA is real?",
+    "showWhen": null
+   },
+   {
+    "code": "CH11",
+    "text": "Have you ever been unsure whether an announcement was official?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "CH12",
+    "text": "How would you check whether an announcement is official?",
+    "showWhen": {
+     "op": "in",
+     "q": "CH11",
+     "value": [
+      "once",
+      "several_times"
+     ]
+    }
+   },
+   {
+    "code": "CH17",
+    "text": "How often are HOA announcements posted early enough for you to act on them?",
+    "showWhen": null
+   },
+   {
+    "code": "CH21",
+    "text": "How often do HOA announcements reach tenants as well as owners?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "CH6",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "in",
+       "q": "CH16",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "CH22",
+    "text": "When you ask a question about an announcement, how often do you get an answer?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "CH10",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "in",
+       "q": "CH18",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "CH23",
+    "text": "How often does the information on one HOA channel match the information on the others?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "CH10",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "in",
+       "q": "CH17",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 13,
+  "title": "Assemblies, events and notice choices",
+  "questions": [
+   {
+    "code": "AN5",
+    "text": "Which kinds of notices do you want to receive? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "AN6",
+    "text": "Thinking of the most recent HOA general assembly, did you attend it?",
+    "showWhen": null
+   },
+   {
+    "code": "AN7_a",
+    "text": "Before the most recent general assembly, how well did you know the date, time, and place?",
+    "showWhen": {
+     "op": "neq",
+     "q": "AN6",
+     "value": "not_applicable"
+    }
+   },
+   {
+    "code": "AN7_b",
+    "text": "Before the most recent general assembly, how well did you know the topics to be discussed?",
+    "showWhen": {
+     "op": "neq",
+     "q": "AN6",
+     "value": "not_applicable"
+    }
+   },
+   {
+    "code": "AN8",
+    "text": "If you could not attend a general assembly, how much would you want to choose someone to attend for you, using the website?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "op": "in",
+       "q": "AN6",
+       "value": [
+        "knew_could_not",
+        "chose_not"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AN9",
+    "text": "How do you find out whether an amenity is free on a date you want? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "AN10",
+    "text": "In the past 12 months, how many times did you find an amenity reserved or closed when you wanted to use it, without being told beforehand?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "none"
+        },
+        {
+         "op": "notIncludes",
+         "q": "AM1",
+         "value": "did_not_know"
+        }
+       ]
+      },
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        },
+        {
+         "op": "neq",
+         "q": "A14",
+         "value": "someone_else"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AN11",
+    "text": "How okay is it for you that an amenity marked \"Reserved\" or \"Closed\" does not show the household's name?",
+    "showWhen": null
+   },
+   {
+    "code": "AN12",
+    "text": "How would you prefer to see upcoming HOA events and assemblies?",
+    "showWhen": null
+   },
+   {
+    "code": "AN13",
+    "text": "How much do you want to choose which kinds of notices you receive?",
+    "showWhen": null
+   },
+   {
+    "code": "CH13",
+    "text": "In the past 12 months, did you send a message to the HOA and not get a reply?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "CH13b",
+    "text": "How long did you wait?",
+    "showWhen": {
+     "op": "eq",
+     "q": "CH13",
+     "value": "yes"
+    }
+   }
+  ]
+ },
+ {
+  "page": 14,
+  "title": "Homeowner matters",
+  "questions": [
+   {
+    "code": "H1",
+    "text": "Which HOA transactions did your household do in the past 12 months? Select all that apply.",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3,
+          4
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "H2",
+    "text": "Compared with what you expected, how many office visits did it take to complete HOA clearances, forms, and permits?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3,
+          4
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "H3",
+    "text": "How easy or difficult is it to get your tenant registered or approved with the HOA?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "in",
+           "q": "A1",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          },
+          {
+           "op": "includes",
+           "q": "H1",
+           "value": "tenant_registration"
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "H4",
+    "text": "Describe one HOA transaction that took the longest, and why.",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3,
+          4
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "H6",
+    "text": "How easy or difficult is it to get a clearance or certificate from the HOA?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3,
+          4
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "H7",
+    "text": "How reasonable is the time it takes to process renovation permits?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3,
+          4
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "H8",
+    "text": "How clear are the requirements for a renovation permit?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3,
+          4
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "H9",
+    "text": "How easy or difficult is it to apply for a vehicle sticker?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3,
+          4
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "H13",
+    "text": "How well do you know how long a clearance or permit will take before you apply?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "in",
+           "q": "A1",
+           "value": [
+            1,
+            2,
+            3,
+            4
+           ]
+          },
+          {
+           "op": "or",
+           "args": [
+            {
+             "op": "in",
+             "q": "H2",
+             "value": [
+              3,
+              4,
+              5
+             ]
+            },
+            {
+             "op": "in",
+             "q": "H6",
+             "value": [
+              1,
+              2,
+              3
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 15,
+  "title": "Tenant matters",
+  "questions": [
+   {
+    "code": "T1",
+    "text": "Which HOA requirements did your household deal with as tenants in the past 12 months? Select all that apply.",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          5,
+          6
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "T2",
+    "text": "How clear are the HOA's forms and requirements for tenants?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          5,
+          6
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "T3",
+    "text": "How many steps does it take to complete HOA requirements as a tenant, such as getting the owner's documents or signature?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          5,
+          6
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "T4",
+    "text": "Which HOA requirement was hardest for your household as a tenant?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          5,
+          6
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "T6",
+    "text": "How easy or difficult is it to register as a tenant with the HOA?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          5,
+          6
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "T11",
+    "text": "How clear is it to you who to contact at the HOA about tenant concerns?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          5,
+          6
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "T12",
+    "text": "How fast is your move-in clearance processed?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "in",
+           "q": "A1",
+           "value": [
+            5,
+            6
+           ]
+          },
+          {
+           "op": "includes",
+           "q": "T1",
+           "value": "move_in_clearance"
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "T13",
+    "text": "How easy or difficult is it to find the list of HOA requirements for tenants without asking someone?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          5,
+          6
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "T10_a",
+    "text": "How easy or difficult is it to get vehicle stickers as a tenant?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "in",
+           "q": "A1",
+           "value": [
+            5,
+            6
+           ]
+          },
+          {
+           "op": "or",
+           "args": [
+            {
+             "op": "in",
+             "q": "T6",
+             "value": [
+              1,
+              2,
+              3
+             ]
+            },
+            {
+             "op": "in",
+             "q": "T13",
+             "value": [
+              1,
+              2,
+              3
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "T10_b",
+    "text": "How easy or difficult is it to get visitor passes as a tenant?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "in",
+           "q": "A1",
+           "value": [
+            5,
+            6
+           ]
+          },
+          {
+           "op": "or",
+           "args": [
+            {
+             "op": "in",
+             "q": "T6",
+             "value": [
+              1,
+              2,
+              3
+             ]
+            },
+            {
+             "op": "in",
+             "q": "T13",
+             "value": [
+              1,
+              2,
+              3
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "T14",
+    "text": "How many trips to the HOA office do you need to finish your tenant registration?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "in",
+           "q": "A1",
+           "value": [
+            5,
+            6
+           ]
+          },
+          {
+           "op": "or",
+           "args": [
+            {
+             "op": "in",
+             "q": "T3",
+             "value": [
+              3,
+              4,
+              5
+             ]
+            },
+            {
+             "op": "in",
+             "q": "T6",
+             "value": [
+              1,
+              2,
+              3
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "T15",
+    "text": "How well do you understand which HOA requirements are yours as a tenant and which are the owner's?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "in",
+           "q": "A1",
+           "value": [
+            5,
+            6
+           ]
+          },
+          {
+           "op": "in",
+           "q": "T2",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "T16",
+    "text": "How reasonable are the documents the HOA asks tenants to provide?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "in",
+           "q": "A1",
+           "value": [
+            5,
+            6
+           ]
+          },
+          {
+           "op": "or",
+           "args": [
+            {
+             "op": "in",
+             "q": "T3",
+             "value": [
+              3,
+              4,
+              5
+             ]
+            },
+            {
+             "op": "includes",
+             "q": "T1",
+             "value": "owner_docs_needed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 16,
+  "title": "Learning the subdivision rules",
+  "questions": [
+   {
+    "code": "TO1",
+    "text": "Before you moved in, did the owner of your unit explain the subdivision rules to you?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "code": "TO2",
+    "text": "How did the owner explain the rules? Select all that apply.",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "in",
+       "q": "TO1",
+       "value": [
+        "yes_fully",
+        "yes_partly"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "TO3",
+    "text": "Which areas were covered? Select all that apply.",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "in",
+       "q": "TO1",
+       "value": [
+        "yes_fully",
+        "yes_partly"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "TO4",
+    "text": "How clear was the orientation you received?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "in",
+       "q": "TO1",
+       "value": [
+        "yes_fully",
+        "yes_partly"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "TO5",
+    "text": "Did anyone else explain the rules to you? Select all that apply.",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "in",
+       "q": "TO1",
+       "value": [
+        "yes_partly",
+        "no",
+        "not_sure"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "TO6",
+    "text": "How did you learn the rules? Select all that apply.",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "in",
+       "q": "TO1",
+       "value": [
+        "yes_partly",
+        "no",
+        "not_sure"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "TO7",
+    "text": "Since you moved in, did you learn a rule only after a warning, notice, or complaint?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "in",
+       "q": "TO1",
+       "value": [
+        "yes_partly",
+        "no",
+        "not_sure"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "TO8",
+    "text": "Since you moved in, did you ever break a rule without knowing it?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "in",
+       "q": "TO1",
+       "value": [
+        "yes_partly",
+        "no",
+        "not_sure"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "TO9",
+    "text": "What would have helped you learn the rules sooner? Select all that apply.",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "in",
+       "q": "TO1",
+       "value": [
+        "yes_partly",
+        "no",
+        "not_sure"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "TO10",
+    "text": "Has the HOA ever given you the rules directly?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "code": "TO11",
+    "text": "Whose job should it be to inform tenants of the rules?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      5,
+      6
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 17,
+  "title": "Renting and how tenants are treated",
+  "questions": [
+   {
+    "code": "TO13_a",
+    "text": "When something in a rented unit needs to be fixed, how quickly can the owner and the tenant reach each other?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "code": "TO13_b",
+    "text": "When something in a rented unit needs to be signed, how quickly can the owner and the tenant reach each other?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "code": "TO14",
+    "text": "How often are tenants told the subdivision rules before or when they move in?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "code": "TO12",
+    "text": "How prepared do you feel to follow the subdivision rules?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "TO1",
+         "value": [
+          "yes_partly",
+          "no",
+          "not_sure"
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO14",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "TO15",
+    "text": "How reasonable is the number of steps to get HOA forms, permits, or passes for a rented unit?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "code": "TO16",
+    "text": "How long does it take to get the owner's signature or documents for HOA forms?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "code": "TO17",
+    "text": "When a rule is broken in a rented unit, how often does the right person, owner or tenant, receive the notice?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "code": "TO18",
+    "text": "How fairly do neighbors treat tenants compared with owners?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "TO13",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO14",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO15",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO16",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO17",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "TO19",
+    "text": "How fairly does the HOA treat tenants compared with owners?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "TO13",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO14",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO15",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO16",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO17",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "TO20",
+    "text": "How helpful would a standard HOA orientation sheet be for owners orienting their tenants?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        5,
+        6
+       ]
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "TO13",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO14",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO15",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO16",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "TO17",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 18,
+  "title": "Renting out your unit",
+  "questions": [
+   {
+    "code": "OM1",
+    "text": "When you take in a new tenant, how often do you explain the subdivision rules to them?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "eq",
+       "q": "A13",
+       "value": "yes"
+      }
+     ]
+    }
+   },
+   {
+    "code": "OM2",
+    "text": "How do you explain the rules to them? Select all that apply.",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "eq",
+         "q": "A13",
+         "value": "yes"
+        }
+       ]
+      },
+      {
+       "op": "in",
+       "q": "OM1",
+       "value": [
+        "always",
+        "sometimes"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "OM3",
+    "text": "How quickly can the owner and the tenant reach each other when something needs to be fixed or signed?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "eq",
+       "q": "A13",
+       "value": "yes"
+      }
+     ]
+    }
+   },
+   {
+    "code": "OM4",
+    "text": "How well are tenants told the subdivision rules before or when they move in?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "eq",
+       "q": "A13",
+       "value": "yes"
+      }
+     ]
+    }
+   },
+   {
+    "code": "OM5",
+    "text": "How reasonable is the number of steps to get HOA forms, permits, or passes for a rented unit?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "eq",
+       "q": "A13",
+       "value": "yes"
+      }
+     ]
+    }
+   },
+   {
+    "code": "OM6",
+    "text": "How long are the delays in getting the owner's signature or documents for HOA forms?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "eq",
+       "q": "A13",
+       "value": "yes"
+      }
+     ]
+    }
+   },
+   {
+    "code": "OM7",
+    "text": "How often does the right person, owner or tenant, receive the notice when a rule is broken in a rented unit?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "in",
+       "q": "A1",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "eq",
+       "q": "A13",
+       "value": "yes"
+      }
+     ]
+    }
+   },
+   {
+    "code": "OM8",
+    "text": "Compared with owners, how are tenants treated by neighbors?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "eq",
+         "q": "A13",
+         "value": "yes"
+        }
+       ]
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "OM3",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM4",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM5",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM6",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM7",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "OM9",
+    "text": "Compared with owners, how are tenants treated by the HOA?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "eq",
+         "q": "A13",
+         "value": "yes"
+        }
+       ]
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "OM3",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM4",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM5",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM6",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM7",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "OM10",
+    "text": "How helpful would a standard HOA orientation sheet be for owners to orient their tenants?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "eq",
+         "q": "A13",
+         "value": "yes"
+        }
+       ]
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "OM3",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM4",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM5",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM6",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM7",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "OM11",
+    "text": "How well do you understand your responsibilities as the owner of a rented unit?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "eq",
+         "q": "A13",
+         "value": "yes"
+        }
+       ]
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "OM1",
+         "value": [
+          "sometimes",
+          "never"
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM7",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "OM12",
+    "text": "How sure are you that your tenant knows the subdivision rules?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "A1",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "eq",
+         "q": "A13",
+         "value": "yes"
+        }
+       ]
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "OM1",
+         "value": [
+          "sometimes",
+          "never"
+         ]
+        },
+        {
+         "op": "in",
+         "q": "OM4",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 19,
+  "title": "Concerns in your neighborhood",
+  "questions": [
+   {
+    "code": "CC1",
+    "text": "In the past 12 months, which of these concerns have you experienced in your neighborhood? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "CC2",
+    "text": "Which of these are the most serious for you? Select up to 3.",
+    "showWhen": {
+     "op": "notIncludes",
+     "q": "CC1",
+     "value": "none"
+    }
+   },
+   {
+    "code": "CC2b",
+    "text": "Which one is the most serious? The next questions are about this one.",
+    "showWhen": {
+     "op": "answered",
+     "q": "CC2"
+    }
+   },
+   {
+    "code": "CC3",
+    "text": "How often has this concern happened in the past 12 months?",
+    "showWhen": {
+     "op": "answered",
+     "q": "CC2b"
+    }
+   },
+   {
+    "code": "CC4",
+    "text": "In the past 12 months, did you report this concern to anyone?",
+    "showWhen": {
+     "op": "answered",
+     "q": "CC2b"
+    }
+   },
+   {
+    "code": "CC5",
+    "text": "Who did you report it to? Select all that apply.",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "answered",
+       "q": "CC2b"
+      },
+      {
+       "op": "eq",
+       "q": "CC4",
+       "value": "yes"
+      }
+     ]
+    }
+   },
+   {
+    "code": "CC6",
+    "text": "Why did you not report it? Select all that apply.",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "answered",
+       "q": "CC2b"
+      },
+      {
+       "op": "eq",
+       "q": "CC4",
+       "value": "no"
+      }
+     ]
+    }
+   },
+   {
+    "code": "CC7",
+    "text": "How long did it take to get a response?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "answered",
+       "q": "CC2b"
+      },
+      {
+       "op": "eq",
+       "q": "CC4",
+       "value": "yes"
+      }
+     ]
+    }
+   },
+   {
+    "code": "CC8",
+    "text": "Was the concern resolved?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "answered",
+       "q": "CC2b"
+      },
+      {
+       "op": "eq",
+       "q": "CC4",
+       "value": "yes"
+      }
+     ]
+    }
+   },
+   {
+    "code": "CC9",
+    "text": "How satisfied are you with how your report was handled?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "answered",
+       "q": "CC2b"
+      },
+      {
+       "op": "eq",
+       "q": "CC4",
+       "value": "yes"
+      }
+     ]
+    }
+   },
+   {
+    "code": "CC10",
+    "text": "How likely is it that an advance notice or reminder would have prevented this concern?",
+    "showWhen": {
+     "op": "answered",
+     "q": "CC2b"
+    }
+   },
+   {
+    "code": "CC11",
+    "text": "Is there any other concern about the HOA or the neighborhood that was not on the list?",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 20,
+  "title": "Neighborhood conditions and complaints",
+  "questions": [
+   {
+    "code": "CC12",
+    "text": "How comfortable do you feel reporting a concern to the HOA?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "CC13",
+    "text": "How seriously does the HOA take concerns reported to it?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "CC14",
+    "text": "How well is noise in your neighborhood kept at a reasonable level?",
+    "showWhen": null
+   },
+   {
+    "code": "CC15",
+    "text": "How well is parking in your neighborhood kept in order?",
+    "showWhen": null
+   },
+   {
+    "code": "CC16",
+    "text": "How well are garbage and sanitation managed in your neighborhood?",
+    "showWhen": null
+   },
+   {
+    "code": "CC17",
+    "text": "How well are pets in your neighborhood kept under control?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "includes",
+       "q": "CC1",
+       "value": "pets"
+      },
+      {
+       "op": "in",
+       "q": "CC16",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "CC18",
+    "text": "How reasonable are the hours of construction and repair work near your home?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "includes",
+       "q": "CC1",
+       "value": "construction"
+      },
+      {
+       "op": "in",
+       "q": "CC14",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "CC19",
+    "text": "How respectfully do visitors to your neighborhood behave?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "includes",
+       "q": "CC1",
+       "value": "visitors"
+      },
+      {
+       "op": "in",
+       "q": "CC15",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "CC20",
+    "text": "How did you send your last complaint to the HOA?",
+    "showWhen": {
+     "op": "eq",
+     "q": "CC4",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CC21",
+    "text": "How well were you told what action was taken on your complaint?",
+    "showWhen": {
+     "op": "eq",
+     "q": "CC4",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CC22",
+    "text": "How clear was it who was handling your complaint?",
+    "showWhen": {
+     "op": "eq",
+     "q": "CC4",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "CC23",
+    "text": "How much did having to name the other person and give their address make you hesitate to file?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "eq",
+       "q": "CC4",
+       "value": "yes"
+      },
+      {
+       "op": "answered",
+       "q": "CC6"
+      }
+     ]
+    }
+   },
+   {
+    "code": "CC24",
+    "text": "How much would you want to follow the progress of your complaint online?",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 21,
+  "title": "House rules and anything else",
+  "questions": [
+   {
+    "code": "HR1",
+    "text": "How familiar are you with the subdivision's house rules?",
+    "showWhen": null
+   },
+   {
+    "code": "HR2a",
+    "text": "How well do you know what is expected of residents about noise?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "HR1",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "includes",
+       "q": "CC1",
+       "value": "noise"
+      }
+     ]
+    }
+   },
+   {
+    "code": "HR2b",
+    "text": "How well do you know what is expected of residents about parking?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "HR1",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "includes",
+       "q": "CC1",
+       "value": "parking"
+      }
+     ]
+    }
+   },
+   {
+    "code": "HR2c",
+    "text": "How well do you know what is expected of residents about construction and renovation?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "HR1",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "includes",
+       "q": "CC1",
+       "value": "construction"
+      },
+      {
+       "op": "eq",
+       "q": "A5",
+       "value": "yes"
+      }
+     ]
+    }
+   },
+   {
+    "code": "HR2d",
+    "text": "How well do you know what is expected of residents about visitors and gate entry?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "HR1",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "notIncludes",
+       "q": "P1",
+       "value": "none_of_these"
+      },
+      {
+       "op": "includes",
+       "q": "CC1",
+       "value": "visitors"
+      }
+     ]
+    }
+   },
+   {
+    "code": "HR2e",
+    "text": "How well do you know what is expected of residents about pets?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "HR1",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "op": "includes",
+       "q": "CC1",
+       "value": "pets"
+      }
+     ]
+    }
+   },
+   {
+    "code": "HR3a",
+    "text": "How well do you know what counts as a violation of the house rules?",
+    "showWhen": null
+   },
+   {
+    "code": "HR3b",
+    "text": "How well do you know how to report a violation?",
+    "showWhen": null
+   },
+   {
+    "code": "HR3c",
+    "text": "How well do you know what happens after a violation is reported?",
+    "showWhen": null
+   },
+   {
+    "code": "HR4",
+    "text": "Where did you learn the house rules? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "HR6",
+    "text": "How easy or difficult is it to find the house rules when you need them?",
+    "showWhen": null
+   },
+   {
+    "code": "O1",
+    "text": "Besides what was asked, which of these HOA-related problems have you experienced? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "O2",
+    "text": "Is there any other problem with HOA services that you would like us to know about?",
+    "showWhen": null
+   },
+   {
+    "code": "O3",
+    "text": "What other problems do you and your household face in the community, even if they have nothing to do with the HOA?",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 22,
+  "title": "Your devices and internet",
+  "questions": [
+   {
+    "code": "B1",
+    "text": "Which devices do you use regularly? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "B2",
+    "text": "What kind of phone do you mainly use?",
+    "showWhen": {
+     "op": "notIncludes",
+     "q": "B1",
+     "value": "none"
+    }
+   },
+   {
+    "code": "B3",
+    "text": "How do you mainly get online?",
+    "showWhen": null
+   },
+   {
+    "code": "B4",
+    "text": "In the past 3 months, how often did you go online?",
+    "showWhen": null
+   },
+   {
+    "code": "B5",
+    "text": "In the past 12 months, how often did you send forms, book, or order things online?",
+    "showWhen": null
+   },
+   {
+    "code": "B6",
+    "text": "About how much do you spend on mobile data or internet each month, in pesos?",
+    "showWhen": null
+   },
+   {
+    "code": "B7",
+    "text": "How often is your internet connection stable enough to finish an online form without interruption?",
+    "showWhen": null
+   },
+   {
+    "code": "B14",
+    "text": "How often can you use a website without asking someone for help?",
+    "showWhen": null
+   },
+   {
+    "code": "B15",
+    "text": "How easy or difficult is it to afford enough mobile data or Wi-Fi to use online services?",
+    "showWhen": null
+   },
+   {
+    "code": "B8",
+    "text": "How often do you avoid installing new apps because of limited phone storage or mobile data?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "notIncludes",
+       "q": "B1",
+       "value": "none"
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "B15",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "B7",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 23,
+  "title": "Comfort and safety online",
+  "questions": [
+   {
+    "code": "B10",
+    "text": "How comfortable are you filling out a form on your phone?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "notIncludes",
+       "q": "B1",
+       "value": "none"
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "B14",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "B7",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "B16_a",
+    "text": "How safe do you feel sending forms online?",
+    "showWhen": null
+   },
+   {
+    "code": "B16_b",
+    "text": "How safe do you feel making payments online?",
+    "showWhen": null
+   },
+   {
+    "code": "B11",
+    "text": "How easy or difficult is it to read text on your phone screen?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "notIncludes",
+       "q": "B1",
+       "value": "none"
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "B14",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "B16",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "B18",
+    "text": "How often do you check your phone or email to see important notices?",
+    "showWhen": null
+   },
+   {
+    "code": "B13",
+    "text": "How well do you know how to upload a file or photo to a website?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "notIncludes",
+       "q": "B1",
+       "value": "none"
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "B14",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "B18",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "B9",
+    "text": "How comfortable are you opening a website on your phone browser instead of installing an app?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "notIncludes",
+       "q": "B1",
+       "value": "none"
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "B14",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "in",
+         "q": "B18",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "B19",
+    "text": "How easy or difficult is it to open and save a document file, such as a form, on your phone?",
+    "showWhen": null
+   },
+   {
+    "code": "B20",
+    "text": "Who usually prints documents for your household?",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 24,
+  "title": "Feature interest: visitors, registration and requests",
+  "questions": [
+   {
+    "code": "F1_a",
+    "text": "How likely are you to register your visitors online before they arrive?",
+    "showWhen": null
+   },
+   {
+    "code": "F1_b",
+    "text": "How likely are you to register your workers online before they arrive?",
+    "showWhen": null
+   },
+   {
+    "code": "F3",
+    "text": "How likely are you to use online forms to register or authorize your tenant with the HOA?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "code": "F4",
+    "text": "How likely are you to register online by sending a photo of your valid ID?",
+    "showWhen": null
+   },
+   {
+    "code": "F5",
+    "text": "How likely are you to send a request or concern to the HOA online?",
+    "showWhen": null
+   },
+   {
+    "code": "F23_a",
+    "text": "How likely are you to use a website to file a complaint?",
+    "showWhen": null
+   },
+   {
+    "code": "F23_b",
+    "text": "How likely are you to use a website to follow the progress of a complaint?",
+    "showWhen": null
+   },
+   {
+    "code": "FN1",
+    "text": "How important is this feature to you or your household? Feature: Registering visitors and workers online before they arrive.",
+    "showWhen": null
+   },
+   {
+    "code": "FN2",
+    "text": "How important is this feature to you or your household? Feature: Online owner and tenant forms.",
+    "showWhen": null
+   },
+   {
+    "code": "FN3",
+    "text": "How important is this feature to you or your household? Feature: Online registration with a photo of your ID.",
+    "showWhen": null
+   },
+   {
+    "code": "FN4",
+    "text": "How important is this feature to you or your household? Feature: Requests and complaints with status tracking.",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 25,
+  "title": "Feature interest: permits, documents and appointments",
+  "questions": [
+   {
+    "code": "F14",
+    "text": "How likely are you to use a website to apply for papers you need from the HOA?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "F1",
+       "value": [
+        4,
+        5
+       ]
+      },
+      {
+       "op": "in",
+       "q": "F3",
+       "value": [
+        4,
+        5
+       ]
+      },
+      {
+       "op": "in",
+       "q": "F4",
+       "value": [
+        4,
+        5
+       ]
+      },
+      {
+       "op": "in",
+       "q": "F5",
+       "value": [
+        4,
+        5
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "F17",
+    "text": "How likely are you to submit your construction permit documents online?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "F18_a",
+    "text": "How likely are you to use a website to apply for IDs for your workers?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "F18_b",
+    "text": "How likely are you to use a website to apply for work or overtime permits for your workers?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A5",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "F20",
+    "text": "How likely are you to download and print a copy of any of your submitted forms?",
+    "showWhen": null
+   },
+   {
+    "code": "F21",
+    "text": "How likely are you to use text or email updates on the status of your requests?",
+    "showWhen": null
+   },
+   {
+    "code": "F22",
+    "text": "How likely are you to book an appointment time online for steps that must be done at the office?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "F1",
+       "value": [
+        4,
+        5
+       ]
+      },
+      {
+       "op": "in",
+       "q": "F3",
+       "value": [
+        4,
+        5
+       ]
+      },
+      {
+       "op": "in",
+       "q": "F4",
+       "value": [
+        4,
+        5
+       ]
+      },
+      {
+       "op": "in",
+       "q": "F5",
+       "value": [
+        4,
+        5
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "FN5",
+    "text": "How important is this feature to you or your household? Feature: Construction permits, worker IDs, and work permits.",
+    "showWhen": null
+   },
+   {
+    "code": "FN9",
+    "text": "How important is this feature to you or your household? Feature: Printable copies of forms.",
+    "showWhen": null
+   },
+   {
+    "code": "FN10",
+    "text": "How important is this feature to you or your household? Feature: A computer check of your form or ID photo before an HOA person reviews it.",
+    "showWhen": null
+   },
+   {
+    "code": "FN12",
+    "text": "How important is this feature to you or your household? Feature: Booking a time online for steps done at the office.",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 26,
+  "title": "Feature interest: street closures and amenities",
+  "questions": [
+   {
+    "code": "F2",
+    "text": "How likely are you to use a website to ask for permission to hold an event that closes the street?",
+    "showWhen": null
+   },
+   {
+    "code": "F15",
+    "text": "How likely are you to use a website to reserve an amenity?",
+    "showWhen": null
+   },
+   {
+    "code": "F16",
+    "text": "How likely are you to get proof of your booking from the website, as a download or printout?",
+    "showWhen": {
+     "op": "in",
+     "q": "F15",
+     "value": [
+      4,
+      5
+     ]
+    }
+   },
+   {
+    "code": "F19",
+    "text": "How likely are you to receive notices of street closures by text message or website?",
+    "showWhen": null
+   },
+   {
+    "code": "F27",
+    "text": "How likely are you to check on the website whether an amenity is open or taken on a date, without making a booking?",
+    "showWhen": null
+   },
+   {
+    "code": "F29",
+    "text": "How likely are you to use a map that shows the detour when your street is closed?",
+    "showWhen": null
+   },
+   {
+    "code": "FN6",
+    "text": "How important is this feature to you or your household? Feature: Amenity reservations and availability calendar.",
+    "showWhen": null
+   },
+   {
+    "code": "FN7",
+    "text": "How important is this feature to you or your household? Feature: Street closure permits, notices, and detour.",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 27,
+  "title": "Feature interest: announcements, events and notices",
+  "questions": [
+   {
+    "code": "F12",
+    "text": "How likely are you to use a website to read HOA announcements and notices?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "F1",
+       "value": [
+        4,
+        5
+       ]
+      },
+      {
+       "op": "in",
+       "q": "F5",
+       "value": [
+        4,
+        5
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "F13",
+    "text": "How likely are you to use text message reminders about HOA rules and notices?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "F1",
+       "value": [
+        4,
+        5
+       ]
+      },
+      {
+       "op": "in",
+       "q": "F5",
+       "value": [
+        4,
+        5
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "F24",
+    "text": "How likely are you to read HOA announcements on one official page of the website?",
+    "showWhen": null
+   },
+   {
+    "code": "F25",
+    "text": "How likely are you to use an online community calendar of HOA events?",
+    "showWhen": null
+   },
+   {
+    "code": "F26_a",
+    "text": "How likely are you to use an online notice for a general assembly to say if you will attend?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   {
+    "code": "F26_b",
+    "text": "How likely are you to use an online notice for a general assembly to name someone to attend for you?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   {
+    "code": "F28_a",
+    "text": "How likely are you to choose which kinds of HOA notices you receive?",
+    "showWhen": null
+   },
+   {
+    "code": "F28_b",
+    "text": "How likely are you to choose whether HOA notices come by text, email, or website?",
+    "showWhen": null
+   },
+   {
+    "code": "F30",
+    "text": "How likely are you to search the website for HOA rules and official decisions of the Board?",
+    "showWhen": null
+   },
+   {
+    "code": "F31",
+    "text": "How likely are you to add HOA events to your phone calendar from the website?",
+    "showWhen": {
+     "op": "in",
+     "q": "F25",
+     "value": [
+      4,
+      5
+     ]
+    }
+   },
+   {
+    "code": "FN8",
+    "text": "How important is this feature to you or your household? Feature: Announcement board, community calendar, and assembly notices.",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 28,
+  "title": "Feature interest: priorities and concerns",
+  "questions": [
+   {
+    "code": "F7",
+    "text": "How much would a website with these features help solve the problems you face as a resident?",
+    "showWhen": null
+   },
+   {
+    "code": "F8",
+    "text": "Which of these would you want available first? Select up to 3.",
+    "showWhen": null
+   },
+   {
+    "code": "F9",
+    "text": "What might keep you from using this website? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "F10",
+    "text": "Is there another feature or service you would want from this kind of website?",
+    "showWhen": null
+   },
+   {
+    "code": "FN11",
+    "text": "How important is this feature to you or your household? Feature: Letting a representative use the website for you.",
+    "showWhen": null
+   },
+   {
+    "code": "FN13",
+    "text": "How important is this feature to you or your household? Feature: A version of the website that is easier to see and use.",
+    "showWhen": null
+   },
+   {
+    "code": "FN14",
+    "text": "Which of these would you not want to use? Select up to 3.",
+    "showWhen": null
+   },
+   {
+    "code": "FN15",
+    "text": "Which feature, if any, worries you most? Why? (optional, short answer)",
+    "showWhen": null
+   },
+   {
+    "code": "FN16",
+    "text": "Is there an HOA service problem that none of these features would solve? (optional, short answer)",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 29,
+  "title": "Updates, representatives, and appointments",
+  "questions": [
+   {
+    "code": "NT1",
+    "text": "How would you want updates on your requests? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "NT2",
+    "text": "When would you want to be told?",
+    "showWhen": null
+   },
+   {
+    "code": "NT3",
+    "text": "How much would you want to see the full history of your requests in one place?",
+    "showWhen": null
+   },
+   {
+    "code": "DA1",
+    "text": "Who would you allow to act for you on the website? Select all that apply.",
+    "showWhen": null
+   },
+   {
+    "code": "DA2",
+    "text": "Which tasks would you allow them to do? Select all that apply.",
+    "showWhen": {
+     "op": "notIncludes",
+     "q": "DA1",
+     "value": "no_one"
+    }
+   },
+   {
+    "code": "DA3",
+    "text": "How important is it to you to be able to cancel or change who can act for you at any time?",
+    "showWhen": {
+     "op": "notIncludes",
+     "q": "DA1",
+     "value": "no_one"
+    }
+   },
+   {
+    "code": "DA4",
+    "text": "How much would you want to be told when your representative submits something for you?",
+    "showWhen": {
+     "op": "notIncludes",
+     "q": "DA1",
+     "value": "no_one"
+    }
+   },
+   {
+    "code": "DA5",
+    "text": "How much effort does it take to get a signed letter that allows your representative to act for you?",
+    "showWhen": {
+     "op": "in",
+     "q": "A1",
+     "value": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "code": "SC1",
+    "text": "Which times would you most want for in-person steps such as ID pickup, inspection, or signing? Select up to 2.",
+    "showWhen": null
+   },
+   {
+    "code": "SC2",
+    "text": "How helpful would choosing an appointment time online be in saving you a trip to the office?",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 30,
+  "title": "ID checks and registration",
+  "questions": [
+   {
+    "code": "R1",
+    "text": "How comfortable are you uploading a photo of your valid ID to a secure online form?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "R2",
+    "text": "How much do you trust that only HOA staff who need to see your ID would be able to see it?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "R3",
+    "text": "After my ID has been checked, how long should it be kept?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "R4",
+    "text": "How well do you understand why the HOA needs to check your ID?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "R5",
+    "text": "How comfortable are you giving your name and contact details to register online?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "R8",
+    "text": "How willing are you to wait for the HOA Board to check your registration?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "R1",
+         "value": [
+          4,
+          5
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "R9",
+    "text": "Which do you prefer for showing your ID: in person or uploading it?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "in",
+         "q": "R1",
+         "value": [
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "R13",
+    "text": "How comfortable are you receiving the result of your ID check by text message or email?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "in",
+           "q": "R1",
+           "value": [
+            4,
+            5
+           ]
+          },
+          {
+           "op": "in",
+           "q": "R5",
+           "value": [
+            4,
+            5
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 31,
+  "title": "Data privacy and workers' documents",
+  "questions": [
+   {
+    "code": "R6",
+    "text": "How confident are you that your personal data would be handled safely?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "neq",
+       "q": "A11",
+       "value": "no_transaction_yet"
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "R7",
+    "text": "How much safer would you feel if the HOA explained how your data is protected?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "in",
+           "q": "R6",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          },
+          {
+           "op": "in",
+           "q": "R2",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "R12",
+    "text": "How well do you understand what happens to your ID photo after it is checked?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "in",
+           "q": "R2",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          },
+          {
+           "op": "in",
+           "q": "R6",
+           "value": [
+            1,
+            2,
+            3
+           ]
+          }
+         ]
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "R14",
+    "text": "How comfortable are you giving your workers' names, photos, and ID copies through a secure website?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "eq",
+         "q": "A5",
+         "value": "yes"
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "R15",
+    "text": "How long should my workers' documents be kept?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "eq",
+         "q": "A5",
+         "value": "yes"
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   },
+   {
+    "code": "R16",
+    "text": "How well do you know who at the HOA can see your workers' documents?",
+    "showWhen": {
+     "op": "and",
+     "args": [
+      {
+       "op": "and",
+       "args": [
+        {
+         "op": "eq",
+         "q": "A5",
+         "value": "yes"
+        },
+        {
+         "op": "neq",
+         "q": "A11",
+         "value": "no_transaction_yet"
+        }
+       ]
+      },
+      {
+       "op": "neq",
+       "q": "A14",
+       "value": "someone_else"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 32,
+  "title": "Accessibility needs in your household",
+  "questions": [
+   {
+    "code": "A4",
+    "text": "Right now, does anyone in your household, including you, have a disability or a condition that limits movement?",
+    "showWhen": null
+   },
+   {
+    "code": "AC1",
+    "text": "What kind of difficulty applies to you or the household member? Select all that apply.",
+    "showWhen": {
+     "op": "eq",
+     "q": "A4",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "AC1_other",
+    "text": "Other",
+    "showWhen": {
+     "op": "includes",
+     "q": "AC1",
+     "value": "other"
+    }
+   },
+   {
+    "code": "AC2",
+    "text": "How difficult is it for you or someone in your household to go to the HOA office in person?",
+    "showWhen": null
+   },
+   {
+    "code": "AC3",
+    "text": "How helpful would a website that is easier to see, read, and hear be to you or someone in your household using an online form?",
+    "showWhen": null
+   },
+   {
+    "code": "AC4",
+    "text": "If an online service were available, who would use it for the household member who needs help?",
+    "showWhen": null
+   },
+   {
+    "code": "AC5",
+    "text": "How easy or difficult are HOA forms to read and understand?",
+    "showWhen": null
+   },
+   {
+    "code": "AC6",
+    "text": "How well can people in your household who need help use a website on their own?",
+    "showWhen": null
+   },
+   {
+    "code": "AC7",
+    "text": "How helpful would words that are easier to read on a small screen be to you or someone in your household using an online form?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "AC3",
+       "value": [
+        4,
+        5
+       ]
+      },
+      {
+       "op": "includes",
+       "q": "AC1",
+       "value": "difficulty_seeing"
+      },
+      {
+       "op": "includes",
+       "q": "AC1",
+       "value": "difficulty_reading_forms"
+      }
+     ]
+    }
+   },
+   {
+    "code": "AC8",
+    "text": "How helpful would words and buttons that are easier to see for people with weak eyesight be to you or someone in your household using an online form?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "AC3",
+       "value": [
+        4,
+        5
+       ]
+      },
+      {
+       "op": "includes",
+       "q": "AC1",
+       "value": "difficulty_seeing"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "page": 33,
+  "title": "Easier access and support",
+  "questions": [
+   {
+    "code": "F6",
+    "text": "How likely are you to use a version of the website that is made to be easier to see and use?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "eq",
+       "q": "A4",
+       "value": "yes"
+      },
+      {
+       "op": "or",
+       "args": [
+        {
+         "op": "in",
+         "q": "F1",
+         "value": [
+          4,
+          5
+         ]
+        },
+        {
+         "op": "in",
+         "q": "F3",
+         "value": [
+          4,
+          5
+         ]
+        },
+        {
+         "op": "in",
+         "q": "F4",
+         "value": [
+          4,
+          5
+         ]
+        },
+        {
+         "op": "in",
+         "q": "F5",
+         "value": [
+          4,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "code": "AC9",
+    "text": "How helpful would it be to have the form read out loud for you or someone in your household using an online form?",
+    "showWhen": {
+     "op": "or",
+     "args": [
+      {
+       "op": "in",
+       "q": "AC3",
+       "value": [
+        4,
+        5
+       ]
+      },
+      {
+       "op": "includes",
+       "q": "AC1",
+       "value": "difficulty_seeing"
+      }
+     ]
+    }
+   },
+   {
+    "code": "AC10_a",
+    "text": "How easy or difficult is it to enter the HOA office and common areas?",
+    "showWhen": null
+   },
+   {
+    "code": "AC10_b",
+    "text": "How easy or difficult is it to move around inside the HOA office and common areas?",
+    "showWhen": null
+   },
+   {
+    "code": "AC11",
+    "text": "How much would you trust a family member or representative to submit forms for you online?",
+    "showWhen": {
+     "op": "in",
+     "q": "AC6",
+     "value": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "code": "AC13",
+    "text": "How helpful would instructions in simple words and short steps be to you or someone in your household using an online service?",
+    "showWhen": {
+     "op": "in",
+     "q": "AC5",
+     "value": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "code": "AC14",
+    "text": "How helpful would a printed copy that is easier to read be to you or someone in your household?",
+    "showWhen": {
+     "op": "eq",
+     "q": "A4",
+     "value": "yes"
+    }
+   },
+   {
+    "code": "AC15",
+    "text": "How easy or difficult is it for you to read and use a map?",
+    "showWhen": null
+   }
+  ]
+ },
+ {
+  "page": 34,
+  "title": "Follow-up interview",
+  "questions": [
+   {
+    "code": "IV1",
+    "text": "Would you be open to being contacted for a possible follow-up interview?",
+    "showWhen": null
+   }
+  ]
+ }
+]

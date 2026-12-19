@@ -67,6 +67,12 @@ export interface QuestionDef {
   options?: OptionDef[];
   columns?: 1 | 2;
   scale?: 'agreement' | 'likelihood';
+  /** likert: own wording for choices 1 to 5, low to high. Replaces the agreement or likelihood wording. */
+  scaleLabels?: string[];
+  /** likert: wording of the Not applicable choice (needs allowNA). */
+  naLabel?: string;
+  /** Heading shown above this question, starting a sub-section inside a longer page. */
+  sectionTitle?: string;
   /** likert: adds a Not applicable choice, saved as "not_applicable". */
   allowNA?: boolean;
   /** multi: choosing this clears every other choice. */
@@ -94,6 +100,8 @@ export interface QuestionDef {
   attachForm?: { when: Condition };
   /** Review screen section override. Defaults to the step's section. */
   review?: { code: string; title: string };
+  /** Project objective ids this question serves, primary first. See survey/objectives.ts. */
+  objective?: string[];
 }
 
 export interface StepVariant {
@@ -366,29 +374,259 @@ export function stepRoster(
 }
 
 /**
- * Which steps the respondent may open. A step opens only when every shown step
- * before it passes its checks, so nobody can jump past an unanswered page.
+ * The one source of truth for "still needs an answer": visible, required questions on a shown
+ * step with no valid answer, in survey order. The review screen, the pager and the send button
+ * all read this, so their counts cannot disagree.
+ */
+export function missingRequiredQuestions(
+  inst: Instrument,
+  a: Answers,
+): Array<{ code: string; stepNumber: number }> {
+  const out: Array<{ code: string; stepNumber: number }> = [];
+  for (const n of activeStepNumbers(inst, a)) {
+    const step = inst.steps[n - 1];
+    if (!step) continue;
+    const errors = validateStep(inst, n, a);
+    for (const question of visibleQuestions(inst, step.id, a)) {
+      if (errors[question.code]) out.push({ code: question.code, stepNumber: n });
+    }
+  }
+  return out;
+}
+
+/** Required questions on this step that still have no valid answer. */
+function unansweredRequired(inst: Instrument, stepNumber: number, a: Answers): number {
+  const step = inst.steps[stepNumber - 1];
+  if (!step) return 0;
+  const errors = validateStep(inst, stepNumber, a);
+  let count = 0;
+  for (const question of visibleQuestions(inst, step.id, a)) {
+    if (errors[question.code]) count += 1;
+  }
+  return count;
+}
+
+/**
+ * Which steps the respondent may open.
+ * The first shown step is the screening form. Until it is complete, later steps stay closed.
+ * After that, every shown step can be opened, even with gaps. Review opens too.
+ * `complete` is true only when every required answer is in, which is what send checks.
+ * `missing` is the count of required answers still open on each shown step.
  */
 export function stepAccess(
   inst: Instrument,
   a: Answers,
-): { reachable: Set<number>; done: Set<number>; review: boolean } {
+): {
+  reachable: Set<number>;
+  done: Set<number>;
+  review: boolean;
+  complete: boolean;
+  missing: Map<number, number>;
+} {
   const reachable = new Set<number>();
   const done = new Set<number>();
-  let review = true;
-  for (const n of activeStepNumbers(inst, a)) {
-    reachable.add(n);
-    if (Object.keys(validateStep(inst, n, a)).length > 0) {
-      review = false;
-      break;
+  const missing = new Map<number, number>();
+  const active = activeStepNumbers(inst, a);
+  const screening = active[0];
+  let gateOpen = true;
+  let complete = active.length > 0;
+
+  for (const n of active) {
+    const gap = unansweredRequired(inst, n, a);
+    missing.set(n, gap);
+    if (gap === 0) done.add(n);
+    else complete = false;
+    if (gateOpen) {
+      reachable.add(n);
+      if (gap > 0) gateOpen = false;
     }
-    done.add(n);
   }
-  return { reachable, done, review };
+
+  const screeningDone = screening != null && (missing.get(screening) ?? 1) === 0;
+  if (screeningDone) {
+    for (const n of active) reachable.add(n);
+  }
+
+  return {
+    reachable,
+    done,
+    review: screeningDone,
+    complete: screeningDone && complete,
+    missing,
+  };
 }
 
 export function firstStepNumber(inst: Instrument, a: Answers): number {
   return activeStepNumbers(inst, a)[0] ?? 1;
+}
+
+// ---- progress counter and page splitting (pure helpers) ---------------------
+
+/**
+ * Splits a step's visible questions into card roots and their follow-ups. A follow-up is a question
+ * whose rule is a single leaf reading an earlier question of the same list; it is drawn inside that
+ * question's card.
+ */
+export function groupQuestionRoots(questions: QuestionDef[]): {
+  roots: QuestionDef[];
+  children: Map<string, QuestionDef[]>;
+} {
+  const indexOf = new Map(questions.map((item, index) => [item.code, index]));
+  const children = new Map<string, QuestionDef[]>();
+  const roots: QuestionDef[] = [];
+  questions.forEach((q, position) => {
+    const when = q.showWhen;
+    const parentIndex = when && 'q' in when ? indexOf.get(when.q) : undefined;
+    const parent = when && 'q' in when && parentIndex !== undefined && parentIndex < position ? when.q : undefined;
+    if (parent) children.set(parent, [...(children.get(parent) ?? []), q]);
+    else roots.push(q);
+  });
+  return { roots, children };
+}
+
+/** Longest page, in question cards. Steps with more cards are split. */
+export const MAX_CARDS_PER_PAGE = 6;
+const MIN_CARDS_PER_PAGE = 3;
+
+function balancedParts<T>(items: T[], max: number): T[][] {
+  const parts = Math.ceil(items.length / max);
+  const out: T[][] = [];
+  let start = 0;
+  for (let i = 0; i < parts; i += 1) {
+    const size = Math.floor(items.length / parts) + (i < items.length % parts ? 1 : 0);
+    out.push(items.slice(start, start + size));
+    start += size;
+  }
+  return out;
+}
+
+/**
+ * Splits a step's card roots into pages of at most `max` cards. Prefers to break before a card that
+ * starts a sub-section (`sectionTitle`); otherwise balances the cards. A page is never left with
+ * fewer than 3 cards unless the whole step is that short.
+ */
+export function splitIntoChunks<T extends { sectionTitle?: string }>(roots: T[], max = MAX_CARDS_PER_PAGE): T[][] {
+  if (roots.length <= max) return roots.length ? [roots] : [];
+  const segments: T[][] = [];
+  roots.forEach((q, index) => {
+    if (index === 0 || q.sectionTitle) segments.push([q]);
+    else segments[segments.length - 1]!.push(q);
+  });
+  let chunks: T[][] = [];
+  let current: T[] = [];
+  const flush = () => {
+    if (current.length) chunks.push(current);
+    current = [];
+  };
+  for (const segment of segments) {
+    if (current.length + segment.length <= max) {
+      current = current.concat(segment);
+      continue;
+    }
+    flush();
+    if (segment.length > max) chunks.push(...balancedParts(segment, max));
+    else current = segment;
+  }
+  flush();
+  // Fold any page that is too short into a neighbour, balancing again if the pair is too long.
+  let guard = 0;
+  while (chunks.length > 1 && guard++ < 20) {
+    const small = chunks.findIndex((c) => c.length < MIN_CARDS_PER_PAGE);
+    if (small < 0) break;
+    const other = small > 0 ? small - 1 : small + 1;
+    const lo = Math.min(small, other);
+    const merged = chunks[lo]!.concat(chunks[lo + 1]!);
+    chunks = [...chunks.slice(0, lo), ...(merged.length > max ? balancedParts(merged, max) : [merged]), ...chunks.slice(lo + 2)];
+  }
+  return chunks;
+}
+
+/**
+ * Keeps a page's cards where they were while the respondent stays on it. Cards that disappeared are
+ * dropped; a card that appeared joins the page of the card before it. Empty pages vanish.
+ */
+export function reconcileChunks(frozen: string[][], roots: QuestionDef[]): QuestionDef[][] {
+  if (frozen.length === 0) return roots.length ? [roots] : [];
+  const where = new Map<string, number>();
+  frozen.forEach((codes, index) => codes.forEach((code) => where.set(code, index)));
+  const out: QuestionDef[][] = frozen.map(() => []);
+  let last = 0;
+  for (const q of roots) {
+    const at = where.get(q.code);
+    if (at !== undefined) last = at;
+    out[at ?? last]!.push(q);
+  }
+  const kept = out.filter((c) => c.length > 0);
+  return kept.length ? kept : roots.length ? [roots] : [];
+}
+
+/** Pages (cards in chunks) of one step for these answers. At least 1 for a shown step. */
+export function stepChunks(inst: Instrument, stepId: string, a: Answers): QuestionDef[][] {
+  return splitIntoChunks(groupQuestionRoots(visibleQuestions(inst, stepId, a)).roots);
+}
+
+/** Every question code a chunk asks (its cards and their follow-ups, nested). */
+export function chunkCodes(chunk: QuestionDef[], visible: QuestionDef[]): Set<string> {
+  const { children } = groupQuestionRoots(visible);
+  const out = new Set<string>();
+  const add = (q: QuestionDef) => {
+    out.add(q.code);
+    (children.get(q.code) ?? []).forEach(add);
+  };
+  chunk.forEach(add);
+  return out;
+}
+
+/**
+ * Page position and total, counting split pages. Same rules as stepProgress for steps that are
+ * not shown yet: an undecided step counts as one page while its deciding answer is missing.
+ * `currentCount` overrides the page count of the current step (used while its pages are frozen).
+ */
+export function pageProgress(
+  inst: Instrument,
+  a: Answers,
+  currentStep: number,
+  currentChunk: number,
+  currentCount?: number,
+): { position: number; total: number; chunkCount: number } {
+  const stepOf = new Map<string, number>();
+  inst.questions.forEach((q) => stepOf.set(q.code, inst.steps.findIndex((st) => st.id === q.stepId) + 1));
+  let before = 0;
+  let total = 0;
+  let chunkCount = 1;
+  inst.steps.forEach((step, index) => {
+    const n = index + 1;
+    const own = questionsOfStep(inst, step.id);
+    const shown = own.some((q) => questionVisible(q, a));
+    const undecided = n > currentStep && own.some((q) => decidedLater(q, stepOf, currentStep, n));
+    let pages = 0;
+    if (shown) {
+      pages = n === currentStep && currentCount != null ? currentCount : Math.max(1, stepChunks(inst, step.id, a).length);
+      if (n === currentStep) chunkCount = pages;
+    } else if (undecided && awaitingAnswer(own, a)) pages = 1;
+    total += pages;
+    if (n < currentStep && shown) before += pages;
+  });
+  const position = before + Math.min(currentChunk, chunkCount - 1) + 1;
+  return { position: Math.max(1, position), total: Math.max(1, total, position), chunkCount };
+}
+
+/**
+ * Live question counter for this respondent: questions that apply now (visible, required) that are
+ * answered, and the ones still open anywhere in the survey.
+ */
+export function countRemainingQuestions(
+  inst: Instrument,
+  a: Answers,
+): { answered: number; remaining: number; total: number } {
+  let answered = 0;
+  let remaining = 0;
+  for (const q of inst.questions) {
+    if (!questionVisible(q, a)) continue;
+    if (isAnswered(a[q.code])) answered += 1;
+    else if (isRequired(q)) remaining += 1;
+  }
+  return { answered, remaining, total: answered + remaining };
 }
 
 // ---- normalization ---------------------------------------------------------
@@ -545,6 +783,12 @@ export interface ReviewSection {
 export const AGREEMENT_LABELS = ['', 'Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'];
 export const LIKELIHOOD_LABELS = ['', 'Very unlikely', 'Unlikely', 'Not sure', 'Likely', 'Very likely'];
 
+/** Wording for scale choices 1 to 5 (index 0 is empty): the question's own labels, else agreement or likelihood. */
+export function scaleLabelsOf(q: Pick<QuestionDef, 'scale' | 'scaleLabels'>): string[] {
+  if (q.scaleLabels && q.scaleLabels.length === 5) return ['', ...q.scaleLabels];
+  return q.scale === 'likelihood' ? LIKELIHOOD_LABELS : AGREEMENT_LABELS;
+}
+
 function answerText(q: QuestionDef, a: Answers): string {
   const value = a[q.code];
   if (missing(value)) return '';
@@ -557,8 +801,8 @@ function answerText(q: QuestionDef, a: Answers): string {
     case 'single':
       return label(value);
     case 'likert': {
-      if (value === NOT_APPLICABLE) return 'Not applicable';
-      const scale = q.scale === 'likelihood' ? LIKELIHOOD_LABELS : AGREEMENT_LABELS;
+      if (value === NOT_APPLICABLE) return q.naLabel || 'Not applicable';
+      const scale = scaleLabelsOf(q);
       return typeof value === 'number' && value >= 1 && value <= 5 ? `${value} — ${scale[value]}` : '';
     }
     case 'multi':
@@ -633,7 +877,7 @@ export function sortQuestionsByStep(inst: Instrument): Instrument {
 function choiceText(q: QuestionDef | undefined, id: Primitive): string {
   if (!q) return String(id);
   if (q.type === 'likert') {
-    const labels = q.scale === 'likelihood' ? LIKELIHOOD_LABELS : AGREEMENT_LABELS;
+    const labels = scaleLabelsOf(q);
     const label = labels[Number(id)];
     return label ? `${id} (${label})` : String(id);
   }

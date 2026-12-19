@@ -52,8 +52,18 @@ export function isExtendedWidgetId(id: string): id is ExtendedWidgetId {
 }
 
 /** 1–5 only. Excludes 99 / not_shown / missing — same rule as other agreement charts. */
+/** Importance answers (v4 FN items) read on the same 1 to 5 scale. "I do not understand" is not a score. */
+const IMPORTANCE_SCORE: Record<string, number> = {
+  not_important: 1,
+  slightly: 2,
+  moderately: 3,
+  very: 4,
+  essential: 5,
+};
+
 export function scaleScore(value: unknown): number | null {
   if (value === 99 || value === 'not_shown' || value == null) return null;
+  if (typeof value === 'string' && value in IMPORTANCE_SCORE) return IMPORTANCE_SCORE[value]!;
   const n = typeof value === 'number' ? value : Number(value);
   if (n === 1 || n === 2 || n === 3 || n === 4 || n === 5) return n;
   return null;
@@ -92,10 +102,20 @@ const FEATURE_DEFS: { featureId: FeatureRanking['featureId']; label: string }[] 
   },
 ];
 
+/** v4 importance question that replaced each v2/v3 likelihood item. */
+const FEATURE_ALT: Record<FeatureRanking['featureId'], string> = {
+  F1: 'FN1',
+  F2: 'FN7',
+  F3: 'FN2',
+  F4: 'FN3',
+  F5: 'FN4',
+  F6: 'FN13',
+};
+
 export function rankFeatures(records: SampleRecord[]): FeatureRanking[] {
   const ranked = FEATURE_DEFS.map(({ featureId, label }) => {
     const scores = records
-      .map((r) => scaleScore(r.answers?.[featureId]))
+      .map((r) => scaleScore((r.answers as Record<string, unknown> | undefined)?.[featureId] ?? (r.answers as Record<string, unknown> | undefined)?.[FEATURE_ALT[featureId]]))
       .filter((n): n is number => n != null);
     const { average, n } = mean(scores);
     return { featureId, label, averageLikelihood: average, responseCount: n };

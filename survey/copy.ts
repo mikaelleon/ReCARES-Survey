@@ -10,12 +10,27 @@ export const COPY = {
   alreadySent:
     'A response was already sent from this device. Continue only if you are a different person. This reminder cannot block a second response.',
   resume: 'Your answers so far are saved on this device. Starting the survey again erases them.',
-  consentPrivacy:
-    'Your answers in this survey are **anonymous**. We do not ask for your name, and your responses will be reported only as numbers and group totals, such as percentages and averages, and not by name. No answer will be linked to you, your household, or your unit. Written answers, if you choose to give any, will be summarized without names or identifying details.',
-  consentVoluntary:
-    'Some questions ask about your age, sex, civil status, and disability. You may choose "Prefer not to say" for any of them. **Taking part is voluntary.** You may skip any question you are not comfortable with or stop at any time. Your answers will be used only for this study and handled in line with the **Data Privacy Act of 2012 (Republic Act 10173)**.',
-  consentAgree: 'I have read the information above and I agree to take part in this survey.',
-  consentEligible: 'I am 18 years old or older, and I own, rent, or live in a home in Camella Homes Tibig.',
+  welcomeAbout:
+    'This survey is conducted by a research team of fourth-year Information Technology students of the **University of Batangas Lipa City Campus**. It is part of a capstone study that assesses the needs of residents in the **Camella Homes Tibig** community, who are the target users of a proposed web-based system. The purpose is to identify **user requirements**, **accessibility needs**, and **access to devices and the internet**. We ask for your responses so that the system\'s features are based on actual user needs and not on assumptions. The results will guide which features are included and in what order of priority.',
+  welcomeLength:
+    'The survey contains about **{n} questions**, presented a few at a time, and most respondents finish in **15 to 20 minutes**. Your progress is **saved in this browser**, so you may stop at any point and resume later on the same device.',
+  privacyTitle: 'Data privacy notice',
+  privacyPurpose:
+    '**Purpose and basis.** Your responses are collected solely for this academic study. They are processed on the basis of your consent, in accordance with the Data Privacy Act of 2012 (Republic Act No. 10173). Taking part is **voluntary**, and you may skip any question or stop at any time without consequence.',
+  privacyData:
+    '**Data collected.** The survey does not ask for your name, address, or contact details. It does ask for age, sex, civil status, and disability status, which are classified as sensitive personal information under the Act. You may select "Prefer not to say" for any of these items.',
+  privacyAnonymity:
+    '**Anonymity and reporting.** Responses are stored without direct identifiers and are reported only as aggregate figures, such as percentages and averages. Written comments are summarized with names and identifying details removed. Because responses are anonymous, an individual submission cannot be located afterward, so it cannot be retrieved or deleted once submitted. You may close the survey before submitting if you wish to withdraw.',
+  privacyStorage:
+    '**Storage, access, and retention.** Responses are accessible only to the research team and its adviser, and they are kept only for as long as the capstone project is in progress. Progress saved in this browser stays on your device only; on a shared device, please clear it after you finish.',
+  privacyInterview:
+    'If you choose to leave contact details for a possible follow-up interview, they are stored separately from your survey answers and used only to contact you.',
+  privacyContact: 'For questions or concerns about your data, contact us through our',
+  privacyContactLink: 'inquiry form',
+  consentHeading: 'To begin, please confirm both statements.',
+  consentAgree: 'I have read the data privacy notice above and agree to participate in this survey.',
+  consentEligible:
+    'I am at least 18 years old and live in a home in Camella Homes Tibig, whether owned or rented.',
 
   thanksTitle: 'Thank you for taking part.',
   thanksLead:
@@ -52,13 +67,27 @@ export const COPY_FIL: Record<string, string> = {
     'May naipadala nang sagot mula sa device na ito. Magpatuloy lamang kung ibang tao ka. Hindi hinaharang ng paalalang ito ang pangalawang sagot.',
   [COPY.resume]:
     'Ang mga sagot mo sa ngayon ay nase-save sa device na ito. Ang pagsisimulang muli ng survey ay magbubura sa mga ito.',
-  [COPY.consentPrivacy]:
-    '**Anonymous** ang iyong mga sagot sa survey na ito. Hindi namin hinihingi ang iyong pangalan, at iuulat lamang ang mga sagot bilang mga numero at kabuuan ng grupo, tulad ng porsyento at average, hindi ayon sa pangalan. Walang sagot na maiuugnay sa iyo, sa iyong sambahayan, o sa iyong unit. Ang mga nakasulat na sagot, kung magbibigay ka, ay bubuurin nang walang pangalan o anumang makakakilanlan.',
-  [COPY.consentVoluntary]:
-    'May ilang tanong tungkol sa iyong edad, kasarian, civil status, at kapansanan. Maaari mong piliin ang "Mas gusto kong hindi sabihin" sa alinman sa mga ito. **Kusang-loob ang pakikilahok.** Maaari mong laktawan ang anumang tanong na hindi ka komportableng sagutin o huminto anumang oras. Gagamitin lamang ang iyong mga sagot sa pag-aaral na ito at hahawakan alinsunod sa **Data Privacy Act of 2012 (Republic Act 10173)**.',
-  [COPY.consentAgree]: 'Nabasa ko ang impormasyon sa itaas at sumasang-ayon akong lumahok sa survey na ito.',
+  [COPY.welcomeAbout]:
+    'Ang survey na ito ay isinasagawa ng isang pangkat ng mga mananaliksik na binubuo ng mga mag-aaral sa ikaapat na taon ng Information Technology sa **University of Batangas Lipa City Campus**. Bahagi ito ng capstone study na sumusuri sa mga pangangailangan ng mga residente ng komunidad ng **Camella Homes Tibig**, na siyang target na gumagamit ng iminumungkahing web-based na sistema. Layunin nitong tukuyin ang **mga kinakailangan ng gumagamit**, **mga pangangailangan sa accessibility**, at **access sa mga device at internet**. Hinihingi namin ang iyong mga sagot upang ang mga tampok ng sistema ay nakabatay sa aktuwal na pangangailangan ng mga gumagamit at hindi sa mga palagay. Gagabayan ng mga resulta kung aling mga tampok ang isasama at sa anong pagkakasunod-sunod ng prayoridad.',
+  [COPY.welcomeLength]:
+    'May humigit-kumulang **{n} na tanong** ang survey, na ipinapakita nang kaunti-kaunti, at karamihan sa mga sumasagot ay natatapos sa loob ng **15 hanggang 20 minuto**. **Nase-save sa browser na ito** ang iyong progreso, kaya maaari kang huminto anumang oras at magpatuloy sa ibang pagkakataon sa parehong device.',
+  [COPY.privacyTitle]: 'Paunawa sa pagkapribado ng datos',
+  [COPY.privacyPurpose]:
+    '**Layunin at batayan.** Kinokolekta ang iyong mga sagot para lamang sa akademikong pag-aaral na ito. Pinoproseso ang mga ito batay sa iyong pagsang-ayon, alinsunod sa Data Privacy Act of 2012 (Republic Act No. 10173). **Kusang-loob** ang pakikilahok, at maaari mong laktawan ang anumang tanong o huminto anumang oras nang walang anumang kahihinatnan.',
+  [COPY.privacyData]:
+    '**Mga datos na kinokolekta.** Hindi hinihingi ng survey ang iyong pangalan, tirahan, o detalye sa pakikipag-ugnayan. Hinihingi nito ang edad, kasarian, civil status, at kalagayan ng kapansanan, na itinuturing na sensitibong personal na impormasyon sa ilalim ng Batas. Maaari mong piliin ang "Mas gusto kong hindi sabihin" sa alinman sa mga ito.',
+  [COPY.privacyAnonymity]:
+    '**Pagiging anonymous at pag-uulat.** Iniimbak ang mga sagot nang walang tuwirang pagkakakilanlan at iuulat lamang bilang pinagsama-samang bilang, tulad ng porsyento at average. Ang mga nakasulat na komento ay bubuurin nang walang pangalan at iba pang makakakilanlan. Dahil anonymous ang mga sagot, hindi na matutukoy ang isang indibidwal na pagsusumite pagkatapos nito, kaya hindi na ito maaaring kunin o burahin kapag naisumite na. Maaari mong isara ang survey bago magsumite kung nais mong umurong.',
+  [COPY.privacyStorage]:
+    '**Imbakan, access, at pag-iingat.** Ang pangkat ng pananaliksik at ang tagapayo nito lamang ang makaaabot sa mga sagot, at iniingatan lamang ang mga ito hangga\'t isinasagawa ang capstone project. Nananatili lamang sa iyong device ang progresong nase-save sa browser na ito; sa pinagsasaluhang device, mangyaring burahin ito pagkatapos mong sumagot.',
+  [COPY.privacyInterview]:
+    'Kung pipiliin mong mag-iwan ng detalye sa pakikipag-ugnayan para sa posibleng follow-up na panayam, itatabi ang mga ito nang hiwalay sa iyong mga sagot sa survey at gagamitin lamang upang makipag-ugnayan sa iyo.',
+  [COPY.privacyContact]: 'Para sa mga tanong o alalahanin tungkol sa iyong datos, makipag-ugnayan sa amin sa pamamagitan ng aming',
+  [COPY.privacyContactLink]: 'inquiry form',
+  [COPY.consentHeading]: 'Para magsimula, pakikumpirma ang dalawang pahayag.',
+  [COPY.consentAgree]: 'Nabasa ko ang paunawa sa pagkapribado ng datos sa itaas at sumasang-ayon akong lumahok sa survey na ito.',
   [COPY.consentEligible]:
-    'Ako ay 18 taong gulang pataas, at nagmamay-ari, umuupa, o nakatira sa isang bahay sa Camella Homes Tibig.',
+    'Ako ay hindi bababa sa 18 taong gulang at nakatira sa isang bahay sa Camella Homes Tibig, pagmamay-ari man o inuupahan.',
 
   [COPY.thanksTitle]: 'Salamat sa iyong pakikilahok.',
   [COPY.thanksLead]:

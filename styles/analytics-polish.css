@@ -906,3 +906,211 @@
     padding-left: 0;
   }
 }
+
+/* ==========================================================================
+   Mobile improvements (phones, 360-768px). Tabs scroll sideways inside their own strip,
+   charts keep readable type, wide charts scroll inside their card, never the page.
+   ========================================================================== */
+
+/* Tab strip: one scrolling row with snap points. AnalyticsView sets data-start / data-end
+   to "more" while tabs are hidden on that side, and the fade shows it. */
+.an-page .an-tabs {
+  position: relative;
+  max-width: 100%;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.an-page .an-tabs__btn {
+  scroll-snap-align: center;
+}
+
+.an-page .an-tabs[data-end='more'] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+}
+
+.an-page .an-tabs[data-start='more'] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 36px);
+  mask-image: linear-gradient(to right, transparent, #000 36px);
+}
+
+.an-page .an-tabs[data-start='more'][data-end='more'] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
+
+@media (max-width: 768px) {
+  .an-page,
+  .an-page > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .an-page .an-tabs__btn {
+    min-height: 44px;
+    padding: 0 16px;
+  }
+
+  /* Per day / Running total: full-width segmented control, 44px buttons */
+  .an-page .an-trend__bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .an-page .an-seg {
+    display: flex;
+    width: 100%;
+  }
+
+  .an-page .an-seg button {
+    flex: 1 1 0;
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .an-page .an-trend__read {
+    font-size: 13px;
+  }
+
+  .an-page .an-trend__tick {
+    font-size: 12px;
+  }
+
+  .an-page .an-filter {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .an-page .an-filter select {
+    flex: 1 1 100%;
+    min-height: 44px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .an-page .an-download {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  /* Type floor inside charts */
+  .an-page :is(
+      .an-scale__label small,
+      .an-scale__bar span,
+      .an-cols__label,
+      .an-heat__corner,
+      .an-heat__col,
+      .an-ev__figs,
+      .an-ev__row dt,
+      .an-stack__legend li
+    ) {
+    font-size: 12px;
+  }
+
+  .an-page .an-cols {
+    gap: 4px;
+  }
+}
+
+/* Scale rows: label on its own line, bar and value beneath (beats the 3-column rule above) */
+@media (max-width: 640px) {
+  .an-page .an-scale__row {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 6px 8px;
+  }
+
+  .an-page .an-scale__label {
+    grid-column: 1 / -1;
+  }
+
+  .an-page .an-scale__legend {
+    gap: 6px 14px;
+  }
+
+  .an-page .an-card {
+    gap: 16px;
+  }
+}
+
+/* Heat map: the grid keeps a readable minimum and scrolls inside its card, the problem
+   name stays pinned while the phase columns move. A soft edge shows there is more. */
+@media (max-width: 768px) {
+  .an-page .an-heat {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+  }
+
+  .an-page .an-heat__row {
+    grid-template-columns: minmax(132px, 1.4fr) repeat(6, minmax(48px, 1fr));
+    min-width: 440px;
+  }
+
+  .an-page .an-heat__name,
+  .an-page .an-heat__corner {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--card-fill-neutral);
+    box-shadow: 6px 0 6px -6px color-mix(in srgb, var(--black, #000) 22%, transparent);
+  }
+
+  .an-page .an-heat__cell {
+    min-height: 44px;
+  }
+}
+
+/* Interpretation: the unconditional two-column rule above wins over the 900px one, so the
+   list + pane stay side by side on a phone. Restore one column and size the topic strip's bleed
+   to the content padding (16px, 12px under 640px). */
+@media (max-width: 900px) {
+  .an-page .an-interp {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .an-page .an-interp__nav {
+    position: static;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-snap-type: x proximity;
+  }
+
+  .an-page .an-interp__link {
+    scroll-snap-align: start;
+  }
+
+  .an-page .an-interp .an-ev__block--fold > summary {
+    min-height: 56px;
+  }
+
+  .an-page .an-interp .an-ev__block--fold .an-ev__rows {
+    padding: 8px 4px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .an-page .an-interp__nav {
+    margin-inline: -12px;
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .an-page .an-card {
+    padding: 20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .an-page .an-tabs {
+    scroll-behavior: auto;
+  }
+}

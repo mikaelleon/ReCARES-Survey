@@ -1,10 +1,9 @@
 'use client';
 
 import type { LucideIcon } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { memo, useCallback, useRef, type ReactNode } from 'react';
 import { useT } from '@/components/survey/SurveyLanguage';
 import { NOT_APPLICABLE } from '@/survey/model';
-import { SCALE_NOTES } from '@/survey/optionNotes';
 import { optionDisabled, toggleMulti } from '@/survey/exclusive';
 
 export const REQUIRED_NOTE =
@@ -31,7 +30,7 @@ export function QuestionSubtitle({ id, text }: { id: string; text?: string }) {
   const t = useT();
   if (!text) return null;
   return (
-    <p className="na-qsub" id={id}>
+    <p className="sv-help" id={id}>
       {t(text)}
     </p>
   );
@@ -42,64 +41,87 @@ function describedBy(...ids: Array<string | undefined>): string | undefined {
   return joined || undefined;
 }
 
-export function Question({
-  id,
-  text,
-  required,
-  subtitle,
-}: {
-  id: string;
-  text: string;
-  required?: boolean;
-  subtitle?: string;
-}) {
-  const t = useT();
-  return (
-    <>
-    <div className="na-q" id={id}>
-      {t(text)}
-      {required ? (
-        <>
-          {' '}
-          <span style={{ color: 'var(--status-error)' }} aria-hidden="true">
-            *
-          </span>
-          <span className="visually-hidden"> {t('required')}</span>
-        </>
-      ) : null}
-    </div>
-    <QuestionSubtitle id={`${id}-sub`} text={subtitle} />
-    </>
-  );
-}
+type CardTag = 'div' | 'fieldset';
 
-export function FieldError({ id, message }: { id: string; message?: string }) {
-  const t = useT();
-  if (!message) return null;
-  return (
-    <p id={id} className="na-error" role="alert">
-      {t(message)}
-    </p>
-  );
+/** Short labels (all under 28 characters, no hints) may sit in two columns on wide screens. */
+function shortLabels(options: readonly { label: string; hint?: string }[]): boolean {
+  return options.length > 3 && options.every((o) => o.label.length < 28 && !o.hint);
 }
 
 export function Card({
   error,
   className,
   after,
+  as = 'div',
+  describedBy: described,
   children,
 }: {
   error?: string;
   className?: string;
   /** Follow-up questions opened by an answer here. They stay inside this card. */
   after?: ReactNode;
+  /** `fieldset` for a group of choices (pairs with a `<legend>`), `div` for a single input. */
+  as?: CardTag;
+  describedBy?: string;
   children: ReactNode;
 }) {
+  const Tag = as;
+  const cls = `survey-card sv-card${error ? ' survey-card--error' : ''}${className ? ` ${className}` : ''}`;
   return (
-    <div className={`${error ? 'survey-card survey-card--error' : 'survey-card'}${className ? ` ${className}` : ''}`}>
+    <Tag className={cls} aria-describedby={described}>
       {children}
       {after ? <div className="na-followups">{after}</div> : null}
-    </div>
+    </Tag>
+  );
+}
+
+/** Red asterisk plus a screen reader word. Never colour only. */
+export function RequiredMark({ required }: { required?: boolean }) {
+  const t = useT();
+  if (!required) return null;
+  return (
+    <>
+      {' '}
+      <span className="sv-req" aria-hidden="true">
+        *
+      </span>
+      <span className="visually-hidden"> {t('required')}</span>
+    </>
+  );
+}
+
+/** Question title for a group of choices: the fieldset legend. */
+export function Legend({ id, text, required }: { id: string; text: string; required?: boolean }) {
+  const t = useT();
+  return (
+    <legend className="sv-q" id={id}>
+      {t(text)}
+      <RequiredMark required={required} />
+    </legend>
+  );
+}
+
+function Hint({ id, text }: { id: string; text?: string }) {
+  const t = useT();
+  if (!text) return null;
+  return (
+    <p className="sv-hint" id={id}>
+      {t(text)}
+    </p>
+  );
+}
+
+export function ErrorLine({ id, message }: { id: string; message?: string }) {
+  const t = useT();
+  if (!message) return null;
+  return (
+    <p id={id} className="sv-error">
+      <svg className="sv-error__icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M10 5.5v5.5M10 13.6v.9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+      <span>{t(message)}</span>
+    </p>
   );
 }
 
@@ -118,46 +140,66 @@ export function OptionNote({ text }: { text?: string }) {
   const t = useT();
   if (!text) return null;
   return (
-    <span className="na-optnote" role="status">
+    <span className="sv-opt__note" role="status">
       {t(text)}
     </span>
   );
 }
 
-function OptionLabel({ label, icon: Icon }: { label: string; icon?: LucideIcon }) {
-  const t = useT();
-  return (
-    <span className="na-optlabel">
-      {Icon ? <Icon className="na-opticon" size={18} strokeWidth={2} aria-hidden="true" /> : null}
-      <span>{t(label)}</span>
-    </span>
-  );
+/** Latest callback, with a stable identity so memoized rows are not recreated on every render. */
+function useStableCallback<A extends unknown[]>(fn: (...args: A) => void): (...args: A) => void {
+  const ref = useRef(fn);
+  ref.current = fn;
+  return useCallback((...args: A) => {
+    ref.current(...args);
+  }, []);
 }
 
-function RadioMark({
+/**
+ * One full-width tap row: native radio or checkbox, label, optional hint and
+ * selected-state sentence. The whole row is the target.
+ * Memoized on the row's own value, so a tap updates the rows whose checked state changed.
+ */
+export const ChoiceRow = memo(function ChoiceRow({
+  type,
   name,
-  option,
+  value,
   checked,
-  onChange,
+  disabled,
+  exclusive,
+  label,
+  icon: Icon,
+  hint,
+  note,
+  onPick,
 }: {
+  type: 'radio' | 'checkbox';
   name: string;
-  option: ChoiceOption;
+  value: string;
   checked: boolean;
-  onChange: () => void;
+  disabled?: boolean;
+  exclusive?: boolean;
+  label: string;
+  icon?: LucideIcon;
+  hint?: string;
+  note?: string;
+  onPick: (value: string) => void;
 }) {
   const t = useT();
+  const cls = `sv-opt${checked ? ' is-checked' : ''}${exclusive ? ' sv-opt--exclusive' : ''}${disabled ? ' is-disabled' : ''}`;
   return (
-    <label className={option.wide ? 'na-radio na-radio-wide' : 'na-radio'}>
-      <input type="radio" name={name} value={option.id} checked={checked} onChange={onChange} />
-      <span className="na-dot" aria-hidden="true" />
-      <span className="na-radio-copy">
-        <OptionLabel label={option.label} icon={option.icon} />
-        {option.hint ? <span className="na-radio-hint">{t(option.hint)}</span> : null}
-        {checked ? <OptionNote text={option.note} /> : null}
+    <label className={cls}>
+      <input type={type} name={name} value={value} checked={checked} disabled={disabled} onChange={() => onPick(value)} />
+      <span className="sv-opt__copy">
+        <span className="sv-opt__label">
+          {Icon ? <Icon className="sv-opt__icon" size={18} strokeWidth={2} aria-hidden="true" /> : null}
+          <span>{t(label)}</span>
+        </span>
+        {hint ? <span className="sv-opt__hint">{t(hint)}</span> : null}
       </span>
     </label>
   );
-}
+});
 
 export function SingleChoice({
   code,
@@ -186,27 +228,37 @@ export function SingleChoice({
   columns?: 1 | 2;
   className?: string;
 }) {
-  const t = useT();
   const errorId = `${code}-error`;
   const labelId = `${code}-label`;
+  const pick = useStableCallback(onChange);
   return (
-    <Card error={error} className={className} after={after}>
-      <div role="radiogroup" aria-labelledby={labelId} aria-describedby={describedBy(subtitle ? `${labelId}-sub` : undefined, error ? errorId : undefined)}>
-        <Question id={labelId} text={question} required={required} subtitle={subtitle} />
-        {hint ? <p className="na-hint" style={{ marginBottom: 12 }}>{t(hint)}</p> : null}
-        <div className={columns === 2 ? 'na-radios na-radios--2' : 'na-radios'}>
-          {options.map((option) => (
-            <RadioMark
-              key={option.id}
-              name={code}
-              option={option}
-              checked={value === option.id}
-              onChange={() => onChange(option.id)}
-            />
-          ))}
-        </div>
-        <FieldError id={errorId} message={error} />
+    <Card
+      as="fieldset"
+      error={error}
+      className={className}
+      after={after}
+      describedBy={describedBy(subtitle ? `${labelId}-sub` : undefined, hint ? `${code}-hint` : undefined, error ? errorId : undefined)}
+    >
+      <Legend id={labelId} text={question} required={required} />
+      <QuestionSubtitle id={`${labelId}-sub`} text={subtitle} />
+      <Hint id={`${code}-hint`} text={hint} />
+      <div className={columns === 2 || shortLabels(options) ? 'sv-opts sv-opts--2' : 'sv-opts'}>
+        {options.map((option) => (
+          <ChoiceRow
+            key={option.id}
+            type="radio"
+            name={code}
+            value={option.id}
+            checked={value === option.id}
+            label={option.label}
+            icon={option.icon}
+            hint={option.hint}
+            note={option.note}
+            onPick={pick}
+          />
+        ))}
       </div>
+      <ErrorLine id={errorId} message={error} />
     </Card>
   );
 }
@@ -238,44 +290,70 @@ export function MultiChoice({
   subtitle?: string;
   after?: ReactNode;
 }) {
-  const t = useT();
   const errorId = `${code}-error`;
   const labelId = `${code}-label`;
+  const pick = useStableCallback((id: string) => onChange(toggleMulti(value, id, exclusiveId, maxNonExclusive)));
   return (
-    <Card error={error} after={after}>
-      <div role="group" aria-labelledby={labelId} aria-describedby={describedBy(subtitle ? `${labelId}-sub` : undefined, error ? errorId : undefined)}>
-        <Question id={labelId} text={question} required={required} subtitle={subtitle} />
-        {hint ? <p className="na-hint">{t(hint)}</p> : null}
-        <div className="na-checks">
-          {options.map((option) => {
-            const disabled = optionDisabled(value, option.id, exclusiveId, maxNonExclusive);
-            const checked = (value ?? []).includes(option.id);
-            return (
-              <label key={option.id} className="na-check">
-                <input
-                  type="checkbox"
-                  name={code}
-                  value={option.id}
-                  checked={checked}
-                  disabled={disabled}
-                  onChange={() => onChange(toggleMulti(value, option.id, exclusiveId, maxNonExclusive))}
-                />
-                <span className="na-box" aria-hidden="true">
-                  {checked ? '✓' : ''}
-                </span>
-                <span className="na-check-copy">
-                  <OptionLabel label={option.label} icon={option.icon} />
-                  {checked ? <OptionNote text={option.note} /> : null}
-                </span>
-              </label>
-            );
-          })}
-        </div>
-        <FieldError id={errorId} message={error} />
+    <Card
+      as="fieldset"
+      error={error}
+      after={after}
+      describedBy={describedBy(subtitle ? `${labelId}-sub` : undefined, hint ? `${code}-hint` : undefined, error ? errorId : undefined)}
+    >
+      <Legend id={labelId} text={question} required={required} />
+      <QuestionSubtitle id={`${labelId}-sub`} text={subtitle} />
+      <Hint id={`${code}-hint`} text={hint} />
+      <div className={shortLabels(options) ? 'sv-opts sv-opts--2' : 'sv-opts'}>
+        {options.map((option) => (
+          <ChoiceRow
+            key={option.id}
+            type="checkbox"
+            name={code}
+            value={option.id}
+            checked={(value ?? []).includes(option.id)}
+            disabled={optionDisabled(value, option.id, exclusiveId, maxNonExclusive)}
+            exclusive={Boolean(exclusiveId && option.id === exclusiveId)}
+            label={option.label}
+            icon={option.icon}
+            onPick={pick}
+          />
+        ))}
       </div>
+      <ErrorLine id={errorId} message={error} />
     </Card>
   );
 }
+
+const LikertRow = memo(function LikertRow({
+  name,
+  id,
+  checked,
+  num,
+  word,
+  na,
+  onPick,
+}: {
+  name: string;
+  id: string;
+  checked: boolean;
+  num?: string;
+  word: string;
+  na?: boolean;
+  onPick: (id: string) => void;
+}) {
+  const t = useT();
+  return (
+    <label className={`sv-lk${checked ? ' is-checked' : ''}${na ? ' sv-lk--na' : ''}`}>
+      <input type="radio" name={name} value={id} checked={checked} onChange={() => onPick(id)} />
+      {num ? (
+        <span className="sv-lk__num" aria-hidden="true">
+          {num}
+        </span>
+      ) : null}
+      <span className="sv-lk__word">{t(word)}</span>
+    </label>
+  );
+});
 
 export function LikertChoice({
   code,
@@ -283,6 +361,8 @@ export function LikertChoice({
   scale,
   required = true,
   allowNA = false,
+  scaleLabels,
+  naLabel,
   value,
   error,
   hint,
@@ -293,6 +373,10 @@ export function LikertChoice({
   code: string;
   question: string;
   scale: 'agreement' | 'likelihood';
+  /** Five custom labels, low to high. Replaces the default wording. */
+  scaleLabels?: string[];
+  /** Wording of the Not applicable choice. */
+  naLabel?: string;
   required?: boolean;
   /** Adds a Not applicable choice under the scale. */
   allowNA?: boolean;
@@ -303,64 +387,53 @@ export function LikertChoice({
   after?: ReactNode;
   onChange: (value: number | typeof NOT_APPLICABLE) => void;
 }) {
-  const t = useT();
-  const options = scale === 'likelihood' ? LIKELIHOOD : AGREEMENT;
+  const custom = Array.isArray(scaleLabels) && scaleLabels.length === 5 && scaleLabels.every((l) => l && l.trim());
+  const base = scale === 'likelihood' ? LIKELIHOOD : AGREEMENT;
+  const options: ReadonlyArray<{ id: string; label: string }> = custom
+    ? base.map((o, i) => ({ id: o.id, label: scaleLabels![i]! }))
+    : base;
+  const naText = naLabel && naLabel.trim() ? naLabel : 'Not applicable';
   const errorId = `${code}-error`;
   const labelId = `${code}-label`;
+  const pick = useStableCallback((id: string) => {
+    onChange(id === NOT_APPLICABLE ? NOT_APPLICABLE : Number(id));
+  });
   return (
-    <Card error={error} after={after}>
-      <div role="radiogroup" aria-labelledby={labelId} aria-describedby={describedBy(subtitle ? `${labelId}-sub` : undefined, error ? errorId : undefined)}>
-        <Question id={labelId} text={question} required={required} subtitle={subtitle} />
-        {hint ? <p className="na-hint" style={{ marginBottom: 12 }}>{t(hint)}</p> : null}
-        <div className="na-likert">
-          {options.map((option) => {
-            const selected = typeof value === 'number' && String(value) === option.id;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                className="na-likert-btn"
-                aria-pressed={selected}
-                aria-label={t(option.label)}
-                onClick={() => onChange(Number(option.id))}
-              >
-                {option.id}
-              </button>
-            );
-          })}
-        </div>
-        <div className="na-likert-ends">
-          <span>{t(options[0].label)}</span>
-          <span>{t(options.find((option) => option.id === '5')?.label ?? '')}</span>
-        </div>
-        <div className="na-likert-foot">
-          <div className="na-likert-result" aria-live="polite">
-            <p className="na-likert-selected">
-              {typeof value === 'number'
-                ? `${t('Your choice:')} ${value} — ${t(options.find((option) => option.id === String(value))?.label ?? '')}`
-                : value === NOT_APPLICABLE
-                  ? `${t('Your choice:')} ${t('Not applicable')}`
-                  : ' '}
-            </p>
-            {typeof value === 'number' ? (
-              <span className="na-optnote">{t(SCALE_NOTES[scale][value] ?? '')}</span>
-            ) : value === NOT_APPLICABLE ? (
-              <span className="na-optnote">{t(SCALE_NOTES.notApplicable)}</span>
-            ) : null}
-          </div>
-          {allowNA ? (
-            <button
-              type="button"
-              className="na-likert-na"
-              aria-pressed={value === NOT_APPLICABLE}
-              onClick={() => onChange(NOT_APPLICABLE)}
-            >
-              {t('Not applicable')}
-            </button>
-          ) : null}
-        </div>
-        <FieldError id={errorId} message={error} />
+    <Card
+      as="fieldset"
+      error={error}
+      after={after}
+      describedBy={describedBy(subtitle ? `${labelId}-sub` : undefined, hint ? `${code}-hint` : undefined, error ? errorId : undefined)}
+    >
+      <Legend id={labelId} text={question} required={required} />
+      <QuestionSubtitle id={`${labelId}-sub`} text={subtitle} />
+      <Hint id={`${code}-hint`} text={hint} />
+      <div className="sv-likert">
+        {options.map((option) => (
+          <LikertRow
+            key={option.id}
+            name={code}
+            id={option.id}
+            num={option.id}
+            word={option.label}
+            checked={typeof value === 'number' && String(value) === option.id}
+            onPick={pick}
+          />
+        ))}
       </div>
+      {allowNA ? (
+        <div className="sv-likert-na">
+          <LikertRow
+            name={code}
+            id={NOT_APPLICABLE}
+            word={naText}
+            na
+            checked={value === NOT_APPLICABLE}
+            onPick={pick}
+          />
+        </div>
+      ) : null}
+      <ErrorLine id={errorId} message={error} />
     </Card>
   );
 }
@@ -395,23 +468,15 @@ export function NumberField({
   const inputId = `${code}-input`;
   return (
     <Card error={error} after={after}>
-      <label className="na-q" htmlFor={inputId}>
+      <label className="sv-q" htmlFor={inputId}>
         {t(question)}
-        {required ? (
-          <>
-            {' '}
-            <span style={{ color: 'var(--status-error)' }} aria-hidden="true">
-              *
-            </span>
-            <span className="visually-hidden"> {t('required')}</span>
-          </>
-        ) : null}
+        <RequiredMark required={required} />
       </label>
       <QuestionSubtitle id={`${code}-sub`} text={subtitle} />
-      {hint ? <p className="na-hint" style={{ marginBottom: 12 }}>{t(hint)}</p> : null}
+      <Hint id={`${code}-hint`} text={hint} />
       <input
         id={inputId}
-        className={error ? 'na-input na-input--error' : 'na-input'}
+        className="sv-input"
         type="number"
         inputMode="numeric"
         min={min}
@@ -419,7 +484,8 @@ export function NumberField({
         step={1}
         value={value ?? ''}
         aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(subtitle ? `${code}-sub` : undefined, error ? errorId : undefined)}
+        aria-required={required || undefined}
+        aria-describedby={describedBy(subtitle ? `${code}-sub` : undefined, hint ? `${code}-hint` : undefined, error ? errorId : undefined)}
         onChange={(event) => {
           const raw = event.target.value;
           if (raw === '') {
@@ -430,7 +496,7 @@ export function NumberField({
           onChange(Number.isNaN(parsed) ? undefined : parsed);
         }}
       />
-      <FieldError id={errorId} message={error} />
+      <ErrorLine id={errorId} message={error} />
     </Card>
   );
 }
@@ -461,32 +527,31 @@ export function TextField({
   const t = useT();
   const errorId = `${code}-error`;
   const inputId = `${code}-input`;
+  const length = (value ?? '').length;
   return (
     <Card error={error} after={after}>
-      <label className="na-q" htmlFor={inputId}>
+      <label className="sv-q" htmlFor={inputId}>
         {t(question)}
-        {required ? (
-          <>
-            {' '}
-            <span style={{ color: 'var(--status-error)' }} aria-hidden="true">
-              *
-            </span>
-            <span className="visually-hidden"> {t('required')}</span>
-          </>
-        ) : null}
+        <RequiredMark required={required} />
       </label>
       <QuestionSubtitle id={`${code}-sub`} text={subtitle} />
-      {hint ? <p className="na-hint" style={{ marginBottom: 12 }}>{t(hint)}</p> : null}
+      <Hint id={`${code}-hint`} text={hint} />
       <textarea
         id={inputId}
-        className={error ? 'na-area na-area--error' : 'na-area'}
+        className="sv-area"
         maxLength={maxLength}
         value={value ?? ''}
         aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(subtitle ? `${code}-sub` : undefined, error ? errorId : undefined)}
+        aria-required={required || undefined}
+        aria-describedby={describedBy(subtitle ? `${code}-sub` : undefined, hint ? `${code}-hint` : undefined, error ? errorId : undefined)}
         onChange={(event) => onChange(event.target.value)}
       />
-      <FieldError id={errorId} message={error} />
+      {length >= Math.floor(maxLength * 0.8) ? (
+        <p className="sv-counter" aria-hidden="true">
+          {length} / {maxLength}
+        </p>
+      ) : null}
+      <ErrorLine id={errorId} message={error} />
     </Card>
   );
 }
@@ -513,21 +578,13 @@ export function SelectChoice({
   const inputId = `${code}-input`;
   return (
     <Card error={error}>
-      <label className="na-q" htmlFor={inputId}>
+      <label className="sv-q" htmlFor={inputId}>
         {t(question)}
-        {required ? (
-          <>
-            {' '}
-            <span style={{ color: 'var(--status-error)' }} aria-hidden="true">
-              *
-            </span>
-            <span className="visually-hidden"> {t('required')}</span>
-          </>
-        ) : null}
+        <RequiredMark required={required} />
       </label>
       <select
         id={inputId}
-        className={error ? 'na-input na-input--error' : 'na-input'}
+        className="sv-input"
         value={value ?? ''}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
@@ -542,7 +599,7 @@ export function SelectChoice({
           </option>
         ))}
       </select>
-      <FieldError id={errorId} message={error} />
+      <ErrorLine id={errorId} message={error} />
     </Card>
   );
 }
@@ -576,6 +633,7 @@ export function GroupedSingleChoice({
   const t = useT();
   const errorId = `${code}-error`;
   const labelId = `${code}-label`;
+  const pick = useStableCallback(onChange);
 
   const blocks: Array<{ group?: string; items: (ChoiceOption & { group?: string })[] }> = [];
   for (const option of options) {
@@ -584,39 +642,47 @@ export function GroupedSingleChoice({
     else blocks.push({ group: option.group, items: [option] });
   }
 
+  const row = (option: ChoiceOption) => (
+    <ChoiceRow
+      key={option.id}
+      type="radio"
+      name={code}
+      value={option.id}
+      checked={value === option.id}
+      label={option.label}
+      icon={option.icon}
+      hint={option.hint}
+      note={option.note}
+      onPick={pick}
+    />
+  );
+
   return (
-    <Card error={error} className={className} after={after}>
-      <div role="radiogroup" aria-labelledby={labelId} aria-describedby={describedBy(subtitle ? `${labelId}-sub` : undefined, error ? errorId : undefined)}>
-        <Question id={labelId} text={question} required={required} subtitle={subtitle} />
-        {hint ? <p className="na-hint" style={{ marginBottom: 12 }}>{t(hint)}</p> : null}
-        <div className="na-radios">
-          {blocks.map((block) =>
-            block.group ? (
-              <fieldset key={`g-${block.items[0]!.id}`} className="na-sub">
-                <legend className="na-sub-legend">{t(block.group)}</legend>
-                {block.items.map((option) => (
-                  <RadioMark
-                    key={option.id}
-                    name={code}
-                    option={option}
-                    checked={value === option.id}
-                    onChange={() => onChange(option.id)}
-                  />
-                ))}
-              </fieldset>
-            ) : (
-              <RadioMark
-                key={block.items[0]!.id}
-                name={code}
-                option={block.items[0]!}
-                checked={value === block.items[0]!.id}
-                onChange={() => onChange(block.items[0]!.id)}
-              />
-            ),
-          )}
-        </div>
-        <FieldError id={errorId} message={error} />
+    <Card
+      as="fieldset"
+      error={error}
+      className={className}
+      after={after}
+      describedBy={describedBy(subtitle ? `${labelId}-sub` : undefined, hint ? `${code}-hint` : undefined, error ? errorId : undefined)}
+    >
+      <Legend id={labelId} text={question} required={required} />
+      <QuestionSubtitle id={`${labelId}-sub`} text={subtitle} />
+      <Hint id={`${code}-hint`} text={hint} />
+      <div className="sv-opts">
+        {blocks.map((block) =>
+          block.group ? (
+            <div key={`g-${block.items[0]!.id}`} className="sv-group" role="group" aria-label={t(block.group)}>
+              <p className="sv-group__title" aria-hidden="true">
+                {t(block.group)}
+              </p>
+              {block.items.map(row)}
+            </div>
+          ) : (
+            row(block.items[0]!)
+          ),
+        )}
       </div>
+      <ErrorLine id={errorId} message={error} />
     </Card>
   );
 }
