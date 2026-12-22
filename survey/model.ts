@@ -807,7 +807,7 @@ export interface ReviewSection {
   sectionCode: string;
   title: string;
   stepNumber: number;
-  items: Array<{ code: string; question: string; answer: string }>;
+  items: Array<{ code: string; question: string; answer: string; missing?: boolean; stepNumber?: number }>;
 }
 
 export const AGREEMENT_LABELS = ['', 'Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'];
@@ -866,14 +866,20 @@ function answerText(q: QuestionDef, a: Answers): string {
   }
 }
 
-export function buildReviewSections(inst: Instrument, a: Answers): ReviewSection[] {
+export function buildReviewSections(
+  inst: Instrument,
+  a: Answers,
+  /** Codes of required questions with no valid answer: listed in place, flagged `missing`. */
+  missing?: ReadonlySet<string>,
+): ReviewSection[] {
   const sections: ReviewSection[] = [];
   const byCode = new Map<string, ReviewSection>();
 
   inst.steps.forEach((step, index) => {
     for (const q of visibleQuestions(inst, step.id, a)) {
       const answer = answerText(q, a);
-      if (!answer) continue;
+      const isMissing = !answer && Boolean(missing?.has(q.code));
+      if (!answer && !isMissing) continue;
       const meta = q.review ?? step.review ?? { code: step.id, title: step.title };
       let section = byCode.get(meta.code);
       if (!section) {
@@ -881,7 +887,11 @@ export function buildReviewSections(inst: Instrument, a: Answers): ReviewSection
         byCode.set(meta.code, section);
         sections.push(section);
       }
-      section.items.push({ code: q.code, question: resolveText(q, a), answer });
+      section.items.push(
+        isMissing
+          ? { code: q.code, question: resolveText(q, a), answer: '', missing: true, stepNumber: index + 1 }
+          : { code: q.code, question: resolveText(q, a), answer },
+      );
     }
   });
 

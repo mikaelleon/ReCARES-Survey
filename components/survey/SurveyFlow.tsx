@@ -69,10 +69,8 @@ import type { SurveyAnswers, SurveyResponseDocument } from '@/survey/schema';
 
 type Screen = 'welcome' | 'step' | 'review';
 
-function screenSubtitle(screen: Screen): string {
-  if (screen === 'review') {
-    return 'Check your answers. Use Edit to change a section, then send when you are ready.';
-  }
+function screenSubtitle(_screen: Screen): string {
+  // The review screen opens with its own one-line summary, so no subtitle repeats it.
   return '';
 }
 
@@ -726,7 +724,13 @@ function SurveyFlowInner() {
   const errorCount = Object.entries(errors).filter(([key, message]) => key !== 'consent' && Boolean(message)).length;
   const accepting = surveyAcceptsResponses(surveyConfig.status);
   const barProgress =
-    screen === 'review' ? 1 : screen === 'step' ? Math.max(0.02, surveyProgress.fill) : null;
+    screen === 'review'
+      ? access.complete
+        ? 1
+        : Math.min(0.98, Math.max(0.02, surveyProgress.fill))
+      : screen === 'step'
+        ? Math.max(0.02, surveyProgress.fill)
+        : null;
   // "Page X of Y" counts pages of the survey the way the pager list does: steps the answers
   // rule out are not counted.
   const countedRoster = roster.filter((item) => item.plan !== 'hidden');
@@ -751,10 +755,6 @@ function SurveyFlowInner() {
     screen === 'step' && chunkIndex >= chunks.length - 1 && nextStepNumber(instrument, answers, step) == null;
   const nextLabel = lastPageOfSurvey ? t('Review answers') : t('Next');
   const onSteps = screen === 'step' || screen === 'review';
-  let gapTotal = 0;
-  access.missing.forEach((count) => {
-    gapTotal += count;
-  });
 
   return (
     <div
@@ -1046,11 +1046,7 @@ function SurveyFlowInner() {
               }}
             >
               {sent ? <Check size={18} strokeWidth={2.6} aria-hidden="true" /> : null}
-              {access.complete
-                ? t('Send my answers')
-                : gapTotal === 1
-                  ? t('Answer 1 missing question')
-                  : `${t('Answer')} ${gapTotal} ${t('missing questions')}`}
+              {access.complete ? t('Send my answers') : t('Answer the missing questions')}
             </button>
           </div>
         ) : null}

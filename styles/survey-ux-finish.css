@@ -345,24 +345,64 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* A question sits closer to its own answer than to the next question. */
 .review-list .survey-review-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2px;
-  padding: 12px 0;
+  gap: 0;
+  padding: 10px 0;
 }
 .review-list .survey-review-row__q {
   font-size: 14px;
+  line-height: 1.4;
   color: var(--sx-muted);
 }
 .review-list .survey-review-row__a {
   font-size: 16px;
   font-weight: 500;
+  line-height: 1.4;
   white-space: pre-line;
   color: var(--sx-text);
 }
 .review-list .survey-review-row__a.is-empty {
   font-weight: 400;
+  color: var(--sx-muted);
+}
+.review-list .survey-review-row__a.is-missing {
+  font-weight: 700;
+  color: var(--sx-error);
+}
+
+/* One sentence says where the respondent stands; each page card carries its own gaps. */
+.review-lead {
+  margin: 0;
+  max-width: 32ch;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--sx-text);
+  font-variant-numeric: tabular-nums;
+}
+.survey-flow .review-summary .review-lead strong {
+  font-weight: 700;
+  color: var(--sx-text);
+}
+.review-section__act {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 4px;
+}
+.review-section__left {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--sx-error);
+  font-variant-numeric: tabular-nums;
+}
+.review-send-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--sx-muted);
 }
 

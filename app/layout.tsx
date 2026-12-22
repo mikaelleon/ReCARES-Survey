@@ -42,6 +42,24 @@ export const metadata: Metadata = {
   applicationName: 'ReCARES Survey',
   description:
     'Community needs assessment survey for residents of Camella Homes Tibig, Lipa City.',
+  metadataBase: new URL('https://recares-survey.web.app'),
+  openGraph: {
+    type: 'website',
+    siteName: 'ReCARES Survey',
+    title: 'ReCARES Survey',
+    description:
+      'Community needs assessment survey for residents of Camella Homes Tibig, Lipa City.',
+    url: '/',
+    images: [
+      {
+        url: '/images/og-thumbnail.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Needs Assessment Survey for residents of Camella Homes Tibig. Tell us which concerns matter most to you.',
+      },
+    ],
+  },
+  twitter: { card: 'summary_large_image', images: ['/images/og-thumbnail.jpg'] },
   icons: {
     icon: [
       { url: '/images/ReCARES-LOGO_SVG/recares-icon.svg', type: 'image/svg+xml', sizes: 'any' },
