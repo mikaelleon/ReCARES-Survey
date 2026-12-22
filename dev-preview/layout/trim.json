@@ -1,141 +1,810 @@
 {
- "note": "DEV PREVIEW ONLY. Questions removed and reworded for the preview. Delete this file (or run with NO_TRIM=1) to get the full 334-question draft back.",
- "remove": [
-  "CL1",
-  "CL2",
-  "CL3",
-  "CL4",
-  "CL5",
-  "CL6",
-  "CL7",
-  "CL8",
-  "CL9",
-  "CL10",
-  "F2",
-  "F19",
-  "F29",
-  "FN7",
-  "A5",
-  "A5b",
-  "CN1",
-  "CN2",
-  "CN3",
-  "CN4",
-  "CN5",
-  "CN6",
-  "CN7",
-  "CN8",
-  "CN9",
-  "CN10",
-  "CN11",
-  "CN12",
-  "CN13",
-  "P5",
-  "P12",
-  "F1_b",
-  "F17",
-  "F18_a",
-  "F18_b",
-  "FN5",
-  "R14",
-  "R15",
-  "R16",
-  "H7",
-  "H8",
-  "HR2c",
-  "P2",
-  "P10",
-  "P3_b",
-  "F1_a",
-  "F3",
-  "F4",
-  "F5",
-  "F12",
-  "F13",
-  "F14",
-  "F15",
-  "F16",
-  "F20",
-  "F21",
-  "F22",
-  "F23_a",
-  "F23_b",
-  "F24",
-  "F25",
-  "F26_a",
-  "F26_b",
-  "F27",
-  "F28_a",
-  "F28_b",
-  "F30",
-  "F31",
-  "A14"
- ],
- "reword": {
-  "P3_a": "How convenient or inconvenient is it for you or your guests to leave an ID at the gate?",
-  "FN1": "How important is this feature to you or your household? Feature: Registering visitors online before they arrive."
- },
- "rules": {
-  "F6": {
-   "op": "eq",
-   "q": "A4",
-   "value": "yes"
+  "note": "DEV PREVIEW ONLY. Questions removed and reworded for the preview. Delete this file (or run with NO_TRIM=1) to get the full 334-question draft back.",
+  "remove": [
+    "A3",
+    "CL1",
+    "CL2",
+    "CL3",
+    "CL4",
+    "CL5",
+    "CL6",
+    "CL7",
+    "CL8",
+    "CL9",
+    "CL10",
+    "F2",
+    "F19",
+    "F29",
+    "FN7",
+    "A5",
+    "A5b",
+    "CN1",
+    "CN2",
+    "CN3",
+    "CN4",
+    "CN5",
+    "CN6",
+    "CN7",
+    "CN8",
+    "CN9",
+    "CN10",
+    "CN11",
+    "CN12",
+    "CN13",
+    "P5",
+    "P12",
+    "F1_b",
+    "F17",
+    "F18_a",
+    "F18_b",
+    "FN5",
+    "R14",
+    "R15",
+    "R16",
+    "H7",
+    "H8",
+    "HR2c",
+    "P2",
+    "P10",
+    "P3_b",
+    "F1_a",
+    "F3",
+    "F4",
+    "F5",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F20",
+    "F21",
+    "F22",
+    "F23_a",
+    "F23_b",
+    "F24",
+    "F25",
+    "F26_a",
+    "F26_b",
+    "F27",
+    "F28_a",
+    "F28_b",
+    "F30",
+    "F31",
+    "A14",
+    "AC13",
+    "F6",
+    "O1",
+    "O2",
+    "O3",
+    "S6"
+  ],
+  "reword": {
+    "P3_a": "How convenient or inconvenient is it for you or your guests to leave an ID at the gate?",
+    "FN1": "How important is this feature to you or your household? Feature: Registering visitors online before they arrive.",
+    "FN13": "How important is this feature to you or your household? Feature: Having forms and notices read aloud.",
+    "FN4": "How important is this feature to you or your household? Feature: Checking online if your request or form is received, approved, or ready."
   },
-  "A11": {
-   "op": "notIn",
-   "q": "A10",
-   "value": [
-    "household_member",
-    "caregiver_or_rep",
-    "owner_or_landlord"
-   ]
-  }
- },
- "condSwap": [
-  {
-   "match": {
-    "op": "neq",
-    "q": "A14",
-    "value": "someone_else"
-   },
-   "with": {
-    "op": "notIn",
-    "q": "A10",
-    "value": [
-     "household_member",
-     "caregiver_or_rep",
-     "owner_or_landlord"
+  "rules": {
+    "A11": {
+      "op": "notIn",
+      "q": "A10",
+      "value": [
+        "household_member",
+        "caregiver_or_rep",
+        "owner_or_landlord"
+      ]
+    },
+    "AC4": {
+      "op": "or",
+      "args": [
+        {
+          "op": "eq",
+          "q": "A4",
+          "value": "yes"
+        },
+        {
+          "op": "in",
+          "q": "AC2",
+          "value": [
+            4,
+            5
+          ]
+        },
+        {
+          "op": "in",
+          "q": "AC3",
+          "value": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "AC7": {
+      "op": "and",
+      "args": [
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "q": "A4",
+              "value": "yes"
+            },
+            {
+              "op": "in",
+              "q": "A6",
+              "value": [
+                "55-64",
+                "65+"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "in",
+              "q": "AC3",
+              "value": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "op": "includes",
+              "q": "AC1",
+              "value": "difficulty_seeing"
+            },
+            {
+              "op": "includes",
+              "q": "AC1",
+              "value": "difficulty_reading_forms"
+            }
+          ]
+        }
+      ]
+    },
+    "AC8": {
+      "op": "and",
+      "args": [
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "q": "A4",
+              "value": "yes"
+            },
+            {
+              "op": "in",
+              "q": "A6",
+              "value": [
+                "55-64",
+                "65+"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "in",
+              "q": "AC3",
+              "value": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "op": "includes",
+              "q": "AC1",
+              "value": "difficulty_seeing"
+            }
+          ]
+        }
+      ]
+    },
+    "AC9": {
+      "op": "and",
+      "args": [
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "q": "A4",
+              "value": "yes"
+            },
+            {
+              "op": "in",
+              "q": "A6",
+              "value": [
+                "55-64",
+                "65+"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "in",
+              "q": "AC3",
+              "value": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "op": "includes",
+              "q": "AC1",
+              "value": "difficulty_seeing"
+            }
+          ]
+        }
+      ]
+    },
+    "AC14": {
+      "op": "and",
+      "args": [
+        {
+          "op": "and",
+          "args": [
+            {
+              "op": "notIncludes",
+              "q": "AM1",
+              "value": "none"
+            },
+            {
+              "op": "notIncludes",
+              "q": "AM1",
+              "value": "did_not_know"
+            }
+          ]
+        },
+        {
+          "op": "and",
+          "args": [
+            {
+              "op": "neq",
+              "q": "A11",
+              "value": "no_transaction_yet"
+            },
+            {
+              "op": "notIn",
+              "q": "A10",
+              "value": [
+                "household_member",
+                "caregiver_or_rep",
+                "owner_or_landlord"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "condSwap": [
+    {
+      "match": {
+        "op": "neq",
+        "q": "A14",
+        "value": "someone_else"
+      },
+      "with": {
+        "op": "notIn",
+        "q": "A10",
+        "value": [
+          "household_member",
+          "caregiver_or_rep",
+          "owner_or_landlord"
+        ]
+      }
+    }
+  ],
+  "dropOptions": {
+    "F8": [
+      "construction",
+      "closure"
+    ],
+    "FN14": [
+      "construction",
+      "closures"
+    ],
+    "H1": [
+      "renovation_permit",
+      "worker_id_permit",
+      "closure_permit"
     ]
-   }
-  }
- ],
- "dropOptions": {
-  "F8": [
-   "construction",
-   "closure"
-  ],
-  "FN14": [
-   "construction",
-   "closures"
-  ],
-  "H1": [
-   "renovation_permit",
-   "worker_id_permit",
-   "closure_permit"
-  ]
- },
- "relabelOptions": {
-  "F8": {
-   "pre_registration": "Registering visitors online before they arrive"
   },
-  "FN14": {
-   "pre_registration": "Registering visitors online before they arrive"
+  "optionNotes": {
+    "CC1": {
+      "noise": "Loud music or gatherings that disturb your rest.",
+      "parking": "Vehicles parked where they block your driveway or narrow the road.",
+      "garbage": "Garbage that is not collected on time, or dirty areas in the street.",
+      "pets": "Stray or loose animals, or pet waste left in public areas.",
+      "speeding": "Vehicles that drive too fast or cause heavy traffic on your street.",
+      "construction": "Noise or materials left in the street from work on a nearby house.",
+      "home_business": "A nearby home business that brings noise or frequent customers.",
+      "visitors": "People who stay around the street for a long time without a clear reason, or visitors who cause a disturbance.",
+      "upkeep": "A nearby house or lot that is not kept clean or maintained, such as overgrown grass or a damaged fence.",
+      "other": "A concern that is not listed above.",
+      "none": "You did not experience any of these concerns in the past 12 months."
+    }
+  },
+  "relabelOptions": {
+    "F8": {
+      "pre_registration": "Registering visitors online before they arrive",
+      "accessible": "Having forms and notices read aloud",
+      "requests": "Checking online if your request or form is received, approved, or ready"
+    },
+    "FN14": {
+      "pre_registration": "Registering visitors online before they arrive",
+      "accessible": "Having forms and notices read aloud",
+      "requests": "Checking online if your request or form is received, approved, or ready"
+    }
+  },
+  "dropCategories": {
+    "O1": [
+      "renovation_permits",
+      "street_event_closures"
+    ]
+  },
+  "rename": {
+    "AC14": {
+      "code": "AM15",
+      "after": "AM8_b"
+    }
+  },
+  "subtitles": {
+    "AC3": "Think of forms such as clearance, vehicle sticker, or tenant registration.",
+    "AC7": "",
+    "AC8": "",
+    "AM15": "",
+    "FN4": "You send it, then see which step it is on, without going to the office.",
+    "CC25": "You send your concern on the website, and it is saved as a ticket that you can open at any time to see whether the HOA has received it and what has been done about it."
+  },
+  "add": [
+    {
+      "after": "CC24",
+      "question": {
+        "code": "CC25",
+        "type": "nested_multi",
+        "text": "If the HOA had an online ticket system, which of these concerns would you be most likely to report? Select up to 3.",
+        "categories": [
+          {
+            "id": "water_supply",
+            "label": "Water supply or interruptions",
+            "items": [
+              "Frequent water interruptions or no water supply",
+              "Water interruptions happen without advance notice",
+              "Scheduled interruptions are announced too late",
+              "Water stays out for many hours or days",
+              "Low water pressure",
+              "Dirty, discolored, or foul-smelling water",
+              "Leaking or broken water pipes are not repaired quickly",
+              "No alternative water source during outages (tanker or refill)",
+              "Other"
+            ]
+          },
+          {
+            "id": "electricity_power",
+            "label": "Power interruptions or electrical hazards",
+            "items": [
+              "Frequent power interruptions",
+              "Power outages with no announcement",
+              "Hanging, exposed, or unsafe electrical wires",
+              "Power problem reported but not followed up",
+              "Voltage drops or flickering lights",
+              "Appliances damaged by power surges",
+              "Electric posts that are leaning, damaged, or too close to houses",
+              "Other"
+            ]
+          },
+          {
+            "id": "garbage_collection",
+            "label": "Garbage collection",
+            "items": [
+              "Missed collection days",
+              "Garbage left uncollected for days",
+              "Improper waste segregation not enforced",
+              "Foul odor or pests from garbage areas",
+              "Garbage trucks come at inconvenient or noisy hours",
+              "Not enough trash bins or collection points",
+              "Other"
+            ]
+          },
+          {
+            "id": "street_lights",
+            "label": "Street lights",
+            "items": [
+              "Lights not working",
+              "Areas that are too dark at night",
+              "Repairs take too long",
+              "Lights stay on during the day",
+              "Flickering or dim lights",
+              "Lights are blocked by trees or poles",
+              "Other"
+            ]
+          },
+          {
+            "id": "roads_drainage",
+            "label": "Roads or drainage",
+            "items": [
+              "Potholes or damaged roads",
+              "Flooding or poor drainage",
+              "Blocked or clogged drains",
+              "Road repairs are slow or left unfinished",
+              "Missing or faded road signs and markings",
+              "Floodwater stays for hours after the rain",
+              "Broken or uncovered drain covers",
+              "Other"
+            ]
+          },
+          {
+            "id": "noise_curfew",
+            "label": "Noise or curfew concerns",
+            "items": [
+              "Loud parties or gatherings",
+              "Construction noise outside allowed hours",
+              "Videoke or loud music at night",
+              "Loud vehicles or motorcycles passing at night",
+              "Noise complaints are not acted on",
+              "Noise from home-based shops or nearby businesses",
+              "Other"
+            ]
+          },
+          {
+            "id": "parking",
+            "label": "Parking",
+            "items": [
+              "Double parking",
+              "Not enough visitor parking",
+              "Vehicles blocking driveways or roads",
+              "Parking in front of other homes without permission",
+              "Illegal parking near the gate or on corners",
+              "People breaking parking rules are not reminded or penalized",
+              "Large vehicles or trucks parked on the street for long periods",
+              "Other"
+            ]
+          },
+          {
+            "id": "security_patrol",
+            "label": "Security patrol",
+            "items": [
+              "Guards not visible or not patrolling regularly",
+              "Guards respond slowly to concerns",
+              "Long queues or delays at the gate",
+              "Guards are not alert or are away from their posts",
+              "Strangers or unregistered vehicles enter easily",
+              "Incidents or lost items are not followed up",
+              "Other"
+            ]
+          },
+          {
+            "id": "pet_animal",
+            "label": "Pet or animal concerns",
+            "items": [
+              "Stray animals",
+              "Pets not kept leashed or contained",
+              "Noise from animals",
+              "Pet waste left on streets or common areas",
+              "Aggressive or biting animals",
+              "Stray animals scatter garbage",
+              "Other"
+            ]
+          },
+          {
+            "id": "facilities_amenities",
+            "label": "Common areas or facilities",
+            "items": [
+              "Clubhouse, court, or playground not well maintained",
+              "Gate or perimeter fence damaged",
+              "Overgrown grass or untrimmed trees in common areas",
+              "Facility reservation is difficult or unclear",
+              "Facilities are closed or hard to access",
+              "Facilities are dirty or lack basic supplies",
+              "Playground or court equipment is unsafe",
+              "Other"
+            ]
+          },
+          {
+            "id": "neighbor_disputes",
+            "label": "Disputes between neighbors",
+            "items": [
+              "Boundary or fence disagreements",
+              "Neighbor complaint not settled",
+              "Walkways or shared spaces are obstructed",
+              "Harassment or rude behavior by neighbors",
+              "Shared drainage or tree branches cause conflict",
+              "Other"
+            ]
+          }
+        ],
+        "options": [
+          {
+            "id": "none_of_these",
+            "label": "None of these"
+          },
+          {
+            "id": "other",
+            "label": "Other"
+          }
+        ],
+        "exclusiveId": "none_of_these",
+        "maxSelect": 3,
+        "subHint": "Tick any that apply, or none."
+      }
+    },
+    {
+      "after": "S8",
+      "question": {
+        "code": "S12",
+        "type": "single",
+        "text": "The last time you submitted a form or request to the HOA, how many days did it take to get it approved or signed?",
+        "options": [
+          {
+            "id": "same_day",
+            "label": "Same day"
+          },
+          {
+            "id": "1_2",
+            "label": "1 to 2 days"
+          },
+          {
+            "id": "3_5",
+            "label": "3 to 5 days"
+          },
+          {
+            "id": "6_10",
+            "label": "6 to 10 days"
+          },
+          {
+            "id": "over_10",
+            "label": "More than 10 days"
+          },
+          {
+            "id": "no_answer",
+            "label": "Still waiting or never got an answer"
+          },
+          {
+            "id": "not_submitted",
+            "label": "I have not submitted anything"
+          }
+        ],
+        "skipCode": "not_shown",
+        "showWhen": {
+          "op": "and",
+          "args": [
+            {
+              "op": "neq",
+              "q": "A11",
+              "value": "no_transaction_yet"
+            },
+            {
+              "op": "notIn",
+              "q": "A10",
+              "value": [
+                "household_member",
+                "caregiver_or_rep",
+                "owner_or_landlord"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "after": "S8",
+      "question": {
+        "code": "S13",
+        "type": "single",
+        "text": "That time, did you know how long it would take?",
+        "options": [
+          {
+            "id": "told",
+            "label": "Yes, I was told"
+          },
+          {
+            "id": "rough",
+            "label": "I had a rough idea"
+          },
+          {
+            "id": "no_idea",
+            "label": "No, I had no idea"
+          }
+        ],
+        "skipCode": "not_shown",
+        "showWhen": {
+          "op": "and",
+          "args": [
+            {
+              "op": "neq",
+              "q": "A11",
+              "value": "no_transaction_yet"
+            },
+            {
+              "op": "notIn",
+              "q": "A10",
+              "value": [
+                "household_member",
+                "caregiver_or_rep",
+                "owner_or_landlord"
+              ]
+            },
+            {
+              "op": "neq",
+              "q": "S12",
+              "value": "not_submitted"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "after": "S8",
+      "question": {
+        "code": "S14",
+        "type": "multi",
+        "text": "That time, how did you find out if it was received, approved, or signed? Select all that apply.",
+        "options": [
+          {
+            "id": "visited",
+            "label": "I went to the office"
+          },
+          {
+            "id": "called",
+            "label": "I called"
+          },
+          {
+            "id": "facebook",
+            "label": "I messaged on Facebook"
+          },
+          {
+            "id": "hoa_contacted",
+            "label": "The HOA texted or called me"
+          },
+          {
+            "id": "could_not",
+            "label": "I could not find out"
+          }
+        ],
+        "exclusiveId": "could_not",
+        "skipCode": "not_shown",
+        "showWhen": {
+          "op": "and",
+          "args": [
+            {
+              "op": "neq",
+              "q": "A11",
+              "value": "no_transaction_yet"
+            },
+            {
+              "op": "notIn",
+              "q": "A10",
+              "value": [
+                "household_member",
+                "caregiver_or_rep",
+                "owner_or_landlord"
+              ]
+            },
+            {
+              "op": "neq",
+              "q": "S12",
+              "value": "not_submitted"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "after": "S8",
+      "question": {
+        "code": "S15",
+        "type": "single",
+        "text": "In the past 12 months, how many times did you go to the HOA office and find that what you needed was not ready yet?",
+        "options": [
+          {
+            "id": "never",
+            "label": "Never"
+          },
+          {
+            "id": "once",
+            "label": "Once"
+          },
+          {
+            "id": "2_3_times",
+            "label": "2 to 3 times"
+          },
+          {
+            "id": "4_plus",
+            "label": "4 or more times"
+          }
+        ],
+        "skipCode": "not_shown",
+        "showWhen": {
+          "op": "and",
+          "args": [
+            {
+              "op": "neq",
+              "q": "A11",
+              "value": "no_transaction_yet"
+            },
+            {
+              "op": "notIn",
+              "q": "A10",
+              "value": [
+                "household_member",
+                "caregiver_or_rep",
+                "owner_or_landlord"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "after": "FN4",
+      "question": {
+        "code": "FN17",
+        "type": "single",
+        "text": "How important is this feature to you or your household? Feature: Seeing how many days an approval usually takes before you apply.",
+        "options": [
+          {
+            "id": "not_important",
+            "label": "Not important at all"
+          },
+          {
+            "id": "slightly",
+            "label": "Slightly important"
+          },
+          {
+            "id": "moderately",
+            "label": "Moderately important"
+          },
+          {
+            "id": "very",
+            "label": "Very important"
+          },
+          {
+            "id": "essential",
+            "label": "Essential"
+          },
+          {
+            "id": "not_understood",
+            "label": "I do not understand this feature"
+          }
+        ],
+        "subtitle": "The website shows the usual waiting time for each form or request."
+      }
+    }
+  ],
+  "addOptions": {
+    "F8": [
+      {
+        "after": "requests",
+        "option": {
+          "id": "wait_time",
+          "label": "Seeing how many days an approval usually takes"
+        }
+      }
+    ],
+    "FN14": [
+      {
+        "after": "requests",
+        "option": {
+          "id": "wait_time",
+          "label": "Seeing how many days an approval usually takes"
+        }
+      }
+    ]
   }
- },
- "dropCategories": {
-  "O1": [
-   "renovation_permits",
-   "street_event_closures"
-  ]
- }
 }

@@ -231,12 +231,36 @@ html[data-sx-contrast='mono'] .sx-track__fill,
   .survey-flow .sx-privacy__title { font-size: 18px; margin-bottom: -2px; } /* 20px above, 8px below */
 }
 
+/* Saved draft: the notice folds into one quiet line that opens on request. */
+.survey-flow .survey-card.sx-privacy--fold { display: block; padding: 4px 24px; }
+.survey-flow .sx-privacy--fold summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sx-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.survey-flow .sx-privacy--fold[open] { padding-bottom: 20px; }
+.survey-flow .sx-privacy--fold .sx-privacy__text { margin-top: 12px; }
+
 /* Welcome: one plain intro paragraph. */
 .survey-flow .sx-intro {
   display: grid;
   gap: 12px;
   padding: 20px 24px;
   text-align: left;
+}
+.survey-flow .sx-intro ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+  font-size: 16px;
+  line-height: 1.5;
 }
 .survey-flow .sx-intro p {
   margin: 0;

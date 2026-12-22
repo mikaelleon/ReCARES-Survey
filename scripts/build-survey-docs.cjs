@@ -165,7 +165,7 @@ function answerLines(q) {
       if (o.showWhen) s += ` Offered only when ${M.describeConditionPlain(o.showWhen, inst)}.`;
       out.push({ id: o.id, label: o.label, text: s });
     }
-    if (q.type === 'multi' && q.exclusiveId) out.push({ note: `Choosing "${(q.options.find((o) => o.id === q.exclusiveId) || {}).label || q.exclusiveId}" clears every other choice.` });
+    if (q.type === 'multi' && q.exclusiveId) for (const id of [q.exclusiveId, ...(q.alsoExclusiveIds || [])]) out.push({ note: `Choosing "${(q.options.find((o) => o.id === id) || {}).label || id}" clears every other choice.` });
     if (q.maxSelect) out.push({ note: `At most ${q.maxSelect} choices.` });
   } else if (q.type === 'likert') {
     const labels = M.scaleLabelsOf(q);

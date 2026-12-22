@@ -19,7 +19,8 @@ import {
 } from '@/components/survey/SurveyFields';
 import { optionIcon } from '@/components/survey/optionIcons';
 import { useT } from '@/components/survey/SurveyLanguage';
-import { optionDisabled, toggleMulti } from '@/survey/exclusive';
+import { Reveal } from '@/components/survey/Reveal';
+import { exclusiveIdsOf, optionDisabled, toggleMulti } from '@/survey/exclusive';
 import { questionSubtitle } from '@/survey/subtitles';
 import {
   NOT_APPLICABLE,
@@ -303,7 +304,7 @@ function QuestionCardImpl({
         required={required}
         value={Array.isArray(value) ? (value as string[]) : undefined}
         options={options}
-        exclusiveId={q.exclusiveId}
+        exclusiveId={exclusiveIdsOf(q)}
         maxNonExclusive={q.maxSelect}
         error={error}
         hint={hint}
@@ -401,7 +402,7 @@ const QuestionCard = memo(function QuestionCard(props: QuestionCardProps) {
     ...option,
     hint: plain ? undefined : option.hint,
     group: plain ? undefined : option.group,
-    note: undefined,
+    note: plain ? undefined : option.note,
     icon: optionIcon(q.code, option.id),
   }));
   return (
@@ -474,7 +475,7 @@ function NestedChoiceField({
       <div className="sv-opts">
         {options.map((option) => {
           const checked = selected.includes(option.id);
-          const disabled = optionDisabled(selected, option.id, exclusiveId);
+          const disabled = optionDisabled(selected, option.id, exclusiveId, q.maxSelect);
           const category = categories.find((item) => item.id === option.id);
           const picks = category && Array.isArray(details[category.id]) ? (details[category.id] as string[]) : [];
           const otherKey = category ? `${category.id}_other` : null;
@@ -488,10 +489,11 @@ function NestedChoiceField({
                 disabled={disabled}
                 exclusive={Boolean(exclusiveId && option.id === exclusiveId)}
                 label={option.label}
-                onPick={(id) => onPatch({ [q.code]: toggleMulti(selected, id, exclusiveId) })}
+                onPick={(id) => onPatch({ [q.code]: toggleMulti(selected, id, exclusiveId, q.maxSelect) })}
               />
               {checked && category ? (
                 <div className="sv-sub" role="group" aria-label={t(category.label)}>
+                  {q.subHint ? <p className="sv-sub__hint">{t(q.subHint)}</p> : null}
                   <div className="sv-sub__grid">
                     {category.items.map((item) => (
                       <ChoiceRow
@@ -505,8 +507,7 @@ function NestedChoiceField({
                       />
                     ))}
                   </div>
-                  {picks.includes('Other') && otherKey ? (
-                    <>
+                  <Reveal open={picks.includes('Other') && Boolean(otherKey)}>
                     <label className="sv-fieldlabel" htmlFor={`${q.code}-${category.id}-other`}>
                       {`${t(category.label)}: ${t('Other')}`}
                     </label>
@@ -514,31 +515,28 @@ function NestedChoiceField({
                       id={`${q.code}-${category.id}-other`}
                       className="sv-area"
                       maxLength={200}
-                      value={typeof details[otherKey] === 'string' ? (details[otherKey] as string) : ''}
-                      onChange={(event) => setDetails({ ...details, [otherKey]: event.target.value })}
+                      value={otherKey && typeof details[otherKey] === 'string' ? (details[otherKey] as string) : ''}
+                      onChange={(event) => otherKey && setDetails({ ...details, [otherKey]: event.target.value })}
                     />
-                    </>
-                  ) : null}
+                  </Reveal>
                 </div>
               ) : null}
             </div>
           );
         })}
       </div>
-      {selected.includes('other') ? (
-        <>
-          <label className="sv-fieldlabel" htmlFor={`${q.code}-other-input`}>
-            {t('Other problem')}
-          </label>
-          <textarea
-            id={`${q.code}-other-input`}
-            className="sv-area"
-            maxLength={200}
-            value={other}
-            onChange={(event) => onPatch({ [otherCode]: event.target.value })}
-          />
-        </>
-      ) : null}
+      <Reveal open={selected.includes('other')}>
+        <label className="sv-fieldlabel" htmlFor={`${q.code}-other-input`}>
+          {t('Other problem')}
+        </label>
+        <textarea
+          id={`${q.code}-other-input`}
+          className="sv-area"
+          maxLength={200}
+          value={other}
+          onChange={(event) => onPatch({ [otherCode]: event.target.value })}
+        />
+      </Reveal>
       <ErrorLine id={errorId} message={message} />
     </Card>
   );

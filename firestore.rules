@@ -438,7 +438,7 @@ service cloud.firestore {
     function interviewInterestShapeOk() {
       return request.resource.data.keys().hasOnly([
           'email', 'interviewFormat', 'preferredDate', 'preferredClock', 'preferredDays',
-          'preferredTime', 'preferredTimeOther', 'addressAs', 'contactStatus', 'submittedAt'
+          'preferredTime', 'preferredTimeOther', 'addressAs', 'preferredName', 'contactStatus', 'submittedAt'
         ])
         && request.resource.data.keys().hasAll([
           'email', 'interviewFormat', 'preferredDate', 'preferredClock', 'preferredDays',
@@ -461,6 +461,9 @@ service cloud.firestore {
         && (!('preferredTimeOther' in request.resource.data)
           || (request.resource.data.preferredTimeOther is string
             && request.resource.data.preferredTimeOther.size() <= 200))
+        && (!('preferredName' in request.resource.data)
+          || (request.resource.data.preferredName is string
+            && request.resource.data.preferredName.size() <= 80))
         && (!('addressAs' in request.resource.data)
           || request.resource.data.addressAs in [
             "Ma'am", 'Sir', 'Mr.', 'Ms. or Miss', 'Mrs.', 'Mx.', 'No preference'

@@ -226,21 +226,6 @@
    }
   },
   {
-   "id": "s26",
-   "title": "Other problems you face",
-   "subtitle": "Tell us about problems in the community, including ones we did not ask about.",
-   "notes": [
-    {
-     "kind": "intro",
-     "text": "This part helps us find problems we may have missed. Please do not write names. Describe the situation only."
-    }
-   ],
-   "review": {
-    "code": "O",
-    "title": "Open problem discovery"
-   }
-  },
-  {
    "id": "FEAT",
    "title": "Feature interest",
    "subtitle": "How much each possible online HOA service would matter to you, and what you would want first.",
@@ -349,59 +334,6 @@
     "O-ROUTE"
    ],
    "sectionTitle": "About your household"
-  },
-  {
-   "code": "A3",
-   "stepId": "OPEN",
-   "type": "single",
-   "text": "How many people live in the unit?",
-   "columns": 2,
-   "layout": [
-    "survey-bento",
-    "bento-col"
-   ],
-   "options": [
-    {
-     "id": "1",
-     "label": "1"
-    },
-    {
-     "id": "2",
-     "label": "2"
-    },
-    {
-     "id": "3",
-     "label": "3"
-    },
-    {
-     "id": "4",
-     "label": "4"
-    },
-    {
-     "id": "5",
-     "label": "5"
-    },
-    {
-     "id": "6+",
-     "label": "6 or more"
-    },
-    {
-     "id": "No one lives in the unit right now",
-     "label": "No one lives in the unit right now",
-     "wide": true,
-     "showWhen": {
-      "op": "in",
-      "q": "A1",
-      "value": [
-       2,
-       3
-      ]
-     }
-    }
-   ],
-   "objective": [
-    "O-ROUTE"
-   ]
   },
   {
    "code": "A2",
@@ -924,73 +856,6 @@
    "naLabel": "I have not tried to reach them"
   },
   {
-   "code": "S6",
-   "stepId": "s7",
-   "type": "likert",
-   "text": "How polite are HOA staff and officers when you deal with them?",
-   "scale": "agreement",
-   "allowNA": true,
-   "showWhen": {
-    "op": "and",
-    "args": [
-     {
-      "op": "and",
-      "args": [
-       {
-        "op": "or",
-        "args": [
-         {
-          "op": "in",
-          "q": "S3",
-          "value": [
-           1,
-           2,
-           3
-          ]
-         },
-         {
-          "op": "in",
-          "q": "S5",
-          "value": [
-           1,
-           2,
-           3
-          ]
-         }
-        ]
-       },
-       {
-        "op": "neq",
-        "q": "A11",
-        "value": "no_transaction_yet"
-       }
-      ]
-     },
-     {
-      "op": "notIn",
-      "q": "A10",
-      "value": [
-       "household_member",
-       "caregiver_or_rep",
-       "owner_or_landlord"
-      ]
-     }
-    ]
-   },
-   "skipCode": "not_shown",
-   "objective": [
-    "O-GEN"
-   ],
-   "scaleLabels": [
-    "Very rude",
-    "Somewhat rude",
-    "Neither rude nor polite",
-    "Somewhat polite",
-    "Very polite"
-   ],
-   "naLabel": "I have not dealt with them"
-  },
-  {
    "code": "S7",
    "stepId": "s7",
    "type": "likert",
@@ -1125,6 +990,221 @@
     "Very easy"
    ],
    "naLabel": "I have not made a request"
+  },
+  {
+   "stepId": "s7",
+   "code": "S12",
+   "type": "single",
+   "text": "The last time you submitted a form or request to the HOA, how many days did it take to get it approved or signed?",
+   "options": [
+    {
+     "id": "same_day",
+     "label": "Same day"
+    },
+    {
+     "id": "1_2",
+     "label": "1 to 2 days"
+    },
+    {
+     "id": "3_5",
+     "label": "3 to 5 days"
+    },
+    {
+     "id": "6_10",
+     "label": "6 to 10 days"
+    },
+    {
+     "id": "over_10",
+     "label": "More than 10 days"
+    },
+    {
+     "id": "no_answer",
+     "label": "Still waiting or never got an answer"
+    },
+    {
+     "id": "not_submitted",
+     "label": "I have not submitted anything"
+    }
+   ],
+   "skipCode": "not_shown",
+   "showWhen": {
+    "op": "and",
+    "args": [
+     {
+      "op": "neq",
+      "q": "A11",
+      "value": "no_transaction_yet"
+     },
+     {
+      "op": "notIn",
+      "q": "A10",
+      "value": [
+       "household_member",
+       "caregiver_or_rep",
+       "owner_or_landlord"
+      ]
+     }
+    ]
+   },
+   "objective": [
+    "O2.1",
+    "O-GEN"
+   ]
+  },
+  {
+   "stepId": "s7",
+   "code": "S13",
+   "type": "single",
+   "text": "That time, did you know how long it would take?",
+   "options": [
+    {
+     "id": "told",
+     "label": "Yes, I was told"
+    },
+    {
+     "id": "rough",
+     "label": "I had a rough idea"
+    },
+    {
+     "id": "no_idea",
+     "label": "No, I had no idea"
+    }
+   ],
+   "skipCode": "not_shown",
+   "showWhen": {
+    "op": "and",
+    "args": [
+     {
+      "op": "neq",
+      "q": "A11",
+      "value": "no_transaction_yet"
+     },
+     {
+      "op": "notIn",
+      "q": "A10",
+      "value": [
+       "household_member",
+       "caregiver_or_rep",
+       "owner_or_landlord"
+      ]
+     },
+     {
+      "op": "neq",
+      "q": "S12",
+      "value": "not_submitted"
+     }
+    ]
+   },
+   "objective": [
+    "O2.1",
+    "O-GEN"
+   ]
+  },
+  {
+   "stepId": "s7",
+   "code": "S14",
+   "type": "multi",
+   "text": "That time, how did you find out if it was received, approved, or signed? Select all that apply.",
+   "options": [
+    {
+     "id": "visited",
+     "label": "I went to the office"
+    },
+    {
+     "id": "called",
+     "label": "I called"
+    },
+    {
+     "id": "facebook",
+     "label": "I messaged on Facebook"
+    },
+    {
+     "id": "hoa_contacted",
+     "label": "The HOA texted or called me"
+    },
+    {
+     "id": "could_not",
+     "label": "I could not find out"
+    }
+   ],
+   "exclusiveId": "could_not",
+   "skipCode": "not_shown",
+   "showWhen": {
+    "op": "and",
+    "args": [
+     {
+      "op": "neq",
+      "q": "A11",
+      "value": "no_transaction_yet"
+     },
+     {
+      "op": "notIn",
+      "q": "A10",
+      "value": [
+       "household_member",
+       "caregiver_or_rep",
+       "owner_or_landlord"
+      ]
+     },
+     {
+      "op": "neq",
+      "q": "S12",
+      "value": "not_submitted"
+     }
+    ]
+   },
+   "objective": [
+    "O2.1",
+    "O-GEN"
+   ]
+  },
+  {
+   "stepId": "s7",
+   "code": "S15",
+   "type": "single",
+   "text": "In the past 12 months, how many times did you go to the HOA office and find that what you needed was not ready yet?",
+   "options": [
+    {
+     "id": "never",
+     "label": "Never"
+    },
+    {
+     "id": "once",
+     "label": "Once"
+    },
+    {
+     "id": "2_3_times",
+     "label": "2 to 3 times"
+    },
+    {
+     "id": "4_plus",
+     "label": "4 or more times"
+    }
+   ],
+   "skipCode": "not_shown",
+   "showWhen": {
+    "op": "and",
+    "args": [
+     {
+      "op": "neq",
+      "q": "A11",
+      "value": "no_transaction_yet"
+     },
+     {
+      "op": "notIn",
+      "q": "A10",
+      "value": [
+       "household_member",
+       "caregiver_or_rep",
+       "owner_or_landlord"
+      ]
+     }
+    ]
+   },
+   "objective": [
+    "O2.1",
+    "O-GEN"
+   ]
   },
   {
    "code": "S9_a",
@@ -1352,7 +1432,7 @@
    "code": "S11",
    "stepId": "s7",
    "type": "likert",
-   "text": "How well do the set days for releasing and signing HOA documents fit your schedule?",
+   "text": "How would you rate the set days for releasing and signing HOA documents, in terms of fitting your schedule?",
    "scale": "agreement",
    "showWhen": {
     "op": "and",
@@ -1380,11 +1460,11 @@
    ],
    "allowNA": false,
    "scaleLabels": [
-    "Very poorly",
-    "Poorly",
-    "Somewhat",
-    "Well",
-    "Very well"
+    "Very poor",
+    "Poor",
+    "Fair",
+    "Good",
+    "Excellent"
    ]
   },
   {
@@ -2404,6 +2484,65 @@
    ]
   },
   {
+   "code": "AM15",
+   "stepId": "M-AMEN",
+   "type": "likert",
+   "text": "How helpful would it be to receive a digital copy of your receipt or proof of reservation that you can also print yourself?",
+   "scale": "agreement",
+   "skipCode": "not_shown",
+   "showWhen": {
+    "op": "and",
+    "args": [
+     {
+      "op": "and",
+      "args": [
+       {
+        "op": "notIncludes",
+        "q": "AM1",
+        "value": "none"
+       },
+       {
+        "op": "notIncludes",
+        "q": "AM1",
+        "value": "did_not_know"
+       }
+      ]
+     },
+     {
+      "op": "and",
+      "args": [
+       {
+        "op": "neq",
+        "q": "A11",
+        "value": "no_transaction_yet"
+       },
+       {
+        "op": "notIn",
+        "q": "A10",
+        "value": [
+         "household_member",
+         "caregiver_or_rep",
+         "owner_or_landlord"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "objective": [
+    "O2.1"
+   ],
+   "allowNA": false,
+   "subtitle": "",
+   "scaleLabels": [
+    "Not helpful",
+    "Slightly helpful",
+    "Somewhat helpful",
+    "Very helpful",
+    "Extremely helpful"
+   ]
+  },
+  {
    "code": "AM9",
    "stepId": "M-AMEN",
    "type": "likert",
@@ -2892,7 +3031,7 @@
    "scaleLabels": [
     "Very unlikely",
     "Unlikely",
-    "Not sure",
+    "Neither likely nor unlikely",
     "Likely",
     "Very likely"
    ]
@@ -4252,20 +4391,37 @@
   {
    "code": "AN11",
    "stepId": "AN-3",
-   "type": "likert",
-   "text": "How okay is it for you that an amenity marked \"Reserved\" or \"Closed\" does not show the household's name?",
-   "scale": "agreement",
+   "type": "multi",
+   "text": "When an amenity is not available on a date, what do you need to see? Select all that apply.",
+   "options": [
+    {
+     "id": "reserved",
+     "label": "That it is reserved"
+    },
+    {
+     "id": "maintenance",
+     "label": "That it is under maintenance or repair"
+    },
+    {
+     "id": "event",
+     "label": "That there is an HOA event or meeting"
+    },
+    {
+     "id": "status_only",
+     "label": "Only that it is not available (the reason does not matter)"
+    },
+    {
+     "id": "do_not_use",
+     "label": "I do not use the amenities"
+    }
+   ],
+   "exclusiveId": "status_only",
+   "alsoExclusiveIds": [
+    "do_not_use"
+   ],
    "objective": [
     "O2.1",
     "O2.5"
-   ],
-   "allowNA": false,
-   "scaleLabels": [
-    "Not at all okay",
-    "A little okay",
-    "Somewhat okay",
-    "Mostly okay",
-    "Completely okay"
    ]
   },
   {
@@ -7531,47 +7687,58 @@
    "options": [
     {
      "id": "noise",
-     "label": "Noise"
+     "label": "Noise",
+     "note": "Loud music or gatherings that disturb your rest."
     },
     {
      "id": "parking",
-     "label": "Parking or blocked driveways"
+     "label": "Parking or blocked driveways",
+     "note": "Vehicles parked where they block your driveway or narrow the road."
     },
     {
      "id": "garbage",
-     "label": "Garbage or sanitation"
+     "label": "Garbage or sanitation",
+     "note": "Garbage that is not collected on time, or dirty areas in the street."
     },
     {
      "id": "pets",
-     "label": "Pets"
+     "label": "Pets",
+     "note": "Stray or loose animals, or pet waste left in public areas."
     },
     {
      "id": "speeding",
-     "label": "Speeding or traffic"
+     "label": "Speeding or traffic",
+     "note": "Vehicles that drive too fast or cause heavy traffic on your street."
     },
     {
      "id": "construction",
-     "label": "Construction or renovation"
+     "label": "Construction or renovation",
+     "note": "Noise or materials left in the street from work on a nearby house."
     },
     {
      "id": "home_business",
-     "label": "Home business activity"
+     "label": "Home business activity",
+     "note": "A nearby home business that brings noise or frequent customers."
     },
     {
      "id": "visitors",
-     "label": "Visitors or loitering"
+     "label": "Visitors or loitering",
+     "note": "People who stay around the street for a long time without a clear reason, or visitors who cause a disturbance."
     },
     {
      "id": "upkeep",
-     "label": "Property upkeep"
+     "label": "Property upkeep",
+     "note": "A nearby house or lot that is not kept clean or maintained, such as overgrown grass or a damaged fence."
     },
     {
      "id": "other",
-     "label": "Other"
+     "label": "Other",
+     "note": "A concern that is not listed above."
     },
     {
      "id": "none",
-     "label": "None of these"
+     "label": "None of these",
+     "note": "You did not experience any of these concerns in the past 12 months."
     }
    ],
    "exclusiveId": "none",
@@ -8100,7 +8267,7 @@
    "scaleLabels": [
     "Very unlikely",
     "Unlikely",
-    "Not sure",
+    "Neither likely nor unlikely",
     "Likely",
     "Very likely"
    ]
@@ -8203,61 +8370,64 @@
    "code": "CC14",
    "stepId": "M-CONCERN",
    "type": "likert",
-   "text": "How well is noise in your neighborhood kept at a reasonable level?",
+   "text": "How would you rate noise control in your neighborhood?",
    "scale": "agreement",
    "objective": [
-    "O-GEN"
+    "O1",
+    "O2.1"
    ],
    "allowNA": false,
    "scaleLabels": [
-    "Very poorly",
-    "Poorly",
-    "Somewhat",
-    "Well",
-    "Very well"
+    "Very poor",
+    "Poor",
+    "Fair",
+    "Good",
+    "Excellent"
    ]
   },
   {
    "code": "CC15",
    "stepId": "M-CONCERN",
    "type": "likert",
-   "text": "How well is parking in your neighborhood kept in order?",
+   "text": "How would you rate parking order in your neighborhood?",
    "scale": "agreement",
    "objective": [
-    "O-GEN"
+    "O1",
+    "O2.1"
    ],
    "allowNA": false,
    "scaleLabels": [
-    "Very poorly",
-    "Poorly",
-    "Somewhat",
-    "Well",
-    "Very well"
+    "Very poor",
+    "Poor",
+    "Fair",
+    "Good",
+    "Excellent"
    ]
   },
   {
    "code": "CC16",
    "stepId": "M-CONCERN",
    "type": "likert",
-   "text": "How well are garbage and sanitation managed in your neighborhood?",
+   "text": "How would you rate garbage and sanitation management in your neighborhood?",
    "scale": "agreement",
    "objective": [
-    "O-GEN"
+    "O1",
+    "O2.1"
    ],
    "allowNA": false,
    "scaleLabels": [
-    "Very poorly",
-    "Poorly",
-    "Somewhat",
-    "Well",
-    "Very well"
+    "Very poor",
+    "Poor",
+    "Fair",
+    "Good",
+    "Excellent"
    ]
   },
   {
    "code": "CC17",
    "stepId": "M-CONCERN",
    "type": "likert",
-   "text": "How well are pets in your neighborhood kept under control?",
+   "text": "How would you rate pet control in your neighborhood?",
    "scale": "agreement",
    "showWhen": {
     "op": "or",
@@ -8280,15 +8450,16 @@
    },
    "skipCode": "not_shown",
    "objective": [
-    "O-GEN"
+    "O1",
+    "O2.1"
    ],
    "allowNA": false,
    "scaleLabels": [
-    "Very poorly",
-    "Poorly",
-    "Somewhat",
-    "Well",
-    "Very well"
+    "Very poor",
+    "Poor",
+    "Fair",
+    "Good",
+    "Excellent"
    ]
   },
   {
@@ -8318,8 +8489,8 @@
    },
    "skipCode": "not_shown",
    "objective": [
-    "O2.4",
-    "O-GEN"
+    "O1",
+    "O2.4"
    ],
    "allowNA": false,
    "scaleLabels": [
@@ -8357,7 +8528,8 @@
    },
    "skipCode": "not_shown",
    "objective": [
-    "O-GEN"
+    "O1",
+    "O2.1"
    ],
    "allowNA": false,
    "scaleLabels": [
@@ -8511,6 +8683,180 @@
     "Quite a bit",
     "Very much"
    ]
+  },
+  {
+   "stepId": "M-CONCERN",
+   "code": "CC25",
+   "type": "nested_multi",
+   "text": "If the HOA had an online ticket system, which of these concerns would you be most likely to report? Select up to 3.",
+   "categories": [
+    {
+     "id": "water_supply",
+     "label": "Water supply or interruptions",
+     "items": [
+      "Frequent water interruptions or no water supply",
+      "Water interruptions happen without advance notice",
+      "Scheduled interruptions are announced too late",
+      "Water stays out for many hours or days",
+      "Low water pressure",
+      "Dirty, discolored, or foul-smelling water",
+      "Leaking or broken water pipes are not repaired quickly",
+      "No alternative water source during outages (tanker or refill)",
+      "Other"
+     ]
+    },
+    {
+     "id": "electricity_power",
+     "label": "Power interruptions or electrical hazards",
+     "items": [
+      "Frequent power interruptions",
+      "Power outages with no announcement",
+      "Hanging, exposed, or unsafe electrical wires",
+      "Power problem reported but not followed up",
+      "Voltage drops or flickering lights",
+      "Appliances damaged by power surges",
+      "Electric posts that are leaning, damaged, or too close to houses",
+      "Other"
+     ]
+    },
+    {
+     "id": "garbage_collection",
+     "label": "Garbage collection",
+     "items": [
+      "Missed collection days",
+      "Garbage left uncollected for days",
+      "Improper waste segregation not enforced",
+      "Foul odor or pests from garbage areas",
+      "Garbage trucks come at inconvenient or noisy hours",
+      "Not enough trash bins or collection points",
+      "Other"
+     ]
+    },
+    {
+     "id": "street_lights",
+     "label": "Street lights",
+     "items": [
+      "Lights not working",
+      "Areas that are too dark at night",
+      "Repairs take too long",
+      "Lights stay on during the day",
+      "Flickering or dim lights",
+      "Lights are blocked by trees or poles",
+      "Other"
+     ]
+    },
+    {
+     "id": "roads_drainage",
+     "label": "Roads or drainage",
+     "items": [
+      "Potholes or damaged roads",
+      "Flooding or poor drainage",
+      "Blocked or clogged drains",
+      "Road repairs are slow or left unfinished",
+      "Missing or faded road signs and markings",
+      "Floodwater stays for hours after the rain",
+      "Broken or uncovered drain covers",
+      "Other"
+     ]
+    },
+    {
+     "id": "noise_curfew",
+     "label": "Noise or curfew concerns",
+     "items": [
+      "Loud parties or gatherings",
+      "Construction noise outside allowed hours",
+      "Videoke or loud music at night",
+      "Loud vehicles or motorcycles passing at night",
+      "Noise complaints are not acted on",
+      "Noise from home-based shops or nearby businesses",
+      "Other"
+     ]
+    },
+    {
+     "id": "parking",
+     "label": "Parking",
+     "items": [
+      "Double parking",
+      "Not enough visitor parking",
+      "Vehicles blocking driveways or roads",
+      "Parking in front of other homes without permission",
+      "Illegal parking near the gate or on corners",
+      "People breaking parking rules are not reminded or penalized",
+      "Large vehicles or trucks parked on the street for long periods",
+      "Other"
+     ]
+    },
+    {
+     "id": "security_patrol",
+     "label": "Security patrol",
+     "items": [
+      "Guards not visible or not patrolling regularly",
+      "Guards respond slowly to concerns",
+      "Long queues or delays at the gate",
+      "Guards are not alert or are away from their posts",
+      "Strangers or unregistered vehicles enter easily",
+      "Incidents or lost items are not followed up",
+      "Other"
+     ]
+    },
+    {
+     "id": "pet_animal",
+     "label": "Pet or animal concerns",
+     "items": [
+      "Stray animals",
+      "Pets not kept leashed or contained",
+      "Noise from animals",
+      "Pet waste left on streets or common areas",
+      "Aggressive or biting animals",
+      "Stray animals scatter garbage",
+      "Other"
+     ]
+    },
+    {
+     "id": "facilities_amenities",
+     "label": "Common areas or facilities",
+     "items": [
+      "Clubhouse, court, or playground not well maintained",
+      "Gate or perimeter fence damaged",
+      "Overgrown grass or untrimmed trees in common areas",
+      "Facility reservation is difficult or unclear",
+      "Facilities are closed or hard to access",
+      "Facilities are dirty or lack basic supplies",
+      "Playground or court equipment is unsafe",
+      "Other"
+     ]
+    },
+    {
+     "id": "neighbor_disputes",
+     "label": "Disputes between neighbors",
+     "items": [
+      "Boundary or fence disagreements",
+      "Neighbor complaint not settled",
+      "Walkways or shared spaces are obstructed",
+      "Harassment or rude behavior by neighbors",
+      "Shared drainage or tree branches cause conflict",
+      "Other"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "id": "none_of_these",
+     "label": "None of these"
+    },
+    {
+     "id": "other",
+     "label": "Other"
+    }
+   ],
+   "exclusiveId": "none_of_these",
+   "maxSelect": 3,
+   "subHint": "Tick any that apply, or none.",
+   "objective": [
+    "O2.1"
+   ],
+   "subtitle": "You send your concern on the website, and it is saved as a ticket that you can open at any time to see whether the HOA has received it and what has been done about it.",
+   "sectionTitle": "Reporting a concern online"
   },
   {
    "code": "HR1",
@@ -9426,215 +9772,6 @@
    ]
   },
   {
-   "code": "O1",
-   "stepId": "s26",
-   "type": "nested_multi",
-   "text": "Besides what was asked, which of these HOA-related problems have you experienced? Select all that apply.",
-   "exclusiveId": "none_of_these",
-   "categories": [
-    {
-     "id": "water_supply",
-     "label": "Water supply or interruptions",
-     "items": [
-      "Frequent water interruptions or no water supply",
-      "Water interruptions happen without advance notice",
-      "Scheduled interruptions are announced too late",
-      "Water stays out for many hours or days",
-      "Low water pressure",
-      "Dirty, discolored, or foul-smelling water",
-      "Leaking or broken water pipes are not repaired quickly",
-      "No alternative water source during outages (tanker or refill)",
-      "Unclear who to contact or how to report a water problem",
-      "No updates on when the water will return",
-      "Other"
-     ]
-    },
-    {
-     "id": "electricity_power",
-     "label": "Power interruptions or electrical hazards",
-     "items": [
-      "Frequent power interruptions",
-      "Power outages with no announcement",
-      "Hanging, exposed, or unsafe electrical wires",
-      "Slow follow-up on reported power problems",
-      "Voltage drops or flickering lights",
-      "Appliances damaged by power surges",
-      "Electric posts that are leaning, damaged, or too close to houses",
-      "Other"
-     ]
-    },
-    {
-     "id": "garbage_collection",
-     "label": "Garbage collection",
-     "items": [
-      "Missed collection days",
-      "Collection schedule is unclear",
-      "Garbage left uncollected for days",
-      "Improper waste segregation not enforced",
-      "Foul odor or pests from garbage areas",
-      "Garbage trucks come at inconvenient or noisy hours",
-      "Not enough trash bins or collection points",
-      "Other"
-     ]
-    },
-    {
-     "id": "street_lights",
-     "label": "Street lights",
-     "items": [
-      "Lights not working",
-      "Areas that are too dark at night",
-      "Repairs take too long",
-      "Lights stay on during the day",
-      "Flickering or dim lights",
-      "Unclear who to report a broken light to",
-      "Lights are blocked by trees or poles",
-      "Other"
-     ]
-    },
-    {
-     "id": "roads_drainage",
-     "label": "Roads or drainage",
-     "items": [
-      "Potholes or damaged roads",
-      "Flooding or poor drainage",
-      "Blocked or clogged drains",
-      "Road repairs are slow or left unfinished",
-      "Missing or faded road signs and markings",
-      "Floodwater stays for hours after the rain",
-      "Broken or uncovered drain covers",
-      "Other"
-     ]
-    },
-    {
-     "id": "noise_curfew",
-     "label": "Noise or curfew concerns",
-     "items": [
-      "Loud parties or gatherings",
-      "Construction noise outside allowed hours",
-      "Curfew hours are unclear or unenforced",
-      "Videoke or loud music at night",
-      "Loud vehicles or motorcycles passing at night",
-      "Noise complaints are not acted on",
-      "Noise from home-based shops or nearby businesses",
-      "Other"
-     ]
-    },
-    {
-     "id": "parking",
-     "label": "Parking",
-     "items": [
-      "Not enough visitor parking",
-      "Vehicles blocking driveways or roads",
-      "Parking rules are unclear",
-      "Parking in front of other homes without permission",
-      "Illegal parking near the gate or on corners",
-      "Violators are not reminded or penalized",
-      "Large vehicles or trucks parked on the street for long periods",
-      "Other"
-     ]
-    },
-    {
-     "id": "security_patrol",
-     "label": "Security patrol",
-     "items": [
-      "Guards not visible or not patrolling regularly",
-      "Slow response to concerns",
-      "Procedures are unclear",
-      "Long queues or delays at the gate",
-      "Guards are not alert or are away from their posts",
-      "Strangers or unregistered vehicles enter easily",
-      "Incidents or lost items are not followed up",
-      "Other"
-     ]
-    },
-    {
-     "id": "pet_animal",
-     "label": "Pet or animal concerns",
-     "items": [
-      "Stray animals",
-      "Pets not kept leashed or contained",
-      "Noise from animals",
-      "Pet waste left on streets or common areas",
-      "Aggressive or biting animals",
-      "Stray animals scatter garbage",
-      "Pet rules are unclear or unenforced",
-      "Other"
-     ]
-    },
-    {
-     "id": "facilities_amenities",
-     "label": "Common areas or facilities",
-     "items": [
-      "Clubhouse, court, or playground not well maintained",
-      "Gate or perimeter fence damaged",
-      "Overgrown grass or untrimmed trees in common areas",
-      "Facility reservation is difficult or unclear",
-      "Facilities are closed or hard to access",
-      "Facilities are dirty or lack basic supplies",
-      "Playground or court equipment is unsafe",
-      "Other"
-     ]
-    },
-    {
-     "id": "neighbor_disputes",
-     "label": "Disputes between neighbors",
-     "items": [
-      "Boundary or fence disagreements",
-      "Complaints are not mediated",
-      "Unclear process for filing a complaint",
-      "Walkways or shared spaces are obstructed",
-      "Harassment or rude behavior by neighbors",
-      "Shared drainage or tree branches cause conflict",
-      "Unclear who handles disputes in the HOA",
-      "Other"
-     ]
-    }
-   ],
-   "options": [
-    {
-     "id": "none_of_these",
-     "label": "None of these"
-    },
-    {
-     "id": "other",
-     "label": "Other"
-    }
-   ],
-   "objective": [
-    "O-GEN"
-   ]
-  },
-  {
-   "code": "O2",
-   "stepId": "s26",
-   "type": "text",
-   "text": "Is there any other problem with HOA services that you would like us to know about?",
-   "maxLength": 500,
-   "hints": [
-    {
-     "text": "Please do not write names."
-    }
-   ],
-   "objective": [
-    "O-GEN"
-   ]
-  },
-  {
-   "code": "O3",
-   "stepId": "s26",
-   "type": "text",
-   "text": "What other problems do you and your household face in the community, even if they have nothing to do with the HOA?",
-   "maxLength": 500,
-   "hints": [
-    {
-     "text": "Please do not write names."
-    }
-   ],
-   "objective": [
-    "O-GEN"
-   ]
-  },
-  {
    "code": "FN1",
    "stepId": "FEAT",
    "type": "single",
@@ -9744,7 +9881,7 @@
    "code": "FN4",
    "stepId": "FEAT",
    "type": "single",
-   "text": "How important is this feature to you or your household? Feature: Requests and complaints with status tracking.",
+   "text": "How important is this feature to you or your household? Feature: Checking online if your request or form is received, approved, or ready.",
    "options": [
     {
      "id": "not_important",
@@ -9771,6 +9908,43 @@
      "label": "I do not understand this feature"
     }
    ],
+   "objective": [
+    "O2.1"
+   ],
+   "subtitle": "You send it, then see which step it is on, without going to the office."
+  },
+  {
+   "stepId": "FEAT",
+   "code": "FN17",
+   "type": "single",
+   "text": "How important is this feature to you or your household? Feature: Seeing how many days an approval usually takes before you apply.",
+   "options": [
+    {
+     "id": "not_important",
+     "label": "Not important at all"
+    },
+    {
+     "id": "slightly",
+     "label": "Slightly important"
+    },
+    {
+     "id": "moderately",
+     "label": "Moderately important"
+    },
+    {
+     "id": "very",
+     "label": "Very important"
+    },
+    {
+     "id": "essential",
+     "label": "Essential"
+    },
+    {
+     "id": "not_understood",
+     "label": "I do not understand this feature"
+    }
+   ],
+   "subtitle": "The website shows the usual waiting time for each form or request.",
    "objective": [
     "O2.1"
    ]
@@ -9989,7 +10163,7 @@
    "code": "FN13",
    "stepId": "FEAT",
    "type": "single",
-   "text": "How important is this feature to you or your household? Feature: A version of the website that is easier to see and use.",
+   "text": "How important is this feature to you or your household? Feature: Having forms and notices read aloud.",
    "options": [
     {
      "id": "not_important",
@@ -10071,7 +10245,11 @@
     },
     {
      "id": "requests",
-     "label": "Online requests and complaints with status tracking"
+     "label": "Checking online if your request or form is received, approved, or ready"
+    },
+    {
+     "id": "wait_time",
+     "label": "Seeing how many days an approval usually takes"
     },
     {
      "id": "amenity",
@@ -10079,7 +10257,7 @@
     },
     {
      "id": "accessible",
-     "label": "A version of the website that is easier to see and use"
+     "label": "Having forms and notices read aloud"
     },
     {
      "id": "printable",
@@ -10172,7 +10350,11 @@
     },
     {
      "id": "requests",
-     "label": "Requests and complaints with status tracking"
+     "label": "Checking online if your request or form is received, approved, or ready"
+    },
+    {
+     "id": "wait_time",
+     "label": "Seeing how many days an approval usually takes"
     },
     {
      "id": "amenities",
@@ -10200,7 +10382,7 @@
     },
     {
      "id": "accessible",
-     "label": "A version of the website that is easier to see and use"
+     "label": "Having forms and notices read aloud"
     },
     {
      "id": "none",
@@ -11253,7 +11435,7 @@
    "code": "AC3",
    "stepId": "M-ACCESS",
    "type": "likert",
-   "text": "How helpful would a website that is easier to see, read, and hear be to you or someone in your household using an online form?",
+   "text": "How much help do you or someone in your household need to complete an HOA form?",
    "scale": "agreement",
    "allowNA": true,
    "showWhen": {
@@ -11278,12 +11460,13 @@
    "objective": [
     "O2.1"
    ],
+   "subtitle": "Think of forms such as clearance, vehicle sticker, or tenant registration.",
    "scaleLabels": [
-    "Not helpful",
-    "Slightly helpful",
-    "Somewhat helpful",
-    "Very helpful",
-    "Extremely helpful"
+    "None",
+    "A little",
+    "Some",
+    "A lot",
+    "Full help"
    ],
    "naLabel": "Does not apply to me"
   },
@@ -11312,8 +11495,9 @@
       "op": "in",
       "q": "AC3",
       "value": [
+       5,
        4,
-       5
+       3
       ]
      }
     ]
@@ -11422,7 +11606,7 @@
    "code": "AC7",
    "stepId": "M-ACCESS",
    "type": "likert",
-   "text": "How helpful would words that are easier to read on a small screen be to you or someone in your household using an online form?",
+   "text": "How helpful would it be to save an unfinished HOA form and finish it later?",
    "scale": "agreement",
    "allowNA": true,
    "showWhen": {
@@ -11453,8 +11637,9 @@
         "op": "in",
         "q": "AC3",
         "value": [
+         5,
          4,
-         5
+         3
         ]
        },
        {
@@ -11475,6 +11660,7 @@
    "objective": [
     "O2.1"
    ],
+   "subtitle": "",
    "scaleLabels": [
     "Not helpful",
     "Slightly helpful",
@@ -11488,7 +11674,7 @@
    "code": "AC8",
    "stepId": "M-ACCESS",
    "type": "likert",
-   "text": "How helpful would words and buttons that are easier to see for people with weak eyesight be to you or someone in your household using an online form?",
+   "text": "How helpful would it be to ask HOA staff for help through the website when you or someone in your household gets stuck on a form?",
    "scale": "agreement",
    "allowNA": true,
    "showWhen": {
@@ -11519,8 +11705,9 @@
         "op": "in",
         "q": "AC3",
         "value": [
+         5,
          4,
-         5
+         3
         ]
        },
        {
@@ -11536,6 +11723,7 @@
    "objective": [
     "O2.1"
    ],
+   "subtitle": "",
    "scaleLabels": [
     "Not helpful",
     "Slightly helpful",
@@ -11580,8 +11768,9 @@
         "op": "in",
         "q": "AC3",
         "value": [
+         5,
          4,
-         5
+         3
         ]
        },
        {
@@ -11606,28 +11795,6 @@
    ],
    "naLabel": "Does not apply to me",
    "sectionTitle": "Easier access and support"
-  },
-  {
-   "code": "F6",
-   "stepId": "M-ACCESS",
-   "type": "likert",
-   "text": "How likely are you to use a version of the website that is made to be easier to see and use?",
-   "scale": "likelihood",
-   "review": {
-    "code": "F",
-    "title": "Feature interest"
-   },
-   "showWhen": {
-    "op": "eq",
-    "q": "A4",
-    "value": "yes"
-   },
-   "skipCode": "not_shown",
-   "objective": [
-    "O2.1",
-    "O-GEN"
-   ],
-   "subtitle": "For example, if you have poor eyesight or use a small screen."
   },
   {
    "code": "AC10_a",
@@ -11750,105 +11917,6 @@
     "Completely"
    ],
    "naLabel": "Does not apply to me"
-  },
-  {
-   "code": "AC13",
-   "stepId": "M-ACCESS",
-   "type": "likert",
-   "text": "How helpful would instructions in simple words and short steps be to you or someone in your household using an online service?",
-   "scale": "agreement",
-   "allowNA": true,
-   "showWhen": {
-    "op": "and",
-    "args": [
-     {
-      "op": "or",
-      "args": [
-       {
-        "op": "eq",
-        "q": "A4",
-        "value": "yes"
-       },
-       {
-        "op": "in",
-        "q": "A6",
-        "value": [
-         "55-64",
-         "65+"
-        ]
-       }
-      ]
-     },
-     {
-      "op": "in",
-      "q": "AC5",
-      "value": [
-       1,
-       2,
-       3
-      ]
-     }
-    ]
-   },
-   "skipCode": "not_shown",
-   "objective": [
-    "O2.1"
-   ],
-   "scaleLabels": [
-    "Not helpful",
-    "Slightly helpful",
-    "Somewhat helpful",
-    "Very helpful",
-    "Extremely helpful"
-   ],
-   "naLabel": "Does not apply to me"
-  },
-  {
-   "code": "AC14",
-   "stepId": "M-ACCESS",
-   "type": "likert",
-   "text": "How helpful would a printed copy that is easier to read be to you or someone in your household?",
-   "scale": "agreement",
-   "skipCode": "not_shown",
-   "showWhen": {
-    "op": "and",
-    "args": [
-     {
-      "op": "or",
-      "args": [
-       {
-        "op": "eq",
-        "q": "A4",
-        "value": "yes"
-       },
-       {
-        "op": "in",
-        "q": "A6",
-        "value": [
-         "55-64",
-         "65+"
-        ]
-       }
-      ]
-     },
-     {
-      "op": "eq",
-      "q": "A4",
-      "value": "yes"
-     }
-    ]
-   },
-   "objective": [
-    "O2.1"
-   ],
-   "allowNA": false,
-   "scaleLabels": [
-    "Not helpful",
-    "Slightly helpful",
-    "Somewhat helpful",
-    "Very helpful",
-    "Extremely helpful"
-   ]
   },
   {
    "code": "AC15",

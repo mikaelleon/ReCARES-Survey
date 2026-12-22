@@ -1259,7 +1259,7 @@ const additions: Record<string, QuestionDef[]> = {
     likert("AN8", "s22", "If I could not attend a general assembly, I would want to name an authorized representative through the website.", { showWhen: { op: 'and', args: [HOMEOWNER, { op: 'in', q: 'AN6', value: ['knew_could_not', 'chose_not'] }] } }),
     multi("AN9", "s22", "How do you find out whether an amenity is free on a date you want? Select all that apply.", opts(["visit_or_call", "Visit or call the HOA office"], ["facebook", "Message the HOA on Facebook"], ["notice_board", "Check the notice board"], ["neighbor_or_officer", "Ask a neighbor or officer"], ["cannot_find_out", "I cannot find out"], ["never_tried", "I have never tried"]), { exclusiveId: 'never_tried' }),
     single("AN10", "s22", "In the past 12 months, how many times could you not use an amenity because it was reserved or closed, and you were not told beforehand?", opts(["never", "Never"], ["once", "Once"], ["2_3_times", "2 to 3 times"], ["4_plus", "4 or more times"]), { showWhen: AM_USED }),
-    likert("AN11", "s22", "Seeing an amenity marked \"Reserved\" or \"Closed\" without the name of the household is enough for me."),
+    multi("AN11", "s22", "When an amenity is not available on a date, what do you need to see? Select all that apply.", opts(["reserved", "That it is reserved"], ["maintenance", "That it is under maintenance or repair"], ["event", "That there is an HOA event or meeting"], ["status_only", "Only that it is not available (the reason does not matter)"], ["do_not_use", "I do not use the amenities"]), { exclusiveId: 'status_only', alsoExclusiveIds: ['do_not_use'] }),
     single("AN12", "s22", "How would you prefer to see upcoming HOA events and assemblies?", opts(["calendar", "A calendar"], ["list", "A list of upcoming events"], ["reminders", "Reminder messages only"], ["no_preference", "No preference"])),
     likert("AN13", "s22", "I want to choose which kinds of notices I receive."),
   ],
@@ -1425,7 +1425,7 @@ const OPTIONAL_TRIGGERS: Record<string, Condition> = {
 const OPTIONAL_BY_EXISTING_GATE = ['H3', 'P5', 'TO4', 'CC9', 'CC10', 'CH19', 'CH20'];
 /** Optional items added with the gap analysis. Each carries its own gate on an earlier answer. */
 const OPTIONAL_NEW = [
-  'AM10', 'AM14', 'AN11', 'AN13', 'AC14', 'AC15', 'AV4', 'CC24', 'CN13', 'DA5', 'DF6', 'DF7',
+  'AM10', 'AM14', 'AN13', 'AC14', 'AC15', 'AV4', 'CC24', 'CN13', 'DA5', 'DF6', 'DF7',
   'F16', 'F17', 'F18', 'F19', 'F22', 'F26', 'F28', 'F29', 'F30', 'F31', 'NT3', 'R16', 'SC2',
 ];
 export const OPTIONAL_LIKERT: readonly string[] = [

@@ -196,6 +196,7 @@ describe('interviewInterest', () => {
   for (const addressAs of ADDRESS_OPTIONS) {
     it(`accepts addressAs ${addressAs}`, () => assertSucceeds(add(invite({ addressAs }))));
   }
+  it('accepts the name the form sends', () => assertSucceeds(add(invite({ preferredName: 'Maria' }))));
   it('accepts morning, afternoon, face-to-face and preferredTimeOther', async () => {
     await assertSucceeds(add(invite({ interviewFormat: 'Face-to-face' }, '8', 'AM')));
     await assertSucceeds(add(invite({}, '12', 'PM')));
@@ -221,6 +222,7 @@ describe('interviewInterest', () => {
     'bad part of day': { preferredTime: 'Night' },
     'huge time other': { preferredTimeOther: 'x'.repeat(201) },
     'bad addressAs': { addressAs: 'Lord' },
+    'huge preferredName': { preferredName: 'x'.repeat(81) },
   };
   for (const [name, over] of Object.entries(bad)) {
     it(`rejects ${name}`, () => assertFails(add(invite(over))));

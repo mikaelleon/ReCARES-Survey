@@ -26,11 +26,11 @@ import { loadLiveInstrument } from '@/lib/firebase/instruments';
 import { getSurveyConfig } from '@/lib/firebase/surveyConfig';
 import { DEFAULT_INSTRUMENT } from '@/survey/defaultInstrument';
 import { DRAFT_INSTRUMENT_V2 } from '@/survey/draftInstrumentV2';
+import { DRAFT_INSTRUMENT_V4 } from '@/survey/draftInstrumentV4';
 import {
   activeStepNumbers,
   chunkCodes,
   conditionRefs,
-  countRemainingQuestions,
   firstStepNumber,
   groupQuestionRoots,
   isRequired,
@@ -38,6 +38,7 @@ import {
   nextStepNumber,
   normalizeAnswers as normalizeWith,
   pageProgress,
+  stepChunks,
   previousStepNumber,
   reconcileChunks,
   resolveStepSubtitle,
@@ -289,6 +290,13 @@ function SurveyFlowInner() {
         cancelled = true;
       };
     }
+    // Same for the generated v4: /survey?instrument=v4
+    if (process.env.NODE_ENV !== 'production' && new URLSearchParams(window.location.search).get('instrument') === 'v4') {
+      finish(DEFAULT_SURVEY_CONFIG, structuredClone(DRAFT_INSTRUMENT_V4));
+      return () => {
+        cancelled = true;
+      };
+    }
     const fallback = window.setTimeout(() => finish(DEFAULT_SURVEY_CONFIG, DEFAULT_INSTRUMENT), 8000);
     void getSurveyConfig()
       .then(async (config) => ({ config, live: await loadLiveInstrument(config) }))
@@ -314,7 +322,6 @@ function SurveyFlowInner() {
   const lastActive = active[active.length - 1] ?? stepCount;
   const stepDef = instrument.steps[step - 1];
   const surveyProgress = useSurveyProgress(instrument, answers);
-  const questionTotal = useMemo(() => countRemainingQuestions(instrument, {}).total, [instrument]);
 
   // The cards of this step, split into pages. While the respondent stays on the step the split is
   // frozen (`lock`), so answering never moves a card to another page under their finger.
@@ -690,6 +697,21 @@ function SurveyFlowInner() {
 
   if (!ready) return null;
 
+  const privacyBody = (
+    <>
+      <p className="sx-privacy__text"><RichText text={t(COPY.privacyPurpose)} /></p>
+      <p className="sx-privacy__text"><RichText text={t(COPY.privacyChoice)} /></p>
+      <p className="sx-privacy__text"><RichText text={t(COPY.privacyData)} /></p>
+      <p className="sx-privacy__text"><RichText text={t(COPY.privacyInterview)} /></p>
+      <p className="sx-privacy__text"><RichText text={t(COPY.privacyAnonymity)} /></p>
+      <p className="sx-privacy__text"><RichText text={t(COPY.privacyStorage)} /></p>
+      <p className="sx-privacy__text">
+        {t(COPY.privacyContact)}{' '}
+        <a href="/#contact" target="_blank" rel="noopener noreferrer">{t(COPY.privacyContactLink)}</a>.
+      </p>
+    </>
+  );
+
   const title =
     screen === 'welcome'
       ? 'Resident Needs Assessment Survey'
@@ -709,7 +731,18 @@ function SurveyFlowInner() {
   // rule out are not counted.
   const countedRoster = roster.filter((item) => item.plan !== 'hidden');
   const pageNo = Math.max(1, countedRoster.findIndex((item) => item.number === step) + 1);
-  const pageText = `${t('Page')} ${pageNo} ${t('of')} ${Math.max(1, countedRoster.length)}`;
+  // A long page is shown in parts. Say which part, so "Page 8 of 14" never hides that more follows.
+  const partsText = chunks.length > 1 ? `${t('Part')} ${chunkIndex + 1} ${t('of')} ${chunks.length}` : '';
+  const pageText = `${t('Page')} ${pageNo} ${t('of')} ${Math.max(1, countedRoster.length)}${partsText ? ` · ${partsText}` : ''}`;
+  // How many parts each shown page has right now; the current page uses its frozen split.
+  const partsOf = new Map<number, number>();
+  roster.forEach((item) => {
+    if (!item.shown) return;
+    const def = instrument.steps[item.number - 1];
+    if (!def) return;
+    const count = item.number === step ? chunks.length : stepChunks(instrument, def.id, answers).length;
+    if (count > 1) partsOf.set(item.number, count);
+  });
   const leftWord = uiLang === 'FIL' ? 'natitira' : 'left';
   const leftShort = `${surveyProgress.remaining} ${leftWord}`;
   const arrowBack = <ArrowLeft size={18} strokeWidth={2.4} aria-hidden="true" />;
@@ -717,7 +750,6 @@ function SurveyFlowInner() {
   const lastPageOfSurvey =
     screen === 'step' && chunkIndex >= chunks.length - 1 && nextStepNumber(instrument, answers, step) == null;
   const nextLabel = lastPageOfSurvey ? t('Review answers') : t('Next');
-  const roundedTotal = Math.max(10, Math.round(questionTotal / 10) * 10);
   const onSteps = screen === 'step' || screen === 'review';
   let gapTotal = 0;
   access.missing.forEach((count) => {
@@ -745,6 +777,9 @@ function SurveyFlowInner() {
               done={access.done}
               reviewReachable={access.review}
               missing={access.missing}
+              parts={partsOf}
+              part={chunkIndex}
+              visitedThrough={Math.max(lastStepReached, step)}
               titleOf={(n) => t(resolveStepTitle(instrument.steps[n - 1]!, answers))}
               label={screen === 'review' ? t('Review') : leftShort}
               labelLong={screen === 'review' ? t('Review') : `${pageText} · ${leftShort}`}
@@ -813,29 +848,22 @@ function SurveyFlowInner() {
                     </div>
                   ) : null}
                   <section className="survey-card sx-intro" aria-label={t('About this survey')}>
-                    <p><RichText text={t(COPY.welcomeAbout)} /></p>
-                    <p><RichText text={t(COPY.welcomeLength).replace('{n}', String(roundedTotal))} /></p>
+                    <p><RichText text={t(COPY.welcomeSummary)} /></p>
+                    <ul>
+                      {[COPY.welcomePoint1, COPY.welcomePoint2, COPY.welcomePoint3, COPY.welcomePoint4, COPY.welcomePoint5].map((point) => (
+                        <li key={point}><RichText text={t(point)} /></li>
+                      ))}
+                    </ul>
                   </section>
-                  <section className="survey-card sx-privacy" aria-labelledby="sx-privacy-title">
-                    <h2 className="sx-privacy__title" id="sx-privacy-title">{t(COPY.privacyTitle)}</h2>
-                    <p className="sx-privacy__text"><RichText text={t(COPY.privacyPurpose)} /></p>
-                    <p className="sx-privacy__text"><RichText text={t(COPY.privacyData)} /></p>
-                    <p className="sx-privacy__text"><RichText text={t(COPY.privacyAnonymity)} /></p>
-                    <p className="sx-privacy__text"><RichText text={t(COPY.privacyStorage)} /></p>
-                    <p className="sx-privacy__text">{t(COPY.privacyInterview)}</p>
-                    <p className="sx-privacy__text">
-                      {t(COPY.privacyContact)}{' '}
-                      <a href="/#contact" target="_blank" rel="noopener noreferrer">{t(COPY.privacyContactLink)}</a>.
-                    </p>
-                  </section>
+                  <details className="survey-card sx-privacy sx-privacy--fold">
+                    <summary>{t(COPY.privacyMore)}</summary>
+                    {privacyBody}
+                  </details>
                   {hasDraft ? <p className="survey-resume-note sx-note">{t(COPY.resume)}</p> : null}
                   {reconsent ? <p className="sx-note">{t(COPY.reconsent)}</p> : null}
                   {!hasDraft || reconsent ? (
                     <div className={errors.consent ? 'survey-card survey-card--error' : 'survey-card'}>
-                      <div className="na-q" id="consent-label">
-                        {t(COPY.consentHeading)}
-                      </div>
-                      <div className="na-checks" role="group" aria-labelledby="consent-label">
+                      <div className="na-checks" role="group" aria-label={t('Consent')}>
                         <label className="na-check">
                           <input
                             id="E1-input"

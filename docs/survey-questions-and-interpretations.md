@@ -4,7 +4,7 @@ Source: the generated v4 instrument (`survey/instrumentV4.json`, built from `sur
 
 **Versioning rule:** v3 is published and read-only. v4 is a new draft. Do not merge v3 and v4 responses for a code whose wording or answer list changed. Analyze them separately.
 
-> Count note: this file lists 265 question rows in 24 categories on 20 pages, counted from the rows below.
+> Count note: this file lists 262 question rows in 23 categories on 19 pages, counted from the rows below.
 
 ## How to read
 
@@ -12,7 +12,7 @@ Source: the generated v4 instrument (`survey/instrumentV4.json`, built from `sur
 - **Objective**: the project objective(s) the question serves, primary first. The adviser asked that every question match an objective, so the team can explain why each feature exists. The codes are listed in "Objective codes" below.
 - **Per-answer meaning**: the plain-language sentence for each choice.
 - **Scales**: scale questions use direct questions with their own five labels, low to high (shown under Possible answers). Follow-up rules read the position 1 to 5. N/A, where offered, never signals.
-- **(reverse)**: reverse-coded; flip before combining scores. Items: S2, H2, CC23, B8, AV4, DA5, AC2.
+- **(reverse)**: reverse-coded; flip before combining scores. Items: S2, H2, CC23, B8, AV4, DA5, AC2, AC3.
 - **Shown to**: the rule that decides when the question is asked. Resident types come from A1: 1 owner living in unit, 2 OFW owner, 3 absentee owner, 4 household member of homeowner, 5 tenant/lessee, 6 household member of tenant.
 - **General resident**: someone with no HOA transaction experience to report. That is a resident whose answer to A10 is another household member, a caregiver or representative, or the owner or landlord (tenants only), or who answered "I have not done any HOA transaction" in A11 (A11 is asked only of handlers). General residents skip the experience questions (see "General resident gating" at the end) and still answer awareness, interest, and preference questions.
 - Hidden questions are stored as `not_shown`. "Prefer not to say" is an answer, not a blank.
@@ -25,9 +25,9 @@ Every question carries an objective code (see `survey/objectives.ts`). Codes fol
 
 | Code | Objective | Paper reference | Questions |
 |---|---|---|---|
-| O-GEN | Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA | 1.3 general objective (aim of the study) | 39 |
-| O1 | Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification | 1.3, Objective 1 | 27 |
-| O2.1 | Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms | 1.3, Objective 2.1 | 135 |
+| O-GEN | Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA | 1.3 general objective (aim of the study) | 32 |
+| O1 | Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification | 1.3, Objective 1 | 33 |
+| O2.1 | Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms | 1.3, Objective 2.1 | 144 |
 | O2.2 | Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule | 1.3, Objective 2.2 | 18 |
 | O2.3 | Visitor and worker pre-registration with a credential Security can look up | 1.3, Objective 2.3 | 9 |
 | O2.4 | Street and event closure permit with allowed-hours check, approval, phase-wide notice and rerouting map | 1.3, Objective 2.4 | 9 |
@@ -35,7 +35,7 @@ Every question carries an objective code (see `survey/objectives.ts`). Codes fol
 | O3 | Propose and implement the platform to Camella Homes Tibig HOA as primary client | 1.3, Objective 3 | 0 |
 | O4 | Evaluate adherence to ISO/IEC 25010 (functional suitability, performance, usability, security) | 1.3, Objective 4 | 0 |
 | O5 | Assess usability through UAT with the System Usability Scale (SUS) | 1.3, Objective 5 | 0 |
-| O-ROUTE | Routing and comparison groups | Not numbered in the paper; supports section 3.3 Table 1 (screening and profile defines comparison groups) | 15 |
+| O-ROUTE | Routing and comparison groups | Not numbered in the paper; supports section 3.3 Table 1 (screening and profile defines comparison groups) | 12 |
 
 Why residents need each category (answers the adviser's "why do residents need this?"):
 
@@ -54,7 +54,6 @@ Why residents need each category (answers the adviser's "why do residents need t
 - **CC**: We need to know which everyday concerns residents face and whether they can report and follow them up.
 - **HR**: Permit checks and notices depend on house rules and curfew hours that residents actually know.
 - **B**: The platform only helps if residents have a device, a connection, data and the skills to use a phone-first website.
-- **O**: This catches problems the questionnaire did not ask about so the design is not limited to our assumptions.
 - **FN**: Residents compare features by importance so the team builds the most needed ones first and can justify the rest.
 - **F**: We need to know which planned features residents would actually use so the build order follows demand.
 - **NT**: Residents need to see what happened to a request without visiting the office.
@@ -77,7 +76,7 @@ _Establishes who the respondent is and which question sets follow. Provides the 
 - **Objective:** O-ROUTE (Routing and comparison groups)
 - **Possible answers:** Homeowner living in the unit; OFW homeowner; Absentee homeowner; Family or household member of a homeowner; Tenant or lessee; Family or household member of a tenant or lessee
 - **Intended interpretation:** Respondent mix. Defines the comparison groups (homeowner types, tenant types) used in nearly every cross-tab; report n per group.
-- **Effect on the project:** The answer decides whether these questions or answers are shown: A3, A12, A13, A10, AM11, CH14, CH15, AN8 and 6 more.
+- **Effect on the project:** The answer decides whether these questions or answers are shown: A12, A13, A10, AM11, CH14, CH15, AN8, H1 to H13 and 5 more.
 - **Per-answer meaning:**
   - `1`: You are a homeowner and you live in the unit.
   - `2`: You own the unit but work abroad, so you do not live in it.
@@ -85,23 +84,6 @@ _Establishes who the respondent is and which question sets follow. Provides the 
   - `4`: You live in the unit as a family or household member of the homeowner.
   - `5`: You rent or lease the unit.
   - `6`: You live in the unit as a family or household member of the tenant.
-
-### A3. How many people live in the unit?
-
-- **Type:** Single choice · **Page:** 1. About you and your household
-- **Shown to:** Everyone, no rule of its own
-- **Objective:** O-ROUTE (Routing and comparison groups)
-- **Possible answers:** 1; 2; 3; 4; 5; 6 or more; No one lives in the unit right now
-- **Intended interpretation:** Household size, and how many units have no one living in them (owners living elsewhere). Gives context for vacancy and for who actually uses HOA services.
-- **Effect on the project:** Counted per answer and compared by resident type in the Screening and profile (A) findings.
-- **Per-answer meaning:**
-  - `1`: One person lives in the unit.
-  - `2`: Two people live in the unit.
-  - `3`: Three people live in the unit.
-  - `4`: Four people live in the unit.
-  - `5`: Five people live in the unit.
-  - `6+`: Six or more people live in the unit.
-  - `No one lives in the unit right now`: The unit is empty right now. Offered only when A1 is one of “OFW homeowner”, “Absentee homeowner”.
 
 ### A2. Which phase do you live in?
 
@@ -173,7 +155,7 @@ _Establishes who the respondent is and which question sets follow. Provides the 
 - **Objective:** O-ROUTE (Routing and comparison groups)
 - **Possible answers:** 18 to 24; 25 to 34; 35 to 44; 45 to 54; 55 to 64; 65 and above; Prefer not to say
 - **Intended interpretation:** Age profile. Cross-tabbed with digital access and feature interest to show whether older residents are left out.
-- **Effect on the project:** Counted per answer and compared by resident type in the Screening and profile (A) findings.
+- **Effect on the project:** The answer decides whether these questions or answers are shown: AC2, AC3, AC5 to AC15.
 - **Per-answer meaning:**
   - `18-24`: You are between 18 and 24 years old.
   - `25-34`: You are between 25 and 34 years old.
@@ -181,35 +163,6 @@ _Establishes who the respondent is and which question sets follow. Provides the 
   - `45-54`: You are between 45 and 54 years old.
   - `55-64`: You are between 55 and 64 years old.
   - `65+`: You are 65 years old or older.
-  - `prefer_not_to_say`: You chose not to answer this question.
-
-### A7. What is your sex?
-
-- **Type:** Single choice · **Page:** 1. About you and your household
-- **Shown to:** Everyone, no rule of its own
-- **Objective:** O-ROUTE (Routing and comparison groups)
-- **Possible answers:** Female; Male; Prefer not to say
-- **Intended interpretation:** Sex profile of respondents (descriptive only; behind a feature flag).
-- **Effect on the project:** Counted per answer and compared by resident type in the Screening and profile (A) findings.
-- **Per-answer meaning:**
-  - `female`: You identify as female.
-  - `male`: You identify as male.
-  - `prefer_not_to_say`: You chose not to answer this question.
-
-### A8. What is your civil status?
-
-- **Type:** Single choice · **Page:** 1. About you and your household
-- **Shown to:** Everyone, no rule of its own
-- **Objective:** O-ROUTE (Routing and comparison groups)
-- **Possible answers:** Single; Married; Living with a partner; Widowed; Separated; Prefer not to say
-- **Intended interpretation:** Civil status profile of respondents (descriptive only; behind a feature flag).
-- **Effect on the project:** Counted per answer and compared by resident type in the Screening and profile (A) findings.
-- **Per-answer meaning:**
-  - `single`: You are single.
-  - `married`: You are married.
-  - `living_with_partner`: You live with a partner.
-  - `widowed`: You are widowed.
-  - `separated`: You are separated.
   - `prefer_not_to_say`: You chose not to answer this question.
 
 ### A10. Who usually handles HOA transactions for your household?
@@ -245,12 +198,12 @@ _Establishes who the respondent is and which question sets follow. Provides the 
 
 ### A4. Right now, does anyone in your household, including you, have a disability or a condition that limits movement?
 
-- **Type:** Single choice · **Page:** 19. Accessibility needs · **Screening question**
+- **Type:** Single choice · **Page:** 18. Accessibility needs · **Screening question**
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O-ROUTE (Routing and comparison groups); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Yes; No; Prefer not to say
 - **Intended interpretation:** Share of households with a disability or mobility limitation. Gates AC1 and is the main figure behind the accessibility finding.
-- **Effect on the project:** The answer decides whether these questions or answers are shown: AC1, F6, AC14.
+- **Effect on the project:** The answer decides whether these questions or answers are shown: AC1, AC2 to AC15.
 - **Per-answer meaning:**
   - `yes`: You or someone in your household has a disability or mobility limitation.
   - `no`: No one in your household has a disability or mobility limitation.
@@ -299,7 +252,7 @@ _How hard it is to reach and transact with the HOA today. Shown to residents who
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
 - **Possible answers:** 1 Very slow · 2 Slow · 3 Neither slow nor fast · 4 Fast · 5 Very fast · I have not sent a concern
 - **Intended interpretation:** Responses arrive in reasonable time. Baseline for responsiveness.
-- **Effect on the project:** The answer decides whether these questions or answers are shown: S6, S8, S10.
+- **Effect on the project:** The answer decides whether these questions or answers are shown: S8, S10.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
   - `2`: Position 2 of 5 on this question's own scale (between).
@@ -331,23 +284,7 @@ _How hard it is to reach and transact with the HOA today. Shown to residents who
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
 - **Possible answers:** 1 Very difficult · 2 Difficult · 3 Neither easy nor difficult · 4 Easy · 5 Very easy · I have not tried to reach them
 - **Intended interpretation:** HOA is easy to reach by phone or message. Shows reachability today.
-- **Effect on the project:** The answer decides whether these questions or answers are shown: S6, S8, S10.
-- **Per-answer meaning:**
-  - `1`: Position 1 of 5 on this question's own scale (lowest).
-  - `2`: Position 2 of 5 on this question's own scale (between).
-  - `3`: Position 3 of 5 on this question's own scale (middle).
-  - `4`: Position 4 of 5 on this question's own scale (between).
-  - `5`: Position 5 of 5 on this question's own scale (highest).
-  - `not_applicable`: Does not apply to the respondent. Left out of scores and never counts as a signal.
-
-### S6. How polite are HOA staff and officers when you deal with them?
-
-- **Type:** 5-point scale · **Page:** 2. Current HOA service access
-- **Shown to:** Condition: ((S3 is one of “1 (Very slow)”, “2 (Slow)”, “3 (Neither slow nor fast)” or S5 is one of “1 (Very difficult)”, “2 (Difficult)”, “3 (Neither easy nor difficult)”) and A11 is not “I have not done any HOA transaction”) and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
-- **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
-- **Possible answers:** 1 Very rude · 2 Somewhat rude · 3 Neither rude nor polite · 4 Somewhat polite · 5 Very polite · I have not dealt with them
-- **Intended interpretation:** Staff courtesy. Shows service experience (descriptive).
-- **Effect on the project:** Scored with the other Current HOA service access (S) items on the 1 to 5 scale and compared by resident type.
+- **Effect on the project:** The answer decides whether these questions or answers are shown: S8, S10.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
   - `2`: Position 2 of 5 on this question's own scale (between).
@@ -387,6 +324,65 @@ _How hard it is to reach and transact with the HOA today. Shown to residents who
   - `4`: Position 4 of 5 on this question's own scale (between).
   - `5`: Position 5 of 5 on this question's own scale (highest).
   - `not_applicable`: Does not apply to the respondent. Left out of scores and never counts as a signal.
+
+### S12. The last time you submitted a form or request to the HOA, how many days did it take to get it approved or signed?
+
+- **Type:** Single choice · **Page:** 2. Current HOA service access
+- **Shown to:** Condition: A11 is not “I have not done any HOA transaction” and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
+- **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+- **Possible answers:** Same day; 1 to 2 days; 3 to 5 days; 6 to 10 days; More than 10 days; Still waiting or never got an answer; I have not submitted anything
+- **Intended interpretation:** Measures how long approvals take now. Longer waits and unanswered submissions support status tracking and showing the usual waiting time.
+- **Effect on the project:** The answer decides whether these questions or answers are shown: S13, S14.
+- **Per-answer meaning:**
+  - `same_day`: Your last submission was approved the same day.
+  - `1_2`: Your last submission took 1 to 2 days.
+  - `3_5`: Your last submission took 3 to 5 days.
+  - `6_10`: Your last submission took 6 to 10 days.
+  - `over_10`: Your last submission took more than 10 days.
+  - `no_answer`: Your last submission is still waiting or was never answered.
+  - `not_submitted`: You have not submitted anything, so the two follow-up questions are skipped.
+
+### S13. That time, did you know how long it would take?
+
+- **Type:** Single choice · **Page:** 2. Current HOA service access
+- **Shown to:** Condition: A11 is not “I have not done any HOA transaction” and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord” and S12 is not “I have not submitted anything”
+- **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+- **Possible answers:** Yes, I was told; I had a rough idea; No, I had no idea
+- **Intended interpretation:** Shows whether residents know the timeline when they submit. "No idea" supports showing the usual waiting time (FN17).
+- **Effect on the project:** Counted per answer and compared by resident type in the Current HOA service access (S) findings.
+- **Per-answer meaning:**
+  - `told`: You were told how long it would take.
+  - `rough`: You had only a rough idea of the wait.
+  - `no_idea`: You did not know how long it would take.
+
+### S14. That time, how did you find out if it was received, approved, or signed? Select all that apply.
+
+- **Type:** Multiple choice · **Page:** 2. Current HOA service access
+- **Shown to:** Condition: A11 is not “I have not done any HOA transaction” and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord” and S12 is not “I have not submitted anything”
+- **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+- **Possible answers:** I went to the office; I called; I messaged on Facebook; The HOA texted or called me; I could not find out
+- **Intended interpretation:** Shows how residents check progress today. Office visits and "could not find out" support online status tracking (F5).
+- **Effect on the project:** Counted per answer and compared by resident type in the Current HOA service access (S) findings.
+- **Per-answer meaning:**
+  - `visited`: You had to go to the office to check.
+  - `called`: You called to check.
+  - `facebook`: You checked through Facebook messages.
+  - `hoa_contacted`: The HOA told you by text or call.
+  - `could_not`: You had no way to find out.
+
+### S15. In the past 12 months, how many times did you go to the HOA office and find that what you needed was not ready yet?
+
+- **Type:** Single choice · **Page:** 2. Current HOA service access
+- **Shown to:** Condition: A11 is not “I have not done any HOA transaction” and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
+- **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+- **Possible answers:** Never; Once; 2 to 3 times; 4 or more times
+- **Intended interpretation:** Measures wasted trips. Repeated trips support online status tracking and ready notices (F5).
+- **Effect on the project:** Counted per answer and compared by resident type in the Current HOA service access (S) findings.
+- **Per-answer meaning:**
+  - `never`: You have not made a wasted trip.
+  - `once`: You made one wasted trip.
+  - `2_3_times`: You made 2 to 3 wasted trips.
+  - `4_plus`: You made 4 or more wasted trips.
 
 ### S9_a. How much time does it cost you to reach the HOA?
 
@@ -436,12 +432,12 @@ _How hard it is to reach and transact with the HOA today. Shown to residents who
   - `5`: Position 5 of 5 on this question's own scale (highest).
   - `not_applicable`: Does not apply to the respondent. Left out of scores and never counts as a signal.
 
-### S11. How well do the set days for releasing and signing HOA documents fit your schedule?
+### S11. How would you rate the set days for releasing and signing HOA documents, in terms of fitting your schedule?
 
 - **Type:** 5-point scale · **Page:** 2. Current HOA service access
 - **Shown to:** Condition: A11 is not “I have not done any HOA transaction” and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
-- **Possible answers:** 1 Very poorly · 2 Poorly · 3 Somewhat · 4 Well · 5 Very well
+- **Possible answers:** 1 Very poor · 2 Poor · 3 Fair · 4 Good · 5 Excellent
 - **Intended interpretation:** Fit of the fixed release and signing days. Supports appointment slots. (Reverse not needed.)
 - **Effect on the project:** Scored with the other Current HOA service access (S) items on the 1 to 5 scale and compared by resident type.
 - **Per-answer meaning:**
@@ -771,6 +767,21 @@ _How reserving a clubhouse, court or pool works today, from booking to proof of 
   - `4`: Position 4 of 5 on this question's own scale (between).
   - `5`: Position 5 of 5 on this question's own scale (highest).
 
+### AM15. How helpful would it be to receive a digital copy of your receipt or proof of reservation that you can also print yourself?
+
+- **Type:** 5-point scale · **Page:** 4. Amenities
+- **Shown to:** Condition: (AM1 does not include “None of these” and AM1 does not include “I did not know I could reserve them”) and (A11 is not “I have not done any HOA transaction” and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”)
+- **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+- **Possible answers:** 1 Not helpful · 2 Slightly helpful · 3 Somewhat helpful · 4 Very helpful · 5 Extremely helpful
+- **Intended interpretation:** Demand for a digital receipt or proof of reservation that can also be printed.
+- **Effect on the project:** Scored with the other Amenity reservations (AM) items on the 1 to 5 scale and compared by resident type.
+- **Per-answer meaning:**
+  - `1`: Position 1 of 5 on this question's own scale (lowest).
+  - `2`: Position 2 of 5 on this question's own scale (between).
+  - `3`: Position 3 of 5 on this question's own scale (middle).
+  - `4`: Position 4 of 5 on this question's own scale (between).
+  - `5`: Position 5 of 5 on this question's own scale (highest).
+
 ### AM9. How confident are you that amenity payments to the HOA are recorded properly?
 
 - **Type:** 5-point scale · **Page:** 4. Amenities
@@ -917,7 +928,7 @@ _How residents get, print, fill and sign HOA forms today, and how often forms ar
 - **Type:** 5-point scale · **Page:** 5. Forms, printing, and the automatic form check
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
-- **Possible answers:** 1 Very unlikely · 2 Unlikely · 3 Not sure · 4 Likely · 5 Very likely
+- **Possible answers:** 1 Very unlikely · 2 Unlikely · 3 Neither likely nor unlikely · 4 Likely · 5 Very likely
 - **Intended interpretation:** Demand for stored copies of submitted forms.
 - **Effect on the project:** Scored with the other Forms, printing, and signatures (DF) items on the 1 to 5 scale and compared by resident type.
 - **Per-answer meaning:**
@@ -1195,20 +1206,20 @@ _How residents learn about notices, missed announcements, assemblies and events,
   - `2_3_times`: Records the answer "2 to 3 times".
   - `4_plus`: Records the answer "4 or more times".
 
-### AN11. How okay is it for you that an amenity marked "Reserved" or "Closed" does not show the household's name?
+### AN11. When an amenity is not available on a date, what do you need to see? Select all that apply.
 
-- **Type:** 5-point scale · **Page:** 8. Assemblies, events and notice choices
+- **Type:** Multiple choice · **Page:** 8. Assemblies, events and notice choices
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O2.5 (Official announcement channel, role-based access control and association dashboard)
-- **Possible answers:** 1 Not at all okay · 2 A little okay · 3 Somewhat okay · 4 Mostly okay · 5 Completely okay
-- **Intended interpretation:** Acceptance of a privacy-preserving display. A low score means residents want to know why, so use reason labels such as "HOA event" or "Maintenance" and still do not show names.
-- **Effect on the project:** Scored with the other Announcements, events, and notices (AN) items on the 1 to 5 scale and compared by resident type.
+- **Possible answers:** That it is reserved; That it is under maintenance or repair; That there is an HOA event or meeting; Only that it is not available (the reason does not matter); I do not use the amenities
+- **Intended interpretation:** Which details the availability calendar must show. Each reason picked by many needs its own label (Reserved, Maintenance, HOA event). If most pick only that it is not available, a plain status is enough. Household names are never shown. Exclude those who do not use the amenities.
+- **Effect on the project:** Counted per answer and compared by resident type in the Announcements, events, and notices (AN) findings.
 - **Per-answer meaning:**
-  - `1`: Position 1 of 5 on this question's own scale (lowest).
-  - `2`: Position 2 of 5 on this question's own scale (between).
-  - `3`: Position 3 of 5 on this question's own scale (middle).
-  - `4`: Position 4 of 5 on this question's own scale (between).
-  - `5`: Position 5 of 5 on this question's own scale (highest).
+  - `reserved`: Records the answer "That it is reserved".
+  - `maintenance`: Records the answer "That it is under maintenance or repair".
+  - `event`: Records the answer "That there is an HOA event or meeting".
+  - `status_only`: Records the answer "Only that it is not available (the reason does not matter)".
+  - `do_not_use`: Records the answer "I do not use the amenities".
 
 ### AN12. How would you prefer to see upcoming HOA events and assemblies?
 
@@ -2600,7 +2611,7 @@ _Everyday neighborhood concerns residents face, and whether they can report and 
 - **Type:** 5-point scale · **Page:** 12. Neighborhood concerns
 - **Shown to:** Condition: CC2b has an answer
 - **Objective:** O2.5 (Official announcement channel, role-based access control and association dashboard); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
-- **Possible answers:** 1 Very unlikely · 2 Unlikely · 3 Not sure · 4 Likely · 5 Very likely
+- **Possible answers:** 1 Very unlikely · 2 Unlikely · 3 Neither likely nor unlikely · 4 Likely · 5 Very likely
 - **Intended interpretation:** Would advance notice or a reminder have prevented it. Tests the proactive-notice rationale.
 - **Effect on the project:** Scored with the other Community concerns (CC) items on the 1 to 5 scale and compared by resident type.
 - **Per-answer meaning:**
@@ -2651,13 +2662,13 @@ _Everyday neighborhood concerns residents face, and whether they can report and 
   - `5`: Position 5 of 5 on this question's own scale (highest).
   - `not_applicable`: Does not apply to the respondent. Left out of scores and never counts as a signal.
 
-### CC14. How well is noise in your neighborhood kept at a reasonable level?
+### CC14. How would you rate noise control in your neighborhood?
 
 - **Type:** 5-point scale · **Page:** 12. Neighborhood concerns
 - **Shown to:** Everyone, no rule of its own
-- **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
-- **Possible answers:** 1 Very poorly · 2 Poorly · 3 Somewhat · 4 Well · 5 Very well
-- **Intended interpretation:** Noise is at a reasonable level. Community condition: noise.
+- **Objective:** O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+- **Possible answers:** 1 Very poor · 2 Poor · 3 Fair · 4 Good · 5 Excellent
+- **Intended interpretation:** Noise is at a reasonable level. Community condition: noise. Shows which community concerns residents may need to raise through the online request and tracking channel (Objective 2.1).
 - **Effect on the project:** The answer decides whether these questions or answers are shown: CC18.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
@@ -2666,13 +2677,13 @@ _Everyday neighborhood concerns residents face, and whether they can report and 
   - `4`: Position 4 of 5 on this question's own scale (between).
   - `5`: Position 5 of 5 on this question's own scale (highest).
 
-### CC15. How well is parking in your neighborhood kept in order?
+### CC15. How would you rate parking order in your neighborhood?
 
 - **Type:** 5-point scale · **Page:** 12. Neighborhood concerns
 - **Shown to:** Everyone, no rule of its own
-- **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
-- **Possible answers:** 1 Very poorly · 2 Poorly · 3 Somewhat · 4 Well · 5 Very well
-- **Intended interpretation:** Parking is orderly. Community condition: parking.
+- **Objective:** O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+- **Possible answers:** 1 Very poor · 2 Poor · 3 Fair · 4 Good · 5 Excellent
+- **Intended interpretation:** Parking is orderly. Community condition: parking. Shows which community concerns residents may need to raise through the online request and tracking channel (Objective 2.1).
 - **Effect on the project:** The answer decides whether these questions or answers are shown: CC19.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
@@ -2681,13 +2692,13 @@ _Everyday neighborhood concerns residents face, and whether they can report and 
   - `4`: Position 4 of 5 on this question's own scale (between).
   - `5`: Position 5 of 5 on this question's own scale (highest).
 
-### CC16. How well are garbage and sanitation managed in your neighborhood?
+### CC16. How would you rate garbage and sanitation management in your neighborhood?
 
 - **Type:** 5-point scale · **Page:** 12. Neighborhood concerns
 - **Shown to:** Everyone, no rule of its own
-- **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
-- **Possible answers:** 1 Very poorly · 2 Poorly · 3 Somewhat · 4 Well · 5 Very well
-- **Intended interpretation:** Garbage and sanitation are well managed. Community condition: sanitation.
+- **Objective:** O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+- **Possible answers:** 1 Very poor · 2 Poor · 3 Fair · 4 Good · 5 Excellent
+- **Intended interpretation:** Garbage and sanitation are well managed. Community condition: sanitation. Shows which community concerns residents may need to raise through the online request and tracking channel (Objective 2.1).
 - **Effect on the project:** The answer decides whether these questions or answers are shown: CC17.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
@@ -2696,13 +2707,13 @@ _Everyday neighborhood concerns residents face, and whether they can report and 
   - `4`: Position 4 of 5 on this question's own scale (between).
   - `5`: Position 5 of 5 on this question's own scale (highest).
 
-### CC17. How well are pets in your neighborhood kept under control?
+### CC17. How would you rate pet control in your neighborhood?
 
 - **Type:** 5-point scale · **Page:** 12. Neighborhood concerns
-- **Shown to:** Condition: CC1 includes “Pets” or CC16 is one of “1 (Very poorly)”, “2 (Poorly)”, “3 (Somewhat)”
-- **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
-- **Possible answers:** 1 Very poorly · 2 Poorly · 3 Somewhat · 4 Well · 5 Very well
-- **Intended interpretation:** Pets are under control. Community condition: pets.
+- **Shown to:** Condition: CC1 includes “Pets” or CC16 is one of “1 (Very poor)”, “2 (Poor)”, “3 (Fair)”
+- **Objective:** O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+- **Possible answers:** 1 Very poor · 2 Poor · 3 Fair · 4 Good · 5 Excellent
+- **Intended interpretation:** Pets are under control. Community condition: pets. Shows which community concerns residents may need to raise through the online request and tracking channel (Objective 2.1).
 - **Effect on the project:** Scored with the other Community concerns (CC) items on the 1 to 5 scale and compared by resident type.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
@@ -2714,10 +2725,10 @@ _Everyday neighborhood concerns residents face, and whether they can report and 
 ### CC18. How reasonable are the hours of construction and repair work near your home?
 
 - **Type:** 5-point scale · **Page:** 12. Neighborhood concerns
-- **Shown to:** Condition: CC1 includes “Construction or renovation” or CC14 is one of “1 (Very poorly)”, “2 (Poorly)”, “3 (Somewhat)”
-- **Objective:** O2.4 (Street and event closure permit with allowed-hours check, approval, phase-wide notice and rerouting map); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+- **Shown to:** Condition: CC1 includes “Construction or renovation” or CC14 is one of “1 (Very poor)”, “2 (Poor)”, “3 (Fair)”
+- **Objective:** O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification); O2.4 (Street and event closure permit with allowed-hours check, approval, phase-wide notice and rerouting map)
 - **Possible answers:** 1 Very unreasonable · 2 Unreasonable · 3 Neither reasonable nor unreasonable · 4 Reasonable · 5 Very reasonable
-- **Intended interpretation:** Construction work is at reasonable hours. Community condition: construction.
+- **Intended interpretation:** Construction work is at reasonable hours. Community condition: construction. Shows which community concerns residents may need to raise through the online request and tracking channel (Objective 2.1).
 - **Effect on the project:** Scored with the other Community concerns (CC) items on the 1 to 5 scale and compared by resident type.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
@@ -2729,10 +2740,10 @@ _Everyday neighborhood concerns residents face, and whether they can report and 
 ### CC19. How respectfully do visitors to your neighborhood behave?
 
 - **Type:** 5-point scale · **Page:** 12. Neighborhood concerns
-- **Shown to:** Condition: CC1 includes “Visitors or loitering” or CC15 is one of “1 (Very poorly)”, “2 (Poorly)”, “3 (Somewhat)”
-- **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+- **Shown to:** Condition: CC1 includes “Visitors or loitering” or CC15 is one of “1 (Very poor)”, “2 (Poor)”, “3 (Fair)”
+- **Objective:** O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Not at all respectfully · 2 Slightly respectfully · 3 Somewhat respectfully · 4 Mostly respectfully · 5 Very respectfully
-- **Intended interpretation:** Visitors behave respectfully. Community condition: visitors.
+- **Intended interpretation:** Visitors behave respectfully. Community condition: visitors. Shows which community concerns residents may need to raise through the online request and tracking channel (Objective 2.1).
 - **Effect on the project:** Scored with the other Community concerns (CC) items on the 1 to 5 scale and compared by resident type.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
@@ -2817,6 +2828,27 @@ _Everyday neighborhood concerns residents face, and whether they can report and 
   - `3`: Position 3 of 5 on this question's own scale (middle).
   - `4`: Position 4 of 5 on this question's own scale (between).
   - `5`: Position 5 of 5 on this question's own scale (highest).
+
+### CC25. If the HOA had an online ticket system, which of these concerns would you be most likely to report? Select up to 3.
+
+- **Type:** Multiple choice with sub-choices · **Page:** 12. Neighborhood concerns
+- **Shown to:** Everyone, no rule of its own
+- **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+- **Possible answers:** None of these; Other
+- **Intended interpretation:** Which concerns residents would most likely report through a ticket system (up to 3), and which specific problems under each. Sets the ticket types and subtypes of the concern form, ranked by how often each is picked. The sub-choices are optional. Compare with CC1 (what happened) and FN4 (how much the feature matters). The 11 categories and their sub-choices come from the retired O1.
+- **Effect on the project:** Counted per answer and compared by resident type in the Community concerns (CC) findings.
+- **Per-answer meaning:**
+  - `water_supply`: Opens 9 specific problems to pick from.
+  - `electricity_power`: Opens 8 specific problems to pick from.
+  - `garbage_collection`: Opens 7 specific problems to pick from.
+  - `street_lights`: Opens 7 specific problems to pick from.
+  - `roads_drainage`: Opens 8 specific problems to pick from.
+  - `noise_curfew`: Opens 7 specific problems to pick from.
+  - `parking`: Opens 8 specific problems to pick from.
+  - `security_patrol`: Opens 7 specific problems to pick from.
+  - `pet_animal`: Opens 7 specific problems to pick from.
+  - `facilities_amenities`: Opens 8 specific problems to pick from.
+  - `neighbor_disputes`: Opens 6 specific problems to pick from.
 
 ## House rules awareness (HR)
 
@@ -3267,56 +3299,13 @@ _Devices, connection, data and skills residents have for a phone-first website._
   - `hoa_office`: Records the answer "The HOA office".
   - `nobody`: Records the answer "Nobody".
 
-## Open problem discovery (O)
-
-_Open questions that catch HOA-related problems the questionnaire did not ask about._
-
-### O1. Besides what was asked, which of these HOA-related problems have you experienced? Select all that apply.
-
-- **Type:** Multiple choice with sub-choices · **Page:** 15. Other problems you face
-- **Shown to:** Everyone, no rule of its own
-- **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
-- **Possible answers:** None of these; Other
-- **Intended interpretation:** Problems experienced, by 14 categories with checklists (13 plus street or event closure permits in v2). Core discovery measure; counts per category and per choice. May reveal problems 4 and 5.
-- **Effect on the project:** Counted per answer and compared by resident type in the Open problem discovery (O) findings.
-- **Per-answer meaning:**
-  - `water_supply`: Opens 11 specific problems to pick from.
-  - `electricity_power`: Opens 8 specific problems to pick from.
-  - `garbage_collection`: Opens 8 specific problems to pick from.
-  - `street_lights`: Opens 8 specific problems to pick from.
-  - `roads_drainage`: Opens 8 specific problems to pick from.
-  - `noise_curfew`: Opens 8 specific problems to pick from.
-  - `parking`: Opens 8 specific problems to pick from.
-  - `security_patrol`: Opens 8 specific problems to pick from.
-  - `pet_animal`: Opens 8 specific problems to pick from.
-  - `facilities_amenities`: Opens 8 specific problems to pick from.
-  - `neighbor_disputes`: Opens 8 specific problems to pick from.
-
-### O2. Is there any other problem with HOA services that you would like us to know about?
-
-- **Type:** Short text · **Page:** 15. Other problems you face
-- **Shown to:** Everyone, no rule of its own
-- **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
-- **Possible answers:** Short text
-- **Intended interpretation:** Other HOA service problems. Coded into themes.
-- **Effect on the project:** Coded into themes and quoted in the Open problem discovery (O) findings.
-
-### O3. What other problems do you and your household face in the community, even if they have nothing to do with the HOA?
-
-- **Type:** Short text · **Page:** 15. Other problems you face
-- **Shown to:** Everyone, no rule of its own
-- **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
-- **Possible answers:** Short text
-- **Intended interpretation:** Community problems unrelated to the HOA. Coded into themes; scope check.
-- **Effect on the project:** Coded into themes and quoted in the Open problem discovery (O) findings.
-
 ## Feature importance (FN)
 
 _How important each planned feature is, then which ones residents would not want and what worries them._
 
 ### FN1. How important is this feature to you or your household? Feature: Registering visitors online before they arrive.
 
-- **Type:** Single choice · **Page:** 16. Feature interest
+- **Type:** Single choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.3 (Visitor and worker pre-registration with a credential Security can look up)
 - **Possible answers:** Not important at all; Slightly important; Moderately important; Very important; Essential; I do not understand this feature
@@ -3332,7 +3321,7 @@ _How important each planned feature is, then which ones residents would not want
 
 ### FN2. How important is this feature to you or your household? Feature: Online owner and tenant forms.
 
-- **Type:** Single choice · **Page:** 16. Feature interest
+- **Type:** Single choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Not important at all; Slightly important; Moderately important; Very important; Essential; I do not understand this feature
@@ -3348,7 +3337,7 @@ _How important each planned feature is, then which ones residents would not want
 
 ### FN3. How important is this feature to you or your household? Feature: Online registration with a photo of your ID.
 
-- **Type:** Single choice · **Page:** 16. Feature interest
+- **Type:** Single choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule)
 - **Possible answers:** Not important at all; Slightly important; Moderately important; Very important; Essential; I do not understand this feature
@@ -3362,9 +3351,9 @@ _How important each planned feature is, then which ones residents would not want
   - `essential`: Records the answer "Essential".
   - `not_understood`: Records the answer "I do not understand this feature".
 
-### FN4. How important is this feature to you or your household? Feature: Requests and complaints with status tracking.
+### FN4. How important is this feature to you or your household? Feature: Checking online if your request or form is received, approved, or ready.
 
-- **Type:** Single choice · **Page:** 16. Feature interest
+- **Type:** Single choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Not important at all; Slightly important; Moderately important; Very important; Essential; I do not understand this feature
@@ -3378,9 +3367,25 @@ _How important each planned feature is, then which ones residents would not want
   - `essential`: Records the answer "Essential".
   - `not_understood`: Records the answer "I do not understand this feature".
 
+### FN17. How important is this feature to you or your household? Feature: Seeing how many days an approval usually takes before you apply.
+
+- **Type:** Single choice · **Page:** 15. Feature interest
+- **Shown to:** Everyone, no rule of its own
+- **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+- **Possible answers:** Not important at all; Slightly important; Moderately important; Very important; Essential; I do not understand this feature
+- **Intended interpretation:** Need, kept separate from interest. Build only if the HOA can set and keep usual waiting times. Exclude "I do not understand this feature" from the need percentage and report it separately.
+- **Effect on the project:** Counted per answer and compared by resident type in the Feature importance (FN) findings.
+- **Per-answer meaning:**
+  - `not_important`: Records the answer "Not important at all".
+  - `slightly`: Records the answer "Slightly important".
+  - `moderately`: Records the answer "Moderately important".
+  - `very`: Records the answer "Very important".
+  - `essential`: Records the answer "Essential".
+  - `not_understood`: Records the answer "I do not understand this feature".
+
 ### FN6. How important is this feature to you or your household? Feature: Amenity reservations and availability calendar.
 
-- **Type:** Single choice · **Page:** 16. Feature interest
+- **Type:** Single choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Not important at all; Slightly important; Moderately important; Very important; Essential; I do not understand this feature
@@ -3396,7 +3401,7 @@ _How important each planned feature is, then which ones residents would not want
 
 ### FN8. How important is this feature to you or your household? Feature: Announcement board, community calendar, and assembly notices.
 
-- **Type:** Single choice · **Page:** 16. Feature interest
+- **Type:** Single choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.5 (Official announcement channel, role-based access control and association dashboard)
 - **Possible answers:** Not important at all; Slightly important; Moderately important; Very important; Essential; I do not understand this feature
@@ -3412,7 +3417,7 @@ _How important each planned feature is, then which ones residents would not want
 
 ### FN9. How important is this feature to you or your household? Feature: Printable copies of forms.
 
-- **Type:** Single choice · **Page:** 16. Feature interest
+- **Type:** Single choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Not important at all; Slightly important; Moderately important; Very important; Essential; I do not understand this feature
@@ -3428,7 +3433,7 @@ _How important each planned feature is, then which ones residents would not want
 
 ### FN10. How important is this feature to you or your household? Feature: A computer check of your form or ID photo before an HOA person reviews it.
 
-- **Type:** Single choice · **Page:** 16. Feature interest
+- **Type:** Single choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule)
 - **Possible answers:** Not important at all; Slightly important; Moderately important; Very important; Essential; I do not understand this feature
@@ -3444,7 +3449,7 @@ _How important each planned feature is, then which ones residents would not want
 
 ### FN11. How important is this feature to you or your household? Feature: Letting a representative use the website for you.
 
-- **Type:** Single choice · **Page:** 16. Feature interest
+- **Type:** Single choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Not important at all; Slightly important; Moderately important; Very important; Essential; I do not understand this feature
@@ -3460,7 +3465,7 @@ _How important each planned feature is, then which ones residents would not want
 
 ### FN12. How important is this feature to you or your household? Feature: Booking a time online for steps done at the office.
 
-- **Type:** Single choice · **Page:** 16. Feature interest
+- **Type:** Single choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Not important at all; Slightly important; Moderately important; Very important; Essential; I do not understand this feature
@@ -3474,13 +3479,13 @@ _How important each planned feature is, then which ones residents would not want
   - `essential`: Records the answer "Essential".
   - `not_understood`: Records the answer "I do not understand this feature".
 
-### FN13. How important is this feature to you or your household? Feature: A version of the website that is easier to see and use.
+### FN13. How important is this feature to you or your household? Feature: Having forms and notices read aloud.
 
-- **Type:** Single choice · **Page:** 16. Feature interest
+- **Type:** Single choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
 - **Possible answers:** Not important at all; Slightly important; Moderately important; Very important; Essential; I do not understand this feature
-- **Intended interpretation:** Need, kept separate from interest. Pairs with F6. "I do not understand this feature" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.
+- **Intended interpretation:** Need, kept separate from interest. "I do not understand this feature" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.
 - **Effect on the project:** Counted per answer and compared by resident type in the Feature importance (FN) findings.
 - **Per-answer meaning:**
   - `not_important`: Records the answer "Not important at all".
@@ -3492,29 +3497,30 @@ _How important each planned feature is, then which ones residents would not want
 
 ### FN14. Which of these would you not want to use? Select up to 3.
 
-- **Type:** Multiple choice · **Page:** 16. Feature interest
+- **Type:** Multiple choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
-- **Possible answers:** Registering visitors online before they arrive; Online owner and tenant forms; Online registration with a photo of your ID; Requests and complaints with status tracking; Amenity reservations and availability calendar; Announcement board, community calendar, and assembly notices; Printable copies of forms; A computer check of your form or ID photo before an HOA person reviews it; Letting a representative use the website for you; Booking a time online for steps done at the office; A version of the website that is easier to see and use; None, I would use them all
+- **Possible answers:** Registering visitors online before they arrive; Online owner and tenant forms; Online registration with a photo of your ID; Checking online if your request or form is received, approved, or ready; Seeing how many days an approval usually takes; Amenity reservations and availability calendar; Announcement board, community calendar, and assembly notices; Printable copies of forms; A computer check of your form or ID photo before an HOA person reviews it; Letting a representative use the website for you; Booking a time online for steps done at the office; Having forms and notices read aloud; None, I would use them all
 - **Intended interpretation:** Rejection signal. It balances F8, which asks only what residents want first. A feature that is rarely picked in F8 and often picked here is a candidate to drop or redesign.
 - **Effect on the project:** Counted per answer and compared by resident type in the Feature importance (FN) findings.
 - **Per-answer meaning:**
   - `pre_registration`: Records the answer "Registering visitors online before they arrive".
   - `forms`: Records the answer "Online owner and tenant forms".
   - `registration`: Records the answer "Online registration with a photo of your ID".
-  - `requests`: Records the answer "Requests and complaints with status tracking".
+  - `requests`: Records the answer "Checking online if your request or form is received, approved, or ready".
+  - `wait_time`: Records the answer "Seeing how many days an approval usually takes".
   - `amenities`: Records the answer "Amenity reservations and availability calendar".
   - `announcements`: Records the answer "Announcement board, community calendar, and assembly notices".
   - `printable`: Records the answer "Printable copies of forms".
   - `auto_check`: Records the answer "A computer check of your form or ID photo before an HOA person reviews it".
   - `representative`: Records the answer "Letting a representative use the website for you".
   - `appointments`: Records the answer "Booking a time online for steps done at the office".
-  - `accessible`: Records the answer "A version of the website that is easier to see and use".
+  - `accessible`: Records the answer "Having forms and notices read aloud".
   - `none`: Records the answer "None, I would use them all".
 
 ### FN15. Which feature, if any, worries you most? Why? (optional, short answer)
 
-- **Type:** Short text · **Page:** 16. Feature interest
+- **Type:** Short text · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification)
 - **Possible answers:** Short text
@@ -3523,11 +3529,11 @@ _How important each planned feature is, then which ones residents would not want
 
 ### FN16. Is there an HOA service problem that none of these features would solve? (optional, short answer)
 
-- **Type:** Short text · **Page:** 16. Feature interest
+- **Type:** Short text · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
 - **Possible answers:** Short text
-- **Intended interpretation:** Problem discovery. The panel asked the proponents to keep looking for further problems before locking the feature list. If O1 to O3 already ask this, merge FN16 into them (open point 12).
+- **Intended interpretation:** Problem discovery. The panel asked the proponents to keep looking for further problems before locking the feature list.
 - **Effect on the project:** Coded into themes and quoted in the Feature importance (FN) findings.
 
 ## Feature interest (F)
@@ -3536,7 +3542,7 @@ _Overall help from the planned website, what residents want first, what might st
 
 ### F7. How much would a website with these features help solve the problems you face as a resident?
 
-- **Type:** 5-point scale · **Page:** 16. Feature interest
+- **Type:** 5-point scale · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
 - **Possible answers:** 1 Not at all · 2 A little · 3 Somewhat · 4 Quite a bit · 5 A great deal
@@ -3551,17 +3557,18 @@ _Overall help from the planned website, what residents want first, what might st
 
 ### F8. Which of these would you want available first? Select up to 3.
 
-- **Type:** Multiple choice · **Page:** 16. Feature interest
+- **Type:** Multiple choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
-- **Possible answers:** Registering visitors online before they arrive; Online forms to register or authorize a tenant; Online registration with a photo of your ID; Online requests and complaints with status tracking; Amenity reservations; A version of the website that is easier to see and use; Printable copies of my forms; None of these
+- **Possible answers:** Registering visitors online before they arrive; Online forms to register or authorize a tenant; Online registration with a photo of your ID; Checking online if your request or form is received, approved, or ready; Seeing how many days an approval usually takes; Amenity reservations; Having forms and notices read aloud; Printable copies of my forms; None of these
 - **Intended interpretation:** Top three features wanted first. Ranks features for build order.
 - **Effect on the project:** Counted per answer and compared by resident type in the Feature interest (F) findings.
 - **Per-answer meaning:**
   - `pre_registration`: You want online pre-registration of visitors and workers first.
   - `forms`: You want online forms to register or authorize your tenant first. Offered only when A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”.
   - `registration`: You want online registration with ID verification first.
-  - `requests`: You want online requests and complaints with status tracking first. (v1 wording: online requests with status tracking.)
+  - `requests`: You want online status checking of requests and forms first.
+  - `wait_time`: You want the usual approval waiting time shown first.
   - `amenity`: You want online amenity reservations first.
   - `accessible`: You want the accessible version of the website first.
   - `printable`: You want printable copies of your forms first.
@@ -3569,7 +3576,7 @@ _Overall help from the planned website, what residents want first, what might st
 
 ### F9. What might keep you from using this website? Select all that apply.
 
-- **Type:** Multiple choice · **Page:** 16. Feature interest
+- **Type:** Multiple choice · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
 - **Possible answers:** No reliable internet; Not sure how to use it; Worried about my personal data; Prefer going to the office; Do not have a suitable device; I do not have a printer or a way to print; My paperwork needs a paper signature or thumbmark; I worry a computer check could wrongly reject my documents; I would rather deal with a person; Nothing would stop me; Other
@@ -3590,27 +3597,12 @@ _Overall help from the planned website, what residents want first, what might st
 
 ### F10. Is there another feature or service you would want from this kind of website?
 
-- **Type:** Short text · **Page:** 16. Feature interest
+- **Type:** Short text · **Page:** 15. Feature interest
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
 - **Possible answers:** Short text
 - **Intended interpretation:** Features or services the list missed. Coded into themes; may surface new needs.
 - **Effect on the project:** Coded into themes and quoted in the Feature interest (F) findings.
-
-### F6. How likely are you to use a version of the website that is made to be easier to see and use?
-
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Condition: A4 is “Yes”
-- **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
-- **Possible answers:** 1 Very unlikely · 2 Unlikely · 3 Not sure · 4 Likely · 5 Very likely
-- **Intended interpretation:** Demand for an accessible version. Compared with the share reporting a disability (A4). Triple-barrelled (text size, contrast, screen reader): keep as the headline item; AC7 to AC9 split the three.
-- **Effect on the project:** Scored with the other Feature interest (F) items on the 1 to 5 scale and compared by resident type.
-- **Per-answer meaning:**
-  - `1`: Position 1 of 5 on this question's own scale (lowest).
-  - `2`: Position 2 of 5 on this question's own scale (between).
-  - `3`: Position 3 of 5 on this question's own scale (middle).
-  - `4`: Position 4 of 5 on this question's own scale (between).
-  - `5`: Position 5 of 5 on this question's own scale (highest).
 
 ## Status updates (NT)
 
@@ -3618,7 +3610,7 @@ _How and when residents want updates on their requests._
 
 ### NT1. How would you want updates on your requests? Select all that apply.
 
-- **Type:** Multiple choice · **Page:** 17. Updates, representatives, and appointments
+- **Type:** Multiple choice · **Page:** 16. Updates, representatives, and appointments
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Text message; Email; Message inside the website; Facebook message; Phone call; I would check the website myself
@@ -3634,7 +3626,7 @@ _How and when residents want updates on their requests._
 
 ### NT2. When would you want to be told?
 
-- **Type:** Single choice · **Page:** 17. Updates, representatives, and appointments
+- **Type:** Single choice · **Page:** 16. Updates, representatives, and appointments
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Every time the status changes; Only when I need to do something; Only when it is finished; No preference
@@ -3648,7 +3640,7 @@ _How and when residents want updates on their requests._
 
 ### NT3. How much would you want to see the full history of your requests in one place?
 
-- **Type:** 5-point scale · **Page:** 17. Updates, representatives, and appointments
+- **Type:** 5-point scale · **Page:** 16. Updates, representatives, and appointments
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Not at all · 2 A little · 3 Somewhat · 4 Quite a bit · 5 Very much
@@ -3667,7 +3659,7 @@ _Who residents would allow to act for them on the website, for which tasks, and 
 
 ### DA1. Who would you allow to act for you on the website? Select all that apply.
 
-- **Type:** Multiple choice · **Page:** 17. Updates, representatives, and appointments
+- **Type:** Multiple choice · **Page:** 16. Updates, representatives, and appointments
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Spouse or partner; Adult child or relative; Caregiver or helper; Contractor or foreman; Property caretaker or manager; No one
@@ -3683,7 +3675,7 @@ _Who residents would allow to act for them on the website, for which tasks, and 
 
 ### DA2. Which tasks would you allow them to do? Select all that apply.
 
-- **Type:** Multiple choice · **Page:** 17. Updates, representatives, and appointments
+- **Type:** Multiple choice · **Page:** 16. Updates, representatives, and appointments
 - **Shown to:** Condition: DA1 does not include “No one”
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Fill in and submit forms; Upload documents; Track the status; Receive notices; Reserve amenities; Register visitors and workers; Nothing
@@ -3700,7 +3692,7 @@ _Who residents would allow to act for them on the website, for which tasks, and 
 
 ### DA3. How important is it to you to be able to cancel or change who can act for you at any time?
 
-- **Type:** 5-point scale · **Page:** 17. Updates, representatives, and appointments
+- **Type:** 5-point scale · **Page:** 16. Updates, representatives, and appointments
 - **Shown to:** Condition: DA1 does not include “No one”
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification)
 - **Possible answers:** 1 Not at all important · 2 Slightly important · 3 Somewhat important · 4 Very important · 5 Extremely important
@@ -3715,7 +3707,7 @@ _Who residents would allow to act for them on the website, for which tasks, and 
 
 ### DA4. How much would you want to be told when your representative submits something for you?
 
-- **Type:** 5-point scale · **Page:** 17. Updates, representatives, and appointments
+- **Type:** 5-point scale · **Page:** 16. Updates, representatives, and appointments
 - **Shown to:** Condition: DA1 does not include “No one”
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Not at all · 2 A little · 3 Somewhat · 4 Quite a bit · 5 Very much
@@ -3730,7 +3722,7 @@ _Who residents would allow to act for them on the website, for which tasks, and 
 
 ### DA5. How much effort does it take to get a signed letter that allows your representative to act for you?
 
-- **Type:** 5-point scale (reverse) · **Page:** 17. Updates, representatives, and appointments
+- **Type:** 5-point scale (reverse) · **Page:** 16. Updates, representatives, and appointments
 - **Shown to:** Condition: A1 is one of “Homeowner living in the unit”, “OFW homeowner”, “Absentee homeowner”
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Very little · 2 A little · 3 Some · 4 A lot · 5 Far too much
@@ -3749,7 +3741,7 @@ _When residents would want in-person steps and whether choosing a time online wo
 
 ### SC1. Which times would you most want for in-person steps such as ID pickup, inspection, or signing? Select up to 2.
 
-- **Type:** Multiple choice · **Page:** 17. Updates, representatives, and appointments
+- **Type:** Multiple choice · **Page:** 16. Updates, representatives, and appointments
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Weekday daytime; Weekday after 5 PM; Saturday morning; Saturday afternoon; Sunday; No preference
@@ -3765,7 +3757,7 @@ _When residents would want in-person steps and whether choosing a time online wo
 
 ### SC2. How helpful would choosing an appointment time online be in saving you a trip to the office?
 
-- **Type:** 5-point scale · **Page:** 17. Updates, representatives, and appointments
+- **Type:** 5-point scale · **Page:** 16. Updates, representatives, and appointments
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Not at all helpful · 2 Slightly helpful · 3 Somewhat helpful · 4 Very helpful · 5 Extremely helpful
@@ -3784,7 +3776,7 @@ _Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, s
 
 ### R1. How comfortable are you uploading a photo of your valid ID to a secure online form?
 
-- **Type:** 5-point scale · **Page:** 18. ID checks, registration and data privacy
+- **Type:** 5-point scale · **Page:** 17. ID checks, registration and data privacy
 - **Shown to:** Condition: A11 is not “I have not done any HOA transaction” and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule)
 - **Possible answers:** 1 Very uncomfortable · 2 Uncomfortable · 3 Neither · 4 Comfortable · 5 Very comfortable
@@ -3799,7 +3791,7 @@ _Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, s
 
 ### R2. How much do you trust that only HOA staff who need to see your ID would be able to see it?
 
-- **Type:** 5-point scale · **Page:** 18. ID checks, registration and data privacy
+- **Type:** 5-point scale · **Page:** 17. ID checks, registration and data privacy
 - **Shown to:** Condition: A11 is not “I have not done any HOA transaction” and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule); O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification)
 - **Possible answers:** 1 No trust · 2 A little trust · 3 Some trust · 4 Much trust · 5 Complete trust
@@ -3814,7 +3806,7 @@ _Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, s
 
 ### R3. After my ID has been checked, how long should it be kept?
 
-- **Type:** Single choice · **Page:** 18. ID checks, registration and data privacy
+- **Type:** Single choice · **Page:** 17. ID checks, registration and data privacy
 - **Shown to:** Condition: A11 is not “I have not done any HOA transaction” and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule); O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification)
 - **Possible answers:** Deleted right after it is checked; Kept for as long as I live in the subdivision; No preference; Not sure
@@ -3828,7 +3820,7 @@ _Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, s
 
 ### R4. How well do you understand why the HOA needs to check your ID?
 
-- **Type:** 5-point scale · **Page:** 18. ID checks, registration and data privacy
+- **Type:** 5-point scale · **Page:** 17. ID checks, registration and data privacy
 - **Shown to:** Condition: A11 is not “I have not done any HOA transaction” and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule)
 - **Possible answers:** 1 Not at all · 2 A little · 3 Somewhat · 4 Mostly · 5 Completely
@@ -3843,7 +3835,7 @@ _Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, s
 
 ### R5. How comfortable are you giving your name and contact details to register online?
 
-- **Type:** 5-point scale · **Page:** 18. ID checks, registration and data privacy
+- **Type:** 5-point scale · **Page:** 17. ID checks, registration and data privacy
 - **Shown to:** Condition: A11 is not “I have not done any HOA transaction” and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule)
 - **Possible answers:** 1 Very uncomfortable · 2 Uncomfortable · 3 Neither · 4 Comfortable · 5 Very comfortable
@@ -3858,7 +3850,7 @@ _Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, s
 
 ### R8. How willing are you to wait for the HOA Board to check your registration?
 
-- **Type:** 5-point scale · **Page:** 18. ID checks, registration and data privacy
+- **Type:** 5-point scale · **Page:** 17. ID checks, registration and data privacy
 - **Shown to:** Condition: (R1 is one of “4 (Comfortable)”, “5 (Very comfortable)” and A11 is not “I have not done any HOA transaction”) and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule)
 - **Possible answers:** 1 Very unwilling · 2 Unwilling · 3 Neither · 4 Willing · 5 Very willing
@@ -3873,7 +3865,7 @@ _Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, s
 
 ### R9. Which do you prefer for showing your ID: in person or uploading it?
 
-- **Type:** 5-point scale · **Page:** 18. ID checks, registration and data privacy
+- **Type:** 5-point scale · **Page:** 17. ID checks, registration and data privacy
 - **Shown to:** Condition: (R1 is one of “1 (Very uncomfortable)”, “2 (Uncomfortable)”, “3 (Neither)” and A11 is not “I have not done any HOA transaction”) and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule)
 - **Possible answers:** 1 Strongly prefer in person · 2 Prefer in person · 3 No preference · 4 Prefer uploading · 5 Strongly prefer uploading
@@ -3888,7 +3880,7 @@ _Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, s
 
 ### R13. How comfortable are you receiving the result of your ID check by text message or email?
 
-- **Type:** 5-point scale · **Page:** 18. ID checks, registration and data privacy
+- **Type:** 5-point scale · **Page:** 17. ID checks, registration and data privacy
 - **Shown to:** Condition: ((R1 is one of “4 (Comfortable)”, “5 (Very comfortable)” or R5 is one of “4 (Comfortable)”, “5 (Very comfortable)”) and A11 is not “I have not done any HOA transaction”) and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule)
 - **Possible answers:** 1 Very uncomfortable · 2 Uncomfortable · 3 Neither · 4 Comfortable · 5 Very comfortable
@@ -3903,7 +3895,7 @@ _Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, s
 
 ### R6. How confident are you that your personal data would be handled safely?
 
-- **Type:** 5-point scale · **Page:** 18. ID checks, registration and data privacy
+- **Type:** 5-point scale · **Page:** 17. ID checks, registration and data privacy
 - **Shown to:** Condition: A11 is not “I have not done any HOA transaction” and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule); O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification)
 - **Possible answers:** 1 Not at all confident · 2 Slightly confident · 3 Somewhat confident · 4 Mostly confident · 5 Very confident
@@ -3918,7 +3910,7 @@ _Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, s
 
 ### R7. How much safer would you feel if the HOA explained how your data is protected?
 
-- **Type:** 5-point scale · **Page:** 18. ID checks, registration and data privacy
+- **Type:** 5-point scale · **Page:** 17. ID checks, registration and data privacy
 - **Shown to:** Condition: ((R6 is one of “1 (Not at all confident)”, “2 (Slightly confident)”, “3 (Somewhat confident)” or R2 is one of “1 (No trust)”, “2 (A little trust)”, “3 (Some trust)”) and A11 is not “I have not done any HOA transaction”) and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule); O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification)
 - **Possible answers:** 1 No safer · 2 Slightly safer · 3 Somewhat safer · 4 Much safer · 5 Far safer
@@ -3933,7 +3925,7 @@ _Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, s
 
 ### R12. How well do you understand what happens to your ID photo after it is checked?
 
-- **Type:** 5-point scale · **Page:** 18. ID checks, registration and data privacy
+- **Type:** 5-point scale · **Page:** 17. ID checks, registration and data privacy
 - **Shown to:** Condition: ((R2 is one of “1 (No trust)”, “2 (A little trust)”, “3 (Some trust)” or R6 is one of “1 (Not at all confident)”, “2 (Slightly confident)”, “3 (Somewhat confident)”) and A11 is not “I have not done any HOA transaction”) and A10 is none of “Another member of my household”, “A caregiver, helper, or representative”, “The property owner or landlord”
 - **Objective:** O2.2 (Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule); O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification)
 - **Possible answers:** 1 Not at all · 2 A little · 3 Somewhat · 4 Mostly · 5 Completely
@@ -3952,7 +3944,7 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
 
 ### AC1. What kind of difficulty applies to you or the household member? Select all that apply.
 
-- **Type:** Multiple choice · **Page:** 19. Accessibility needs
+- **Type:** Multiple choice · **Page:** 18. Accessibility needs
 - **Shown to:** Condition: A4 is “Yes”
 - **Objective:** O-ROUTE (Routing and comparison groups); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Difficulty walking or climbing stairs; Uses a wheelchair or mobility aid; Difficulty seeing; Difficulty hearing; Difficulty reading or understanding forms; Other; Prefer not to say
@@ -3969,7 +3961,7 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
 
 ### AC1_other. Other
 
-- **Type:** Short text · **Page:** 19. Accessibility needs
+- **Type:** Short text · **Page:** 18. Accessibility needs
 - **Shown to:** Condition: AC1 includes “Other”
 - **Objective:** O-ROUTE (Routing and comparison groups); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** Short text
@@ -3978,12 +3970,12 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
 
 ### AC2. How difficult is it for you or someone in your household to go to the HOA office in person?
 
-- **Type:** 5-point scale (reverse) · **Page:** 19. Accessibility needs
-- **Shown to:** Everyone, no rule of its own
+- **Type:** 5-point scale (reverse) · **Page:** 18. Accessibility needs
+- **Shown to:** Condition: A4 is “Yes” or A6 is one of “55 to 64”, “65 and above”
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Not at all difficult · 2 A little difficult · 3 Somewhat difficult · 4 Very difficult · 5 Extremely difficult · Does not apply to me
 - **Intended interpretation:** Going to the office is difficult for the household. Evidence for remote service for people with mobility limits. Negatively worded: reverse.
-- **Effect on the project:** Scored with the other Accessibility needs (AC) items on the 1 to 5 scale and compared by resident type. Reverse-coded: flip before combining.
+- **Effect on the project:** The answer decides whether these questions or answers are shown: AC4.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
   - `2`: Position 2 of 5 on this question's own scale (between).
@@ -3992,14 +3984,14 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
   - `5`: Position 5 of 5 on this question's own scale (highest).
   - `not_applicable`: Does not apply to the respondent. Left out of scores and never counts as a signal.
 
-### AC3. How helpful would a website that is easier to see, read, and hear be to you or someone in your household using an online form?
+### AC3. How much help do you or someone in your household need to complete an HOA form?
 
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Everyone, no rule of its own
+- **Type:** 5-point scale (reverse) · **Page:** 18. Accessibility needs
+- **Shown to:** Condition: A4 is “Yes” or A6 is one of “55 to 64”, “65 and above”
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
-- **Possible answers:** 1 Not helpful · 2 Slightly helpful · 3 Somewhat helpful · 4 Very helpful · 5 Extremely helpful · Does not apply to me
-- **Intended interpretation:** Larger text, contrast or screen reader would help (combined). Overall accessibility demand.
-- **Effect on the project:** The answer decides whether these questions or answers are shown: AC7 to AC9.
+- **Possible answers:** 1 None · 2 A little · 3 Some · 4 A lot · 5 Full help · Does not apply to me
+- **Intended interpretation:** How much assistance residents need with HOA forms. Shows the demand for help and representative support.
+- **Effect on the project:** The answer decides whether these questions or answers are shown: AC4, AC7 to AC9.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
   - `2`: Position 2 of 5 on this question's own scale (between).
@@ -4010,8 +4002,8 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
 
 ### AC4. If an online service were available, who would use it for the household member who needs help?
 
-- **Type:** Single choice · **Page:** 19. Accessibility needs
-- **Shown to:** Everyone, no rule of its own
+- **Type:** Single choice · **Page:** 18. Accessibility needs
+- **Shown to:** Condition: A4 is “Yes” or AC2 is one of “4 (Very difficult)”, “5 (Extremely difficult)” or AC3 is one of “5 (Full help)”, “4 (A lot)”, “3 (Some)”
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** The person themselves; A family member; A caregiver or authorized representative; Not applicable
 - **Intended interpretation:** Who would use the service for the household member who needs help. Shows delegated or helper use.
@@ -4024,12 +4016,12 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
 
 ### AC5. How easy or difficult are HOA forms to read and understand?
 
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Everyone, no rule of its own
+- **Type:** 5-point scale · **Page:** 18. Accessibility needs
+- **Shown to:** Condition: A4 is “Yes” or A6 is one of “55 to 64”, “65 and above”
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Very difficult · 2 Difficult · 3 Neither easy nor difficult · 4 Easy · 5 Very easy · I have not used HOA forms
 - **Intended interpretation:** HOA forms are easy to read and understand. Shows form readability.
-- **Effect on the project:** The answer decides whether these questions or answers are shown: AC13.
+- **Effect on the project:** Scored with the other Accessibility needs (AC) items on the 1 to 5 scale and compared by resident type.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
   - `2`: Position 2 of 5 on this question's own scale (between).
@@ -4040,8 +4032,8 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
 
 ### AC6. How well can people in your household who need help use a website on their own?
 
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Everyone, no rule of its own
+- **Type:** 5-point scale · **Page:** 18. Accessibility needs
+- **Shown to:** Condition: A4 is “Yes” or A6 is one of “55 to 64”, “65 and above”
 - **Objective:** O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Not at all · 2 A little · 3 Somewhat · 4 Well · 5 Very well · Does not apply to me
 - **Intended interpretation:** People who need help can use a website on their own. Shows independence with online services.
@@ -4054,13 +4046,13 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
   - `5`: Position 5 of 5 on this question's own scale (highest).
   - `not_applicable`: Does not apply to the respondent. Left out of scores and never counts as a signal.
 
-### AC7. How helpful would words that are easier to read on a small screen be to you or someone in your household using an online form?
+### AC7. How helpful would it be to save an unfinished HOA form and finish it later?
 
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Condition: AC3 is one of “4 (Very helpful)”, “5 (Extremely helpful)” or AC1 includes “Difficulty seeing” or AC1 includes “Difficulty reading or understanding forms”
+- **Type:** 5-point scale · **Page:** 18. Accessibility needs
+- **Shown to:** Condition: (A4 is “Yes” or A6 is one of “55 to 64”, “65 and above”) and (AC3 is one of “5 (Full help)”, “4 (A lot)”, “3 (Some)” or AC1 includes “Difficulty seeing” or AC1 includes “Difficulty reading or understanding forms”)
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Not helpful · 2 Slightly helpful · 3 Somewhat helpful · 4 Very helpful · 5 Extremely helpful · Does not apply to me
-- **Intended interpretation:** Text size option would help. Feature-specific demand.
+- **Intended interpretation:** Demand for saving a form and finishing it later.
 - **Effect on the project:** Scored with the other Accessibility needs (AC) items on the 1 to 5 scale and compared by resident type.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
@@ -4070,13 +4062,13 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
   - `5`: Position 5 of 5 on this question's own scale (highest).
   - `not_applicable`: Does not apply to the respondent. Left out of scores and never counts as a signal.
 
-### AC8. How helpful would words and buttons that are easier to see for people with weak eyesight be to you or someone in your household using an online form?
+### AC8. How helpful would it be to ask HOA staff for help through the website when you or someone in your household gets stuck on a form?
 
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Condition: AC3 is one of “4 (Very helpful)”, “5 (Extremely helpful)” or AC1 includes “Difficulty seeing”
+- **Type:** 5-point scale · **Page:** 18. Accessibility needs
+- **Shown to:** Condition: (A4 is “Yes” or A6 is one of “55 to 64”, “65 and above”) and (AC3 is one of “5 (Full help)”, “4 (A lot)”, “3 (Some)” or AC1 includes “Difficulty seeing”)
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Not helpful · 2 Slightly helpful · 3 Somewhat helpful · 4 Very helpful · 5 Extremely helpful · Does not apply to me
-- **Intended interpretation:** High-contrast option would help. Feature-specific demand.
+- **Intended interpretation:** Demand for staff help from inside the website.
 - **Effect on the project:** Scored with the other Accessibility needs (AC) items on the 1 to 5 scale and compared by resident type.
 - **Per-answer meaning:**
   - `1`: Position 1 of 5 on this question's own scale (lowest).
@@ -4088,8 +4080,8 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
 
 ### AC9. How helpful would it be to have the form read out loud for you or someone in your household using an online form?
 
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Condition: AC3 is one of “4 (Very helpful)”, “5 (Extremely helpful)” or AC1 includes “Difficulty seeing”
+- **Type:** 5-point scale · **Page:** 18. Accessibility needs
+- **Shown to:** Condition: (A4 is “Yes” or A6 is one of “55 to 64”, “65 and above”) and (AC3 is one of “5 (Full help)”, “4 (A lot)”, “3 (Some)” or AC1 includes “Difficulty seeing”)
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Not helpful · 2 Slightly helpful · 3 Somewhat helpful · 4 Very helpful · 5 Extremely helpful · Does not apply to me
 - **Intended interpretation:** Screen reader option would help. Feature-specific demand.
@@ -4104,8 +4096,8 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
 
 ### AC10_a. How easy or difficult is it to enter the HOA office and common areas?
 
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Everyone, no rule of its own
+- **Type:** 5-point scale · **Page:** 18. Accessibility needs
+- **Shown to:** Condition: A4 is “Yes” or A6 is one of “55 to 64”, “65 and above”
 - **Objective:** 
 - **Possible answers:** 1 Very difficult · 2 Difficult · 3 Neither easy nor difficult · 4 Easy · 5 Very easy · Does not apply to me
 - **Intended interpretation:** Counted per answer. Serves the project objectives.
@@ -4120,8 +4112,8 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
 
 ### AC10_b. How easy or difficult is it to move around inside the HOA office and common areas?
 
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Everyone, no rule of its own
+- **Type:** 5-point scale · **Page:** 18. Accessibility needs
+- **Shown to:** Condition: A4 is “Yes” or A6 is one of “55 to 64”, “65 and above”
 - **Objective:** 
 - **Possible answers:** 1 Very difficult · 2 Difficult · 3 Neither easy nor difficult · 4 Easy · 5 Very easy · Does not apply to me
 - **Intended interpretation:** Counted per answer. Serves the project objectives.
@@ -4136,8 +4128,8 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
 
 ### AC11. How much would you trust a family member or representative to submit forms for you online?
 
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Condition: AC6 is one of “1 (Not at all)”, “2 (A little)”, “3 (Somewhat)”
+- **Type:** 5-point scale · **Page:** 18. Accessibility needs
+- **Shown to:** Condition: (A4 is “Yes” or A6 is one of “55 to 64”, “65 and above”) and AC6 is one of “1 (Not at all)”, “2 (A little)”, “3 (Somewhat)”
 - **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Not at all · 2 A little · 3 Somewhat · 4 Mostly · 5 Completely · Does not apply to me
 - **Intended interpretation:** Would trust a family member or representative to submit forms online. Supports delegated submission.
@@ -4150,41 +4142,10 @@ _Difficulties with the office, forms and websites, and what would help. AC1 and 
   - `5`: Position 5 of 5 on this question's own scale (highest).
   - `not_applicable`: Does not apply to the respondent. Left out of scores and never counts as a signal.
 
-### AC13. How helpful would instructions in simple words and short steps be to you or someone in your household using an online service?
-
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Condition: AC5 is one of “1 (Very difficult)”, “2 (Difficult)”, “3 (Neither easy nor difficult)”
-- **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
-- **Possible answers:** 1 Not helpful · 2 Slightly helpful · 3 Somewhat helpful · 4 Very helpful · 5 Extremely helpful · Does not apply to me
-- **Intended interpretation:** Simple words and short steps would help. Supports plain-language, stepwise forms.
-- **Effect on the project:** Scored with the other Accessibility needs (AC) items on the 1 to 5 scale and compared by resident type.
-- **Per-answer meaning:**
-  - `1`: Position 1 of 5 on this question's own scale (lowest).
-  - `2`: Position 2 of 5 on this question's own scale (between).
-  - `3`: Position 3 of 5 on this question's own scale (middle).
-  - `4`: Position 4 of 5 on this question's own scale (between).
-  - `5`: Position 5 of 5 on this question's own scale (highest).
-  - `not_applicable`: Does not apply to the respondent. Left out of scores and never counts as a signal.
-
-### AC14. How helpful would a printed copy that is easier to read be to you or someone in your household?
-
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Condition: A4 is “Yes”
-- **Objective:** O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
-- **Possible answers:** 1 Not helpful · 2 Slightly helpful · 3 Somewhat helpful · 4 Very helpful · 5 Extremely helpful
-- **Intended interpretation:** Demand for large-print copies among households with a disability or mobility limitation.
-- **Effect on the project:** Scored with the other Accessibility needs (AC) items on the 1 to 5 scale and compared by resident type.
-- **Per-answer meaning:**
-  - `1`: Position 1 of 5 on this question's own scale (lowest).
-  - `2`: Position 2 of 5 on this question's own scale (between).
-  - `3`: Position 3 of 5 on this question's own scale (middle).
-  - `4`: Position 4 of 5 on this question's own scale (between).
-  - `5`: Position 5 of 5 on this question's own scale (highest).
-
 ### AC15. How easy or difficult is it for you to read and use a map?
 
-- **Type:** 5-point scale · **Page:** 19. Accessibility needs
-- **Shown to:** Everyone, no rule of its own
+- **Type:** 5-point scale · **Page:** 18. Accessibility needs
+- **Shown to:** Condition: A4 is “Yes” or A6 is one of “55 to 64”, “65 and above”
 - **Objective:** O2.4 (Street and event closure permit with allowed-hours check, approval, phase-wide notice and rerouting map); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 - **Possible answers:** 1 Very difficult · 2 Difficult · 3 Neither easy nor difficult · 4 Easy · 5 Very easy
 - **Intended interpretation:** Map usability. A low score among residents with visual or physical difficulty (A4) means a map cannot be the only way to show a detour. Always provide the text version with it.
@@ -4202,7 +4163,7 @@ _The optional invitation to a follow-up interview. Contact details are collected
 
 ### IV1. Would you be open to being contacted for a possible follow-up interview?
 
-- **Type:** Single choice · **Page:** 20. Follow-up interview
+- **Type:** Single choice · **Page:** 19. Follow-up interview
 - **Shown to:** Everyone, no rule of its own
 - **Objective:** O-ROUTE (Routing and comparison groups)
 - **Possible answers:** Yes; No
@@ -4308,10 +4269,10 @@ Counts are the number of question rows on each page before any rule hides them. 
 
 | Page | Title | Questions | Categories |
 | --- | --- | --- | --- |
-| 1 | About you and your household | 11 | A |
-| 2 | Current HOA service access | 12 | S |
+| 1 | About you and your household | 8 | A |
+| 2 | Current HOA service access | 15 | S |
 | 3 | Visitors and security at the gate | 8 | P |
-| 4 | Amenities | 16 | AM |
+| 4 | Amenities | 17 | AM |
 | 5 | Forms, printing, and the automatic form check | 12 | DF, AV |
 | 6 | Where you get HOA news | 13 | AN, CH |
 | 7 | Missed and official announcements | 13 | AN, CH |
@@ -4319,25 +4280,24 @@ Counts are the number of question rows on each page before any rule hides them. 
 | 9 | Homeowner matters and renting out your unit | 19 | H, OM |
 | 10 | Tenant matters and subdivision rules | 24 | T, TO |
 | 11 | Renting and how tenants are treated | 10 | TO |
-| 12 | Neighborhood concerns | 25 | CC |
+| 12 | Neighborhood concerns | 26 | CC |
 | 13 | House rules awareness | 10 | HR |
 | 14 | Digital access | 19 | B |
-| 15 | Other problems you face | 3 | O |
-| 16 | Feature interest | 18 | FN, F |
-| 17 | Updates, representatives, and appointments | 10 | NT, DA, SC |
-| 18 | ID checks, registration and data privacy | 11 | R |
-| 19 | Accessibility needs | 18 | A, AC, F |
-| 20 | Follow-up interview | 1 | IV |
+| 15 | Feature interest | 19 | FN, F |
+| 16 | Updates, representatives, and appointments | 10 | NT, DA, SC |
+| 17 | ID checks, registration and data privacy | 11 | R |
+| 18 | Accessibility needs | 15 | A, AC |
+| 19 | Follow-up interview | 1 | IV |
 
 ## Gating summary
 
-- Default for everyone (no rule of their own): A3 to A9, A6 to A8, P1, P9, P11, AM1, DF1, DF5 to DF7, AV1, AV3, AV4, AN1, CH1 to CH6, CH16, CH18, AN3, AN4, CH10, CH17, AN5, AN6, AN9, AN11 to AN13, CC1, CC11, CC14 to CC16, CC24, HR1, HR3a to HR6, B1, B3 to B15, B16_a, B16_b, B18, B19, B20, O1 to O3, FN1 to FN13, F7 to F9, FN14 to FN16, F10, NT1 to NT3, DA1, SC1, SC2, AC2 to AC6, AC10_a, AC10_b, AC15, IV1.
-- Gated by A1: A3, A12, A10, AM11, CH14, CH15, AN8, H1 to H13, OM1 to OM12, T1 to T16, TO1 to TO20, F8, DA5.
+- Default for everyone (no rule of their own): A2, A9, A6, P1, P9, P11, AM1, DF1, DF5 to DF7, AV1, AV3, AV4, AN1, CH1 to CH6, CH16, CH18, AN3, AN4, CH10, CH17, AN5, AN6, AN9, AN11 to AN13, CC1, CC11, CC14 to CC16, CC24, CC25, HR1, HR3a to HR6, B1, B3 to B15, B16_a, B16_b, B18, B19, B20, FN1 to FN13, F7 to F9, FN14 to FN16, F10, NT1 to NT3, DA1, SC1, SC2, IV1.
+- Gated by A1: A12, A10, AM11, CH14, CH15, AN8, H1 to H13, OM1 to OM12, T1 to T16, TO1 to TO20, F8, DA5.
 - Gated by A13: OM1 to OM12.
 - Gated by A10: A11, S1 to S11, P6, P7, P4, AM2 to AM14, DF2 to DF4, AN2, CH7, CH11, AN10, CH13, H1 to H13, T1 to T16, CC12, CC13, R1 to R12.
 - Gated by A11: S1 to S11, P6, P7, P4, AM2 to AM14, DF2 to DF4, AN2, CH7, CH11, AN10, CH13, H1 to H13, T1 to T16, CC12, CC13, R1 to R12.
-- Gated by A4: AC1, F6, AC14.
-- Gated by earlier answers (follow-ups): S9_a to S10 (S1); S7, S9_a to S10 (S2); S6, S8, S10 (S3); S7, S10 (S4); S6, S8, S10 (S5); P3_a, P8, HR2d (P1); P3_a (P6); P3_a, P8 (P7); AM2 to AM5, AM12_a to AM14, AN10 (AM1); DF2, DF4 (DF1); AV2, AV5 (AV1); CH19 (CH1); CH20 (CH2); CH21 (CH6); CH21 (CH16); CH22 (CH18); CH8, CH9 (CH7); CH22, CH23 (CH10); CH12 (CH11); CH23 (CH17); AN7_a to AN8 (AN6); CH13b (CH13); H3 (H1); H13 (H2); H13 (H6); OM2, OM11, OM12 (OM1); OM8 to OM10 (OM3); OM8 to OM10, OM12 (OM4); OM8 to OM10 (OM5); OM8 to OM10 (OM6); OM8 to OM11 (OM7); T12, T16 (T1); T15 (T2); T14, T16 (T3); T10_a to T14 (T6); T10_a, T10_b (T13); TO2 to TO9, TO12 (TO1); TO18 to TO20 (TO13_a); TO12, TO18 to TO20 (TO14); TO18 to TO20 (TO15); TO18 to TO20 (TO16); TO18 to TO20 (TO17); CC2, CC17 to CC19, HR2a to HR2e (CC1); CC2b (CC2); CC3 to CC10 (CC2b); CC5 to CC9, CC20 to CC23 (CC4); CC23 (CC6); CC18 (CC14); CC19 (CC15); CC17 (CC16); HR2a to HR2e (HR1); B2, B8, B10, B11, B13, B9 (B1); B8, B10 (B7); B10, B11, B13, B9 (B14); B8 (B15); B11 (B16_a); B13, B9 (B18); DA2 to DA4 (DA1); R8 to R13 (R1); R7, R12 (R2); R13 (R5); R7, R12 (R6); AC1_other, AC7 to AC9 (AC1); AC7 to AC9 (AC3); AC13 (AC5); AC11 (AC6).
+- Gated by A4: AC1, AC2 to AC15.
+- Gated by earlier answers (follow-ups): AC2, AC3, AC5 to AC15 (A6); S9_a to S10 (S1); S7, S9_a to S10 (S2); S8, S10 (S3); S7, S10 (S4); S8, S10 (S5); S13, S14 (S12); P3_a, P8, HR2d (P1); P3_a (P6); P3_a, P8 (P7); AM2 to AM5, AM12_a to AM14, AN10 (AM1); DF2, DF4 (DF1); AV2, AV5 (AV1); CH19 (CH1); CH20 (CH2); CH21 (CH6); CH21 (CH16); CH22 (CH18); CH8, CH9 (CH7); CH22, CH23 (CH10); CH12 (CH11); CH23 (CH17); AN7_a to AN8 (AN6); CH13b (CH13); H3 (H1); H13 (H2); H13 (H6); OM2, OM11, OM12 (OM1); OM8 to OM10 (OM3); OM8 to OM10, OM12 (OM4); OM8 to OM10 (OM5); OM8 to OM10 (OM6); OM8 to OM11 (OM7); T12, T16 (T1); T15 (T2); T14, T16 (T3); T10_a to T14 (T6); T10_a, T10_b (T13); TO2 to TO9, TO12 (TO1); TO18 to TO20 (TO13_a); TO12, TO18 to TO20 (TO14); TO18 to TO20 (TO15); TO18 to TO20 (TO16); TO18 to TO20 (TO17); CC2, CC17 to CC19, HR2a to HR2e (CC1); CC2b (CC2); CC3 to CC10 (CC2b); CC5 to CC9, CC20 to CC23 (CC4); CC23 (CC6); CC18 (CC14); CC19 (CC15); CC17 (CC16); HR2a to HR2e (HR1); B2, B8, B10, B11, B13, B9 (B1); B8, B10 (B7); B10, B11, B13, B9 (B14); B8 (B15); B11 (B16_a); B13, B9 (B18); DA2 to DA4 (DA1); R8 to R13 (R1); R7, R12 (R2); R13 (R5); R7, R12 (R6); AC1_other, AC7 to AC9 (AC1); AC4 (AC2); AC4, AC7 to AC9 (AC3); AC11 (AC6).
 
 ## General resident gating
 
@@ -4347,10 +4307,10 @@ Two screeners decide who is a general resident. **A10** ("Who usually handles HO
 |---|---|---|
 | Whole categories hidden | Current HOA service access (S), Registration, ID verification and data privacy (R), Homeowner set (H), Tenant set (T) | Hidden if A10 is household_member, caregiver_or_rep or owner_or_landlord, or A11 = no transaction |
 | Experience items hidden | A12, P6, P7, P4, AM2 to AM11, AM6 to AM14, DF2 to DF4, CH14, CH15, AN2, CH7, CH11, AN10, CH13, TO1, TO10 to TO14, TO15 to TO17, CC12, CC13, DA5 | Same rule |
-| Kept for everyone | Categories A, S, P, AM, DF, AV, AN, CH, H, OM, T, TO, CC, HR, B, O, FN, F, NT, DA, SC, R, AC, IV (except the experience items listed above) | Awareness, interest, and preference questions that do not need past HOA use |
+| Kept for everyone | Categories A, S, P, AM, DF, AV, AN, CH, H, OM, T, TO, CC, HR, B, FN, F, NT, DA, SC, R, AC, IV (except the experience items listed above) | Awareness, interest, and preference questions that do not need past HOA use |
 | Handlers (A10 = I do or It varies) with a channel in A11 | Everything above | Treated like any resident with transaction experience |
 
-Effect (measured by running the rules): an owner who handles HOA matters sees 153 questions. An owner with no transaction sees 111, an owner whose household member handles it sees 110, a household member of an owner who leaves it to someone else sees 108. A tenant who handles it sees 166, a tenant whose landlord handles it sees 120, and a tenant household member who leaves it to someone else sees 120. Hidden questions are stored as `not_shown`.
+Effect (measured by running the rules): an owner who handles HOA matters sees 146 questions. An owner with no transaction sees 99, an owner whose household member handles it sees 98, a household member of an owner who leaves it to someone else sees 96. A tenant who handles it sees 159, a tenant whose landlord handles it sees 108, and a tenant household member who leaves it to someone else sees 108. Hidden questions are stored as `not_shown`.
 
 Analysis note: report general residents as their own group. Do not mix their awareness and interest answers with transaction-experience results.
 
@@ -4363,7 +4323,6 @@ Analysis note: report general residents as their own group. Do not mix their awa
 5. Confirm whether text delivery is affordable. Keep the feature cards from promising instant text delivery.
 6. Agree the thresholds and the minimum group size with the adviser before data collection.
 7. Confirm who may attend general assemblies (owners only, or tenants too), because AN5 to AN8 depend on it.
-8. Decide whether FN16 duplicates the open problem questions (O1 to O3) and merge if so.
-9. Confirm the number of households in the subdivision so the sampling plan and group sizes are realistic.
-10. Tenants whose landlord handles HOA matters (A10) become general residents. That removes a group of interest to the research from the experience questions; keep their awareness answers as their own group.
-11. F8 still lists the options "construction" and "closure" although those features were dropped. Confirm whether they should stay.
+8. Confirm the number of households in the subdivision so the sampling plan and group sizes are realistic.
+9. Tenants whose landlord handles HOA matters (A10) become general residents. That removes a group of interest to the research from the experience questions; keep their awareness answers as their own group.
+10. F8 still lists the options "construction" and "closure" although those features were dropped. Confirm whether they should stay.

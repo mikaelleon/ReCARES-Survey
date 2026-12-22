@@ -258,7 +258,7 @@ export function buildInterpretation(records: SampleRecord[], periodLabel: string
   const written = records.filter((r) => typeof r.answers?.O2 === 'string' && (r.answers.O2 as string).trim()).length;
   const community = records.filter((r) => typeof r.answers?.O3 === 'string' && (r.answers.O3 as string).trim()).length;
   if (written || community) {
-    prob.push(`${written} wrote about other HOA-related problems and ${community} about wider community problems. Reading these answers can reveal issues the listed groups missed.`);
+    prob.push(`${written} wrote about other HOA-related problems${community ? ` and ${community} about wider community problems` : ''}. Reading these answers can reveal issues the listed groups missed.`);
   }
   sections.push({ id: 'problems', title: 'Problems residents face', paragraphs: prob });
 

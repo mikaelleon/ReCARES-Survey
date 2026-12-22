@@ -779,7 +779,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
       'For ReCARES, this supports a categorized request and reporting channel with a visible status, which the HOA board can review for repeated problems.',
       'The platform would record and route a problem such as a water outage but would not fix it, and the proposal should say so to avoid raising expectations.',
       wroteHoa || wroteCommunity
-        ? `In addition, ${wroteHoa} respondents wrote about HOA-related problems and ${wroteCommunity} wrote about wider community problems, and reading these answers may reveal issues that the listed groups missed.`
+        ? `In addition, ${wroteHoa} respondents wrote about HOA-related problems${wroteCommunity ? ` and ${wroteCommunity} wrote about wider community problems` : ''}, and reading these answers may reveal issues that the listed groups missed.`
         : 'No respondent used the written questions, so the listed groups may not cover every problem.',
       'Selecting a group shows that a problem exists but not how serious it is, so the percentages should not be read as a ranking of severity.',
     ),
@@ -829,7 +829,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
       ['Respondent aged 65 or older', String(age65), `${pc(age65, n)}%`],
       ['Open to a follow-up interview', String(interview), `${pc(interview, n)}%`],
       ['Wrote about an HOA-related problem', String(wroteHoa), `${pc(wroteHoa, n)}%`],
-      ['Wrote about a wider community problem', String(wroteCommunity), `${pc(wroteCommunity, n)}%`],
+      ...(wroteCommunity ? [['Wrote about a wider community problem', String(wroteCommunity), `${pc(wroteCommunity, n)}%`]] : []),
     ],
     note: `Note. N = ${n}. Percentages are of all respondents.`,
   });

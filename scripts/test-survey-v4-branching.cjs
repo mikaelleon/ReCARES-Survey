@@ -43,18 +43,18 @@ const stats = (a) => {
 
 // ---- Path counts (from the dev preview) ----
 const paths = [
-  ['nothing answered', [], 136, 17],
-  ['A1=1 i_do walk_in', [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in']], 143, 18],
-  ['A1=1 it_varies walk_in', [['A1', 1], ['A10', 'it_varies'], ['A11', 'walk_in']], 143, 18],
-  ['A1=1 i_do no_transaction_yet', [['A1', 1], ['A10', 'i_do'], ['A11', 'no_transaction_yet']], 101, 15],
-  ['A1=1 household_member', [['A1', 1], ['A10', 'household_member']], 100, 15],
-  ['A1=1 caregiver_or_rep', [['A1', 1], ['A10', 'caregiver_or_rep']], 100, 15],
-  ['A1=1 A13=yes i_do walk_in', [['A1', 1], ['A13', 'yes'], ['A10', 'i_do'], ['A11', 'walk_in']], 149, 18],
-  ['A1=1 i_do walk_in A4=yes', [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in'], ['A4', 'yes']], 154, 18],
-  ['A1=5 i_do walk_in', [['A1', 5], ['A10', 'i_do'], ['A11', 'walk_in']], 156, 19],
-  ['A1=5 owner_or_landlord', [['A1', 5], ['A10', 'owner_or_landlord']], 110, 17],
-  ['A1=4 i_do walk_in', [['A1', 4], ['A10', 'i_do'], ['A11', 'walk_in']], 141, 18],
-  ['A1=4 household_member', [['A1', 4], ['A10', 'household_member']], 98, 15],
+  ['nothing answered', [], 139, 16],
+  ['A1=1 i_do walk_in', [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in']], 146, 17],
+  ['A1=1 it_varies walk_in', [['A1', 1], ['A10', 'it_varies'], ['A11', 'walk_in']], 146, 17],
+  ['A1=1 i_do no_transaction_yet', [['A1', 1], ['A10', 'i_do'], ['A11', 'no_transaction_yet']], 99, 14],
+  ['A1=1 household_member', [['A1', 1], ['A10', 'household_member']], 98, 14],
+  ['A1=1 caregiver_or_rep', [['A1', 1], ['A10', 'caregiver_or_rep']], 98, 14],
+  ['A1=1 A13=yes i_do walk_in', [['A1', 1], ['A13', 'yes'], ['A10', 'i_do'], ['A11', 'walk_in']], 152, 17],
+  ['A1=1 i_do walk_in A4=yes', [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in'], ['A4', 'yes']], 155, 17],
+  ['A1=5 i_do walk_in', [['A1', 5], ['A10', 'i_do'], ['A11', 'walk_in']], 159, 18],
+  ['A1=5 owner_or_landlord', [['A1', 5], ['A10', 'owner_or_landlord']], 108, 16],
+  ['A1=4 i_do walk_in', [['A1', 4], ['A10', 'i_do'], ['A11', 'walk_in']], 144, 17],
+  ['A1=4 household_member', [['A1', 4], ['A10', 'household_member']], 96, 14],
 ];
 for (const [name, pairs, q, pg] of paths) {
   const s = stats(fill(...pairs));
@@ -63,8 +63,9 @@ for (const [name, pairs, q, pg] of paths) {
 {
   const withA4 = stats(fill(['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in'], ['A4', 'yes']));
   const noA4 = stats(fill(['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in']));
-  check('F6 visible when A4=yes', withA4.codes.has('F6'));
-  check('F6 hidden without A4', !noA4.codes.has('F6'));
+  check('AC3 visible when A4=yes', withA4.codes.has('AC3'));
+  check('AC3 hidden without A4', !noA4.codes.has('AC3'));
+  check('removed F6, AC13, AC14 stay out', !['F6', 'AC13', 'AC14'].some((c) => inst.questions.some((q) => q.code === c)));
 }
 
 // ---- A11 hidden for non-handlers ----
@@ -72,6 +73,15 @@ for (const [a1, v] of [[1, 'household_member'], [1, 'caregiver_or_rep'], [5, 'ow
   check(`A11 hidden for A10=${v}`, !stats(fill(['A1', a1], ['A10', v])).codes.has('A11'));
 }
 check('A11 shown for A10=i_do', stats(fill(['A1', 1], ['A10', 'i_do'])).codes.has('A11'));
+
+// ---- Waiting and tracking follow-ups ----
+{
+  const base = [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in']];
+  const none = stats(fill(...base, ['S12', 'not_submitted']));
+  check('S13 and S14 hidden when nothing was submitted', !none.codes.has('S13') && !none.codes.has('S14') && none.codes.has('S15'));
+  const sent = stats(fill(...base, ['S12', '3_5']));
+  check('S13 and S14 shown after a submission', sent.codes.has('S13') && sent.codes.has('S14'));
+}
 
 // ---- No forward references ----
 {
@@ -115,10 +125,8 @@ check('A11 shown for A10=i_do', stats(fill(['A1', 1], ['A10', 'i_do'])).codes.ha
 // ---- skipCode behaviour ----
 {
   const a = fill(['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in']);
-  const f6 = findQuestion(inst, 'F6');
-  check('F6 skipCode=not_shown when A4 not yes', f6.skipCode === 'not_shown' && a.F6 === 'not_shown', `F6=${a.F6}`);
-  const b = fill(['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in'], ['A4', 'yes']);
-  check('F6 skipCode cleared when A4=yes', b.F6 === undefined, `F6=${b.F6}`);
+  const am = findQuestion(inst, 'AM15');
+  check('AM15 receipt question sits on the amenities page', am.stepId === 'M-AMEN');
 }
 
 // ---- Page splitting and counter ----

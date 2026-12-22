@@ -57,6 +57,8 @@ const FEATURE_PURPOSE: Record<string, string> = {
   F4: 'moves registration and ID checking online, with the Board still making the final verification',
   F5: 'gives residents one channel to send a request or concern and see where it stands, instead of waiting on a private Facebook inbox',
   F6: 'makes the same services usable with larger text, stronger contrast, and a screen reader',
+  FN17: 'shows the usual number of days an approval takes, so residents know when to expect it',
+  FN13: 'lets residents who find text hard to read listen to forms and notices instead',
 };
 
 /** Wording that fits the size of a share, so a minority is never described as the norm. */

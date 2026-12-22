@@ -979,3 +979,29 @@ html:has(.stage[data-motion='off']) {
     display: none;
   }
 }
+
+/* FAQ group headings: a small label over each set of questions, so the list can be scanned. */
+.faq__group {
+  margin: 0;
+  padding: 14px 12px 4px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.faq__list li:first-child .faq__group {
+  padding-top: 0;
+}
+
+/* The first question under a heading needs no rule above it. */
+.faq__group + .faq__q {
+  border-top: 0;
+}
+
+@media (max-width: 699px) {
+  .faq__group {
+    padding-inline: 4px;
+  }
+}

@@ -358,7 +358,7 @@ Questions: 11. Likert: 10 (5 default, 5 optional).
 
 ## Open problem discovery (O) and interview invitation
 
-Step 17. Discovery channel for problems the survey did not name. O1 lists 14 problem categories with checklists, including street or event closure permits, which is the only place that topic appears in v2; O2 and O3 are open text with a no-names hint; IV1 invites residents to a follow-up interview.
+Step 17. Discovery channel for problems the survey did not name. O1 lists 14 problem categories with checklists, including street or event closure permits, which is the only place that topic appears in v2; O2 is open text with a no-names hint, and is the only open-text question here in v4 (O3 was open text too and is retired); IV1 invites residents to a follow-up interview.
 
 Questions: 4. Likert: 0 (0 default, 0 optional).
 

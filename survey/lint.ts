@@ -66,6 +66,9 @@ export function lintInstrument(inst: Instrument): LintIssue[] {
         ids.add(String(o.id));
         if (!o.label.trim()) add('error', `${q.code} has a choice with no label.`, q.code);
       }
+      for (const id of q.alsoExclusiveIds ?? []) {
+        if (!ids.has(id)) add('error', `${q.code}: the "none of these" choice ${id} is not one of its choices.`, q.code);
+      }
       if (q.exclusiveId && !ids.has(q.exclusiveId)) {
         add('error', `${q.code}: the "none of these" choice ${q.exclusiveId} is not one of its choices.`, q.code);
       }

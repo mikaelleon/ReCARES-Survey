@@ -1,5 +1,5 @@
 /** Date of the privacy notice below; stored with each response. Bump when the notice changes. */
-export const CONSENT_NOTICE_VERSION = '2026-12-19';
+export const CONSENT_NOTICE_VERSION = '2026-12-20';
 
 /**
  * Copy for the welcome, consent, resume, and thank-you screens. `**bold**`
@@ -15,27 +15,24 @@ export const COPY = {
   resume: 'Your answers so far are saved on this device. Starting the survey again erases them.',
   reconsent:
     'The data privacy notice was updated after you saved these answers. Please read it and confirm both statements again to continue. Your answers are kept.',
-  welcomeAbout:
-    'This survey is conducted by a research team of fourth-year Information Technology students of the **University of Batangas Lipa City Campus**. It is part of a capstone study that assesses the needs of residents in the **Camella Homes Tibig** community, who are the target users of a proposed web-based system. The purpose is to identify **user requirements**, **accessibility needs**, and **access to devices and the internet**. We ask for your responses so that the system\'s features are based on actual user needs and not on assumptions. The results will guide which features are included and in what order of priority.',
-  welcomeLength:
-    'The survey contains about **{n} questions**, presented a few at a time, and most respondents finish in **15 to 20 minutes**. Your progress is **saved in this browser**, so you may stop at any point and resume later on the same device.',
+  welcomeSummary: 'This survey is a capstone study by fourth-year Information Technology students of the University of Batangas, Lipa Campus. It takes about **15 to 20 minutes** to complete.',
+  welcomePoint1: 'Taking part is **voluntary**, and you may stop at any time before you send your answers.',
+  welcomePoint2: 'The survey questions do not ask for your name or any contact details.',
+  welcomePoint3: 'The survey does ask for your **age group** and whether you have a **disability**, which the law treats as sensitive information, and you may choose "Prefer not to say" for either one.',
+  welcomePoint4: 'Only the research team and its adviser can see individual answers, and the results are reported as totals, which may be shared with the Homeowners Association.',
+  welcomePoint5: 'Leaving contact details for a follow-up interview is **optional**, and they are kept separate from your answers.',
+  consentAgree: 'I have read the summary above and agree to take part, in accordance with the Data Privacy Act of 2012 (Republic Act No. 10173).',
+  consentEligible: 'I am at least 18 years old and live in a home in Camella Homes Tibig, owned or rented.',
+  privacyMore: 'Read the full data privacy notice',
   privacyTitle: 'Data privacy notice',
-  privacyPurpose:
-    '**Purpose and basis.** Your responses are collected solely for this academic study. They are processed on the basis of your consent, in accordance with the Data Privacy Act of 2012 (Republic Act No. 10173). Taking part is **voluntary**. Questions marked with a red asterisk need an answer to continue, and some offer "Prefer not to say". You may stop at any time before submitting, without consequence.',
-  privacyData:
-    '**Data collected.** The survey does not ask for your name, address, or contact details. It does ask for age and disability status, which are classified as sensitive personal information under the Act. You may select "Prefer not to say" for either item.',
-  privacyAnonymity:
-    '**Anonymity and reporting.** Responses are stored without direct identifiers and are reported only as aggregate figures, such as percentages and averages. Written comments are summarized with names and identifying details removed. Because responses are anonymous, an individual submission cannot be located afterward, so it cannot be retrieved or deleted once submitted. You may close the survey before submitting if you wish to withdraw.',
-  privacyStorage:
-    '**Storage, access, and retention.** Responses are accessible only to the research team and its adviser, and they are kept only for as long as the capstone project is in progress. Contact details you leave for an interview or an inquiry are deleted no later than the end of the capstone project. Progress saved in this browser stays on your device only; on a shared device, please clear it after you finish.',
-  privacyInterview:
-    'If you choose to leave contact details for a possible follow-up interview, including your name and how you would like to be addressed, they are stored separately from your survey answers and used only to contact and address you.',
-  privacyContact: 'For questions or concerns about your data, contact us through our',
+  privacyPurpose: '**Why we ask.** This survey is for a capstone study by fourth-year Information Technology students. We use your answers only for this study, with your consent, under the Data Privacy Act of 2012 (Republic Act No. 10173).',
+  privacyChoice: '**Your choice.** Taking part is voluntary. You may stop at any time before you send your answers. Questions with a red asterisk need an answer before you can continue.',
+  privacyData: '**What the survey asks.** The survey questions do not ask for your name, address, email, or phone number. They do ask for your age group and any disability, which the law treats as sensitive information. You may choose "Prefer not to say" for both. We also record the date you sent your answers and whether you used a phone or a computer.',
+  privacyInterview: '**If you want a follow-up interview.** This is optional. We will ask what name to call you, your email, how you would like to be addressed, and when and how you prefer to meet. These are saved separately from your survey answers and used only to arrange the interview.',
+  privacyAnonymity: '**How results are shown.** Your survey answers are not saved with your name. We report them as totals and averages, and remove names from written comments before using them. Please do not write names in your answers. Because we cannot tell which answers are yours, we cannot change or delete them after you send them. Combined results may be shared with the Homeowners Association.',
+  privacyStorage: '**Who can see it and when it is deleted.** Only the research team and its adviser can see your answers and contact details. Both are deleted by the end of the capstone study. Answers saved in this browser stay on your device until you send them. On a shared device, clear them when you are done.',
+  privacyContact: 'Questions about your data? Contact us through the',
   privacyContactLink: 'inquiry form',
-  consentHeading: 'To begin, please confirm both statements.',
-  consentAgree: 'I have read the data privacy notice above and agree to participate in this survey.',
-  consentEligible:
-    'I am at least 18 years old and live in a home in Camella Homes Tibig, whether owned or rented.',
 
   thanksTitle: 'Thank you for taking part.',
   thanksLead:
@@ -74,27 +71,24 @@ export const COPY_FIL: Record<string, string> = {
     'Na-update ang paunawa sa pagkapribado ng datos matapos mong i-save ang mga sagot na ito. Pakibasa ito at kumpirmahing muli ang dalawang pahayag upang makapagpatuloy. Mananatili ang iyong mga sagot.',
   [COPY.resume]:
     'Ang mga sagot mo sa ngayon ay nase-save sa device na ito. Ang pagsisimulang muli ng survey ay magbubura sa mga ito.',
-  [COPY.welcomeAbout]:
-    'Ang survey na ito ay isinasagawa ng isang pangkat ng mga mananaliksik na binubuo ng mga mag-aaral sa ikaapat na taon ng Information Technology sa **University of Batangas Lipa City Campus**. Bahagi ito ng capstone study na sumusuri sa mga pangangailangan ng mga residente ng komunidad ng **Camella Homes Tibig**, na siyang target na gumagamit ng iminumungkahing web-based na sistema. Layunin nitong tukuyin ang **mga kinakailangan ng gumagamit**, **mga pangangailangan sa accessibility**, at **access sa mga device at internet**. Hinihingi namin ang iyong mga sagot upang ang mga tampok ng sistema ay nakabatay sa aktuwal na pangangailangan ng mga gumagamit at hindi sa mga palagay. Gagabayan ng mga resulta kung aling mga tampok ang isasama at sa anong pagkakasunod-sunod ng prayoridad.',
-  [COPY.welcomeLength]:
-    'May humigit-kumulang **{n} na tanong** ang survey, na ipinapakita nang kaunti-kaunti, at karamihan sa mga sumasagot ay natatapos sa loob ng **15 hanggang 20 minuto**. **Nase-save sa browser na ito** ang iyong progreso, kaya maaari kang huminto anumang oras at magpatuloy sa ibang pagkakataon sa parehong device.',
-  [COPY.privacyTitle]: 'Paunawa sa pagkapribado ng datos',
-  [COPY.privacyPurpose]:
-    '**Layunin at batayan.** Kinokolekta ang iyong mga sagot para lamang sa akademikong pag-aaral na ito. Pinoproseso ang mga ito batay sa iyong pagsang-ayon, alinsunod sa Data Privacy Act of 2012 (Republic Act No. 10173). **Kusang-loob** ang pakikilahok. Ang mga tanong na may pulang asterisk ay kailangang sagutin upang makapagpatuloy, at may ilang may pagpipiliang "Mas gusto kong hindi sabihin". Maaari kang huminto anumang oras bago magsumite nang walang anumang kahihinatnan.',
-  [COPY.privacyData]:
-    '**Mga datos na kinokolekta.** Hindi hinihingi ng survey ang iyong pangalan, tirahan, o detalye sa pakikipag-ugnayan. Hinihingi nito ang edad at kalagayan ng kapansanan, na itinuturing na sensitibong personal na impormasyon sa ilalim ng Batas. Maaari mong piliin ang "Mas gusto kong hindi sabihin" sa alinman sa dalawa.',
-  [COPY.privacyAnonymity]:
-    '**Pagiging anonymous at pag-uulat.** Iniimbak ang mga sagot nang walang tuwirang pagkakakilanlan at iuulat lamang bilang pinagsama-samang bilang, tulad ng porsyento at average. Ang mga nakasulat na komento ay bubuurin nang walang pangalan at iba pang makakakilanlan. Dahil anonymous ang mga sagot, hindi na matutukoy ang isang indibidwal na pagsusumite pagkatapos nito, kaya hindi na ito maaaring kunin o burahin kapag naisumite na. Maaari mong isara ang survey bago magsumite kung nais mong umurong.',
-  [COPY.privacyStorage]:
-    '**Imbakan, access, at pag-iingat.** Ang pangkat ng pananaliksik at ang tagapayo nito lamang ang makaaabot sa mga sagot, at iniingatan lamang ang mga ito hangga\'t isinasagawa ang capstone project. Ang mga detalye sa pakikipag-ugnayan na iiwan mo para sa panayam o inquiry ay buburahin nang hindi lalampas sa pagtatapos ng capstone project. Nananatili lamang sa iyong device ang progresong nase-save sa browser na ito; sa pinagsasaluhang device, mangyaring burahin ito pagkatapos mong sumagot.',
-  [COPY.privacyInterview]:
-    'Kung pipiliin mong mag-iwan ng detalye sa pakikipag-ugnayan para sa posibleng follow-up na panayam, kasama ang iyong pangalan at kung paano mo gustong tawagin, itatabi ang mga ito nang hiwalay sa iyong mga sagot sa survey at gagamitin lamang upang makipag-ugnayan at tumawag sa iyo nang tama.',
-  [COPY.privacyContact]: 'Para sa mga tanong o alalahanin tungkol sa iyong datos, makipag-ugnayan sa amin sa pamamagitan ng aming',
+  [COPY.welcomeSummary]: 'Ang survey na ito ay capstone study ng mga fourth-year na estudyante ng Information Technology ng University of Batangas, Lipa Campus. Aabot ito ng mga **15 hanggang 20 minuto**.',
+  [COPY.welcomePoint1]: '**Kusang-loob** ang pagsali, at puwede kayong huminto anumang oras bago ninyo ipadala ang inyong mga sagot.',
+  [COPY.welcomePoint2]: 'Hindi hinihingi ng mga tanong ng survey ang inyong pangalan o anumang contact details.',
+  [COPY.welcomePoint3]: 'Tinatanong ng survey ang inyong **age group** at kung mayroon kayong **kapansanan**, na itinuturing ng batas na sensitibong impormasyon, at maaari ninyong piliin ang "Mas gusto kong hindi sabihin" sa alinman sa dalawa.',
+  [COPY.welcomePoint4]: 'Tanging ang research team at ang adviser nito ang makakakita ng bawat sagot, at iniuulat ang resulta bilang kabuuang bilang na maaaring ibahagi sa Homeowners Association.',
+  [COPY.welcomePoint5]: '**Opsyonal** ang pag-iwan ng contact details para sa follow-up interview, at itinatabi ang mga ito nang hiwalay sa inyong mga sagot.',
+  [COPY.consentAgree]: 'Nabasa ko ang buod sa itaas at sumasang-ayon akong sumali, ayon sa Data Privacy Act of 2012 (Republic Act No. 10173).',
+  [COPY.consentEligible]: 'Ako ay hindi bababa sa 18 taong gulang at nakatira sa isang bahay sa Camella Homes Tibig, pagmamay-ari man o inuupahan.',
+  [COPY.privacyMore]: 'Basahin ang buong data privacy notice',
+  [COPY.privacyTitle]: 'Paunawa tungkol sa Data Privacy',
+  [COPY.privacyPurpose]: '**Layunin at pahintulot.** Ang survey na ito ay bahagi ng capstone study ng mga fourth-year na estudyante ng Information Technology. Ang inyong mga sagot ay gagamitin lamang para sa pag-aaral na ito, nang may inyong pahintulot at alinsunod sa Data Privacy Act of 2012 (Republic Act No. 10173).',
+  [COPY.privacyChoice]: '**Kusang-loob na pagsali.** Kusang-loob po ang pagsali sa survey, kaya maaari kayong huminto anumang oras bago ninyo ipadala ang inyong mga sagot. Ang mga tanong na may pulang asterisk ay kailangang sagutin bago kayo makapagpatuloy.',
+  [COPY.privacyData]: '**Impormasyong hinihingi.** Hindi hinihingi ng survey ang inyong pangalan, address, email, o numero ng telepono. Kasama sa mga tanong ang inyong age group at kung mayroon kayong kapansanan, na itinuturing ng batas na sensitibong impormasyon, at maaari ninyong piliin ang "Mas gusto kong hindi sabihin" para sa dalawang ito. Itinatala rin ng research team ang petsa ng pagpapadala ng sagot at kung cellphone o computer ang ginamit ninyo.',
+  [COPY.privacyInterview]: '**Follow-up interview.** Opsyonal po ang pagsali sa follow-up interview. Kung nais ninyong sumali, hihingin ng research team ang pangalang nais ninyong gamitin, ang inyong email, ang tawag na nais ninyo (halimbawa, Ma\'am o Sir), at ang petsa at paraan ng inyong nais na pakikipag-usap. Itinatabi ang mga impormasyong ito nang hiwalay sa inyong mga sagot sa survey at gagamitin lamang upang ayusin ang interview.',
+  [COPY.privacyAnonymity]: '**Paglalahad ng resulta.** Hindi nakakabit ang inyong pangalan sa inyong mga sagot sa survey. Kabuuang bilang at average lamang ang iuulat ng research team, at tatanggalin ang mga pangalan sa mga komento bago gamitin ang mga ito, kaya hinihiling po namin na huwag maglagay ng pangalan sa inyong mga sagot. Dahil hindi matutukoy kung alin ang sagot ninyo, hindi na ito mababago o mabubura matapos maipadala. Maaaring ibahagi sa Homeowners Association ang pinagsamang resulta.',
+  [COPY.privacyStorage]: '**Sino ang may access at hanggang kailan.** Tanging ang research team at ang adviser nito ang makakakita ng inyong mga sagot at contact details. Itatago ang mga sagot habang isinasagawa pa ang capstone study, at buburahin ang contact details nang hindi lalampas sa pagtatapos nito. Ang mga sagot na naka-save sa browser ay mananatili sa inyong device hanggang maipadala ninyo ang mga ito, kaya kung shared o hiram ang device, mangyaring i-clear ang mga ito pagkatapos.',
+  [COPY.privacyContact]: 'Para sa anumang tanong tungkol sa inyong data, maaari kayong makipag-ugnayan sa amin sa pamamagitan ng',
   [COPY.privacyContactLink]: 'inquiry form',
-  [COPY.consentHeading]: 'Para magsimula, pakikumpirma ang dalawang pahayag.',
-  [COPY.consentAgree]: 'Nabasa ko ang paunawa sa pagkapribado ng datos sa itaas at sumasang-ayon akong lumahok sa survey na ito.',
-  [COPY.consentEligible]:
-    'Ako ay hindi bababa sa 18 taong gulang at nakatira sa isang bahay sa Camella Homes Tibig, pagmamay-ari man o inuupahan.',
 
   [COPY.thanksTitle]: 'Salamat sa iyong pakikilahok.',
   [COPY.thanksLead]:

@@ -1,7 +1,8 @@
 'use client';
 
 import type { LucideIcon } from 'lucide-react';
-import { memo, useCallback, useRef, type ReactNode } from 'react';
+import { memo, useCallback, useId, useRef, type ReactNode } from 'react';
+import { Reveal } from '@/components/survey/Reveal';
 import { useT } from '@/components/survey/SurveyLanguage';
 import { NOT_APPLICABLE } from '@/survey/model';
 import { optionDisabled, toggleMulti } from '@/survey/exclusive';
@@ -70,7 +71,9 @@ export function Card({
   return (
     <Tag className={cls} aria-describedby={described}>
       {children}
-      {after ? <div className="na-followups">{after}</div> : null}
+      <Reveal open={Boolean(after)}>
+        <div className="na-followups">{after}</div>
+      </Reveal>
     </Tag>
   );
 }
@@ -186,10 +189,19 @@ export const ChoiceRow = memo(function ChoiceRow({
   onPick: (value: string) => void;
 }) {
   const t = useT();
+  const noteId = useId();
   const cls = `sv-opt${checked ? ' is-checked' : ''}${exclusive ? ' sv-opt--exclusive' : ''}${disabled ? ' is-disabled' : ''}`;
-  return (
+  const row = (
     <label className={cls}>
-      <input type={type} name={name} value={value} checked={checked} disabled={disabled} onChange={() => onPick(value)} />
+      <input
+        type={type}
+        name={name}
+        value={value}
+        checked={checked}
+        disabled={disabled}
+        aria-describedby={note && checked ? noteId : undefined}
+        onChange={() => onPick(value)}
+      />
       <span className="sv-opt__copy">
         <span className="sv-opt__label">
           {Icon ? <Icon className="sv-opt__icon" size={18} strokeWidth={2} aria-hidden="true" /> : null}
@@ -198,6 +210,18 @@ export const ChoiceRow = memo(function ChoiceRow({
         {hint ? <span className="sv-opt__hint">{t(hint)}</span> : null}
       </span>
     </label>
+  );
+  // A sentence under a choice, shown only while it is ticked: what that choice covers.
+  if (!note) return row;
+  return (
+    <div className="sv-opt-wrap">
+      {row}
+      <Reveal open={checked}>
+        <p id={noteId} className="sv-opt__note">
+          {t(note)}
+        </p>
+      </Reveal>
+    </div>
   );
 });
 
@@ -282,7 +306,7 @@ export function MultiChoice({
   required?: boolean;
   value?: string[];
   options: readonly { id: string; label: string; note?: string; icon?: LucideIcon }[];
-  exclusiveId?: string;
+  exclusiveId?: string | readonly string[];
   maxNonExclusive?: number;
   error?: string;
   onChange: (value: string[]) => void;
@@ -312,9 +336,10 @@ export function MultiChoice({
             value={option.id}
             checked={(value ?? []).includes(option.id)}
             disabled={optionDisabled(value, option.id, exclusiveId, maxNonExclusive)}
-            exclusive={Boolean(exclusiveId && option.id === exclusiveId)}
+            exclusive={[exclusiveId].flat().includes(option.id)}
             label={option.label}
             icon={option.icon}
+            note={option.note}
             onPick={pick}
           />
         ))}

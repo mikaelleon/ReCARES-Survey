@@ -414,6 +414,11 @@ html[data-sx-contrast='mono'] .sx-track__fill,
   line-height: 1.3;
   color: var(--sx-heading);
 }
+.sx-pager__panel {
+  --sx-pager-behind: color-mix(in srgb, var(--sx-accent) 55%, transparent);
+  --sx-pager-behind-solid: color-mix(in srgb, var(--sx-accent) 70%, var(--pager-bg, var(--sx-bg)));
+  --sx-pager-ahead: color-mix(in srgb, var(--sx-muted) 65%, transparent);
+}
 .sx-pager__panel ol {
   display: flex;
   flex-direction: column;
@@ -424,7 +429,7 @@ html[data-sx-contrast='mono'] .sx-track__fill,
 }
 .sx-pager__item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   width: 100%;
   min-height: 44px;
@@ -439,14 +444,57 @@ html[data-sx-contrast='mono'] .sx-track__fill,
   touch-action: manipulation;
   transition: background-color 120ms ease;
 }
-.sx-pager__mark {
+.sx-pager__rail {
   flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 1.75rem;
+}
+.sx-pager__mark {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--pager-bg, var(--sx-bg));
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   color: var(--sx-muted);
+}
+/* The spine: one line down the numbers. Solid behind you, dotted ahead. */
+.sx-pager__li { position: relative; }
+.sx-pager__li::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 25px;
+  top: 0;
+  bottom: -2px;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--sx-pager-ahead) 0 3px, transparent 3px 7px);
+}
+.sx-pager__li[data-side='behind']::before { background: var(--sx-pager-behind); }
+.sx-pager__li[data-side='here']::before {
+  background:
+    linear-gradient(to bottom, var(--sx-pager-behind) 0 20px, transparent 20px),
+    repeating-linear-gradient(to bottom, var(--sx-pager-ahead) 0 3px, transparent 3px 7px);
+}
+.sx-pager__panel ol > li:first-child::before { top: 20px; }
+.sx-pager__panel ol > li:last-child::before { bottom: auto; height: 20px; top: 0; }
+.sx-pager__panel ol > li:last-child[data-side='ahead']::before { background: var(--sx-pager-ahead); height: 0; }
+/* Parts dots and the "N left" count share one line under the title, off the spine. */
+.sx-pager__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; }
+/* A page the answers skip: a small dashed ring, not a dash that reads as broken. */
+.sx-pager__skip {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1.5px dashed color-mix(in srgb, var(--sx-muted) 70%, transparent);
+  box-sizing: border-box;
 }
 .sx-pager__name {
   flex: 1 1 auto;
@@ -460,28 +508,60 @@ html[data-sx-contrast='mono'] .sx-track__fill,
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
-  margin-left: 8px;
   font-size: 13px;
   font-weight: 400;
+  line-height: 1.6;
   font-variant-numeric: tabular-nums;
   /* Unfinished is not an error: a muted count, with no red until a page is actually blocked. */
   color: var(--sx-muted);
 }
 .sx-pager__gap-word {
-  display: none;
   font-weight: 400;
 }
-@media (min-width: 1280px) {
-  .sx-pager__gap-word { display: inline; }
+.sx-pager__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* title and its small line are lines of one block (sizes within 1.25x), not two boxes with a gap */
 }
-/* One cue for "you are here": the tinted row. The left stripe is gone. */
+.sx-pager__text { padding-top: 3px; }
+.sx-pager__text .sx-pager__name { flex: none; }
+/* Parts of one page: a dot each, the current one long and solid, so "more follows" is visible. */
+.sx-pager__parts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--sx-muted);
+}
+.sx-pager__dots { display: inline-flex; align-items: center; gap: 4px; }
+.sx-pager__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--sx-line);
+  background: transparent;
+  box-sizing: border-box;
+  transition: width 160ms var(--sx-ease-out, cubic-bezier(0.32, 0.72, 0, 1)), background-color 160ms ease;
+}
+.sx-pager__dot[data-on='past'] { background: var(--sx-accent); border-color: var(--sx-accent); }
+.sx-pager__dot[data-on='now'] { width: 16px; background: var(--sx-accent); border-color: var(--sx-accent); }
+.sx-pager__item[data-state='current'] .sx-pager__parts { color: var(--sx-text); }
+/* "You are here": a solid tinted row, a 4px accent bar, a bold name and a filled number. Strong enough
+   on the page background in both themes (the old 11% tint on the card colour nearly vanished). */
 .sx-pager__item[data-state='current'] {
-  background: var(--sx-accent-tint);
+  background: color-mix(in srgb, var(--sx-accent) 20%, var(--pager-bg, var(--sx-bg)));
+  box-shadow: inset 4px 0 0 var(--sx-accent);
 }
+/* Text on the tinted row leans toward the row's own hue instead of plain black or white. */
 .sx-pager__item[data-state='current'] .sx-pager__name {
-  color: var(--sx-text);
+  color: color-mix(in srgb, var(--sx-accent) 72%, var(--sx-text));
 }
 .sx-pager__item[data-state='current'] .sx-pager__mark {
+  background: color-mix(in srgb, var(--sx-accent) 20%, var(--pager-bg, var(--sx-bg)));
+  box-shadow: inset 0 0 0 2px var(--sx-accent);
   color: var(--sx-accent);
 }
 .sx-pager__item[data-state='done'] .sx-pager__mark {
@@ -496,6 +576,10 @@ html[data-sx-contrast='mono'] .sx-track__fill,
   .sx-pager__item[data-state='open']:hover,
   .sx-pager__item[data-state='done']:hover,
   .sx-pager__item[data-state='current']:hover {
+    background: color-mix(in srgb, var(--sx-accent) 26%, var(--pager-bg, var(--sx-bg)));
+  }
+  .sx-pager__item[data-state='open']:hover,
+  .sx-pager__item[data-state='done']:hover {
     background: var(--sx-accent-tint);
   }
 }
@@ -521,6 +605,7 @@ html[data-sx-contrast='mono'] .sx-track__fill,
     overscroll-behavior-y: contain;
     padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
     border-radius: 16px 16px 0 0;
+    --pager-bg: var(--sx-card);
     background: var(--sx-card);
     box-shadow:
       0 0 0 1px rgb(0 0 0 / 0.06),
@@ -959,6 +1044,7 @@ html[data-sx-contrast='mono'] .sx-track__fill,
   .sx-iconbtn,
   .sx-contrast,
   .sx-pager__item,
+  .sx-pager__dot,
   .sx-where__btn {
     transition-property: background-color, box-shadow;
   }

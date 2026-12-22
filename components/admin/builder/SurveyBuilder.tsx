@@ -765,7 +765,7 @@ export function BuilderWorkbench({
           <fieldset className="sb-field" style={{ border: 0, padding: 0, margin: '0 0 14px' }}>
             <legend className="sb-field__label">Start from</legend>
             {([
-              ['v2', 'Built-in v4: 20 pages, 265 questions, English only'],
+              ['v2', 'Built-in v4: 19 pages, 262 questions, English only'],
               ['v1', 'Built-in v1: 13 steps, English and Tagalog'],
             ] as const).map(([value, label]) => (
               <label key={value} style={{ display: 'flex', alignItems: 'center', gap: 10, minHeight: 44, cursor: 'pointer' }}>

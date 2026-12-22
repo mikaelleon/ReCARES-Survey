@@ -34,6 +34,7 @@ require.extensions['.ts'] = (mod, file) => {
 };
 
 const { DRAFT_INSTRUMENT_V2: inst } = require(path.join(root, 'survey/draftInstrumentV2.ts'));
+const { QUESTION_OBJECTIVES } = require(path.join(root, 'survey/objectives.ts'));
 const { describeConditionPlain, AGREEMENT_LABELS, LIKELIHOOD_LABELS } = require(path.join(root, 'survey/model.ts'));
 
 // ---- preview-only rewrites --------------------------------------------------------------------
@@ -109,9 +110,38 @@ questions.forEach((q) => {
   if (drop && q.options) q.options = q.options.filter((o) => !drop.includes(o.id));
   const dropCat = (trim.dropCategories || {})[q.code];
   if (dropCat && q.categories) q.categories = q.categories.filter((c) => !dropCat.includes(c.id));
+  const notes = (trim.optionNotes || {})[q.code];
+  if (notes && q.options) q.options = q.options.map((o) => (notes[o.id] ? { ...o, note: notes[o.id] } : o));
   const relabel = (trim.relabelOptions || {})[q.code];
   if (relabel && q.options) q.options = q.options.map((o) => (relabel[o.id] ? { ...o, label: relabel[o.id] } : o));
 });
+// rename moves a repurposed question to another category and page; subtitles overrides the code-keyed default
+for (const q of questions) {
+  const to = (trim.rename || {})[q.code];
+  if (to) { q.code = to.code; q.stepId = questions.find((x) => x.code === to.after).stepId; delete q.sectionTitle; }
+  const subtitle = (trim.subtitles || {})[q.code];
+  if (subtitle !== undefined) q.subtitle = subtitle;
+}
+// add inserts questions written in trim.json; addOptions inserts choices into existing questions
+let insertAfter = {};
+for (const a of trim.add || []) {
+  const anchor = insertAfter[a.after] || a.after;
+  const i = questions.findIndex((x) => x.code === anchor);
+  if (i < 0) throw new Error('add: unknown anchor ' + anchor);
+  // Added questions skip the passes above, so give them their objective tag and subtitle here.
+  const added = { stepId: questions[i].stepId, ...a.question };
+  const tag = QUESTION_OBJECTIVES[added.code];
+  if (tag && !added.objective) added.objective = tag;
+  const sub = (trim.subtitles || {})[added.code];
+  if (sub !== undefined && added.subtitle === undefined) added.subtitle = sub;
+  questions.splice(i + 1, 0, added);
+  insertAfter[a.after] = a.question.code;
+}
+for (const [code, list] of Object.entries(trim.addOptions || {})) {
+  const q = questions.find((x) => x.code === code);
+  q.options = [...q.options];
+  for (const a of list) q.options.splice(q.options.findIndex((o) => o.id === a.after) + 1, 0, a.option);
+}
 {
   const known = new Set();
   questions.forEach((q) => { known.add(q.code); if (q._alias) known.add(q._alias); });
@@ -354,6 +384,7 @@ const data = {
     alias: q._alias,
     flip: q._flip || undefined,
     exclusiveId: q.exclusiveId,
+    alsoExclusiveIds: q.alsoExclusiveIds,
     showWhen: q.showWhen,
     gate: q.gate,
     variants: (q.textVariants ?? []).map((v) => ({ when: v.when, text: v.text })),
@@ -458,9 +489,9 @@ function applySearch(){var v=d.getElementById('f').value.trim().toLowerCase();if
  d.querySelectorAll('.q').forEach(function(q){q.classList.toggle('nf',q.dataset.search.indexOf(v)<0)})}
 d.addEventListener('change',function(e){
  var q=e.target.closest&&e.target.closest('.q');
- if(q&&e.target.type==='checkbox'&&byCode[q.dataset.code].exclusiveId){var ex=byCode[q.dataset.code].exclusiveId;
-  if(e.target.value===ex&&e.target.checked){q.querySelectorAll('input:checked').forEach(function(i){if(i!==e.target)i.checked=false})}
-  else if(e.target.checked){var x=q.querySelector('input[value="'+ex+'"]');if(x)x.checked=false}}
+ var qd=q&&byCode[q.dataset.code];
+ if(qd&&e.target.type==='checkbox'&&qd.exclusiveId&&e.target.checked){var ex=[qd.exclusiveId].concat(qd.alsoExclusiveIds||[]),mine=ex.indexOf(e.target.value)>=0;
+  q.querySelectorAll('input:checked').forEach(function(i){if(i!==e.target&&(mine||ex.indexOf(i.value)>=0))i.checked=false})}
  refresh()});
 d.addEventListener('input',function(e){if(e.target.matches('textarea,input.num'))refresh()});
 d.getElementById('f').oninput=applySearch;

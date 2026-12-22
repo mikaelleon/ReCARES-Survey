@@ -116,8 +116,10 @@ export const FEATURE_ITEMS: ScaleDef[] = [
   { code: 'F2', label: 'Street and event closure permits', alt: ['FN7'] },
   { code: 'F3', label: 'Tenant registration forms (homeowners)', alt: ['FN2'] },
   { code: 'F4', label: 'Online registration with ID', alt: ['FN3'] },
-  { code: 'F5', label: 'Requests with status tracking', alt: ['FN4'] },
-  { code: 'F6', label: 'Accessible version of the website', alt: ['FN13'] },
+  { code: 'F5', label: 'Request and form status tracking', alt: ['FN4'] },
+  { code: 'F6', label: 'Accessible version of the website' },
+  { code: 'FN13', label: 'Forms and notices read aloud' },
+  { code: 'FN17', label: 'Usual approval waiting time' },
 ];
 
 export const ACCESS_ITEMS: ScaleDef[] = [

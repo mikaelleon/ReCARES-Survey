@@ -148,13 +148,13 @@
   "flip": false
  },
  "S11": {
-  "text": "How well do the set days for releasing and signing HOA documents fit your schedule?",
+  "text": "How would you rate the set days for releasing and signing HOA documents, in terms of fitting your schedule?",
   "labels": [
-   "Very poorly",
-   "Poorly",
-   "Somewhat",
-   "Well",
-   "Very well"
+   "Very poor",
+   "Poor",
+   "Fair",
+   "Good",
+   "Excellent"
   ],
   "na": null,
   "note": "Direct fit question.",
@@ -178,7 +178,7 @@
   "labels": [
    "Very unlikely",
    "Unlikely",
-   "Not sure",
+   "Neither likely nor unlikely",
    "Likely",
    "Very likely"
   ],
@@ -267,19 +267,6 @@
   ],
   "na": null,
   "note": "Direct desire question.",
-  "flip": false
- },
- "AN11": {
-  "text": "How okay is it for you that an amenity marked \"Reserved\" or \"Closed\" does not show the household's name?",
-  "labels": [
-   "Not at all okay",
-   "A little okay",
-   "Somewhat okay",
-   "Mostly okay",
-   "Completely okay"
-  ],
-  "na": null,
-  "note": "Direct acceptability question.",
   "flip": false
  },
  "AN13": {
@@ -461,7 +448,7 @@
   "labels": [
    "Very unlikely",
    "Unlikely",
-   "Not sure",
+   "Neither likely nor unlikely",
    "Likely",
    "Very likely"
   ],
@@ -496,52 +483,52 @@
   "flip": false
  },
  "CC14": {
-  "text": "How well is noise in your neighborhood kept at a reasonable level?",
+  "text": "How would you rate noise control in your neighborhood?",
   "labels": [
-   "Very poorly",
-   "Poorly",
-   "Somewhat",
-   "Well",
-   "Very well"
+   "Very poor",
+   "Poor",
+   "Fair",
+   "Good",
+   "Excellent"
   ],
   "na": null,
   "note": "Direct question.",
   "flip": false
  },
  "CC15": {
-  "text": "How well is parking in your neighborhood kept in order?",
+  "text": "How would you rate parking order in your neighborhood?",
   "labels": [
-   "Very poorly",
-   "Poorly",
-   "Somewhat",
-   "Well",
-   "Very well"
+   "Very poor",
+   "Poor",
+   "Fair",
+   "Good",
+   "Excellent"
   ],
   "na": null,
   "note": "Direct question.",
   "flip": false
  },
  "CC16": {
-  "text": "How well are garbage and sanitation managed in your neighborhood?",
+  "text": "How would you rate garbage and sanitation management in your neighborhood?",
   "labels": [
-   "Very poorly",
-   "Poorly",
-   "Somewhat",
-   "Well",
-   "Very well"
+   "Very poor",
+   "Poor",
+   "Fair",
+   "Good",
+   "Excellent"
   ],
   "na": null,
   "note": "Direct question.",
   "flip": false
  },
  "CC17": {
-  "text": "How well are pets in your neighborhood kept under control?",
+  "text": "How would you rate pet control in your neighborhood?",
   "labels": [
-   "Very poorly",
-   "Poorly",
-   "Somewhat",
-   "Well",
-   "Very well"
+   "Very poor",
+   "Poor",
+   "Fair",
+   "Good",
+   "Excellent"
   ],
   "na": null,
   "note": "Direct question.",

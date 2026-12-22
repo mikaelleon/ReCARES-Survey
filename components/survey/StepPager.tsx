@@ -19,6 +19,9 @@ export function StepPager({
   done,
   reviewReachable,
   missing,
+  parts,
+  part = 0,
+  visitedThrough = 0,
   titleOf,
   label,
   labelLong,
@@ -32,6 +35,12 @@ export function StepPager({
   reviewReachable: boolean;
   /** Required answers still open on each step. Shown once that step can be opened. */
   missing?: Map<number, number>;
+  /** Pages that are shown in more than one part, with their part count. */
+  parts?: Map<number, number>;
+  /** Part of the current page the person is on, counting from 0. */
+  part?: number;
+  /** Highest page number the person has opened. "N left" shows only up to here. */
+  visitedThrough?: number;
   titleOf: (stepNumber: number) => string;
   /** Short label for a narrow bar, such as "3 of 12". */
   label: string;
@@ -132,7 +141,10 @@ export function StepPager({
 
   /* Plain words on a narrow bar: "Page 3 of 12", counted the same way as the list below. */
   const here = numbered.find((item) => item.number === current && item.label > 0);
-  const pageWords = here ? `${t('Page')} ${here.label} ${t('of')} ${counted}` : label;
+  const hereParts = here ? (parts?.get(here.number) ?? 1) : 1;
+  const pageWords = here
+    ? `${t('Page')} ${here.label} ${t('of')} ${counted}${hereParts > 1 ? ` · ${t('Part')} ${Math.min(part, hereParts - 1) + 1} ${t('of')} ${hereParts}` : ''}`
+    : label;
   const words = (
     <>
       <span className="sx-where__short">{current === 'review' ? label : pageWords}</span>
@@ -177,7 +189,8 @@ export function StepPager({
           {numbered.map((item) => {
             const isCurrent = current === item.number;
             const isOpen = item.shown && reachable.has(item.number);
-            const gap = isOpen ? (missing?.get(item.number) ?? 0) : 0;
+            const gap = isOpen && (isCurrent || item.number <= visitedThrough) ? (missing?.get(item.number) ?? 0) : 0;
+            const side = current === 'review' ? 'behind' : item.number < current ? 'behind' : item.number > current ? 'ahead' : 'here';
             const finished = done.has(item.number) && !isCurrent && gap === 0;
             const title = titleOf(item.number);
             const state = isCurrent ? 'current' : finished ? 'done' : isOpen ? 'open' : 'locked';
@@ -189,11 +202,20 @@ export function StepPager({
                   : lockedHint;
             const gapLabel =
               gap === 1 ? `1 ${t('answer still needed')}` : `${gap} ${t('answers still needed')}`;
+            const partCount = item.shown ? (parts?.get(item.number) ?? 1) : 1;
+            const partNow = isCurrent ? Math.min(part, partCount - 1) : -1;
+            const partWords =
+              partCount > 1
+                ? isCurrent
+                  ? `${t('Part')} ${partNow + 1} ${t('of')} ${partCount}`
+                  : `${partCount} ${t('parts')}`
+                : '';
+            const partWordsShown = isCurrent ? partWords : '';
             const accessible = isOpen
-              ? `${t('Page')} ${item.label}: ${title}${gap > 0 ? `. ${gapLabel}` : ''}`
+              ? `${t('Page')} ${item.label}: ${title}${partWords ? `. ${partWords}` : ''}${gap > 0 ? `. ${gapLabel}` : ''}`
               : `${t('Page')} ${item.label || ''}${item.label ? '. ' : ''}${planHint}`.trim();
             return (
-              <li key={item.number}>
+              <li key={item.number} className="sx-pager__li" data-side={side}>
                 <button
                   type="button"
                   className="sx-pager__item"
@@ -210,27 +232,49 @@ export function StepPager({
                     }
                   }}
                 >
-                  <span className="sx-pager__mark" aria-hidden="true">
-                    {finished ? (
-                      <Check size={16} strokeWidth={2.6} />
-                    ) : item.plan === 'hidden' && !isCurrent ? (
-                      <Minus size={14} strokeWidth={2.6} />
-                    ) : (
-                      item.label || ''
-                    )}
-                  </span>
-                  <span className="sx-pager__name">{title}</span>
-                  {gap > 0 ? (
-                    <span className="sx-pager__gap">
-                      <span className="sx-pager__gap-n">{gap}</span>
-                      <span className="sx-pager__gap-word">{t('left')}</span>
+                  <span className="sx-pager__rail" aria-hidden="true">
+                    <span className="sx-pager__mark">
+                      {finished ? (
+                        <Check size={16} strokeWidth={2.6} />
+                      ) : item.plan === 'hidden' && !isCurrent ? (
+                        <span className="sx-pager__skip" />
+                      ) : (
+                        item.label || ''
+                      )}
                     </span>
-                  ) : null}
+                  </span>
+                  <span className="sx-pager__text">
+                    <span className="sx-pager__name">{title}</span>
+                    {partCount > 1 || gap > 0 ? (
+                      <span className="sx-pager__meta">
+                    {partCount > 1 ? (
+                      <span className="sx-pager__parts" aria-hidden="true">
+                        <span className="sx-pager__dots">
+                          {Array.from({ length: partCount }, (_, i) => (
+                            <span
+                              key={i}
+                              className="sx-pager__dot"
+                              data-on={isCurrent ? (i === partNow ? 'now' : i < partNow ? 'past' : 'off') : 'off'}
+                            />
+                          ))}
+                        </span>
+                        {partWordsShown ? <span className="sx-pager__parts-words">{partWordsShown}</span> : null}
+                      </span>
+                    ) : null}
+                    {gap > 0 ? (
+                      <span className="sx-pager__gap">
+                        <span className="sx-pager__gap-n">{gap}</span>
+                        <span className="sx-pager__gap-word">{t('left')}</span>
+                      </span>
+                    ) : null}
+                      </span>
+                    ) : null}
+                  </span>
                 </button>
               </li>
             );
           })}
-          <li className="sx-pager__review">
+          <li className="sx-pager__li sx-pager__review" data-side={current === 'review' ? 'here' : 'ahead'}>
             <button
               type="button"
               className="sx-pager__item"

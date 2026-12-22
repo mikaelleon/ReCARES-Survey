@@ -9,6 +9,9 @@
   --sv-card-pad: var(--sx-pad, 20px);
   --sv-card-gap: var(--sx-gap, 20px);
   --sv-row-gap: 12px;
+  /* Motion tokens: enter and exit on ease-out, things that resize in place on ease-in-out. */
+  --sx-ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --sx-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .survey-flow .survey-questions { gap: var(--sv-card-gap); }
@@ -210,6 +213,16 @@
 .survey-flow .sv-opt__copy { display: flex; flex-direction: column; gap: calc(15px * var(--sx-scale)); min-width: 0; flex: 1 1 auto; }
 .survey-flow .sv-opt__label { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
 .survey-flow .sv-opt__icon { flex: none; color: var(--sx-muted, inherit); }
+.survey-flow .sv-opt-wrap { min-width: 0; }
+/* Aligned with the label text: row padding, checkbox, and the gap between them. */
+.survey-flow .sv-opt__note {
+  margin: 0;
+  padding: 10px 16px 2px 57px;
+  font-size: calc(15px * var(--sx-scale));
+  line-height: 1.45;
+  color: var(--sx-muted, inherit);
+  overflow-wrap: anywhere;
+}
 .survey-flow .sv-opt__hint {
   display: block;
   font-size: calc(15px * var(--sx-scale));
@@ -392,8 +405,26 @@
 }
 .survey-flow .sv-cat--parent.is-open > .sv-opt::after { margin-top: -2px; transform: rotate(-135deg); }
 .survey-flow .sv-sub { margin: var(--sv-row-gap) 0 0 11px; padding-left: 16px; border-left: 1px solid var(--sx-line, currentColor); }
+.survey-flow .sv-sub__hint { margin: 0; font-size: calc(15px * var(--sx-scale)); line-height: 1.4; color: var(--sx-muted, inherit); }
 .survey-flow .sv-sub__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sv-row-gap); }
 .survey-flow .sv-sub .sv-area { margin-top: var(--sv-row-gap); }
+
+/* ---------- Reveal: follow-ups ("Other" text boxes, questions opened by an answer) ----------
+   A one-cell grid whose row goes 0fr to 1fr animates the real height with no measuring and no layout
+   jump below. It closes in 190ms and opens in 250ms. The inner box is inert while closed (set in Reveal). */
+.survey-flow .sx-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 190ms var(--sx-ease-in-out), opacity 150ms var(--sx-ease-out);
+}
+.survey-flow .sx-reveal[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition-duration: 250ms, 200ms;
+}
+/* The padding and the matching negative margin keep focus rings from being clipped by overflow. */
+.survey-flow .sx-reveal__inner { min-height: 0; overflow: hidden; padding: 4px; margin: -4px; }
 @media (min-width: 720px) {
   .survey-flow .sv-sub__grid { grid-template-columns: 1fr 1fr; }
 }
@@ -422,6 +453,9 @@
 
 /* ---------- Motion and contrast preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
+  /* No movement: the follow-up fades, and its space appears at once. */
+  .survey-flow .sx-reveal,
+  .survey-flow .sx-reveal[data-open] { grid-template-rows: 1fr; transition: opacity 150ms linear; }
   .survey-flow .sv-card,
   .survey-flow .sv-opt,
   .survey-flow .sv-lk,

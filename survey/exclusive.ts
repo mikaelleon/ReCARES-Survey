@@ -1,36 +1,43 @@
 export function toggleMulti(
   current: string[] | undefined,
   optionId: string,
-  exclusiveId?: string,
+  exclusiveId?: string | readonly string[],
   maxNonExclusive?: number,
 ): string[] {
   const selected = current ?? [];
-  const exclusiveOn = exclusiveId != null && selected.includes(exclusiveId);
+  const exclusive = toList(exclusiveId);
 
-  if (exclusiveId && optionId === exclusiveId) {
-    return exclusiveOn ? [] : [exclusiveId];
+  if (exclusive.includes(optionId)) {
+    return selected.includes(optionId) ? [] : [optionId];
   }
 
-  if (exclusiveOn) return selected;
+  if (selected.some((id) => exclusive.includes(id))) return selected;
 
-  const rest = exclusiveId ? selected.filter((id) => id !== exclusiveId) : [...selected];
-  if (rest.includes(optionId)) return rest.filter((id) => id !== optionId);
-  if (maxNonExclusive != null && rest.length >= maxNonExclusive) return rest;
-  return [...rest, optionId];
+  if (selected.includes(optionId)) return selected.filter((id) => id !== optionId);
+  if (maxNonExclusive != null && selected.length >= maxNonExclusive) return [...selected];
+  return [...selected, optionId];
 }
 
 export function optionDisabled(
   selected: string[] | undefined,
   optionId: string,
-  exclusiveId?: string,
+  exclusiveId?: string | readonly string[],
   maxNonExclusive?: number,
 ): boolean {
   const current = selected ?? [];
-  if (exclusiveId && current.includes(exclusiveId)) return optionId !== exclusiveId;
-  const others = exclusiveId ? current.filter((id) => id !== exclusiveId) : current;
-  if (exclusiveId && optionId === exclusiveId) return others.length > 0;
-  if (maxNonExclusive != null && !others.includes(optionId) && others.length >= maxNonExclusive) {
-    return true;
-  }
-  return false;
+  const exclusive = toList(exclusiveId);
+  const on = current.find((id) => exclusive.includes(id));
+  if (on !== undefined) return optionId !== on;
+  if (exclusive.includes(optionId)) return current.length > 0;
+  return maxNonExclusive != null && !current.includes(optionId) && current.length >= maxNonExclusive;
+}
+
+function toList(ids: string | readonly string[] | undefined): readonly string[] {
+  if (ids == null) return [];
+  return typeof ids === 'string' ? [ids] : ids;
+}
+
+/** Every choice of a question that clears the others. */
+export function exclusiveIdsOf(q: { exclusiveId?: string; alsoExclusiveIds?: string[] }): string[] {
+  return [...(q.exclusiveId ? [q.exclusiveId] : []), ...(q.alsoExclusiveIds ?? [])];
 }

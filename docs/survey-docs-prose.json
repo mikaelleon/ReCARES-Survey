@@ -1,791 +1,822 @@
 {
- "_about": "Hand-written prose for scripts/build-survey-docs.cjs. Edit text here, then run: node scripts/build-survey-docs.cjs. Tokens: [[cat:XX]] becomes a link to the category heading; {reach} becomes the number of questions a screener controls.",
- "categories": {
-  "A": {
-   "title": "Screening and profile (A)",
-   "intro": "Establishes who the respondent is and which question sets follow. Provides the comparison groups for the whole paper (homeowner types, tenant types, owners who rent out), the sample profile, the main handler screener (A10) and the accessibility screener (A4). Scale items: none, by design.",
-   "why": "We need to know who answers (owner, tenant, household with a disability, who handles HOA matters) so results can be compared by group and the right questions are shown."
+  "_about": "Hand-written prose for scripts/build-survey-docs.cjs. Edit text here, then run: node scripts/build-survey-docs.cjs. Tokens: [[cat:XX]] becomes a link to the category heading; {reach} becomes the number of questions a screener controls.",
+  "categories": {
+    "A": {
+      "title": "Screening and profile (A)",
+      "intro": "Establishes who the respondent is and which question sets follow. Provides the comparison groups for the whole paper (homeowner types, tenant types, owners who rent out), the sample profile, the main handler screener (A10) and the accessibility screener (A4). Scale items: none, by design.",
+      "why": "We need to know who answers (owner, tenant, household with a disability, who handles HOA matters) so results can be compared by group and the right questions are shown."
+    },
+    "S": {
+      "title": "Current HOA service access (S)",
+      "intro": "How hard it is to reach and transact with the HOA today. Shown to residents who handle HOA matters and have done at least one transaction.",
+      "why": "This is the baseline of how hard it is to reach and transact with the HOA today, against which the platform is justified."
+    },
+    "P": {
+      "title": "Entrance and visitor permits (P)",
+      "intro": "How visitors, deliveries and workers are handled at the gate today. Outside-worker permits are no longer a separate category.",
+      "why": "Visitors at the gate cause waiting and paperwork problems that pre-registration is meant to reduce."
+    },
+    "AM": {
+      "title": "Amenity reservations (AM)",
+      "intro": "How reserving a clubhouse, court or pool works today, from booking to proof of booking and payment.",
+      "why": "Amenity reservations are a service request residents make today; we need to know how it works for them before building anything."
+    },
+    "DF": {
+      "title": "Forms, printing, and signatures (DF)",
+      "intro": "How residents get, print, fill and sign HOA forms today, and how often forms are redone.",
+      "why": "Forms are redone, printed and signed by hand today; we need to know what residents need from digital and printable forms."
+    },
+    "AV": {
+      "title": "Automatic form check (AV)",
+      "intro": "Whether residents accept a computer check that points out missing items, with a person making the final decision.",
+      "why": "An automatic check can catch missing items early, but residents must accept it and a person must keep the final decision."
+    },
+    "AN": {
+      "title": "Announcements, events, and notices (AN)",
+      "intro": "How residents learn about notices, missed announcements, assemblies and events, and what they would choose.",
+      "why": "Residents need to receive official notices, assembly details and availability information on time and in a form they can act on."
+    },
+    "CH": {
+      "title": "HOA communication channels (CH)",
+      "intro": "Which channels residents use for HOA news, how well they work, and whether announcements are trusted and consistent.",
+      "why": "Residents miss or doubt announcements on current channels; we need to know why before building an official channel."
+    },
+    "H": {
+      "title": "Homeowner set (H)",
+      "intro": "Transactions homeowners actually do and how easy they are. Shown to homeowner types (A1 = 1 to 4) who handle HOA matters.",
+      "why": "Homeowners do most HOA transactions; we need to know which are slow or unclear."
+    },
+    "OM": {
+      "title": "Owner mirror (OM)",
+      "intro": "The owner's side of the tenant experience, asked only of owners whose unit is rented out (A13 = yes). Mirrors the tenant orientation questions so both views can be compared as groups.",
+      "why": "Owners give the matching view of tenant orientation so both views can be compared as groups."
+    },
+    "T": {
+      "title": "Tenant set (T)",
+      "intro": "Transactions tenants do and how easy they are. Shown to tenant types (A1 = 5 or 6) who handle HOA matters.",
+      "why": "Tenants depend on owner documents and signatures; we need to know where their path is harder than owners."
+    },
+    "TO": {
+      "title": "Tenant orientation (TO)",
+      "intro": "How tenants are oriented on subdivision rules and what helps. Shown to tenant types (A1 = 5 or 6).",
+      "why": "Tenants are often not oriented on the rules; we need to know what helps so the tenant path can include it."
+    },
+    "CC": {
+      "title": "Community concerns (CC)",
+      "intro": "Everyday neighborhood concerns residents face, and whether they can report and follow them up.",
+      "why": "We need to know which everyday concerns residents face and whether they can report and follow them up."
+    },
+    "HR": {
+      "title": "House rules awareness (HR)",
+      "intro": "Which house rules and curfew hours residents know.",
+      "why": "Permit checks and notices depend on house rules and curfew hours that residents actually know."
+    },
+    "B": {
+      "title": "Digital access (B)",
+      "intro": "Devices, connection, data and skills residents have for a phone-first website.",
+      "why": "The platform only helps if residents have a device, a connection, data and the skills to use a phone-first website."
+    },
+    "O": {
+      "title": "Open problem discovery (O)",
+      "intro": "Open questions that catch HOA-related problems the questionnaire did not ask about.",
+      "why": "This catches problems the questionnaire did not ask about so the design is not limited to our assumptions."
+    },
+    "FN": {
+      "title": "Feature importance (FN)",
+      "intro": "How important each planned feature is, then which ones residents would not want and what worries them.",
+      "why": "Residents compare features by importance so the team builds the most needed ones first and can justify the rest."
+    },
+    "F": {
+      "title": "Feature interest (F)",
+      "intro": "Overall help from the planned website, what residents want first, what might stop them, and one question about an easier-to-use version (F6) shown only to households with a disability or mobility limitation (A4 = yes).",
+      "why": "We need to know which planned features residents would actually use so the build order follows demand."
+    },
+    "NT": {
+      "title": "Status updates (NT)",
+      "intro": "How and when residents want updates on their requests.",
+      "why": "Residents need to see what happened to a request without visiting the office."
+    },
+    "DA": {
+      "title": "Delegated access (DA)",
+      "intro": "Who residents would allow to act for them on the website, for which tasks, and with what limits.",
+      "why": "Residents who cannot transact themselves need a trusted representative to act, with limits they control."
+    },
+    "SC": {
+      "title": "Appointment slots (SC)",
+      "intro": "When residents would want in-person steps and whether choosing a time online would save a trip.",
+      "why": "Some steps must be done in person, so residents need to pick a time that saves a trip."
+    },
+    "R": {
+      "title": "Registration, ID verification and data privacy (R)",
+      "intro": "Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, so it sits near the end.",
+      "why": "Uploading an ID is only acceptable if residents trust who sees it, understand why, and agree on how long it is kept."
+    },
+    "AC": {
+      "title": "Accessibility needs (AC)",
+      "intro": "Difficulties with the office, forms and websites, and what would help. AC1 and AC14 are shown only when A4 = yes. Sensitive, so it sits on the last full page.",
+      "why": "Some residents cannot easily visit the office or use standard forms, so we need to know who needs larger text, contrast, a screen reader or a representative."
+    },
+    "IV": {
+      "title": "Interview invitation (IV)",
+      "intro": "The optional invitation to a follow-up interview. Contact details are collected in a separate form under the question.",
+      "why": "Lets willing residents be contacted for interviews that explain the survey results."
+    }
   },
-  "S": {
-   "title": "Current HOA service access (S)",
-   "intro": "How hard it is to reach and transact with the HOA today. Shown to residents who handle HOA matters and have done at least one transaction.",
-   "why": "This is the baseline of how hard it is to reach and transact with the HOA today, against which the platform is justified."
+  "interp": {
+    "A1": "Respondent mix. Defines the comparison groups (homeowner types, tenant types) used in nearly every cross-tab; report n per group.",
+    "A3": "Household size, and how many units have no one living in them (owners living elsewhere). Gives context for vacancy and for who actually uses HOA services.",
+    "A2": "Sample coverage across the six phases. Shows whether results can be read per phase and whether phase-level notices are needed.",
+    "A9": "Length of stay. Compares newer and long-term residents on rule awareness, channel awareness and complaint reporting. Report in three buckets (under 3, 3 to 9, 10 or more years).",
+    "A12": "Length of current tenancy. Shows tenant turnover and how often rules and channels must reach new people.",
+    "A13": "Share of owners who rent out their unit. Sizes the owner-landlord group and gates the owner mirror step.",
+    "A6": "Age profile. Cross-tabbed with digital access and feature interest to show whether older residents are left out.",
+    "A7": "Sex profile of respondents (descriptive only; behind a feature flag).",
+    "A8": "Civil status profile of respondents (descriptive only; behind a feature flag).",
+    "A10": "Who handles HOA transactions. Shows how common proxy use is and supports delegated or representative access. Tells the reader how to interpret household-level answers.",
+    "A11": "Main channel used today (office, phone, Facebook, email, through someone). Baseline for the mixed-intake and office-access problems.",
+    "S1": "Office hours get in the way. Evidence for the office-access problem. Negatively worded: reverse. (reverse)",
+    "S2": "Must visit the office even for simple matters. Evidence for the office-access problem. Negatively worded: reverse. (reverse)",
+    "S3": "Responses arrive in reasonable time. Baseline for responsiveness.",
+    "S4": "Knows whom to contact for each concern. Shows whether a single clear contact point is needed.",
+    "S5": "HOA is easy to reach by phone or message. Shows reachability today.",
+    "S6": "Staff courtesy. Shows service experience (descriptive).",
+    "S7": "Gets clear instructions on documents and steps. Shows whether guidance, not just forms, is missing.",
+    "S8": "Can find out what happened to a request. Evidence for status tracking (F5).",
+    "S10": "Overall satisfaction with transactions today. Summary measure for the baseline.",
+    "S11": "Fit of the fixed release and signing days. Supports appointment slots. (Reverse not needed.)",
+    "P1": "Who was brought through the gate (core). Gates P2, P3, P6 to P9 and shows gate traffic types.",
+    "P6": "Visitor entry steps are clear. Shows whether the process is understood.",
+    "P7": "Visitors enter without being turned away over paperwork. Shows how often paperwork blocks entry.",
+    "P8": "Deliveries and ride-hailing drivers enter without trouble. Shows the delivery and driver pain point.",
+    "P9": "Would rather register visitors in advance. Direct support for pre-registration.",
+    "P4": "Typical wait, picked from ranges. Reported beside the opinion items as an estimate from range midpoints.",
+    "P11": "Feels secure about who enters. Shows the security concern behind gate checks.",
+    "AM1": "Which amenities are used and how many households use none. \"I did not know\" separates awareness from need. Gates AM2 to AM13.",
+    "AM2": "Main booking channel today. Baseline for the online reservation feature.",
+    "AM3": "Office trips per reservation. Evidence of the office-visit burden for amenities.",
+    "AM4": "Visibility of availability. Evidence for an availability calendar.",
+    "AM5": "Rules clarity. Supports automatic rule checks on the booking form.",
+    "AM11": "Tenant clarity on amenity access. Feeds the tenant and owner comparison. (Open point 2: confirm whether tenants may reserve.)",
+    "AM6": "Clarity of cost and confirmation steps. Supports a plain summary before submitting.",
+    "AM7": "Booking problem inventory. Counts conflicts and paperwork loss that a calendar and a request record would prevent.",
+    "AM9": "Trust in how payments are recorded. Baseline for transparency and accountability.",
+    "AM10": "Awareness of fee use. Shows whether published monthly amenity totals would matter to residents.",
+    "AM13": "Current payment habits only. The platform does not process payments. This sizes how many bookings need a staff entry for money collected outside the system.",
+    "AM14": "Acceptance of the payment log. Privacy check for the log.",
+    "DF1": "Current form access. Baseline for false digitization.",
+    "DF2": "Printing access. Shows the share who cannot print and need an alternative.",
+    "DF3": "Preferred signature route. Decides whether the platform supports upload of signed copies, on-screen signing, or office signing.",
+    "DF4": "Rework rate. Evidence for automatic checks before submission.",
+    "DF5": "Demand for autofill from a saved profile.",
+    "DF6": "Demand for stored copies of submitted forms.",
+    "DF7": "Value of the print option. Thumbmarks cannot be captured online, so the print step stays.",
+    "AV1": "Acceptance of the automatic check. Headline item for this section.",
+    "AV2": "Demand for immediate feedback on a problem.",
+    "AV3": "Support for the rule that people decide. Expected to be high. A low score is a design warning.",
+    "AV4": "Fear of wrongful rejection. Shows whether a visible \"a person will still review this\" message is needed. Negatively worded: reverse. (reverse)",
+    "AV5": "Preferred problem notice channel.",
+    "AN1": "Current announcement channels. \"I usually do not find out\" is the group a single official board would help most. Compare with B18 and CH3.",
+    "CH1": "Awareness of the HOA Facebook account (aware and following, aware not following, unaware). Shows under-promotion vs under-use.",
+    "CH2": "Awareness of the HOA website. Shows under-promotion vs under-use.",
+    "CH3": "Channels used for HOA information. Shows where residents actually get news.",
+    "CH4": "Channel relied on most. Shows the main channel to design for.",
+    "CH5": "How often announcements are checked. Shows engagement with channels.",
+    "CH6": "Feels up to date. Self-rated reach; compare with missed announcements (CH7).",
+    "CH14": "Tenants: told how to get announcements at move-in. Shows whether tenants are reached from day one.",
+    "CH15": "Tenants: receive announcements directly or through someone else. Evidence for a direct tenant channel.",
+    "CH16": "Announcements are easy to find. Shows findability.",
+    "CH18": "Announcements are easy to understand. Shows clarity.",
+    "CH19": "The HOA Facebook account is easy to use (those who know it). Usability of the account.",
+    "CH20": "The HOA website is easy to use (those who visited it). Usability of the website.",
+    "AN2": "Reach of the current channels. The share who missed one or more is the main evidence that an announcement board is needed. Report next to AN1.",
+    "AN3": "Confidence in the authenticity of HOA messages. Baseline for a \"Posted by HOA office\" sender label.",
+    "AN4": "Timeliness of notices. Supports reminders and a calendar if scores are low.",
+    "CH7": "Missed an announcement they later wished they had seen. Missed-announcement rate; evidence for phase-wide notices.",
+    "CH8": "What was missed. Shows which kinds of notices are missed most.",
+    "CH9": "How the resident found out. Shows informal routes.",
+    "CH10": "Can tell whether an HOA message is real. Shows the need for a verified official channel.",
+    "CH11": "Unsure whether an announcement was official. Frequency of doubt; evidence for a verified channel.",
+    "CH12": "How the resident would check. Shows the checking route.",
+    "CH17": "Announcements are early enough to act on. Shows timeliness.",
+    "CH21": "Announcements reach tenants as well as owners. Shows whether tenants are left out.",
+    "CH22": "Can ask about an announcement and get an answer. Shows two-way communication.",
+    "CH23": "Information is consistent across channels. Shows the need for one source of truth.",
+    "AN5": "Topic demand. Sets the notice categories and shows which ones residents value most. Compare with AN13.",
+    "AN6": "Separates awareness from attendance. \"I did not know about it\" is a notice problem. \"I knew but could not attend\" is an access problem that a representative option may solve. Gates AN7 and AN8.",
+    "AN8": "Demand for a representative option for assemblies. Links to DA. This item does not ask about online voting, which is out of scope.",
+    "AN9": "Current way of checking availability. Baseline for a view-only availability calendar.",
+    "AN10": "Surprise unavailability. Evidence that residents need to see amenity status and reasons before they go.",
+    "AN11": "Which details the availability calendar must show. Each reason picked by many needs its own label (Reserved, Maintenance, HOA event). If most pick only that it is not available, a plain status is enough. Household names are never shown. Exclude those who do not use the amenities.",
+    "AN12": "Calendar versus list versus reminders. A list also works for screen reader users, so build the list view in either case.",
+    "AN13": "Demand for topic control. Prevents notice overload. Compare with NT2.",
+    "CH13": "Sent a message with no reply. Share who got no reply; evidence for responsiveness and ticketing.",
+    "CH13b": "How long they waited. Wait-time distribution for unanswered messages.",
+    "H1": "Transactions the household did in the past year. Shows transaction mix and gates H3.",
+    "H2": "Clearances and permits need too many office visits. Evidence for online forms. Negatively worded: reverse. (reverse)",
+    "H3": "Registering or authorizing a tenant is easy. Baseline for the tenant registration process (homeowners who did it).",
+    "H4": "Longest transaction and why. Coded into themes; may surface new problems.",
+    "H6": "Getting a clearance or certificate is easy. Baseline for clearances.",
+    "H9": "Vehicle sticker application is simple. Baseline for stickers.",
+    "H13": "Knows how long a clearance or permit will take. Shows whether timelines are communicated.",
+    "OM1": "Whether owners orient their tenants. Orientation rate among owners who rent out.",
+    "OM2": "How owners orient. Shows the format owners use; compare with TO2.",
+    "OM3": "Owners and tenants can reach each other quickly (owner view). Compared with TO13 as groups.",
+    "OM4": "Tenants are told the rules at move-in (owner view). Compared with TO14.",
+    "OM5": "Forms and passes for a rented unit take reasonable steps (owner view). Compared with TO15.",
+    "OM6": "Owner signatures and documents come without long delays (owner view). Compared with TO16.",
+    "OM7": "The right person gets the notice when a rule is broken (owner view). Compared with TO17.",
+    "OM8": "Tenants are treated the same as owners by neighbors (owner view). Compared with TO18.",
+    "OM9": "Tenants are treated the same as owners by the HOA (owner view). Compared with TO19.",
+    "OM10": "A standard orientation sheet would help (owner view). Compared with TO20.",
+    "OM11": "Owner understands their responsibilities for a rented unit. Shows whether owners know their duties.",
+    "OM12": "Owner is confident the tenant knows the rules. Compare with tenant HR1 and TO12 (groups, not pairs).",
+    "T1": "Requirements the tenant household dealt with. Shows tenant transaction mix.",
+    "T2": "Tenant forms and requirements are clear. Core clarity measure for tenants.",
+    "T3": "Tenant requirements take too many steps (for example needing the owner). Evidence for delegated authorization. Negatively worded: reverse. (reverse)",
+    "T4": "Hardest tenant requirement. Coded into themes.",
+    "T6": "Registering as a tenant is easy. Baseline for tenant registration.",
+    "T11": "Knows whom to contact about tenant concerns. Shows tenant contact point awareness.",
+    "T12": "Move-in clearance takes a reasonable time. Baseline for move-in clearance.",
+    "T13": "Can find the tenant requirements unaided. Shows whether a tenant requirements page is needed.",
+    "T14": "Can finish registration without many office trips. Evidence for an online tenant path.",
+    "T15": "Knows which requirements are the tenant's and which the owner's. Shows confusion over responsibilities.",
+    "T16": "Documents asked of tenants are reasonable. Shows document burden on tenants.",
+    "TO1": "Whether the owner oriented the tenant before move-in. Orientation rate among tenants (compare with OM1 as groups).",
+    "TO2": "How the orientation was done. Shows the format owners use.",
+    "TO3": "Which rule areas were covered. Shows gaps in what tenants are told.",
+    "TO4": "Orientation was clear. Quality of the orientation.",
+    "TO5": "Whether anyone else oriented the tenant. Shows whether the HOA, guards or neighbors fill the gap.",
+    "TO6": "How a not-fully-oriented tenant learned the rules. Shows the real route of learning.",
+    "TO7": "Learned a rule only after a warning, notice or complaint. Evidence for notices at the point of need.",
+    "TO8": "Broke a rule without knowing. Evidence for a move-in orientation step.",
+    "TO9": "What would have helped (online guide, printed sheet, HOA meeting, owner orientation). Sets how rules are delivered.",
+    "TO10": "Whether the HOA ever gave the rules directly or asked for acknowledgement. Evidence for a tenant account or acknowledgement step.",
+    "TO11": "Whose job it is to inform tenants. Shows the expected owner and HOA roles.",
+    "TO14": "Tenants are told the rules at move-in (tenant view). Compared with OM4 as groups; a gap between owner and tenant means the handoff is not working.",
+    "TO12": "Feels prepared to follow the rules. Outcome measure of orientation.",
+    "TO15": "Forms and passes for a rented unit take reasonable steps (tenant view). Compared with OM5.",
+    "TO16": "Owner signatures and documents come without long delays (tenant view). Compared with OM6.",
+    "TO17": "The right person gets the notice when a rule is broken (tenant view). Compared with OM7.",
+    "TO18": "Tenants are treated the same as owners by neighbors (tenant view). Compared with OM8.",
+    "TO19": "Tenants are treated the same as owners by the HOA (tenant view). Compared with OM9.",
+    "TO20": "A standard orientation sheet would help (tenant view). Compared with OM10; supports the sheet or guide feature.",
+    "CC1": "Concerns experienced in the past year. Frequency of each concern type; the top-line problem inventory.",
+    "CC2": "Up to three most serious concerns. Ranks concern types by seriousness (counts of selections; no ranking type).",
+    "CC2b": "The single most serious concern. The follow-up block is about this one; gives a clean \"most serious concern\" count.",
+    "CC3": "How often the most serious concern occurs. Separates one-off from ongoing problems.",
+    "CC4": "Whether it was reported. Reporting rate by concern type.",
+    "CC5": "Where it was reported. Shows which channels residents actually use to complain.",
+    "CC6": "Why it was not reported. Shows barriers (did not know where, expected nothing, feared conflict); supports a single reporting channel.",
+    "CC7": "Time to get a response. Response-time distribution; evidence for ticketing.",
+    "CC8": "Whether it was resolved. Resolution rate; the gap between complaint and fix.",
+    "CC9": "Satisfaction with handling. Satisfaction among those who reported.",
+    "CC10": "Would advance notice or a reminder have prevented it. Tests the proactive-notice rationale.",
+    "CC11": "Other concerns not listed. Coded into themes; discovery channel for problems 4 and 5.",
+    "CC12": "Comfort reporting to the HOA. Shows willingness to report.",
+    "CC13": "Reports are taken seriously. Shows trust that reports lead somewhere.",
+    "CC14": "Noise is at a reasonable level. Community condition: noise. Shows which community concerns residents may need to raise through the online request and tracking channel (Objective 2.1).",
+    "CC15": "Parking is orderly. Community condition: parking. Shows which community concerns residents may need to raise through the online request and tracking channel (Objective 2.1).",
+    "CC16": "Garbage and sanitation are well managed. Community condition: sanitation. Shows which community concerns residents may need to raise through the online request and tracking channel (Objective 2.1).",
+    "CC17": "Pets are under control. Community condition: pets. Shows which community concerns residents may need to raise through the online request and tracking channel (Objective 2.1).",
+    "CC18": "Construction work is at reasonable hours. Community condition: construction. Shows which community concerns residents may need to raise through the online request and tracking channel (Objective 2.1).",
+    "CC19": "Visitors behave respectfully. Community condition: visitors. Shows which community concerns residents may need to raise through the online request and tracking channel (Objective 2.1).",
+    "CC20": "How complaints are filed today. Baseline for the digital complaint form. Keep CC20 to CC24 general: the complaint form covers rules, neighbors, billing, and engineering concerns, not sensitive household matters.",
+    "CC21": "Feedback on complaint action. Supports status and outcome messages.",
+    "CC22": "Visibility of who handles a complaint. Supports a reference number and assigned-handler display.",
+    "CC23": "Hesitation to name the other party. Informs which fields the complaint form requires. Negatively worded: reverse. (reverse)",
+    "CC24": "Demand for online complaint progress tracking.",
+    "CC25": "Which concerns residents would most likely report through a ticket system (up to 3), and which specific problems under each. Sets the ticket types and subtypes of the concern form, ranked by how often each is picked. The sub-choices are optional. Compare with CC1 (what happened) and FN4 (how much the feature matters). The 11 categories and their sub-choices come from the retired O1.",
+    "HR1": "Overall familiarity with house rules. Self-rated awareness; compare with the actual knowledge check when HR5 is added.",
+    "HR2a": "Knows what is expected on noise. Awareness by rule area.",
+    "HR2b": "Knows what is expected on parking. Awareness by rule area.",
+    "HR2d": "Knows what is expected on visitors and gate entry. Awareness by rule area.",
+    "HR2e": "Knows what is expected on pets. Awareness by rule area.",
+    "HR3a": "Knows what counts as a violation. Shows whether violations are understood.",
+    "HR3b": "Knows how to report a violation. Shows whether the reporting route is known.",
+    "HR3c": "Knows what happens after a report. Shows whether follow-up is visible.",
+    "HR4": "Where residents learned the rules. Shows whether any official channel delivers them or whether it is neighbors and guards.",
+    "HR6": "Can find the rules easily. Supports a rules page and reminders.",
+    "B1": "Device ownership. Core measure of digital readiness; the share with no device sizes the assisted-completion need. Gates B2, B8 to B13.",
+    "B2": "Phone type (Android, iPhone). Design and testing target for the web version.",
+    "B3": "How people get online (Wi-Fi, prepaid, postpaid). Shows connectivity type and data-cost exposure.",
+    "B4": "How often people go online. Separates regular users from rare users.",
+    "B5": "How often people transact online. Shows experience with online transactions, a predictor of adoption.",
+    "B6": "Monthly spend on internet. Shows affordability and whether a data-light site matters.",
+    "B7": "Connection stability. Shows whether finishing an online form without interruption is realistic.",
+    "B14": "Can use a website unaided. Shows how many need help; sizes the assisted-use need.",
+    "B15": "Can afford data or Wi-Fi. Shows whether cost is a barrier to online services.",
+    "B8": "Reluctance to install apps. Supports a website over an app. Negatively worded: reverse before combining. (reverse)",
+    "B10": "Comfort filling a form on a phone. Direct readiness measure for phone-first forms.",
+    "B11": "Ability to read phone text. Supports text-size and layout choices.",
+    "B18": "Checks phone or email often enough to see important notices. Shows whether notices sent by text or email would be seen.",
+    "B13": "Skill at uploading a file. Readiness for any attachment step.",
+    "B9": "Comfort with a browser instead of an app. Supports a website over an app.",
+    "B19": "Ability to open and save a PDF. Readiness for the printable prefilled forms.",
+    "B20": "Who prints. Shows printing dependence. Compare with DF2.",
+    "FN1": "Need, kept separate from interest. Pairs with Existing pre-registration F item. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
+    "FN2": "Need, kept separate from interest. Pairs with Existing forms F item. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
+    "FN3": "Need, kept separate from interest. Pairs with Existing registration F item, AV1. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
+    "FN4": "Need, kept separate from interest. Pairs with F5, F21, F23. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
+    "FN6": "Need, kept separate from interest. Pairs with F15, F16, F27. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
+    "FN8": "Need, kept separate from interest. Pairs with F24, F25, F26, F28, F30. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
+    "FN9": "Need, kept separate from interest. Pairs with F20. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
+    "FN10": "Need, kept separate from interest. Pairs with AV1. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
+    "FN11": "Need, kept separate from interest. Pairs with DA1. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
+    "FN12": "Need, kept separate from interest. Pairs with F22. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
+    "FN13": "Need, kept separate from interest. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
+    "F7": "Perceived fit: would these features solve problems the resident faces (core). Headline measure of perceived usefulness. Show all feature cards (see \"Feature cards\") immediately before F7, because the item otherwise refers to \"these features\" without showing a list.",
+    "F8": "Top three features wanted first. Ranks features for build order.",
+    "F9": "Barriers to using the website (internet, know-how, data worry, preference for the office). Shows what to design around.",
+    "FN14": "Rejection signal. It balances F8, which asks only what residents want first. A feature that is rarely picked in F8 and often picked here is a candidate to drop or redesign.",
+    "FN15": "Concerns about privacy, access, trust, or cost that the scales do not capture. Code the answers into themes and report counts.",
+    "FN16": "Problem discovery. The panel asked the proponents to keep looking for further problems before locking the feature list.",
+    "F10": "Features or services the list missed. Coded into themes; may surface new needs.",
+    "NT1": "Preferred update channels. Compare with B18.",
+    "NT2": "Notice frequency. Prevents too many messages.",
+    "NT3": "Demand for a request history and timeline.",
+    "DA1": "Who residents would authorize. Sizes the representative roles.",
+    "DA2": "Scope of delegation. Decides the permission list for representatives.",
+    "DA3": "Need for control over delegation.",
+    "DA4": "Need for notice of delegated actions. Accountability control.",
+    "DA5": "Burden of paper authorizations. Negatively worded: reverse. (reverse)",
+    "SC1": "Preferred hours for the steps that stay in person. Informs appointment slot design.",
+    "SC2": "Perceived value of online appointments.",
+    "R1": "Comfort uploading an ID photo. Core privacy-readiness measure; pairs with F4.",
+    "R2": "Trust that only authorized staff see the ID. Shows trust in HOA handling.",
+    "R3": "Preferred ID retention (delete after verification vs keep). Sets the data-retention rule.",
+    "R4": "Understands why the HOA verifies ID. Shows whether explaining the purpose would help.",
+    "R5": "Comfortable giving name and contact details online. Shows readiness for registration.",
+    "R8": "Willing to wait for Board verification. Shows tolerance for verification time.",
+    "R9": "Prefers showing ID in person. Shows resistance to online ID; reverse for adoption direction. (reverse)",
+    "R13": "Comfortable getting the result by text or email. Shows notification-channel acceptance.",
+    "R6": "Confident personal data would be handled safely. Shows confidence in data handling.",
+    "R7": "Would feel safer if protection were explained. Supports a plain privacy notice.",
+    "R12": "Understands what happens to the ID photo afterward. Shows whether a retention notice is needed.",
+    "A4": "Share of households with a disability or mobility limitation. Gates AC1 and is the main figure behind the accessibility finding.",
+    "AC1": "Kinds of difficulty reported (mobility, seeing, hearing, reading forms). Sets which accessibility features the system must prioritize.",
+    "AC1_other": "Difficulties the list missed. Coded into themes after collection.",
+    "AC2": "Going to the office is difficult for the household. Evidence for remote service for people with mobility limits. Negatively worded: reverse. (reverse)",
+    "AC3": "How much assistance residents need with HOA forms. Shows the demand for help and representative support.",
+    "AC4": "Who would use the service for the household member who needs help. Shows delegated or helper use.",
+    "AC5": "HOA forms are easy to read and understand. Shows form readability.",
+    "AC6": "People who need help can use a website on their own. Shows independence with online services.",
+    "AC7": "Demand for saving a form and finishing it later.",
+    "AC8": "Demand for staff help from inside the website.",
+    "AC9": "Screen reader option would help. Feature-specific demand.",
+    "F6": "Demand for an accessible version. Compared with the share reporting a disability (A4). Triple-barrelled (text size, contrast, screen reader): keep as the headline item; AC7 to AC9 split the three.",
+    "AC11": "Would trust a family member or representative to submit forms online. Supports delegated submission.",
+    "AC13": "Simple words and short steps would help. Supports plain-language, stepwise forms.",
+    "AC14": "Demand for large-print copies among households with a disability or mobility limitation.",
+    "AC15": "Map usability. A low score among residents with visual or physical difficulty (A4) means a map cannot be the only way to show a detour. Always provide the text version with it.",
+    "IV1": "Willingness to be interviewed. Sizes the interview pool; opens the contact form.",
+    "AM15": "Demand for a digital receipt or proof of reservation that can also be printed.",
+    "S12": "Measures how long approvals take now. Longer waits and unanswered submissions support status tracking and showing the usual waiting time.",
+    "S13": "Shows whether residents know the timeline when they submit. \"No idea\" supports showing the usual waiting time (FN17).",
+    "S14": "Shows how residents check progress today. Office visits and \"could not find out\" support online status tracking (F5).",
+    "S15": "Measures wasted trips. Repeated trips support online status tracking and ready notices (F5).",
+    "FN17": "Need, kept separate from interest. Build only if the HOA can set and keep usual waiting times. Exclude \"I do not understand this feature\" from the need percentage and report it separately."
   },
-  "P": {
-   "title": "Entrance and visitor permits (P)",
-   "intro": "How visitors, deliveries and workers are handled at the gate today. Outside-worker permits are no longer a separate category.",
-   "why": "Visitors at the gate cause waiting and paperwork problems that pre-registration is meant to reduce."
+  "answers": {
+    "A1": {
+      "1": "You are a homeowner and you live in the unit.",
+      "2": "You own the unit but work abroad, so you do not live in it.",
+      "3": "You own the unit but live elsewhere in the Philippines.",
+      "4": "You live in the unit as a family or household member of the homeowner.",
+      "5": "You rent or lease the unit.",
+      "6": "You live in the unit as a family or household member of the tenant."
+    },
+    "A3": {
+      "1": "One person lives in the unit.",
+      "2": "Two people live in the unit.",
+      "3": "Three people live in the unit.",
+      "4": "Four people live in the unit.",
+      "5": "Five people live in the unit.",
+      "6+": "Six or more people live in the unit.",
+      "No one lives in the unit right now": "The unit is empty right now."
+    },
+    "A2": {
+      "Phase 1": "Your unit is in Phase 1.",
+      "Phase 2": "Your unit is in Phase 2.",
+      "Phase 3": "Your unit is in Phase 3.",
+      "Phase 4 Heights": "Your unit is in Phase 4 Heights.",
+      "Phase 5 Highlands": "Your unit is in Phase 5 Highlands.",
+      "Phase 6 Eastgrove": "Your unit is in Phase 6 Eastgrove."
+    },
+    "A6": {
+      "18-24": "You are between 18 and 24 years old.",
+      "25-34": "You are between 25 and 34 years old.",
+      "35-44": "You are between 35 and 44 years old.",
+      "45-54": "You are between 45 and 54 years old.",
+      "55-64": "You are between 55 and 64 years old.",
+      "65+": "You are 65 years old or older.",
+      "prefer_not_to_say": "You chose not to answer this question."
+    },
+    "A7": {
+      "female": "You identify as female.",
+      "male": "You identify as male.",
+      "prefer_not_to_say": "You chose not to answer this question."
+    },
+    "A8": {
+      "single": "You are single.",
+      "married": "You are married.",
+      "living_with_partner": "You live with a partner.",
+      "widowed": "You are widowed.",
+      "separated": "You are separated.",
+      "prefer_not_to_say": "You chose not to answer this question."
+    },
+    "A10": {
+      "i_do": "You usually handle HOA transactions yourself.",
+      "household_member": "Another member of your household usually handles them.",
+      "caregiver_or_rep": "A caregiver, helper, or representative usually handles them.",
+      "owner_or_landlord": "The property owner or landlord usually handles them.",
+      "it_varies": "Who handles them changes from time to time."
+    },
+    "A11": {
+      "walk_in": "You mainly go to the HOA office in person.",
+      "phone": "You mainly call the HOA.",
+      "facebook": "You mainly use the HOA Facebook page or messages.",
+      "email_or_website": "You mainly use email or a website.",
+      "through_neighbor_or_officer": "You mainly go through a neighbor or an HOA officer.",
+      "no_transaction_yet": "You have not done any HOA transaction yet."
+    },
+    "P1": {
+      "visitors": "You needed to bring visitors through the gate.",
+      "drivers": "You needed to bring ride-hailing or special-trip drivers through the gate.",
+      "deliveries": "You needed to bring deliveries through the gate.",
+      "none_of_these": "You did not need to bring anyone through the gate."
+    },
+    "H1": {
+      "clearance": "Your household got a clearance.",
+      "renovation_permit": "Your household applied for a renovation permit.",
+      "vehicle_sticker": "Your household got a vehicle sticker.",
+      "tenant_registration": "Your household registered or authorized a tenant.",
+      "none": "Your household did none of these transactions."
+    },
+    "T1": {
+      "tenant_registration": "Your household had to register as tenants.",
+      "move_in_clearance": "Your household got a move-in clearance.",
+      "visitor_worker_passes": "Your household got visitor or worker passes.",
+      "vehicle_sticker": "Your household got a vehicle sticker.",
+      "none": "Your household dealt with none of these requirements."
+    },
+    "B1": {
+      "smartphone": "You use a smartphone regularly.",
+      "laptop_desktop": "You use a laptop or desktop computer regularly.",
+      "tablet": "You use a tablet regularly.",
+      "shared_device": "You use a device that your household shares.",
+      "none": "You do not regularly use any of these devices."
+    },
+    "B2": {
+      "android": "Your main phone is an Android phone.",
+      "ios": "Your main phone is an iPhone.",
+      "no_smartphone": "You do not use a smartphone."
+    },
+    "B3": {
+      "wifi_broadband": "You mainly get online through a Wi-Fi or broadband subscription.",
+      "prepaid_mobile": "You mainly get online with prepaid mobile data.",
+      "postpaid_mobile": "You mainly get online with postpaid mobile data.",
+      "both": "You use both Wi-Fi and mobile data.",
+      "no_regular_internet": "You do not have regular internet access."
+    },
+    "B4": {
+      "several_times_a_day": "You go online several times a day.",
+      "about_once_a_day": "You go online about once a day.",
+      "few_times_a_week": "You go online a few times a week.",
+      "about_once_a_week_or_less": "You go online about once a week or less.",
+      "rarely_or_never": "You rarely or never go online."
+    },
+    "B5": {
+      "weekly_or_more": "You do online transactions every week or more often.",
+      "few_times_a_month": "You do online transactions a few times a month.",
+      "few_times_a_year": "You do online transactions a few times a year.",
+      "never": "You never do online transactions."
+    },
+    "B6": {
+      "none": "You spend nothing on mobile data or internet.",
+      "under_100": "You spend under ₱100 a month.",
+      "100_299": "You spend ₱100 to ₱299 a month.",
+      "300_499": "You spend ₱300 to ₱499 a month.",
+      "500_999": "You spend ₱500 to ₱999 a month.",
+      "1000_1999": "You spend ₱1,000 to ₱1,999 a month.",
+      "2000_plus": "You spend ₱2,000 or more a month.",
+      "not_sure": "You are not sure how much you spend."
+    },
+    "F8": {
+      "pre_registration": "You want online pre-registration of visitors and workers first.",
+      "closure": "You want online closure permits and notices first.",
+      "construction": "You want online construction permits, worker IDs, and work permits first.",
+      "amenity": "You want online amenity reservations first.",
+      "printable": "You want printable copies of your forms first.",
+      "forms": "You want online forms to register or authorize your tenant first.",
+      "registration": "You want online registration with ID verification first.",
+      "requests": "You want online status checking of requests and forms first.",
+      "accessible": "You want the accessible version of the website first.",
+      "none_of_these": "None of these features is a priority for you.",
+      "wait_time": "You want the usual approval waiting time shown first."
+    },
+    "F9": {
+      "no_reliable_internet": "Unreliable internet could keep you from using it.",
+      "not_sure_how": "Not knowing how to use it could keep you from using it.",
+      "data_worry": "Worry about your personal data could keep you from using it.",
+      "prefer_office": "You would rather go to the office.",
+      "no_device": "You do not have a suitable device.",
+      "nothing_would_stop_me": "Nothing would stop you from using it."
+    },
+    "R3": {
+      "deleted_after_verification": "You want your ID deleted right after it is verified.",
+      "kept_while_resident": "You are fine with your ID being kept while you live in the subdivision.",
+      "no_preference": "You have no preference on how long your ID is kept.",
+      "not_sure": "You are not sure how long your ID should be kept."
+    },
+    "A4": {
+      "yes": "You or someone in your household has a disability or mobility limitation.",
+      "no": "No one in your household has a disability or mobility limitation.",
+      "prefer_not_to_say": "You chose not to answer this question."
+    },
+    "AC1": {
+      "difficulty_walking_climbing": "Walking or climbing stairs is difficult.",
+      "uses_wheelchair_or_aid": "A wheelchair or mobility aid is used.",
+      "difficulty_seeing": "Seeing is difficult.",
+      "difficulty_hearing": "Hearing is difficult.",
+      "difficulty_reading_forms": "Reading or understanding forms is difficult.",
+      "prefer_not_to_say": "You chose not to answer this question."
+    },
+    "AC4": {
+      "the_person_themselves": "The person themselves would use it.",
+      "family_member": "A family member would use it for them.",
+      "caregiver_or_rep": "A caregiver or authorized representative would use it for them.",
+      "not_applicable": "This does not apply to your household."
+    },
+    "IV1": {
+      "yes": "You are open to a possible follow-up interview.",
+      "no": "You prefer not to be contacted for an interview."
+    },
+    "S12": {
+      "same_day": "Your last submission was approved the same day.",
+      "1_2": "Your last submission took 1 to 2 days.",
+      "3_5": "Your last submission took 3 to 5 days.",
+      "6_10": "Your last submission took 6 to 10 days.",
+      "over_10": "Your last submission took more than 10 days.",
+      "no_answer": "Your last submission is still waiting or was never answered.",
+      "not_submitted": "You have not submitted anything, so the two follow-up questions are skipped."
+    },
+    "S13": {
+      "told": "You were told how long it would take.",
+      "rough": "You had only a rough idea of the wait.",
+      "no_idea": "You did not know how long it would take."
+    },
+    "S14": {
+      "visited": "You had to go to the office to check.",
+      "called": "You called to check.",
+      "facebook": "You checked through Facebook messages.",
+      "hoa_contacted": "The HOA told you by text or call.",
+      "could_not": "You had no way to find out."
+    },
+    "S15": {
+      "never": "You have not made a wasted trip.",
+      "once": "You made one wasted trip.",
+      "2_3_times": "You made 2 to 3 wasted trips.",
+      "4_plus": "You made 4 or more wasted trips."
+    }
   },
-  "AM": {
-   "title": "Amenity reservations (AM)",
-   "intro": "How reserving a clubhouse, court or pool works today, from booking to proof of booking and payment.",
-   "why": "Amenity reservations are a service request residents make today; we need to know how it works for them before building anything."
+  "genericAnswers": {
+    "yes": "Yes. This applies to you or your household.",
+    "no": "No. This does not apply to you or your household.",
+    "prefer_not_to_say": "You prefer not to answer. This is recorded as an answer, not a blank.",
+    "other": "Something not on the list. You can describe it.",
+    "none_of_these": "None of these apply to you.",
+    "not_applicable": "This does not apply to you or your household."
   },
-  "DF": {
-   "title": "Forms, printing, and signatures (DF)",
-   "intro": "How residents get, print, fill and sign HOA forms today, and how often forms are redone.",
-   "why": "Forms are redone, printed and signed by hand today; we need to know what residents need from digital and printable forms."
-  },
-  "AV": {
-   "title": "Automatic form check (AV)",
-   "intro": "Whether residents accept a computer check that points out missing items, with a person making the final decision.",
-   "why": "An automatic check can catch missing items early, but residents must accept it and a person must keep the final decision."
-  },
-  "AN": {
-   "title": "Announcements, events, and notices (AN)",
-   "intro": "How residents learn about notices, missed announcements, assemblies and events, and what they would choose.",
-   "why": "Residents need to receive official notices, assembly details and availability information on time and in a form they can act on."
-  },
-  "CH": {
-   "title": "HOA communication channels (CH)",
-   "intro": "Which channels residents use for HOA news, how well they work, and whether announcements are trusted and consistent.",
-   "why": "Residents miss or doubt announcements on current channels; we need to know why before building an official channel."
-  },
-  "H": {
-   "title": "Homeowner set (H)",
-   "intro": "Transactions homeowners actually do and how easy they are. Shown to homeowner types (A1 = 1 to 4) who handle HOA matters.",
-   "why": "Homeowners do most HOA transactions; we need to know which are slow or unclear."
-  },
-  "OM": {
-   "title": "Owner mirror (OM)",
-   "intro": "The owner's side of the tenant experience, asked only of owners whose unit is rented out (A13 = yes). Mirrors the tenant orientation questions so both views can be compared as groups.",
-   "why": "Owners give the matching view of tenant orientation so both views can be compared as groups."
-  },
-  "T": {
-   "title": "Tenant set (T)",
-   "intro": "Transactions tenants do and how easy they are. Shown to tenant types (A1 = 5 or 6) who handle HOA matters.",
-   "why": "Tenants depend on owner documents and signatures; we need to know where their path is harder than owners."
-  },
-  "TO": {
-   "title": "Tenant orientation (TO)",
-   "intro": "How tenants are oriented on subdivision rules and what helps. Shown to tenant types (A1 = 5 or 6).",
-   "why": "Tenants are often not oriented on the rules; we need to know what helps so the tenant path can include it."
-  },
-  "CC": {
-   "title": "Community concerns (CC)",
-   "intro": "Everyday neighborhood concerns residents face, and whether they can report and follow them up.",
-   "why": "We need to know which everyday concerns residents face and whether they can report and follow them up."
-  },
-  "HR": {
-   "title": "House rules awareness (HR)",
-   "intro": "Which house rules and curfew hours residents know.",
-   "why": "Permit checks and notices depend on house rules and curfew hours that residents actually know."
-  },
-  "B": {
-   "title": "Digital access (B)",
-   "intro": "Devices, connection, data and skills residents have for a phone-first website.",
-   "why": "The platform only helps if residents have a device, a connection, data and the skills to use a phone-first website."
-  },
-  "O": {
-   "title": "Open problem discovery (O)",
-   "intro": "Open questions that catch HOA-related problems the questionnaire did not ask about.",
-   "why": "This catches problems the questionnaire did not ask about so the design is not limited to our assumptions."
-  },
-  "FN": {
-   "title": "Feature importance (FN)",
-   "intro": "How important each planned feature is, then which ones residents would not want and what worries them.",
-   "why": "Residents compare features by importance so the team builds the most needed ones first and can justify the rest."
-  },
-  "F": {
-   "title": "Feature interest (F)",
-   "intro": "Overall help from the planned website, what residents want first, what might stop them, and one question about an easier-to-use version (F6) shown only to households with a disability or mobility limitation (A4 = yes).",
-   "why": "We need to know which planned features residents would actually use so the build order follows demand."
-  },
-  "NT": {
-   "title": "Status updates (NT)",
-   "intro": "How and when residents want updates on their requests.",
-   "why": "Residents need to see what happened to a request without visiting the office."
-  },
-  "DA": {
-   "title": "Delegated access (DA)",
-   "intro": "Who residents would allow to act for them on the website, for which tasks, and with what limits.",
-   "why": "Residents who cannot transact themselves need a trusted representative to act, with limits they control."
-  },
-  "SC": {
-   "title": "Appointment slots (SC)",
-   "intro": "When residents would want in-person steps and whether choosing a time online would save a trip.",
-   "why": "Some steps must be done in person, so residents need to pick a time that saves a trip."
-  },
-  "R": {
-   "title": "Registration, ID verification and data privacy (R)",
-   "intro": "Comfort with ID upload, who sees it, why, and how long it is kept. Sensitive, so it sits near the end.",
-   "why": "Uploading an ID is only acceptable if residents trust who sees it, understand why, and agree on how long it is kept."
-  },
-  "AC": {
-   "title": "Accessibility needs (AC)",
-   "intro": "Difficulties with the office, forms and websites, and what would help. AC1 and AC14 are shown only when A4 = yes. Sensitive, so it sits on the last full page.",
-   "why": "Some residents cannot easily visit the office or use standard forms, so we need to know who needs larger text, contrast, a screen reader or a representative."
-  },
-  "IV": {
-   "title": "Interview invitation (IV)",
-   "intro": "The optional invitation to a follow-up interview. Contact details are collected in a separate form under the question.",
-   "why": "Lets willing residents be contacted for interviews that explain the survey results."
-  }
- },
- "interp": {
-  "A1": "Respondent mix. Defines the comparison groups (homeowner types, tenant types) used in nearly every cross-tab; report n per group.",
-  "A3": "Household size, and how many units have no one living in them (owners living elsewhere). Gives context for vacancy and for who actually uses HOA services.",
-  "A2": "Sample coverage across the six phases. Shows whether results can be read per phase and whether phase-level notices are needed.",
-  "A9": "Length of stay. Compares newer and long-term residents on rule awareness, channel awareness and complaint reporting. Report in three buckets (under 3, 3 to 9, 10 or more years).",
-  "A12": "Length of current tenancy. Shows tenant turnover and how often rules and channels must reach new people.",
-  "A13": "Share of owners who rent out their unit. Sizes the owner-landlord group and gates the owner mirror step.",
-  "A6": "Age profile. Cross-tabbed with digital access and feature interest to show whether older residents are left out.",
-  "A7": "Sex profile of respondents (descriptive only; behind a feature flag).",
-  "A8": "Civil status profile of respondents (descriptive only; behind a feature flag).",
-  "A10": "Who handles HOA transactions. Shows how common proxy use is and supports delegated or representative access. Tells the reader how to interpret household-level answers.",
-  "A11": "Main channel used today (office, phone, Facebook, email, through someone). Baseline for the mixed-intake and office-access problems.",
-  "S1": "Office hours get in the way. Evidence for the office-access problem. Negatively worded: reverse. (reverse)",
-  "S2": "Must visit the office even for simple matters. Evidence for the office-access problem. Negatively worded: reverse. (reverse)",
-  "S3": "Responses arrive in reasonable time. Baseline for responsiveness.",
-  "S4": "Knows whom to contact for each concern. Shows whether a single clear contact point is needed.",
-  "S5": "HOA is easy to reach by phone or message. Shows reachability today.",
-  "S6": "Staff courtesy. Shows service experience (descriptive).",
-  "S7": "Gets clear instructions on documents and steps. Shows whether guidance, not just forms, is missing.",
-  "S8": "Can find out what happened to a request. Evidence for status tracking (F5).",
-  "S10": "Overall satisfaction with transactions today. Summary measure for the baseline.",
-  "S11": "Fit of the fixed release and signing days. Supports appointment slots. (Reverse not needed.)",
-  "P1": "Who was brought through the gate (core). Gates P2, P3, P6 to P9 and shows gate traffic types.",
-  "P6": "Visitor entry steps are clear. Shows whether the process is understood.",
-  "P7": "Visitors enter without being turned away over paperwork. Shows how often paperwork blocks entry.",
-  "P8": "Deliveries and ride-hailing drivers enter without trouble. Shows the delivery and driver pain point.",
-  "P9": "Would rather register visitors in advance. Direct support for pre-registration.",
-  "P4": "Typical wait, picked from ranges. Reported beside the opinion items as an estimate from range midpoints.",
-  "P11": "Feels secure about who enters. Shows the security concern behind gate checks.",
-  "AM1": "Which amenities are used and how many households use none. \"I did not know\" separates awareness from need. Gates AM2 to AM13.",
-  "AM2": "Main booking channel today. Baseline for the online reservation feature.",
-  "AM3": "Office trips per reservation. Evidence of the office-visit burden for amenities.",
-  "AM4": "Visibility of availability. Evidence for an availability calendar.",
-  "AM5": "Rules clarity. Supports automatic rule checks on the booking form.",
-  "AM11": "Tenant clarity on amenity access. Feeds the tenant and owner comparison. (Open point 2: confirm whether tenants may reserve.)",
-  "AM6": "Clarity of cost and confirmation steps. Supports a plain summary before submitting.",
-  "AM7": "Booking problem inventory. Counts conflicts and paperwork loss that a calendar and a request record would prevent.",
-  "AM9": "Trust in how payments are recorded. Baseline for transparency and accountability.",
-  "AM10": "Awareness of fee use. Shows whether published monthly amenity totals would matter to residents.",
-  "AM13": "Current payment habits only. The platform does not process payments. This sizes how many bookings need a staff entry for money collected outside the system.",
-  "AM14": "Acceptance of the payment log. Privacy check for the log.",
-  "DF1": "Current form access. Baseline for false digitization.",
-  "DF2": "Printing access. Shows the share who cannot print and need an alternative.",
-  "DF3": "Preferred signature route. Decides whether the platform supports upload of signed copies, on-screen signing, or office signing.",
-  "DF4": "Rework rate. Evidence for automatic checks before submission.",
-  "DF5": "Demand for autofill from a saved profile.",
-  "DF6": "Demand for stored copies of submitted forms.",
-  "DF7": "Value of the print option. Thumbmarks cannot be captured online, so the print step stays.",
-  "AV1": "Acceptance of the automatic check. Headline item for this section.",
-  "AV2": "Demand for immediate feedback on a problem.",
-  "AV3": "Support for the rule that people decide. Expected to be high. A low score is a design warning.",
-  "AV4": "Fear of wrongful rejection. Shows whether a visible \"a person will still review this\" message is needed. Negatively worded: reverse. (reverse)",
-  "AV5": "Preferred problem notice channel.",
-  "AN1": "Current announcement channels. \"I usually do not find out\" is the group a single official board would help most. Compare with B18 and CH3.",
-  "CH1": "Awareness of the HOA Facebook account (aware and following, aware not following, unaware). Shows under-promotion vs under-use.",
-  "CH2": "Awareness of the HOA website. Shows under-promotion vs under-use.",
-  "CH3": "Channels used for HOA information. Shows where residents actually get news.",
-  "CH4": "Channel relied on most. Shows the main channel to design for.",
-  "CH5": "How often announcements are checked. Shows engagement with channels.",
-  "CH6": "Feels up to date. Self-rated reach; compare with missed announcements (CH7).",
-  "CH14": "Tenants: told how to get announcements at move-in. Shows whether tenants are reached from day one.",
-  "CH15": "Tenants: receive announcements directly or through someone else. Evidence for a direct tenant channel.",
-  "CH16": "Announcements are easy to find. Shows findability.",
-  "CH18": "Announcements are easy to understand. Shows clarity.",
-  "CH19": "The HOA Facebook account is easy to use (those who know it). Usability of the account.",
-  "CH20": "The HOA website is easy to use (those who visited it). Usability of the website.",
-  "AN2": "Reach of the current channels. The share who missed one or more is the main evidence that an announcement board is needed. Report next to AN1.",
-  "AN3": "Confidence in the authenticity of HOA messages. Baseline for a \"Posted by HOA office\" sender label.",
-  "AN4": "Timeliness of notices. Supports reminders and a calendar if scores are low.",
-  "CH7": "Missed an announcement they later wished they had seen. Missed-announcement rate; evidence for phase-wide notices.",
-  "CH8": "What was missed. Shows which kinds of notices are missed most.",
-  "CH9": "How the resident found out. Shows informal routes.",
-  "CH10": "Can tell whether an HOA message is real. Shows the need for a verified official channel.",
-  "CH11": "Unsure whether an announcement was official. Frequency of doubt; evidence for a verified channel.",
-  "CH12": "How the resident would check. Shows the checking route.",
-  "CH17": "Announcements are early enough to act on. Shows timeliness.",
-  "CH21": "Announcements reach tenants as well as owners. Shows whether tenants are left out.",
-  "CH22": "Can ask about an announcement and get an answer. Shows two-way communication.",
-  "CH23": "Information is consistent across channels. Shows the need for one source of truth.",
-  "AN5": "Topic demand. Sets the notice categories and shows which ones residents value most. Compare with AN13.",
-  "AN6": "Separates awareness from attendance. \"I did not know about it\" is a notice problem. \"I knew but could not attend\" is an access problem that a representative option may solve. Gates AN7 and AN8.",
-  "AN8": "Demand for a representative option for assemblies. Links to DA. This item does not ask about online voting, which is out of scope.",
-  "AN9": "Current way of checking availability. Baseline for a view-only availability calendar.",
-  "AN10": "Surprise unavailability. Evidence that residents need to see amenity status and reasons before they go.",
-  "AN11": "Acceptance of a privacy-preserving display. A low score means residents want to know why, so use reason labels such as \"HOA event\" or \"Maintenance\" and still do not show names.",
-  "AN12": "Calendar versus list versus reminders. A list also works for screen reader users, so build the list view in either case.",
-  "AN13": "Demand for topic control. Prevents notice overload. Compare with NT2.",
-  "CH13": "Sent a message with no reply. Share who got no reply; evidence for responsiveness and ticketing.",
-  "CH13b": "How long they waited. Wait-time distribution for unanswered messages.",
-  "H1": "Transactions the household did in the past year. Shows transaction mix and gates H3.",
-  "H2": "Clearances and permits need too many office visits. Evidence for online forms. Negatively worded: reverse. (reverse)",
-  "H3": "Registering or authorizing a tenant is easy. Baseline for the tenant registration process (homeowners who did it).",
-  "H4": "Longest transaction and why. Coded into themes; may surface new problems.",
-  "H6": "Getting a clearance or certificate is easy. Baseline for clearances.",
-  "H9": "Vehicle sticker application is simple. Baseline for stickers.",
-  "H13": "Knows how long a clearance or permit will take. Shows whether timelines are communicated.",
-  "OM1": "Whether owners orient their tenants. Orientation rate among owners who rent out.",
-  "OM2": "How owners orient. Shows the format owners use; compare with TO2.",
-  "OM3": "Owners and tenants can reach each other quickly (owner view). Compared with TO13 as groups.",
-  "OM4": "Tenants are told the rules at move-in (owner view). Compared with TO14.",
-  "OM5": "Forms and passes for a rented unit take reasonable steps (owner view). Compared with TO15.",
-  "OM6": "Owner signatures and documents come without long delays (owner view). Compared with TO16.",
-  "OM7": "The right person gets the notice when a rule is broken (owner view). Compared with TO17.",
-  "OM8": "Tenants are treated the same as owners by neighbors (owner view). Compared with TO18.",
-  "OM9": "Tenants are treated the same as owners by the HOA (owner view). Compared with TO19.",
-  "OM10": "A standard orientation sheet would help (owner view). Compared with TO20.",
-  "OM11": "Owner understands their responsibilities for a rented unit. Shows whether owners know their duties.",
-  "OM12": "Owner is confident the tenant knows the rules. Compare with tenant HR1 and TO12 (groups, not pairs).",
-  "T1": "Requirements the tenant household dealt with. Shows tenant transaction mix.",
-  "T2": "Tenant forms and requirements are clear. Core clarity measure for tenants.",
-  "T3": "Tenant requirements take too many steps (for example needing the owner). Evidence for delegated authorization. Negatively worded: reverse. (reverse)",
-  "T4": "Hardest tenant requirement. Coded into themes.",
-  "T6": "Registering as a tenant is easy. Baseline for tenant registration.",
-  "T11": "Knows whom to contact about tenant concerns. Shows tenant contact point awareness.",
-  "T12": "Move-in clearance takes a reasonable time. Baseline for move-in clearance.",
-  "T13": "Can find the tenant requirements unaided. Shows whether a tenant requirements page is needed.",
-  "T14": "Can finish registration without many office trips. Evidence for an online tenant path.",
-  "T15": "Knows which requirements are the tenant's and which the owner's. Shows confusion over responsibilities.",
-  "T16": "Documents asked of tenants are reasonable. Shows document burden on tenants.",
-  "TO1": "Whether the owner oriented the tenant before move-in. Orientation rate among tenants (compare with OM1 as groups).",
-  "TO2": "How the orientation was done. Shows the format owners use.",
-  "TO3": "Which rule areas were covered. Shows gaps in what tenants are told.",
-  "TO4": "Orientation was clear. Quality of the orientation.",
-  "TO5": "Whether anyone else oriented the tenant. Shows whether the HOA, guards or neighbors fill the gap.",
-  "TO6": "How a not-fully-oriented tenant learned the rules. Shows the real route of learning.",
-  "TO7": "Learned a rule only after a warning, notice or complaint. Evidence for notices at the point of need.",
-  "TO8": "Broke a rule without knowing. Evidence for a move-in orientation step.",
-  "TO9": "What would have helped (online guide, printed sheet, HOA meeting, owner orientation). Sets how rules are delivered.",
-  "TO10": "Whether the HOA ever gave the rules directly or asked for acknowledgement. Evidence for a tenant account or acknowledgement step.",
-  "TO11": "Whose job it is to inform tenants. Shows the expected owner and HOA roles.",
-  "TO14": "Tenants are told the rules at move-in (tenant view). Compared with OM4 as groups; a gap between owner and tenant means the handoff is not working.",
-  "TO12": "Feels prepared to follow the rules. Outcome measure of orientation.",
-  "TO15": "Forms and passes for a rented unit take reasonable steps (tenant view). Compared with OM5.",
-  "TO16": "Owner signatures and documents come without long delays (tenant view). Compared with OM6.",
-  "TO17": "The right person gets the notice when a rule is broken (tenant view). Compared with OM7.",
-  "TO18": "Tenants are treated the same as owners by neighbors (tenant view). Compared with OM8.",
-  "TO19": "Tenants are treated the same as owners by the HOA (tenant view). Compared with OM9.",
-  "TO20": "A standard orientation sheet would help (tenant view). Compared with OM10; supports the sheet or guide feature.",
-  "CC1": "Concerns experienced in the past year. Frequency of each concern type; the top-line problem inventory.",
-  "CC2": "Up to three most serious concerns. Ranks concern types by seriousness (counts of selections; no ranking type).",
-  "CC2b": "The single most serious concern. The follow-up block is about this one; gives a clean \"most serious concern\" count.",
-  "CC3": "How often the most serious concern occurs. Separates one-off from ongoing problems.",
-  "CC4": "Whether it was reported. Reporting rate by concern type.",
-  "CC5": "Where it was reported. Shows which channels residents actually use to complain.",
-  "CC6": "Why it was not reported. Shows barriers (did not know where, expected nothing, feared conflict); supports a single reporting channel.",
-  "CC7": "Time to get a response. Response-time distribution; evidence for ticketing.",
-  "CC8": "Whether it was resolved. Resolution rate; the gap between complaint and fix.",
-  "CC9": "Satisfaction with handling. Satisfaction among those who reported.",
-  "CC10": "Would advance notice or a reminder have prevented it. Tests the proactive-notice rationale.",
-  "CC11": "Other concerns not listed. Coded into themes; discovery channel for problems 4 and 5.",
-  "CC12": "Comfort reporting to the HOA. Shows willingness to report.",
-  "CC13": "Reports are taken seriously. Shows trust that reports lead somewhere.",
-  "CC14": "Noise is at a reasonable level. Community condition: noise.",
-  "CC15": "Parking is orderly. Community condition: parking.",
-  "CC16": "Garbage and sanitation are well managed. Community condition: sanitation.",
-  "CC17": "Pets are under control. Community condition: pets.",
-  "CC18": "Construction work is at reasonable hours. Community condition: construction.",
-  "CC19": "Visitors behave respectfully. Community condition: visitors.",
-  "CC20": "How complaints are filed today. Baseline for the digital complaint form. Keep CC20 to CC24 general: the complaint form covers rules, neighbors, billing, and engineering concerns, not sensitive household matters.",
-  "CC21": "Feedback on complaint action. Supports status and outcome messages.",
-  "CC22": "Visibility of who handles a complaint. Supports a reference number and assigned-handler display.",
-  "CC23": "Hesitation to name the other party. Informs which fields the complaint form requires. Negatively worded: reverse. (reverse)",
-  "CC24": "Demand for online complaint progress tracking.",
-  "HR1": "Overall familiarity with house rules. Self-rated awareness; compare with the actual knowledge check when HR5 is added.",
-  "HR2a": "Knows what is expected on noise. Awareness by rule area.",
-  "HR2b": "Knows what is expected on parking. Awareness by rule area.",
-  "HR2d": "Knows what is expected on visitors and gate entry. Awareness by rule area.",
-  "HR2e": "Knows what is expected on pets. Awareness by rule area.",
-  "HR3a": "Knows what counts as a violation. Shows whether violations are understood.",
-  "HR3b": "Knows how to report a violation. Shows whether the reporting route is known.",
-  "HR3c": "Knows what happens after a report. Shows whether follow-up is visible.",
-  "HR4": "Where residents learned the rules. Shows whether any official channel delivers them or whether it is neighbors and guards.",
-  "HR6": "Can find the rules easily. Supports a rules page and reminders.",
-  "B1": "Device ownership. Core measure of digital readiness; the share with no device sizes the assisted-completion need. Gates B2, B8 to B13.",
-  "B2": "Phone type (Android, iPhone). Design and testing target for the web version.",
-  "B3": "How people get online (Wi-Fi, prepaid, postpaid). Shows connectivity type and data-cost exposure.",
-  "B4": "How often people go online. Separates regular users from rare users.",
-  "B5": "How often people transact online. Shows experience with online transactions, a predictor of adoption.",
-  "B6": "Monthly spend on internet. Shows affordability and whether a data-light site matters.",
-  "B7": "Connection stability. Shows whether finishing an online form without interruption is realistic.",
-  "B14": "Can use a website unaided. Shows how many need help; sizes the assisted-use need.",
-  "B15": "Can afford data or Wi-Fi. Shows whether cost is a barrier to online services.",
-  "B8": "Reluctance to install apps. Supports a website over an app. Negatively worded: reverse before combining. (reverse)",
-  "B10": "Comfort filling a form on a phone. Direct readiness measure for phone-first forms.",
-  "B11": "Ability to read phone text. Supports text-size and layout choices.",
-  "B18": "Checks phone or email often enough to see important notices. Shows whether notices sent by text or email would be seen.",
-  "B13": "Skill at uploading a file. Readiness for any attachment step.",
-  "B9": "Comfort with a browser instead of an app. Supports a website over an app.",
-  "B19": "Ability to open and save a PDF. Readiness for the printable prefilled forms.",
-  "B20": "Who prints. Shows printing dependence. Compare with DF2.",
-  "O1": "Problems experienced, by 14 categories with checklists (13 plus street or event closure permits in v2). Core discovery measure; counts per category and per choice. May reveal problems 4 and 5.",
-  "O2": "Other HOA service problems. Coded into themes.",
-  "O3": "Community problems unrelated to the HOA. Coded into themes; scope check.",
-  "FN1": "Need, kept separate from interest. Pairs with Existing pre-registration F item. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
-  "FN2": "Need, kept separate from interest. Pairs with Existing forms F item. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
-  "FN3": "Need, kept separate from interest. Pairs with Existing registration F item, AV1. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
-  "FN4": "Need, kept separate from interest. Pairs with F5, F21, F23. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
-  "FN6": "Need, kept separate from interest. Pairs with F15, F16, F27. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
-  "FN8": "Need, kept separate from interest. Pairs with F24, F25, F26, F28, F30. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
-  "FN9": "Need, kept separate from interest. Pairs with F20. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
-  "FN10": "Need, kept separate from interest. Pairs with AV1. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
-  "FN11": "Need, kept separate from interest. Pairs with DA1. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
-  "FN12": "Need, kept separate from interest. Pairs with F22. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
-  "FN13": "Need, kept separate from interest. Pairs with F6. \"I do not understand this feature\" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.",
-  "F7": "Perceived fit: would these features solve problems the resident faces (core). Headline measure of perceived usefulness. Show all feature cards (see \"Feature cards\") immediately before F7, because the item otherwise refers to \"these features\" without showing a list.",
-  "F8": "Top three features wanted first. Ranks features for build order.",
-  "F9": "Barriers to using the website (internet, know-how, data worry, preference for the office). Shows what to design around.",
-  "FN14": "Rejection signal. It balances F8, which asks only what residents want first. A feature that is rarely picked in F8 and often picked here is a candidate to drop or redesign.",
-  "FN15": "Concerns about privacy, access, trust, or cost that the scales do not capture. Code the answers into themes and report counts.",
-  "FN16": "Problem discovery. The panel asked the proponents to keep looking for further problems before locking the feature list. If O1 to O3 already ask this, merge FN16 into them (open point 12).",
-  "F10": "Features or services the list missed. Coded into themes; may surface new needs.",
-  "NT1": "Preferred update channels. Compare with B18.",
-  "NT2": "Notice frequency. Prevents too many messages.",
-  "NT3": "Demand for a request history and timeline.",
-  "DA1": "Who residents would authorize. Sizes the representative roles.",
-  "DA2": "Scope of delegation. Decides the permission list for representatives.",
-  "DA3": "Need for control over delegation.",
-  "DA4": "Need for notice of delegated actions. Accountability control.",
-  "DA5": "Burden of paper authorizations. Negatively worded: reverse. (reverse)",
-  "SC1": "Preferred hours for the steps that stay in person. Informs appointment slot design.",
-  "SC2": "Perceived value of online appointments.",
-  "R1": "Comfort uploading an ID photo. Core privacy-readiness measure; pairs with F4.",
-  "R2": "Trust that only authorized staff see the ID. Shows trust in HOA handling.",
-  "R3": "Preferred ID retention (delete after verification vs keep). Sets the data-retention rule.",
-  "R4": "Understands why the HOA verifies ID. Shows whether explaining the purpose would help.",
-  "R5": "Comfortable giving name and contact details online. Shows readiness for registration.",
-  "R8": "Willing to wait for Board verification. Shows tolerance for verification time.",
-  "R9": "Prefers showing ID in person. Shows resistance to online ID; reverse for adoption direction. (reverse)",
-  "R13": "Comfortable getting the result by text or email. Shows notification-channel acceptance.",
-  "R6": "Confident personal data would be handled safely. Shows confidence in data handling.",
-  "R7": "Would feel safer if protection were explained. Supports a plain privacy notice.",
-  "R12": "Understands what happens to the ID photo afterward. Shows whether a retention notice is needed.",
-  "A4": "Share of households with a disability or mobility limitation. Gates AC1 and is the main figure behind the accessibility finding.",
-  "AC1": "Kinds of difficulty reported (mobility, seeing, hearing, reading forms). Sets which accessibility features the system must prioritize.",
-  "AC1_other": "Difficulties the list missed. Coded into themes after collection.",
-  "AC2": "Going to the office is difficult for the household. Evidence for remote service for people with mobility limits. Negatively worded: reverse. (reverse)",
-  "AC3": "Larger text, contrast or screen reader would help (combined). Overall accessibility demand.",
-  "AC4": "Who would use the service for the household member who needs help. Shows delegated or helper use.",
-  "AC5": "HOA forms are easy to read and understand. Shows form readability.",
-  "AC6": "People who need help can use a website on their own. Shows independence with online services.",
-  "AC7": "Text size option would help. Feature-specific demand.",
-  "AC8": "High-contrast option would help. Feature-specific demand.",
-  "AC9": "Screen reader option would help. Feature-specific demand.",
-  "F6": "Demand for an accessible version. Compared with the share reporting a disability (A4). Triple-barrelled (text size, contrast, screen reader): keep as the headline item; AC7 to AC9 split the three.",
-  "AC11": "Would trust a family member or representative to submit forms online. Supports delegated submission.",
-  "AC13": "Simple words and short steps would help. Supports plain-language, stepwise forms.",
-  "AC14": "Demand for large-print copies among households with a disability or mobility limitation.",
-  "AC15": "Map usability. A low score among residents with visual or physical difficulty (A4) means a map cannot be the only way to show a detour. Always provide the text version with it.",
-  "IV1": "Willingness to be interviewed. Sizes the interview pool; opens the contact form."
- },
- "answers": {
-  "A1": {
-   "1": "You are a homeowner and you live in the unit.",
-   "2": "You own the unit but work abroad, so you do not live in it.",
-   "3": "You own the unit but live elsewhere in the Philippines.",
-   "4": "You live in the unit as a family or household member of the homeowner.",
-   "5": "You rent or lease the unit.",
-   "6": "You live in the unit as a family or household member of the tenant."
-  },
-  "A3": {
-   "1": "One person lives in the unit.",
-   "2": "Two people live in the unit.",
-   "3": "Three people live in the unit.",
-   "4": "Four people live in the unit.",
-   "5": "Five people live in the unit.",
-   "6+": "Six or more people live in the unit.",
-   "No one lives in the unit right now": "The unit is empty right now."
-  },
-  "A2": {
-   "Phase 1": "Your unit is in Phase 1.",
-   "Phase 2": "Your unit is in Phase 2.",
-   "Phase 3": "Your unit is in Phase 3.",
-   "Phase 4 Heights": "Your unit is in Phase 4 Heights.",
-   "Phase 5 Highlands": "Your unit is in Phase 5 Highlands.",
-   "Phase 6 Eastgrove": "Your unit is in Phase 6 Eastgrove."
-  },
-  "A6": {
-   "18-24": "You are between 18 and 24 years old.",
-   "25-34": "You are between 25 and 34 years old.",
-   "35-44": "You are between 35 and 44 years old.",
-   "45-54": "You are between 45 and 54 years old.",
-   "55-64": "You are between 55 and 64 years old.",
-   "65+": "You are 65 years old or older.",
-   "prefer_not_to_say": "You chose not to answer this question."
-  },
-  "A7": {
-   "female": "You identify as female.",
-   "male": "You identify as male.",
-   "prefer_not_to_say": "You chose not to answer this question."
-  },
-  "A8": {
-   "single": "You are single.",
-   "married": "You are married.",
-   "living_with_partner": "You live with a partner.",
-   "widowed": "You are widowed.",
-   "separated": "You are separated.",
-   "prefer_not_to_say": "You chose not to answer this question."
-  },
-  "A10": {
-   "i_do": "You usually handle HOA transactions yourself.",
-   "household_member": "Another member of your household usually handles them.",
-   "caregiver_or_rep": "A caregiver, helper, or representative usually handles them.",
-   "owner_or_landlord": "The property owner or landlord usually handles them.",
-   "it_varies": "Who handles them changes from time to time."
-  },
-  "A11": {
-   "walk_in": "You mainly go to the HOA office in person.",
-   "phone": "You mainly call the HOA.",
-   "facebook": "You mainly use the HOA Facebook page or messages.",
-   "email_or_website": "You mainly use email or a website.",
-   "through_neighbor_or_officer": "You mainly go through a neighbor or an HOA officer.",
-   "no_transaction_yet": "You have not done any HOA transaction yet."
-  },
-  "P1": {
-   "visitors": "You needed to bring visitors through the gate.",
-   "drivers": "You needed to bring ride-hailing or special-trip drivers through the gate.",
-   "deliveries": "You needed to bring deliveries through the gate.",
-   "none_of_these": "You did not need to bring anyone through the gate."
-  },
-  "H1": {
-   "clearance": "Your household got a clearance.",
-   "renovation_permit": "Your household applied for a renovation permit.",
-   "vehicle_sticker": "Your household got a vehicle sticker.",
-   "tenant_registration": "Your household registered or authorized a tenant.",
-   "none": "Your household did none of these transactions."
-  },
-  "T1": {
-   "tenant_registration": "Your household had to register as tenants.",
-   "move_in_clearance": "Your household got a move-in clearance.",
-   "visitor_worker_passes": "Your household got visitor or worker passes.",
-   "vehicle_sticker": "Your household got a vehicle sticker.",
-   "none": "Your household dealt with none of these requirements."
-  },
-  "B1": {
-   "smartphone": "You use a smartphone regularly.",
-   "laptop_desktop": "You use a laptop or desktop computer regularly.",
-   "tablet": "You use a tablet regularly.",
-   "shared_device": "You use a device that your household shares.",
-   "none": "You do not regularly use any of these devices."
-  },
-  "B2": {
-   "android": "Your main phone is an Android phone.",
-   "ios": "Your main phone is an iPhone.",
-   "no_smartphone": "You do not use a smartphone."
-  },
-  "B3": {
-   "wifi_broadband": "You mainly get online through a Wi-Fi or broadband subscription.",
-   "prepaid_mobile": "You mainly get online with prepaid mobile data.",
-   "postpaid_mobile": "You mainly get online with postpaid mobile data.",
-   "both": "You use both Wi-Fi and mobile data.",
-   "no_regular_internet": "You do not have regular internet access."
-  },
-  "B4": {
-   "several_times_a_day": "You go online several times a day.",
-   "about_once_a_day": "You go online about once a day.",
-   "few_times_a_week": "You go online a few times a week.",
-   "about_once_a_week_or_less": "You go online about once a week or less.",
-   "rarely_or_never": "You rarely or never go online."
-  },
-  "B5": {
-   "weekly_or_more": "You do online transactions every week or more often.",
-   "few_times_a_month": "You do online transactions a few times a month.",
-   "few_times_a_year": "You do online transactions a few times a year.",
-   "never": "You never do online transactions."
-  },
-  "B6": {
-   "none": "You spend nothing on mobile data or internet.",
-   "under_100": "You spend under ₱100 a month.",
-   "100_299": "You spend ₱100 to ₱299 a month.",
-   "300_499": "You spend ₱300 to ₱499 a month.",
-   "500_999": "You spend ₱500 to ₱999 a month.",
-   "1000_1999": "You spend ₱1,000 to ₱1,999 a month.",
-   "2000_plus": "You spend ₱2,000 or more a month.",
-   "not_sure": "You are not sure how much you spend."
-  },
-  "F8": {
-   "pre_registration": "You want online pre-registration of visitors and workers first.",
-   "closure": "You want online closure permits and notices first.",
-   "construction": "You want online construction permits, worker IDs, and work permits first.",
-   "amenity": "You want online amenity reservations first.",
-   "printable": "You want printable copies of your forms first.",
-   "forms": "You want online forms to register or authorize your tenant first.",
-   "registration": "You want online registration with ID verification first.",
-   "requests": "You want online requests and complaints with status tracking first. (v1 wording: online requests with status tracking.)",
-   "accessible": "You want the accessible version of the website first.",
-   "none_of_these": "None of these features is a priority for you."
-  },
-  "F9": {
-   "no_reliable_internet": "Unreliable internet could keep you from using it.",
-   "not_sure_how": "Not knowing how to use it could keep you from using it.",
-   "data_worry": "Worry about your personal data could keep you from using it.",
-   "prefer_office": "You would rather go to the office.",
-   "no_device": "You do not have a suitable device.",
-   "nothing_would_stop_me": "Nothing would stop you from using it."
-  },
-  "R3": {
-   "deleted_after_verification": "You want your ID deleted right after it is verified.",
-   "kept_while_resident": "You are fine with your ID being kept while you live in the subdivision.",
-   "no_preference": "You have no preference on how long your ID is kept.",
-   "not_sure": "You are not sure how long your ID should be kept."
-  },
-  "A4": {
-   "yes": "You or someone in your household has a disability or mobility limitation.",
-   "no": "No one in your household has a disability or mobility limitation.",
-   "prefer_not_to_say": "You chose not to answer this question."
-  },
-  "AC1": {
-   "difficulty_walking_climbing": "Walking or climbing stairs is difficult.",
-   "uses_wheelchair_or_aid": "A wheelchair or mobility aid is used.",
-   "difficulty_seeing": "Seeing is difficult.",
-   "difficulty_hearing": "Hearing is difficult.",
-   "difficulty_reading_forms": "Reading or understanding forms is difficult.",
-   "prefer_not_to_say": "You chose not to answer this question."
-  },
-  "AC4": {
-   "the_person_themselves": "The person themselves would use it.",
-   "family_member": "A family member would use it for them.",
-   "caregiver_or_rep": "A caregiver or authorized representative would use it for them.",
-   "not_applicable": "This does not apply to your household."
-  },
-  "IV1": {
-   "yes": "You are open to a possible follow-up interview.",
-   "no": "You prefer not to be contacted for an interview."
-  }
- },
- "genericAnswers": {
-  "yes": "Yes. This applies to you or your household.",
-  "no": "No. This does not apply to you or your household.",
-  "prefer_not_to_say": "You prefer not to answer. This is recorded as an answer, not a blank.",
-  "other": "Something not on the list. You can describe it.",
-  "none_of_these": "None of these apply to you.",
-  "not_applicable": "This does not apply to you or your household."
- },
- "screeners": [
-  {
-   "code": "A1",
-   "purpose": "Decides which question set a respondent gets and is the comparison group for nearly every result. A1 reaches {reach} other questions.",
-   "ifs": [
-    "If 1 Homeowner living in the unit: You are a resident owner. You get the [[cat:H]] and are asked A13. The [[cat:TO]] and [[cat:T]] are hidden.",
-    "If 2 OFW homeowner or 3 Absentee homeowner: You own the unit but do not live in it. Routing is the same as for 1. A3 adds \"No one lives in the unit right now\", and you are asked A13.",
-    "If 4 Family or household member of a homeowner: You get the [[cat:H]] and are asked A10, who usually handles HOA transactions. A13 is not asked, so the [[cat:OM]] never shows.",
-    "If 5 Tenant or lessee: You get the [[cat:T]] and [[cat:TO]], and A12 asks how long you have rented. A10 also offers \"The property owner or landlord\". The [[cat:H]], A13 and [[cat:OM]] are hidden.",
-    "If 6 Family or household member of a tenant or lessee: Same sets as 5 ([[cat:T]], [[cat:TO]]), and you are asked A10. The [[cat:H]] and [[cat:OM]] are hidden.",
-    "Shown to everyone regardless of type: [[cat:B]], [[cat:F]], [[cat:FN]], [[cat:AM]] (AM1), [[cat:AN]], [[cat:DF]], [[cat:CC]], [[cat:HR]], [[cat:AC]]."
-   ]
-  },
-  {
-   "code": "A13",
-   "purpose": "Finds owners who rent out the unit, so the owner-side mirror of the tenant experience is asked only of them.",
-   "ifs": [
-    "If yes (asked only of owners, A1 = 1 to 3): Your unit is rented out, so the [[cat:OM]] shows (12 questions, the owner's side of the tenant experience, mirroring [[cat:TO]]).",
-    "If no: The [[cat:OM]] is skipped. These owners answer only the [[cat:H]].",
-    "If prefer not to say: Treated like \"no\" for routing, and counted separately."
-   ]
-  },
-  {
-   "code": "A10",
-   "purpose": "The main handler screener. It replaces the old A14. Residents who do not handle HOA matters themselves cannot report transaction experience, so they become general residents.",
-   "ifs": [
-    "If I do, or It varies (or left unanswered): You are a handler. A11 is asked, and you stay on the full path, including [[cat:S]], [[cat:R]] and the [[cat:H]] or [[cat:T]], unless A11 says you have done no HOA transaction.",
-    "If Another member of my household, A caregiver, helper, or representative, or The property owner or landlord (tenants only): You become a general resident. A11 is not asked. The whole [[cat:S]], [[cat:R]], [[cat:H]] and [[cat:T]] are hidden, and so are the experience items listed under \"General resident gating\" in the reference. Awareness, interest and preference questions still show.",
-    "Handler answers also show a hint asking you to answer using what you know about your household, or to choose Not applicable."
-   ]
-  },
-  {
-   "code": "A11",
-   "purpose": "Asked only of handlers (A10 is I do, It varies, or unanswered). Separates handlers with HOA transaction experience from those with none.",
-   "ifs": [
-    "If you chose a channel (walk in, phone, Facebook, email or website, or through a neighbor or HOA officer): You have used HOA services, so you stay on the full path, including [[cat:S]], [[cat:R]] and the [[cat:H]] or [[cat:T]].",
-    "If you have not done any HOA transaction: You become a general resident, the same as a non-handler in A10. The same categories and experience items are hidden."
-   ]
-  },
-  {
-   "code": "A4",
-   "purpose": "Finds households with a disability or mobility limitation so the accessibility follow-ups and the easier-to-use website question go to the right people. It is asked late, on the accessibility page, because it is sensitive.",
-   "ifs": [
-    "Asked late: A4 is the last screening question residents see. It sits on the accessibility page near the end, because it is sensitive and the Harvard tip sheet advises asking such questions last.",
-    "If yes: A4 shows AC1 (the kind of difficulty) and its follow-ups, AC14, and F6, a feature question about an easier-to-use website.",
-    "If no: AC1, AC14 and F6 are skipped and stored as not shown. The base [[cat:AC]] items still show to everyone.",
-    "If prefer not to say: Treated like \"no\" for routing. It is kept as its own answer so refusals can be counted."
-   ]
-  }
- ],
- "mermaid": "flowchart TD\n  S([Resident opens the survey]) --> A1{{\"Screening Q1 - A1<br/>Which best describes you?\"}}\n  A1 -->|\"1 Owner living in unit<br/>2 OFW owner, 3 Absentee owner\"| OWN[\"Owner path<br/>Homeowner set H\"]\n  A1 -->|\"4 Household member of owner\"| HM[\"Household member of owner<br/>Homeowner set H\"]\n  A1 -->|\"5 Tenant\"| TEN[\"Tenant path<br/>Tenant set T + Tenant orientation TO<br/>+ A12 length of rental\"]\n  A1 -->|\"6 Household member of tenant\"| TM[\"Household member of tenant<br/>Tenant set T + Tenant orientation TO\"]\n  OWN --> A13{{\"Screening Q2 - A13<br/>Unit rented out?\"}}\n  A13 -->|Yes| OM[\"Owner mirror OM<br/>shown\"]\n  A13 -->|\"No or prefer not to say\"| NOOM[\"Owner mirror OM<br/>skipped\"]\n  HM --> A10\n  TEN --> A10\n  TM --> A10\n  OM --> A10\n  NOOM --> A10\n  A10{{\"Screening Q3 - A10<br/>Who usually handles HOA transactions?\"}}\n  A10 -->|\"I do or It varies\"| A11{{\"Screening Q4 - A11<br/>Main channel for HOA transactions<br/>(asked only of handlers)\"}}\n  A10 -->|\"Another household member,<br/>helper or representative,<br/>or owner or landlord\"| GEN[\"General resident\"]\n  A11 -->|\"Walk in, phone, Facebook,<br/>email or website, through someone\"| FULL[\"Full path<br/>S, R, H or T, experience items\"]\n  A11 -->|\"I have not done any HOA transaction\"| GEN\n  GEN --> GENH[\"Hidden: Current HOA service access S,<br/>Registration R, Homeowner H, Tenant T,<br/>and experience items P4 P6 P7 AM2-AM14<br/>AN2 AN10 DF2-DF4 CC12 CC13 CH7 CH11 CH13\"]\n  FULL --> ALL\n  GEN --> ALL[\"Everyone: Amenities AM1, Announcements AN,<br/>Forms DF, Auto check AV, Updates NT, DA, SC,<br/>Community concerns CC, House rules HR,<br/>Channels CH, Digital access B, Open problems O,<br/>Feature importance FN, Feature interest F\"]\n  ALL --> A4{{\"Screening Q5 - A4, asked late on the<br/>Accessibility page: disability or mobility limitation?\"}}\n  A4 -->|Yes| ACY[\"AC1 kind of difficulty, AC14, F6<br/>shown\"]\n  A4 -->|\"No or prefer not to say\"| ACN[\"AC1, AC14, F6 skipped\"]\n  ACY --> END([Interview invitation IV1, then end])\n  ACN --> END",
- "logicIntro": "Five screening questions decide the route. A1 sets the question sets by resident type. A13 switches on the owner mirror for owners who rent out. A10 asks who usually handles HOA transactions for the household. A11 is asked only of handlers. Together A10 and A11 decide whether the respondent is a **general resident**, someone with no HOA transaction experience to report. General residents skip the experience questions and still answer awareness, interest, and preference questions. A4 (disability or mobility limitation) switches on the accessibility follow-ups, F6 and AC14, and is asked late because it is sensitive. Skipped questions are stored as `not_shown`.",
- "removedGuide": [
-  "**Street and event closures (CL1 to CL10, F2, F19, F29, FN7)**: dropped because closures are not important to residents.",
-  "**Outside workers, construction permits and worker IDs (A5, A5b, CN1 to CN13, P5, P12, F1_b, F17, F18_a, F18_b, FN5, R14 to R16)**: these are HOA transactions, not their own category. Homeowner renovation permits (H7, H8, HR2c) went with them.",
-  "**Gate questions P2, P3_b and P10**: consolidated, so the gate page went from 11 to 8 questions. P3_a was reworded.",
-  "**Feature likelihood items (F1_a, F3, F4, F5, F12 to F16, F20 to F28_b, F30, F31)**: replaced by one feature page: importance cards (FN) plus priorities (F7 to F10).",
-  "**A14**: replaced by A10 as the handler screener. A11 is now asked only of handlers."
- ],
- "groupComparisons": [
-  [
-   "Owner vs tenant view of the handoff",
-   "TO13_a to TO20 vs OM3 to OM10",
-   "Same wording; compare group means and share choosing the favorable labels; never pair respondents"
+  "screeners": [
+    {
+      "code": "A1",
+      "purpose": "Decides which question set a respondent gets and is the comparison group for nearly every result. A1 reaches {reach} other questions.",
+      "ifs": [
+        "If 1 Homeowner living in the unit: You are a resident owner. You get the [[cat:H]] and are asked A13. The [[cat:TO]] and [[cat:T]] are hidden.",
+        "If 2 OFW homeowner or 3 Absentee homeowner: You own the unit but do not live in it. Routing is the same as for 1. You are asked A13.",
+        "If 4 Family or household member of a homeowner: You get the [[cat:H]] and are asked A10, who usually handles HOA transactions. A13 is not asked, so the [[cat:OM]] never shows.",
+        "If 5 Tenant or lessee: You get the [[cat:T]] and [[cat:TO]], and A12 asks how long you have rented. A10 also offers \"The property owner or landlord\". The [[cat:H]], A13 and [[cat:OM]] are hidden.",
+        "If 6 Family or household member of a tenant or lessee: Same sets as 5 ([[cat:T]], [[cat:TO]]), and you are asked A10. The [[cat:H]] and [[cat:OM]] are hidden.",
+        "Shown to everyone regardless of type: [[cat:B]], [[cat:F]], [[cat:FN]], [[cat:AM]] (AM1), [[cat:AN]], [[cat:DF]], [[cat:CC]], [[cat:HR]], [[cat:AC]]."
+      ]
+    },
+    {
+      "code": "A13",
+      "purpose": "Finds owners who rent out the unit, so the owner-side mirror of the tenant experience is asked only of them.",
+      "ifs": [
+        "If yes (asked only of owners, A1 = 1 to 3): Your unit is rented out, so the [[cat:OM]] shows (12 questions, the owner's side of the tenant experience, mirroring [[cat:TO]]).",
+        "If no: The [[cat:OM]] is skipped. These owners answer only the [[cat:H]].",
+        "If prefer not to say: Treated like \"no\" for routing, and counted separately."
+      ]
+    },
+    {
+      "code": "A10",
+      "purpose": "The main handler screener. It replaces the old A14. Residents who do not handle HOA matters themselves cannot report transaction experience, so they become general residents.",
+      "ifs": [
+        "If I do, or It varies (or left unanswered): You are a handler. A11 is asked, and you stay on the full path, including [[cat:S]], [[cat:R]] and the [[cat:H]] or [[cat:T]], unless A11 says you have done no HOA transaction.",
+        "If Another member of my household, A caregiver, helper, or representative, or The property owner or landlord (tenants only): You become a general resident. A11 is not asked. The whole [[cat:S]], [[cat:R]], [[cat:H]] and [[cat:T]] are hidden, and so are the experience items listed under \"General resident gating\" in the reference. Awareness, interest and preference questions still show.",
+        "Handler answers also show a hint asking you to answer using what you know about your household, or to choose Not applicable."
+      ]
+    },
+    {
+      "code": "A11",
+      "purpose": "Asked only of handlers (A10 is I do, It varies, or unanswered). Separates handlers with HOA transaction experience from those with none.",
+      "ifs": [
+        "If you chose a channel (walk in, phone, Facebook, email or website, or through a neighbor or HOA officer): You have used HOA services, so you stay on the full path, including [[cat:S]], [[cat:R]] and the [[cat:H]] or [[cat:T]].",
+        "If you have not done any HOA transaction: You become a general resident, the same as a non-handler in A10. The same categories and experience items are hidden."
+      ]
+    },
+    {
+      "code": "A4",
+      "purpose": "Finds households with a disability or mobility limitation so the accessibility follow-ups and the easier-to-use website question go to the right people. It is asked late, on the accessibility page, because it is sensitive.",
+      "ifs": [
+        "Asked late: A4 is the last screening question residents see. It sits on the accessibility page near the end, because it is sensitive and the Harvard tip sheet advises asking such questions last.",
+        "If yes: A4 shows AC1 (the kind of difficulty) and its follow-ups, AC14, and F6, a feature question about an easier-to-use website.",
+        "If no: AC1, AC14 and F6 are skipped and stored as not shown. The base [[cat:AC]] items still show to everyone.",
+        "If prefer not to say: Treated like \"no\" for routing. It is kept as its own answer so refusals can be counted."
+      ]
+    }
   ],
-  [
-   "Orientation reported by tenants vs owners",
-   "TO1 vs OM1",
-   "Group percentages"
+  "mermaid": "flowchart TD\n  S([Resident opens the survey]) --> A1{{\"Screening Q1 - A1<br/>Which best describes you?\"}}\n  A1 -->|\"1 Owner living in unit<br/>2 OFW owner, 3 Absentee owner\"| OWN[\"Owner path<br/>Homeowner set H\"]\n  A1 -->|\"4 Household member of owner\"| HM[\"Household member of owner<br/>Homeowner set H\"]\n  A1 -->|\"5 Tenant\"| TEN[\"Tenant path<br/>Tenant set T + Tenant orientation TO<br/>+ A12 length of rental\"]\n  A1 -->|\"6 Household member of tenant\"| TM[\"Household member of tenant<br/>Tenant set T + Tenant orientation TO\"]\n  OWN --> A13{{\"Screening Q2 - A13<br/>Unit rented out?\"}}\n  A13 -->|Yes| OM[\"Owner mirror OM<br/>shown\"]\n  A13 -->|\"No or prefer not to say\"| NOOM[\"Owner mirror OM<br/>skipped\"]\n  HM --> A10\n  TEN --> A10\n  TM --> A10\n  OM --> A10\n  NOOM --> A10\n  A10{{\"Screening Q3 - A10<br/>Who usually handles HOA transactions?\"}}\n  A10 -->|\"I do or It varies\"| A11{{\"Screening Q4 - A11<br/>Main channel for HOA transactions<br/>(asked only of handlers)\"}}\n  A10 -->|\"Another household member,<br/>helper or representative,<br/>or owner or landlord\"| GEN[\"General resident\"]\n  A11 -->|\"Walk in, phone, Facebook,<br/>email or website, through someone\"| FULL[\"Full path<br/>S, R, H or T, experience items\"]\n  A11 -->|\"I have not done any HOA transaction\"| GEN\n  GEN --> GENH[\"Hidden: Current HOA service access S,<br/>Registration R, Homeowner H, Tenant T,<br/>and experience items P4 P6 P7 AM2-AM14<br/>AN2 AN10 DF2-DF4 CC12 CC13 CH7 CH11 CH13\"]\n  FULL --> ALL\n  GEN --> ALL[\"Everyone: Amenities AM1, Announcements AN,<br/>Forms DF, Auto check AV, Updates NT, DA, SC,<br/>Community concerns CC, House rules HR,<br/>Channels CH, Digital access B, Open problems O,<br/>Feature importance FN, Feature interest F\"]\n  ALL --> A4{{\"Screening Q5 - A4, asked late on the<br/>Accessibility page: disability or mobility limitation?\"}}\n  A4 -->|Yes| ACY[\"AC1 kind of difficulty, AC14, F6<br/>shown\"]\n  A4 -->|\"No or prefer not to say\"| ACN[\"AC1, AC14, F6 skipped\"]\n  ACY --> END([Interview invitation IV1, then end])\n  ACN --> END",
+  "logicIntro": "Five screening questions decide the route. A1 sets the question sets by resident type. A13 switches on the owner mirror for owners who rent out. A10 asks who usually handles HOA transactions for the household. A11 is asked only of handlers. Together A10 and A11 decide whether the respondent is a **general resident**, someone with no HOA transaction experience to report. General residents skip the experience questions and still answer awareness, interest, and preference questions. A4 (disability or mobility limitation) switches on the accessibility follow-ups, F6 and AC14, and is asked late because it is sensitive. Skipped questions are stored as `not_shown`.",
+  "removedGuide": [
+    "**Street and event closures (CL1 to CL10, F2, F19, F29, FN7)**: dropped because closures are not important to residents.",
+    "**Outside workers, construction permits and worker IDs (A5, A5b, CN1 to CN13, P5, P12, F1_b, F17, F18_a, F18_b, FN5, R14 to R16)**: these are HOA transactions, not their own category. Homeowner renovation permits (H7, H8, HR2c) went with them.",
+    "**Gate questions P2, P3_b and P10**: consolidated, so the gate page went from 11 to 8 questions. P3_a was reworded.",
+    "**Feature likelihood items (F1_a, F3, F4, F5, F12 to F16, F20 to F28_b, F30, F31)**: replaced by one feature page: importance cards (FN) plus priorities (F7 to F10).",
+    "**A14**: replaced by A10 as the handler screener. A11 is now asked only of handlers."
   ],
-  [
-   "Homeowner vs tenant experience",
-   "H set vs T set",
-   "Compare category means; wording differs"
+  "groupComparisons": [
+    [
+      "Owner vs tenant view of the handoff",
+      "TO13_a to TO20 vs OM3 to OM10",
+      "Same wording; compare group means and share choosing the favorable labels; never pair respondents"
+    ],
+    [
+      "Orientation reported by tenants vs owners",
+      "TO1 vs OM1",
+      "Group percentages"
+    ],
+    [
+      "Homeowner vs tenant experience",
+      "H set vs T set",
+      "Compare category means; wording differs"
+    ],
+    [
+      "Newer vs long-term residents",
+      "A9, A12 vs HR, CH, CC",
+      "Buckets: under 3, 3 to 9, 10+ years"
+    ],
+    [
+      "With vs without disability",
+      "A4 vs AC set, B set, F6",
+      "Group means"
+    ],
+    [
+      "Handlers vs general residents",
+      "A10, A11 vs awareness and interest items",
+      "Report general residents as their own group"
+    ],
+    [
+      "Devices and readiness",
+      "B1 vs B set, FN set",
+      "Group means; assisted-completion share"
+    ],
+    [
+      "Printer access and signature preference",
+      "DF2, DF3 vs B set, FN9",
+      "Share who cannot print and prefer office or representative signing"
+    ],
+    [
+      "Acceptance of the automatic check",
+      "AV1, AV3, AV4 vs R set, A4",
+      "Group means. A low AV3 is a design warning"
+    ],
+    [
+      "Amenity users by type",
+      "AM4 to AM9 by A1",
+      "Owners vs tenants, with AM11 for tenants"
+    ],
+    [
+      "Delegation scope",
+      "DA1, DA2 vs A10, AC set",
+      "Who residents would authorize vs who acts today"
+    ],
+    [
+      "Missed announcements by channel",
+      "AN1, AN2 vs CH set, A1",
+      "Share who missed notices by main channel and by resident type"
+    ],
+    [
+      "Assembly awareness against attendance",
+      "AN5 to AN8 vs A1, A10",
+      "Owners vs absentee and OFW owners. Who could not attend and would name a representative"
+    ],
+    [
+      "Need against priority",
+      "FN1 to FN13 vs F8",
+      "Gap between importance and first-priority picks for each feature group"
+    ]
   ],
-  [
-   "Newer vs long-term residents",
-   "A9, A12 vs HR, CH, CC",
-   "Buckets: under 3, 3 to 9, 10+ years"
+  "resultsDecide": [
+    "Whether amenity reservations and the other service features are built in the first release or later (FN6, FN1 to FN13 and the F8 ranking).",
+    "Whether the automatic check shows an explicit \"a person will review this\" notice (AV3, AV4).",
+    "Whether signed copies are uploaded, signed on screen, or signed at the office (DF3).",
+    "Which notice channels the platform sends through (NT1, CH set).",
+    "Whether the payment log is shown to residents as monthly totals (AM9, AM10, AM14).",
+    "Whether an announcement board, calendar, and assembly notice are built, and in what release (AN set, FN8).",
+    "Whether a representative can act for a resident and with which limits (DA set, FN11).",
+    "Which features are necessary and well received, using the rules below."
   ],
-  [
-   "With vs without disability",
-   "A4 vs AC set, B set, F6",
-   "Group means"
+  "featureMap": [
+    [
+      "Visitor pre-registration",
+      "FN1",
+      "F8 pre_registration",
+      "P set",
+      "F9, R set"
+    ],
+    [
+      "Online owner and tenant forms",
+      "FN2",
+      "F8 forms",
+      "DF1, DF4, T set",
+      "F9, DF2, DF3"
+    ],
+    [
+      "Online registration with ID photo",
+      "FN3",
+      "F8 registration",
+      "R set, S set",
+      "R set, AV4"
+    ],
+    [
+      "Requests and complaints with status tracking",
+      "FN4",
+      "F8 requests",
+      "S8, CC set, NT set",
+      "F9, CC23"
+    ],
+    [
+      "Amenity reservations and availability",
+      "FN6",
+      "F8 amenity",
+      "AM2, AM3, AM7, AN10",
+      "AM9, AM14"
+    ],
+    [
+      "Announcement board, calendar, assembly notices",
+      "FN8",
+      "F8 (none) and AN set",
+      "AN1 to AN6, CH set",
+      "AN set, FN14"
+    ],
+    [
+      "Printable copies of forms",
+      "FN9",
+      "F8 printable",
+      "DF2, DF3",
+      "DF7, B set"
+    ],
+    [
+      "Automatic check",
+      "FN10",
+      "AV1",
+      "DF4",
+      "AV3, AV4, FN15"
+    ],
+    [
+      "Representative access",
+      "FN11",
+      "DA1, DA2",
+      "A10, AC set",
+      "DA3, DA5"
+    ],
+    [
+      "Appointment slots",
+      "FN12",
+      "SC2",
+      "S11, SC1",
+      "SC1"
+    ],
+    [
+      "Accessible version",
+      "FN13",
+      "F6, F8 accessible",
+      "AC set",
+      "AC set"
+    ]
   ],
-  [
-   "Handlers vs general residents",
-   "A10, A11 vs awareness and interest items",
-   "Report general residents as their own group"
-  ],
-  [
-   "Devices and readiness",
-   "B1 vs B set, FN set",
-   "Group means; assisted-completion share"
-  ],
-  [
-   "Printer access and signature preference",
-   "DF2, DF3 vs B set, FN9",
-   "Share who cannot print and prefer office or representative signing"
-  ],
-  [
-   "Acceptance of the automatic check",
-   "AV1, AV3, AV4 vs R set, A4",
-   "Group means. A low AV3 is a design warning"
-  ],
-  [
-   "Amenity users by type",
-   "AM4 to AM9 by A1",
-   "Owners vs tenants, with AM11 for tenants"
-  ],
-  [
-   "Delegation scope",
-   "DA1, DA2 vs A10, AC set",
-   "Who residents would authorize vs who acts today"
-  ],
-  [
-   "Missed announcements by channel",
-   "AN1, AN2 vs CH set, A1",
-   "Share who missed notices by main channel and by resident type"
-  ],
-  [
-   "Assembly awareness against attendance",
-   "AN5 to AN8 vs A1, A10",
-   "Owners vs absentee and OFW owners. Who could not attend and would name a representative"
-  ],
-  [
-   "Need against priority",
-   "FN1 to FN13 vs F8",
-   "Gap between importance and first-priority picks for each feature group"
+  "openPoints": [
+    "Is the live v3 form already collecting responses? Published versions are read-only, and v4 is a new draft, so analyze v3 and v4 responses separately for any code whose wording changed.",
+    "Can tenants reserve amenities? The official form lists rates for homeowners and authorized guests only. The answer sets the wording of AM11.",
+    "Confirm the current office days (submission, releasing, gate pass signing) with the HOA, because S11 depends on them.",
+    "Confirm who would post and approve announcements (HOA staff, the Board, or both) and whether the HOA will commit to keeping the board current.",
+    "Confirm whether text delivery is affordable. Keep the feature cards from promising instant text delivery.",
+    "Agree the thresholds and the minimum group size with the adviser before data collection.",
+    "Confirm who may attend general assemblies (owners only, or tenants too), because AN5 to AN8 depend on it.",
+    "Confirm the number of households in the subdivision so the sampling plan and group sizes are realistic.",
+    "Tenants whose landlord handles HOA matters (A10) become general residents. That removes a group of interest to the research from the experience questions; keep their awareness answers as their own group.",
+    "F8 still lists the options \"construction\" and \"closure\" although those features were dropped. Confirm whether they should stay."
   ]
- ],
- "resultsDecide": [
-  "Whether amenity reservations and the other service features are built in the first release or later (FN6, FN1 to FN13 and the F8 ranking).",
-  "Whether the automatic check shows an explicit \"a person will review this\" notice (AV3, AV4).",
-  "Whether signed copies are uploaded, signed on screen, or signed at the office (DF3).",
-  "Which notice channels the platform sends through (NT1, CH set).",
-  "Whether the payment log is shown to residents as monthly totals (AM9, AM10, AM14).",
-  "Whether an announcement board, calendar, and assembly notice are built, and in what release (AN set, FN8).",
-  "Whether a representative can act for a resident and with which limits (DA set, FN11).",
-  "Which features are necessary and well received, using the rules below."
- ],
- "featureMap": [
-  [
-   "Visitor pre-registration",
-   "FN1",
-   "F8 pre_registration",
-   "P set",
-   "F9, R set"
-  ],
-  [
-   "Online owner and tenant forms",
-   "FN2",
-   "F8 forms",
-   "DF1, DF4, T set",
-   "F9, DF2, DF3"
-  ],
-  [
-   "Online registration with ID photo",
-   "FN3",
-   "F8 registration",
-   "R set, S set",
-   "R set, AV4"
-  ],
-  [
-   "Requests and complaints with status tracking",
-   "FN4",
-   "F8 requests",
-   "S8, CC set, NT set",
-   "F9, CC23"
-  ],
-  [
-   "Amenity reservations and availability",
-   "FN6",
-   "F8 amenity",
-   "AM2, AM3, AM7, AN10",
-   "AM9, AM14"
-  ],
-  [
-   "Announcement board, calendar, assembly notices",
-   "FN8",
-   "F8 (none) and AN set",
-   "AN1 to AN6, CH set",
-   "AN set, FN14"
-  ],
-  [
-   "Printable copies of forms",
-   "FN9",
-   "F8 printable",
-   "DF2, DF3",
-   "DF7, B set"
-  ],
-  [
-   "Automatic check",
-   "FN10",
-   "AV1",
-   "DF4",
-   "AV3, AV4, FN15"
-  ],
-  [
-   "Representative access",
-   "FN11",
-   "DA1, DA2",
-   "A10, AC set",
-   "DA3, DA5"
-  ],
-  [
-   "Appointment slots",
-   "FN12",
-   "SC2",
-   "S11, SC1",
-   "SC1"
-  ],
-  [
-   "Accessible version",
-   "FN13",
-   "F6, F8 accessible",
-   "AC set",
-   "AC set"
-  ]
- ],
- "openPoints": [
-  "Is the live v3 form already collecting responses? Published versions are read-only, and v4 is a new draft, so analyze v3 and v4 responses separately for any code whose wording changed.",
-  "Can tenants reserve amenities? The official form lists rates for homeowners and authorized guests only. The answer sets the wording of AM11.",
-  "Confirm the current office days (submission, releasing, gate pass signing) with the HOA, because S11 depends on them.",
-  "Confirm who would post and approve announcements (HOA staff, the Board, or both) and whether the HOA will commit to keeping the board current.",
-  "Confirm whether text delivery is affordable. Keep the feature cards from promising instant text delivery.",
-  "Agree the thresholds and the minimum group size with the adviser before data collection.",
-  "Confirm who may attend general assemblies (owners only, or tenants too), because AN5 to AN8 depend on it.",
-  "Decide whether FN16 duplicates the open problem questions (O1 to O3) and merge if so.",
-  "Confirm the number of households in the subdivision so the sampling plan and group sizes are realistic.",
-  "Tenants whose landlord handles HOA matters (A10) become general residents. That removes a group of interest to the research from the experience questions; keep their awareness answers as their own group.",
-  "F8 still lists the options \"construction\" and \"closure\" although those features were dropped. Confirm whether they should stay."
- ]
 }

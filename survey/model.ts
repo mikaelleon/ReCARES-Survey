@@ -77,6 +77,8 @@ export interface QuestionDef {
   allowNA?: boolean;
   /** multi: choosing this clears every other choice. */
   exclusiveId?: string;
+  /** multi: further choices that also clear every other choice. */
+  alsoExclusiveIds?: string[];
   /** multi: most non-exclusive choices allowed. */
   maxSelect?: number;
   maxLength?: number;
@@ -91,6 +93,8 @@ export interface QuestionDef {
   skipCode?: 99 | 'not_shown';
   /** Write the skip code only while this holds; otherwise the answer is dropped. */
   skipCodeWhen?: Condition;
+  /** nested_multi: one line shown above the sub-choices of every ticked category. */
+  subHint?: string;
   /** nested_multi: categories with sub-choices. */
   categories?: NestedCategory[];
   /** Wrapper classes used to keep the original card layout. Optional. */
@@ -348,7 +352,24 @@ function hasAnswer(v: unknown): boolean {
  */
 function awaitingAnswer(own: QuestionDef[], a: Answers): boolean {
   const codes = new Set(own.map((q) => q.code));
-  return own.some((q) => Array.from(conditionRefs(q.showWhen)).some((ref) => !codes.has(ref) && !hasAnswer(a[ref])));
+  return own.some((q) => mayStillShow(q.showWhen, a, codes));
+}
+
+/**
+ * True when a rule could still come out true once the questions it reads that have no answer yet
+ * get one. A rule already ruled out by the answers given (for example "role is tenant" after the
+ * respondent said they are a homeowner's family member) is not waiting on anything. Questions on
+ * the same step are read as they are, because they cannot unlock their own step.
+ */
+function mayStillShow(cond: Condition | undefined, a: Answers, sameStep: Set<string>): boolean {
+  if (!cond) return true;
+  if ('args' in cond) {
+    return cond.op === 'and'
+      ? cond.args.every((c) => mayStillShow(c, a, sameStep))
+      : cond.args.some((c) => mayStillShow(c, a, sameStep));
+  }
+  if (!sameStep.has(cond.q) && !hasAnswer(a[cond.q])) return true;
+  return evalCondition(cond, a);
 }
 
 /**
@@ -372,7 +393,8 @@ export function stepRoster(
     const shown = own.some((q) => questionVisible(q, a));
     const undecided = n > current && own.some((q) => decidedLater(q, stepOf, current, n));
     const plan: StepPlan = shown ? 'shown' : awaitingAnswer(own, a) ? 'pending' : 'hidden';
-    if (shown || undecided) out.push({ number: n, shown, plan });
+    // A page the answers rule out is not listed at all; only pages that could still appear are.
+    if (shown || (undecided && plan === 'pending')) out.push({ number: n, shown, plan });
   });
   return out;
 }
@@ -745,7 +767,7 @@ export function validateStep(inst: Instrument, stepNumber: number, a: Answers): 
       const list = Array.isArray(value) ? (value as string[]) : [];
       if (required && list.length === 0) errors[q.code] = CHOOSE_ANY;
       else if (q.maxSelect != null) {
-        const others = list.filter((id) => id !== q.exclusiveId);
+        const others = list.filter((id) => id !== q.exclusiveId && !q.alsoExclusiveIds?.includes(id));
         if (others.length > q.maxSelect) errors[q.code] = `Please select at most ${q.maxSelect}.`;
       }
     } else if (q.type === 'text') {
@@ -765,6 +787,10 @@ export function validateStep(inst: Instrument, stepNumber: number, a: Answers): 
     } else if (q.type === 'nested_multi') {
       const list = Array.isArray(value) ? (value as string[]) : [];
       if (required && list.length === 0) errors[q.code] = CHOOSE_ANY;
+      else if (q.maxSelect != null) {
+        const others = list.filter((id) => id !== q.exclusiveId);
+        if (others.length > q.maxSelect) errors[q.code] = `Please select at most ${q.maxSelect}.`;
+      }
       const other = a[`${q.code}_other`];
       if (typeof other === 'string' && other.length > 200) {
         errors[`${q.code}_other`] = 'Please use 200 characters or fewer.';

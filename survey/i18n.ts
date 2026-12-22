@@ -9,6 +9,7 @@ import { O1_NEW_FIL } from '@/survey/o1';
 import { O1_NOTES_FIL } from '@/survey/o1Notes';
 import { OPTION_NOTES_FIL, SCALE_NOTES_FIL } from '@/survey/optionNotes';
 import { SUBTITLES_FIL } from '@/survey/subtitles';
+import { V4_FIL } from '@/survey/tagalogV4';
 
 export type SurveyLang = 'EN' | 'FIL';
 
@@ -45,6 +46,7 @@ const FIL: Record<string, string> = {
   // ---- Welcome / consent ----
   'Questions about the study? Use the': 'May tanong tungkol sa pag-aaral? Gamitin ang',
   'inquiry form': 'inquiry form',
+  'Consent': 'Pahintulot',
   'I agree': 'Sumasang-ayon ako',
   'I do not agree': 'Hindi ako sumasang-ayon',
   'Thank you for your time. You chose not to take part, so no answers were recorded.':
@@ -562,11 +564,12 @@ const FIL: Record<string, string> = {
   'Any other problem with HOA services?': 'May iba pa bang problema sa mga serbisyo ng HOA?',
 };
 
-Object.assign(FIL, COPY_FIL, SUBTITLES_FIL, O1_NEW_FIL, O1_NOTES_FIL, OPTION_NOTES_FIL, SCALE_NOTES_FIL, {
+Object.assign(FIL, V4_FIL, COPY_FIL, SUBTITLES_FIL, O1_NEW_FIL, O1_NOTES_FIL, OPTION_NOTES_FIL, SCALE_NOTES_FIL, {
   'Survey pages': 'Mga pahina ng survey',
   Page: 'Pahina',
   Pages: 'Mga pahina',
   Part: 'Bahagi',
+  parts: 'bahagi',
   of: 'ng',
   Required: 'Kailangan',
   Close: 'Isara',

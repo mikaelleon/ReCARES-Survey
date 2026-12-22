@@ -58,12 +58,15 @@ export function FaqNotice() {
   return (
     <Notice>
       <h2 id="faq-heading" className="notice__title">
-        Frequently asked questions
+        About this survey
       </h2>
       <div className="faq" data-view={open === null ? 'list' : 'detail'}>
         <ul className="faq__list">
           {FAQ.map((item, index) => (
             <li key={item.question}>
+              {item.group !== FAQ[index - 1]?.group ? (
+                <h3 className="faq__group">{item.group}</h3>
+              ) : null}
               <button
                 ref={(el) => {
                   questionRefs.current[index] = el;
@@ -114,7 +117,6 @@ function Answer({ item }: { item: FaqItem }) {
           ))}
         </ul>
       ) : null}
-      {item.note ? <p>{item.note}</p> : null}
     </>
   );
 }
@@ -134,12 +136,12 @@ export function FactsNotice() {
         </Link>
       }
     >
-      <Fact title="Estimated time" body="The survey takes about 15 to 20 minutes to complete." />
       <Fact
-        title="Voluntary"
-        body="Taking part is voluntary. Questions marked with a red asterisk need an answer to continue, some offer “Prefer not to say”, and you may stop at any time before submitting. Some sections only appear if they apply to you."
+        title="Time needed"
+        body="About 15 to 20 minutes. You can stop and continue later on the same device."
       />
-      <Fact title="Confidential" body="Your answers are never shared with your name attached." />
+      <Fact title="Your choice" body="Taking part is voluntary." />
+      <Fact title="Private" body="Your name is not attached to your survey answers." />
     </Notice>
   );
 }

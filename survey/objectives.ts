@@ -90,6 +90,7 @@ export const QUESTION_OBJECTIVES: Record<string, string[]> = {
   FN2: ["O2.1"],
   FN3: ["O2.2"],
   FN4: ["O2.1"],
+  FN17: ["O2.1"],
   FN6: ["O2.1"],
   FN8: ["O2.5"],
   FN9: ["O2.1"],
@@ -114,6 +115,10 @@ export const QUESTION_OBJECTIVES: Record<string, string[]> = {
   S9_b: ["O-GEN", "O2.1"],
   S10: ["O-GEN"],
   S11: ["O2.1", "O-GEN"],
+  S12: ["O2.1", "O-GEN"],
+  S13: ["O2.1", "O-GEN"],
+  S14: ["O2.1", "O-GEN"],
+  S15: ["O2.1", "O-GEN"],
 
   // P - Entrance, visitor and worker permits
   P1: ["O2.3"],
@@ -146,6 +151,7 @@ export const QUESTION_OBJECTIVES: Record<string, string[]> = {
   AM12_b: ["O2.1"],
   AM13: ["O2.1"],
   AM14: ["O2.1"],
+  AM15: ["O2.1"],
 
   // AN - Announcements, assemblies, amenity availability
   AN1: ["O2.5"],
@@ -247,17 +253,18 @@ export const QUESTION_OBJECTIVES: Record<string, string[]> = {
   CC11: ["O-GEN"],
   CC12: ["O2.1"],
   CC13: ["O2.1"],
-  CC14: ["O-GEN"],
-  CC15: ["O-GEN"],
-  CC16: ["O-GEN"],
-  CC17: ["O-GEN"],
-  CC18: ["O2.4", "O-GEN"],
-  CC19: ["O-GEN"],
+  CC14: ["O1", "O2.1"],
+  CC15: ["O1", "O2.1"],
+  CC16: ["O1", "O2.1"],
+  CC17: ["O1", "O2.1"],
+  CC18: ["O1", "O2.4"],
+  CC19: ["O1", "O2.1"],
   CC20: ["O2.1"],
   CC21: ["O2.1"],
   CC22: ["O2.1"],
   CC23: ["O2.1"],
   CC24: ["O2.1"],
+  CC25: ["O2.1"],
 
   // HR - House rules awareness
   HR1: ["O2.4", "O2.5"],
@@ -334,9 +341,7 @@ export const QUESTION_OBJECTIVES: Record<string, string[]> = {
   CH22: ["O2.5", "O2.1"],
   CH23: ["O2.5"],
 
-  // O - Open problem discovery
-  O1: ["O-GEN"],
-  O2: ["O-GEN"],
+  // O - Open problem discovery (retired in v4)
   O3: ["O-GEN"],
 
   // IV - Interview invitation

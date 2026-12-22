@@ -81,7 +81,7 @@ function mean(values: number[]): { average: number; n: number } {
 }
 
 export interface FeatureRanking {
-  featureId: 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6';
+  featureId: 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6' | 'FN13' | 'FN17';
   label: string;
   averageLikelihood: number;
   responseCount: number;
@@ -100,22 +100,23 @@ const FEATURE_DEFS: { featureId: FeatureRanking['featureId']; label: string }[] 
     featureId: 'F6',
     label: 'Website with adjustable text, higher contrast, and screen reader support',
   },
+  { featureId: 'FN13', label: 'Forms and notices read aloud' },
+  { featureId: 'FN17', label: 'Usual approval waiting time' },
 ];
 
 /** v4 importance question that replaced each v2/v3 likelihood item. */
-const FEATURE_ALT: Record<FeatureRanking['featureId'], string> = {
+const FEATURE_ALT: Partial<Record<FeatureRanking['featureId'], string>> = {
   F1: 'FN1',
   F2: 'FN7',
   F3: 'FN2',
   F4: 'FN3',
   F5: 'FN4',
-  F6: 'FN13',
 };
 
 export function rankFeatures(records: SampleRecord[]): FeatureRanking[] {
   const ranked = FEATURE_DEFS.map(({ featureId, label }) => {
     const scores = records
-      .map((r) => scaleScore((r.answers as Record<string, unknown> | undefined)?.[featureId] ?? (r.answers as Record<string, unknown> | undefined)?.[FEATURE_ALT[featureId]]))
+      .map((r) => scaleScore((r.answers as Record<string, unknown> | undefined)?.[featureId] ?? (r.answers as Record<string, unknown> | undefined)?.[FEATURE_ALT[featureId] ?? featureId]))
       .filter((n): n is number => n != null);
     const { average, n } = mean(scores);
     return { featureId, label, averageLikelihood: average, responseCount: n };

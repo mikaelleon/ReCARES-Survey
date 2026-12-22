@@ -722,17 +722,17 @@
   "flip": false
  },
  "AC3": {
-  "text": "How helpful would a website that is easier to see, read, and hear be to you or someone in your household using an online form?",
+  "text": "How much help do you or someone in your household need to complete an HOA form?",
   "labels": [
-   "Not helpful",
-   "Slightly helpful",
-   "Somewhat helpful",
-   "Very helpful",
-   "Extremely helpful"
+   "None",
+   "A little",
+   "Some",
+   "A lot",
+   "Full help"
   ],
   "na": "Does not apply to me",
-  "note": "Asks usefulness of proposed feature",
-  "flip": false
+  "note": "Need for assistance",
+  "flip": true
  },
  "AC5": {
   "text": "How easy or difficult are HOA forms to read and understand?",
@@ -761,7 +761,7 @@
   "flip": false
  },
  "AC7": {
-  "text": "How helpful would words that are easier to read on a small screen be to you or someone in your household using an online form?",
+  "text": "How helpful would it be to save an unfinished HOA form and finish it later?",
   "labels": [
    "Not helpful",
    "Slightly helpful",
@@ -774,7 +774,7 @@
   "flip": false
  },
  "AC8": {
-  "text": "How helpful would words and buttons that are easier to see for people with weak eyesight be to you or someone in your household using an online form?",
+  "text": "How helpful would it be to ask HOA staff for help through the website when you or someone in your household gets stuck on a form?",
   "labels": [
    "Not helpful",
    "Slightly helpful",
@@ -857,7 +857,7 @@
   "flip": false
  },
  "AC14": {
-  "text": "How helpful would a printed copy that is easier to read be to you or someone in your household?",
+  "text": "How helpful would it be to receive a digital copy of your receipt or proof of reservation that you can also print yourself?",
   "labels": [
    "Not helpful",
    "Slightly helpful",
@@ -866,7 +866,7 @@
    "Extremely helpful"
   ],
   "na": null,
-  "note": "Asks usefulness of proposed feature",
+  "note": "Receipt and proof of reservation",
   "flip": false
  },
  "AC15": {

@@ -1,4 +1,3 @@
-import { O1_CATEGORIES } from '@/survey/o1';
 
 /** Chip keys matching GatedSectionChips on Individual / table rows. */
 export type BranchChipKey = 'H' | 'T' | 'AC' | 'P+' | 'B+';
@@ -140,7 +139,7 @@ export const BRANCH_SECTIONS: BranchSection[] = [
     questions: [
       { code: 'A1', question: 'Which best describes you?' },
       { code: 'A2', question: 'Which phase do you live in?' },
-      { code: 'A3', question: 'How many people live in the unit?' },
+      { code: 'A3', question: 'How many people live in the unit? Retired in v4.' },
       { code: 'A4', question: 'Do you or another member of your household have a disability or mobility limitation?' },
       {
         code: 'AC1',
@@ -342,20 +341,14 @@ export const BRANCH_SECTIONS: BranchSection[] = [
   {
     id: 'open',
     code: 'O',
-    title: 'Open problem discovery',
+    title: 'Online reporting and interview',
     path: 'core',
     questions: [
       {
-        code: 'O1',
-        question: 'Which HOA-related problems have you experienced?',
-        nested: O1_CATEGORIES.map((category) => ({
-          id: category.id,
-          label: category.label,
-          items: category.items,
-        })),
+        code: 'CC25',
+        question: 'If the HOA had an online ticket system, which concerns would you be most likely to report?',
+        gateNote: 'Asked at the end of Neighborhood concerns in v4. Replaces O1 to O3.',
       },
-      { code: 'O2', question: 'Any other problem with HOA services?' },
-      { code: 'O3', question: 'Other problems faced in the community (not HOA-related)?' },
       {
         code: 'IV1',
         question: 'Would you be open to being contacted for a possible follow-up interview?',

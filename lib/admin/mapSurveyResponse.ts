@@ -47,7 +47,7 @@ function formatTs(iso: string): string {
 }
 
 /** Codes whose consumers call array methods on the value. */
-const ARRAY_CODES = new Set(['B1', 'O1', 'AC1', 'F8', 'F9', 'P1', 'H1', 'T1']);
+const ARRAY_CODES = new Set(['B1', 'O1', 'CC25', 'AC1', 'F8', 'F9', 'P1', 'H1', 'T1']);
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   if (!value || typeof value !== 'object') return false;
