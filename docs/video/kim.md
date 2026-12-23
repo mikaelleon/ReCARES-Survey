@@ -14,7 +14,7 @@ Terms used below: "hosting" is the service that stores the website files and ser
 
 ## 1. The project
 
-Good day, we are [group name], fourth-year Information Technology students at the University of Batangas, Lipa Campus. Our capstone is ReCARES, which stands for Resident Centered Assistance for Reporting and Emergency System, and it concerns Camella Homes Tibig, a community in Lipa City, where we are studying whether a system for reporting problems and emergencies would benefit the residents. Because that system would be large, we first needed evidence from the residents themselves, so the application shown in this video is the research tool and not the future system, and it consists of a public side, where residents read about the study and answer a survey, and a private side, where our team reads, organizes, and reviews the results.
+Good day, we are [group name], fourth-year Information Technology students at the University of Batangas, Lipa Campus. Our capstone is ReCARES, which stands for Resident Centered Accessible Requests and Essential Services, and it concerns Camella Homes Lipa, a community in Lipa City, where we are studying whether a system for reporting problems and emergencies would benefit the residents. Because that system would be large, we first needed evidence from the residents themselves, so the application shown in this video is the research tool and not the future system, and it consists of a public side, where residents read about the study and answer a survey, and a private side, where our team reads, organizes, and reviews the results.
 
 ## 2. Architecture and hosting
 

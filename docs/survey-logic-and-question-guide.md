@@ -301,7 +301,7 @@ __How hard it is to reach and transact with the HOA today. Shown to residents wh
 
 **How easy or difficult are the HOA office hours for doing your transactions?**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Office hours get in the way. Evidence for the office-access problem. Negatively worded: reverse.
 > Effect on the project: The answer decides whether these questions or answers are shown: S9_a to S10.
 
@@ -319,7 +319,7 @@ _5-point scale · Page 2. Current HOA service access · Shown to: Condition: A11
 
 **How often do you have to visit the HOA office in person for simple matters?**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Must visit the office even for simple matters. Evidence for the office-access problem. Negatively worded: reverse.
 > Effect on the project: The answer decides whether these questions or answers are shown: S7, S9_a to S10.
 
@@ -337,7 +337,7 @@ _5-point scale (reverse-coded) · Page 2. Current HOA service access · Shown to
 
 **How fast does the HOA respond to your concerns?**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Responses arrive in reasonable time. Baseline for responsiveness.
 > Effect on the project: The answer decides whether these questions or answers are shown: S8, S10.
 
@@ -355,7 +355,7 @@ _5-point scale · Page 2. Current HOA service access · Shown to: Condition: A11
 
 **How clear is it to you which HOA office or officer to contact for each type of concern?**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Knows whom to contact for each concern. Shows whether a single clear contact point is needed.
 > Effect on the project: The answer decides whether these questions or answers are shown: S7, S10.
 
@@ -373,7 +373,7 @@ _5-point scale · Page 2. Current HOA service access · Shown to: Condition: A11
 
 **How easy or difficult is it to reach the HOA office by phone or message?**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: HOA is easy to reach by phone or message. Shows reachability today.
 > Effect on the project: The answer decides whether these questions or answers are shown: S8, S10.
 
@@ -391,7 +391,7 @@ _5-point scale · Page 2. Current HOA service access · Shown to: Condition: A11
 
 **How clear are the instructions you get from the HOA on the documents and steps you need?**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Gets clear instructions on documents and steps. Shows whether guidance, not just forms, is missing.
 > Effect on the project: Scored with the other Current HOA service access (S) items on the 1 to 5 scale and compared by resident type.
 
@@ -409,7 +409,7 @@ _5-point scale · Page 2. Current HOA service access · Shown to: Condition: ((S
 
 **How easy or difficult is it to find out what happened to a request you made?**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Can find out what happened to a request. Evidence for status tracking (F5).
 > Effect on the project: Scored with the other Current HOA service access (S) items on the 1 to 5 scale and compared by resident type.
 
@@ -427,7 +427,7 @@ _5-point scale · Page 2. Current HOA service access · Shown to: Condition: ((S
 
 **The last time you submitted a form or request to the HOA, how many days did it take to get it approved or signed?**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Measures how long approvals take now. Longer waits and unanswered submissions support status tracking and showing the usual waiting time.
 > Effect on the project: The answer decides whether these questions or answers are shown: S13, S14.
 
@@ -445,7 +445,7 @@ _Single choice · Page 2. Current HOA service access · Shown to: Condition: A11
 
 **That time, did you know how long it would take?**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Shows whether residents know the timeline when they submit. "No idea" supports showing the usual waiting time (FN17).
 > Effect on the project: Counted per answer and compared by resident type in the Current HOA service access (S) findings.
 
@@ -459,7 +459,7 @@ _Single choice · Page 2. Current HOA service access · Shown to: Condition: A11
 
 **That time, how did you find out if it was received, approved, or signed? Select all that apply.**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Shows how residents check progress today. Office visits and "could not find out" support online status tracking (F5).
 > Effect on the project: Counted per answer and compared by resident type in the Current HOA service access (S) findings.
 
@@ -476,7 +476,7 @@ _Multiple choice · Page 2. Current HOA service access · Shown to: Condition: A
 
 **In the past 12 months, how many times did you go to the HOA office and find that what you needed was not ready yet?**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Measures wasted trips. Repeated trips support online status tracking and ready notices (F5).
 > Effect on the project: Counted per answer and compared by resident type in the Current HOA service access (S) findings.
 
@@ -527,7 +527,7 @@ _5-point scale · Page 2. Current HOA service access · Shown to: Condition: ((S
 
 **Overall, how satisfied are you with how the HOA handles your transactions today?**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Overall satisfaction with transactions today. Summary measure for the baseline.
 > Effect on the project: Scored with the other Current HOA service access (S) items on the 1 to 5 scale and compared by resident type.
 
@@ -545,7 +545,7 @@ _5-point scale · Page 2. Current HOA service access · Shown to: Condition: ((S
 
 **How would you rate the set days for releasing and signing HOA documents, in terms of fitting your schedule?**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Fit of the fixed release and signing days. Supports appointment slots. (Reverse not needed.)
 > Effect on the project: Scored with the other Current HOA service access (S) items on the 1 to 5 scale and compared by resident type.
 
@@ -2783,7 +2783,7 @@ __Everyday neighborhood concerns residents face, and whether they can report and
 
 **In the past 12 months, which of these concerns have you experienced in your neighborhood? Select all that apply.**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 > Purpose: Concerns experienced in the past year. Frequency of each concern type; the top-line problem inventory.
 > Effect on the project: The answer decides whether these questions or answers are shown: CC2, CC17 to CC19, HR2a to HR2e.
 
@@ -2806,7 +2806,7 @@ _Multiple choice · Page 12. Neighborhood concerns · Shown to: Everyone, no rul
 
 **Which of these are the most serious for you? Select up to 3.**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 > Purpose: Up to three most serious concerns. Ranks concern types by seriousness (counts of selections; no ranking type).
 > Effect on the project: The answer decides whether these questions or answers are shown: CC2b.
 
@@ -2828,7 +2828,7 @@ _Multiple choice · Page 12. Neighborhood concerns · Shown to: Condition: CC1 d
 
 **Which one is the most serious? The next questions are about this one.**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 > Purpose: The single most serious concern. The follow-up block is about this one; gives a clean "most serious concern" count.
 > Effect on the project: The answer decides whether these questions or answers are shown: CC3 to CC10.
 
@@ -2849,7 +2849,7 @@ _Single choice · Page 12. Neighborhood concerns · Shown to: Condition: CC2 has
 
 **How often has this concern happened in the past 12 months?**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 > Purpose: How often the most serious concern occurs. Separates one-off from ongoing problems.
 > Effect on the project: Counted per answer and compared by resident type in the Community concerns (CC) findings.
 
@@ -2864,7 +2864,7 @@ _Single choice · Page 12. Neighborhood concerns · Shown to: Condition: CC2b ha
 
 **In the past 12 months, did you report this concern to anyone?**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 > Purpose: Whether it was reported. Reporting rate by concern type.
 > Effect on the project: The answer decides whether these questions or answers are shown: CC5 to CC9, CC20 to CC23.
 
@@ -2878,7 +2878,7 @@ _Single choice · Page 12. Neighborhood concerns · Shown to: Condition: CC2b ha
 
 **Who did you report it to? Select all that apply.**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 > Purpose: Where it was reported. Shows which channels residents actually use to complain.
 > Effect on the project: Counted per answer and compared by resident type in the Community concerns (CC) findings.
 
@@ -2894,7 +2894,7 @@ _Multiple choice · Page 12. Neighborhood concerns · Shown to: Condition: CC2b 
 
 **Why did you not report it? Select all that apply.**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 > Purpose: Why it was not reported. Shows barriers (did not know where, expected nothing, feared conflict); supports a single reporting channel.
 > Effect on the project: The answer decides whether these questions or answers are shown: CC23.
 
@@ -2912,7 +2912,7 @@ _Multiple choice · Page 12. Neighborhood concerns · Shown to: Condition: CC2b 
 
 **How long did it take to get a response?**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 > Purpose: Time to get a response. Response-time distribution; evidence for ticketing.
 > Effect on the project: Counted per answer and compared by resident type in the Community concerns (CC) findings.
 
@@ -2928,7 +2928,7 @@ _Single choice · Page 12. Neighborhood concerns · Shown to: Condition: CC2b ha
 
 **Was the concern resolved?**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 > Purpose: Whether it was resolved. Resolution rate; the gap between complaint and fix.
 > Effect on the project: Counted per answer and compared by resident type in the Community concerns (CC) findings.
 
@@ -2960,7 +2960,7 @@ _5-point scale · Page 12. Neighborhood concerns · Shown to: Condition: CC2b ha
 
 **How likely is it that an advance notice or reminder would have prevented this concern?**
 
-> Objective: O2.5 (Official announcement channel, role-based access control and association dashboard); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.5 (Official announcement channel, role-based access control and association dashboard); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Would advance notice or a reminder have prevented it. Tests the proactive-notice rationale.
 > Effect on the project: Scored with the other Community concerns (CC) items on the 1 to 5 scale and compared by resident type.
 
@@ -2977,7 +2977,7 @@ _5-point scale · Page 12. Neighborhood concerns · Shown to: Condition: CC2b ha
 
 **Is there any other concern about the HOA or the neighborhood that was not on the list?**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Other concerns not listed. Coded into themes; discovery channel for problems 4 and 5.
 > Effect on the project: Coded into themes and quoted in the Community concerns (CC) findings.
 
@@ -3934,7 +3934,7 @@ _Single choice · Page 15. Feature interest · Shown to: Everyone, no rule of it
 
 **How important is this feature to you or your household? Feature: Having forms and notices read aloud.**
 
-> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Need, kept separate from interest. "I do not understand this feature" means the card failed, not that the feature is unneeded: exclude those answers from the need percentage and report them separately.
 > Effect on the project: Counted per answer and compared by resident type in the Feature importance (FN) findings.
 
@@ -3951,7 +3951,7 @@ _Single choice · Page 15. Feature interest · Shown to: Everyone, no rule of it
 
 **Which of these would you not want to use? Select up to 3.**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Rejection signal. It balances F8, which asks only what residents want first. A feature that is rarely picked in F8 and often picked here is a candidate to drop or redesign.
 > Effect on the project: Counted per answer and compared by resident type in the Feature importance (FN) findings.
 
@@ -3977,7 +3977,7 @@ _Multiple choice · Page 15. Feature interest · Shown to: Everyone, no rule of 
 
 **Which feature, if any, worries you most? Why? (optional, short answer)**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA); O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification)
 > Purpose: Concerns about privacy, access, trust, or cost that the scales do not capture. Code the answers into themes and report counts.
 > Effect on the project: Coded into themes and quoted in the Feature importance (FN) findings.
 
@@ -3989,7 +3989,7 @@ _Short text · Page 15. Feature interest · Shown to: Everyone, no rule of its o
 
 **Is there an HOA service problem that none of these features would solve? (optional, short answer)**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Problem discovery. The panel asked the proponents to keep looking for further problems before locking the feature list.
 > Effect on the project: Coded into themes and quoted in the Feature importance (FN) findings.
 
@@ -4005,7 +4005,7 @@ __Overall help from the planned website, what residents want first, what might s
 
 **How much would a website with these features help solve the problems you face as a resident?**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Perceived fit: would these features solve problems the resident faces (core). Headline measure of perceived usefulness. Show all feature cards (see "Feature cards") immediately before F7, because the item otherwise refers to "these features" without showing a list.
 > Effect on the project: Scored with the other Feature interest (F) items on the 1 to 5 scale and compared by resident type.
 
@@ -4022,7 +4022,7 @@ _5-point scale · Page 15. Feature interest · Shown to: Everyone, no rule of it
 
 **Which of these would you want available first? Select up to 3.**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA); O2.1 (Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms)
 > Purpose: Top three features wanted first. Ranks features for build order.
 > Effect on the project: Counted per answer and compared by resident type in the Feature interest (F) findings.
 
@@ -4044,7 +4044,7 @@ _Multiple choice · Page 15. Feature interest · Shown to: Everyone, no rule of 
 
 **What might keep you from using this website? Select all that apply.**
 
-> Objective: O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O1 (Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification); O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Barriers to using the website (internet, know-how, data worry, preference for the office). Shows what to design around.
 > Effect on the project: Counted per answer and compared by resident type in the Feature interest (F) findings.
 
@@ -4067,7 +4067,7 @@ _Multiple choice · Page 15. Feature interest · Shown to: Everyone, no rule of 
 
 **Is there another feature or service you would want from this kind of website?**
 
-> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA)
+> Objective: O-GEN (Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA)
 > Purpose: Features or services the list missed. Coded into themes; may surface new needs.
 > Effect on the project: Coded into themes and quoted in the Feature interest (F) findings.
 
@@ -4727,14 +4727,14 @@ Every question carries an objective code (see `survey/objectives.ts`). Codes fol
 
 | Code | Objective | Paper reference | Questions |
 |---|---|---|---|
-| O-GEN | Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA | 1.3 general objective (aim of the study) | 32 |
+| O-GEN | Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA | 1.3 general objective (aim of the study) | 32 |
 | O1 | Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification | 1.3, Objective 1 | 33 |
 | O2.1 | Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms | 1.3, Objective 2.1 | 144 |
 | O2.2 | Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule | 1.3, Objective 2.2 | 18 |
 | O2.3 | Visitor and worker pre-registration with a credential Security can look up | 1.3, Objective 2.3 | 9 |
 | O2.4 | Street and event closure permit with allowed-hours check, approval, phase-wide notice and rerouting map | 1.3, Objective 2.4 | 9 |
 | O2.5 | Official announcement channel, role-based access control and association dashboard | 1.3, Objective 2.5 | 54 |
-| O3 | Propose and implement the platform to Camella Homes Tibig HOA as primary client | 1.3, Objective 3 | 0 |
+| O3 | Propose and implement the platform to Camella Homes Lipa HOA as primary client | 1.3, Objective 3 | 0 |
 | O4 | Evaluate adherence to ISO/IEC 25010 (functional suitability, performance, usability, security) | 1.3, Objective 4 | 0 |
 | O5 | Assess usability through UAT with the System Usability Scale (SUS) | 1.3, Objective 5 | 0 |
 | O-ROUTE | Routing and comparison groups | Not numbered in the paper; supports section 3.3 Table 1 (screening and profile defines comparison groups) | 12 |

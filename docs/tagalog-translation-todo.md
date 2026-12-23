@@ -6,7 +6,7 @@ Generated 2026-12-21 from `survey/instrumentV4.json`. Only texts with **no Tagal
 
 - Write your Tagalog in the **Tagalog** column. Leave a row empty to keep it in English for now.
 - Do not change the **English** column. I match your Tagalog to it letter for letter.
-- Keep `**bold**` marks, numbers and names (HOA, Camella Homes Tibig) as they are.
+- Keep `**bold**` marks, numbers and names (HOA, Camella Homes Lipa) as they are.
 - Only what the respondent reads is translated. The saved answers stay in English.
 - Pick one way of addressing the reader and keep it the same. The existing Tagalog is mostly "mo", and your privacy notice uses "kayo/po".
 - A text in **Section 2 (shared)** appears in several places and is translated once.

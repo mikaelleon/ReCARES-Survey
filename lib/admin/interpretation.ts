@@ -95,7 +95,7 @@ export function buildInterpretation(records: SampleRecord[], periodLabel: string
   // ---- Summary ----------------------------------------------------------------
   const summary: string[] = [];
   summary.push(
-    `${n} ${n === 1 ? 'resident' : 'residents'} of Camella Homes Tibig answered the survey${periodLabel ? ` (${periodLabel.toLowerCase()})` : ''}. ${phoneShare}% answered on a phone, which is the main way residents are likely to reach an online service.`,
+    `${n} ${n === 1 ? 'resident' : 'residents'} of Camella Homes Lipa answered the survey${periodLabel ? ` (${periodLabel.toLowerCase()})` : ''}. ${phoneShare}% answered on a phone, which is the main way residents are likely to reach an online service.`,
   );
   if (interest.n > 0) {
     const level = interest.mean >= 4 ? 'high' : interest.mean >= 3.4 ? 'moderate to high' : interest.mean >= 2.6 ? 'mixed' : 'low';

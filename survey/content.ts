@@ -34,7 +34,7 @@ export const FAQ: FaqItem[] = [
     group: 'The study',
     question: 'Who is running it?',
     answer:
-      'Fourth-year Information Technology students at the University of Batangas, Lipa Campus, run this survey for their capstone project. We hope to work with the Camella Homes Tibig HOA, but there is no official partnership yet.',
+      'Fourth-year Information Technology students at the University of Batangas, Lipa Campus, run this survey for their capstone project. We hope to work with the Camella Homes Lipa HOA, but there is no official partnership yet.',
     bullets: [
       ...PROPONENTS.map((p) => `${p.name}, proponent`),
       `${ADVISER}, capstone adviser`,
@@ -44,7 +44,7 @@ export const FAQ: FaqItem[] = [
     group: 'Taking part',
     question: 'Who can answer?',
     answer:
-      'You can answer if you are at least 18 years old and live in Camella Homes Tibig. Homeowners and renters are both welcome.',
+      'You can answer if you are at least 18 years old and live in Camella Homes Lipa. Homeowners and renters are both welcome.',
   },
   {
     group: 'Taking part',

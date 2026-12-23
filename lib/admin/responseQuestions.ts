@@ -82,7 +82,7 @@ function likertBuckets(
 export const RESPONSE_QUESTIONS: ResponseQuestion[] = [
   {
     id: 'phase',
-    title: 'Camella Homes Tibig development phase',
+    title: 'Camella Homes Lipa development phase',
     kind: 'pie',
     buckets: (records) => singleChoice(records, PHASE_OPTIONS, (r) => r.phase),
   },

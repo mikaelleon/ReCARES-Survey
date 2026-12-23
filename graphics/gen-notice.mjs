@@ -77,7 +77,7 @@ V['n4-ledger-card']=head+C(PA,`
 // 5 amber notice
 V['n5-amber-notice']=head+C(AM,`
 <div style="position:absolute;left:0;top:0;width:1290px;height:68px;background:${OA}" data-step="2"></div>
-<p class="t k" style="left:48px;top:20px;color:${AM};font-weight:700;letter-spacing:.14em;text-transform:uppercase" data-step="4">Notice to residents &middot; Camella Homes Tibig</p>
+<p class="t k" style="left:48px;top:20px;color:${AM};font-weight:700;letter-spacing:.14em;text-transform:uppercase" data-step="4">Notice to residents &middot; Camella Homes Lipa</p>
 <div class="qr" style="left:48px;top:116px;width:440px;height:440px;box-shadow:0 0 0 10px ${OA}" data-step="4"></div>
 <p class="t p" style="left:48px;top:580px;width:440px;color:${OA};font-weight:700" data-step="4">${CAP}</p>
 <h1 class="t h" style="left:572px;top:112px;font-size:80px;color:${OA}" data-step="3">Scan to share<br><span style="color:${DEM}">what you need.</span></h1>

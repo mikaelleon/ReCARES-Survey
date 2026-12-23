@@ -9,7 +9,7 @@ const box=(x,y,w,h,c,extra='')=>`<div style="position:absolute;left:${x}px;top:$
 const text=(cls,x,y,color,body,extra='')=>`<p class="t ${cls}" style="left:${x}px;top:${y}px;color:${color};${extra}">${body}</p>`;
 const logo=(x,y,s,dark)=>`<img style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px" src="pic/logo-${dark?'dark':'light'}.svg">`;
 const photo=(n,x,y,w,h,pos='50% 60%')=>`<img style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;object-fit:cover;object-position:${pos}" src="pic/${n}.webp">`;
-const S1='For residents of Camella Homes Tibig', S2='Tell us which concerns matter most to you';
+const S1='For residents of Camella Homes Lipa', S2='Tell us which concerns matter most to you';
 const subs=(x,y,c)=>text('s1',x,y,c,S1)+text('s2',x,y+52,c,S2);
 const court=(h)=>photo('day',0,0,1200,h,'50% 58%');
 const head=(x,y,size,body,c=INK,extra='')=>text('words grot-x',x,y,c,body,`font-size:${size}px;line-height:1;white-space:pre;${extra}`);

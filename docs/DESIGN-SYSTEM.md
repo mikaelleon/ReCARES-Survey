@@ -4,7 +4,7 @@
 
 Portable specification of the ReCARES website as it is built. Copy this file, plus `styles/tokens.css` and the font loading in `app/layout.tsx`, into another repository when the sites must look and behave the same way.
 
-ReCARES is a bilingual community needs-assessment site for residents of Camella Homes Tibig, Lipa City. Two audiences stay visually related and structurally separate:
+ReCARES is a bilingual community needs-assessment site for residents of Camella Homes Lipa, Lipa City. Two audiences stay visually related and structurally separate:
 
 - **Residents** use the public site: homepage, survey, thank-you. The sticky bar carries resident links, with “Start the survey” as its one filled button. Admin entry is a faint key button in the bar labeled “Proponent access” (a text link in the phone menu).
 - **Proponents** use the admin shell: login, signup, and the response dashboard. That shell has its own emerald top bar and never reuses the resident navbar.
@@ -510,7 +510,7 @@ Icons should name the subject (shield, accessibility, map pin, menu, close, chev
 
 One locked screen, no scroll (see Fence stage). Everything is a paper notice (Notice) hung from one rail across the court photo, in this order:
 
-1. **Survey** — a 480px notice on the right, the court behind it on the left: logo mark and Poppins wordmark, four-color rule, eyebrow (“Camella Homes Tibig, Lipa City”), `h1` (“Which safety and service problems should come first?”), one body paragraph (11 to 13 minutes, name never asked), “Why we’re asking” link (goes to the About stop), then the amber stub “Start the survey” behind a dashed perforation. When the survey is paused or closed the stub turns paper-grey, shows “Survey paused” or “Survey closed”, and loses the arrow. Copy addresses the resident (“your answers”), per section 2. Source: `components/home/HeroNotice.tsx`, `styles/hero.css`.
+1. **Survey** — a 480px notice on the right, the court behind it on the left: logo mark and Poppins wordmark, four-color rule, eyebrow (“Camella Homes Lipa, Lipa City”), `h1` (“Which safety and service problems should come first?”), one body paragraph (11 to 13 minutes, name never asked), “Why we’re asking” link (goes to the About stop), then the amber stub “Start the survey” behind a dashed perforation. When the survey is paused or closed the stub turns paper-grey, shows “Survey paused” or “Survey closed”, and loses the arrow. Copy addresses the resident (“your answers”), per section 2. Source: `components/home/HeroNotice.tsx`, `styles/hero.css`.
 2. **About** — “Why we’re asking” (two paragraphs, including the line that nothing here represents an established partnership) beside “Goals of this study” (three ruled rows, title over one sentence; no cards, no icons).
 3. **FAQ** — the FAQ notice and the facts notice with a second “Start the survey” stub.
 4. **Contact** — a text notice (the invitation to write to the team) and the inquiry form printed as a reply slip: fields on paper, “Send message” as the amber stub. Sending tears the stub off and leaves a torn edge and “Message sent.”; typing again puts a fresh stub back.

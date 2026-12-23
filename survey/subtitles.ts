@@ -9,7 +9,7 @@ import type { QuestionDef } from '@/survey/model';
 export const DEFAULT_SUBTITLES: Record<string, string> = {
   A1: 'Pick the one that fits your situation best. For example, choose "Tenant or lessee" if you rent the unit from its owner.',
   A3: 'Count everyone who usually sleeps in the unit, including children and helpers who live in.',
-  A2: 'Your phase is the area of Camella Homes Tibig where your unit is. Pick the one on your address.',
+  A2: 'Your phase is the area of Camella Homes Lipa where your unit is. Pick the one on your address.',
   A4: 'This includes difficulty walking, seeing, hearing, or reading forms. We ask only to plan an online service that everyone can use.',
   A5: 'Think of work like a house extension, repainting, or repairs, where contractors, carpenters, or delivery trucks had to be let in.',
   AC1: 'Tick every kind of difficulty that applies. You can choose Prefer not to say instead.',
@@ -77,7 +77,7 @@ export function questionSubtitle(q: Pick<QuestionDef, 'code' | 'subtitle'>): str
 export const SUBTITLES_FIL: Record<string, string> = {
   [DEFAULT_SUBTITLES.A1!]: 'Piliin ang pinakaangkop sa sitwasyon mo. Halimbawa, piliin ang "Nangungupahan" kung umuupa ka sa may-ari ng unit.',
   [DEFAULT_SUBTITLES.A3!]: 'Bilangin ang lahat ng karaniwang natutulog sa unit, kasama ang mga bata at mga kasambahay na nakatira roon.',
-  [DEFAULT_SUBTITLES.A2!]: 'Ang phase ay ang bahagi ng Camella Homes Tibig kung nasaan ang unit mo. Piliin ang nasa address mo.',
+  [DEFAULT_SUBTITLES.A2!]: 'Ang phase ay ang bahagi ng Camella Homes Lipa kung nasaan ang unit mo. Piliin ang nasa address mo.',
   [DEFAULT_SUBTITLES.A4!]: 'Kasama rito ang hirap sa paglalakad, pagtingin, pandinig, o pagbasa ng mga form. Itinatanong namin ito para makapagplano ng online na serbisyong magagamit ng lahat.',
   [DEFAULT_SUBTITLES.A5!]: 'Isipin ang mga gawaing tulad ng pagpapalaki ng bahay, pagpipinta, o pagkukumpuni, kung saan kailangang papasukin ang mga kontratista, karpintero, o trak ng delivery.',
   [DEFAULT_SUBTITLES.AC1!]: 'Lagyan ng tsek ang lahat ng uri ng hirap na naaangkop. Maaari mo ring piliin ang Mas gusto kong hindi sabihin.',

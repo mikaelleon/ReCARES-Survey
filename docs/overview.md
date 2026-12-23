@@ -6,7 +6,7 @@ ReCARES Survey is a **website for a needs-assessment study**, not a finished HOA
 
 ## The name
 
-**ReCARES** stands for **Resident Centered Assistance for Reporting and Emergency System**.
+**ReCARES** stands for **Resident Centered Accessible Requests and Essential Services**.
 
 That name describes the *possible future system* the students are researching. This website’s job is to ask residents what they need **before** anyone builds that system.
 
@@ -14,7 +14,7 @@ That name describes the *possible future system* the students are researching. T
 
 ## Why the project exists
 
-Camella Homes Tibig residents currently deal with HOA office hours, security, permits, and reporting through existing channels. The research team wants to know, in residents’ own experience:
+Camella Homes Lipa residents currently deal with HOA office hours, security, permits, and reporting through existing channels. The research team wants to know, in residents’ own experience:
 
 - whether those channels are enough
 - which problems hurt most

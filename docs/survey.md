@@ -11,7 +11,7 @@ Residents see a progress bar and step titles, not field codes. Field codes (A1, 
 | Order | Screen | What happens |
 | --- | --- | --- |
 | Welcome | Introduction | Continue, or resume a draft on this device |
-| Consent | Consent and eligibility | Two checkboxes, both required: agree to take part, and confirm 18+ and a Camella Homes Tibig owner/tenant/household member |
+| Consent | Consent and eligibility | Two checkboxes, both required: agree to take part, and confirm 18+ and a Camella Homes Lipa owner/tenant/household member |
 | Steps 1–13 | Numbered survey | Branching; required items marked with * |
 | Review | Summary | Check answers, then submit |
 | Thank you | Confirmation | Optional interview note if they opted in |

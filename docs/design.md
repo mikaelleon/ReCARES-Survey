@@ -6,7 +6,7 @@ This page explains **why the site looks and reads the way it does**, without req
 
 ## Who the look is for
 
-The first readers are **residents of Camella Homes Tibig**, including older homeowners and people who are not comfortable with busy websites. The design favors:
+The first readers are **residents of Camella Homes Lipa**, including older homeowners and people who are not comfortable with busy websites. The design favors:
 
 - Large, obvious buttons
 - Plain instructions (“what do I do next?”)

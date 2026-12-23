@@ -1,7 +1,7 @@
 # Landing page background: shared brief (desktop only)
 
 ## The page
-ReCARES: a student survey site for residents of Camella Homes Tibig, Lipa City. The landing page is one locked
+ReCARES: a student survey site for residents of Camella Homes Lipa, Lipa City. The landing page is one locked
 screen. Paper notices hang from a fence rail and the visitor walks sideways through 4 stops:
 1 Survey (hero, "Start the survey"), 2 About + Goals, 3 FAQ, 4 Contact.
 You are drawing the background that replaces the photo behind the notices. It must GUIDE the visitor from stop to

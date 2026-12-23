@@ -51,8 +51,8 @@ const FIL: Record<string, string> = {
   'I do not agree': 'Hindi ako sumasang-ayon',
   'Thank you for your time. You chose not to take part, so no answers were recorded.':
     'Salamat sa iyong oras. Pinili mong hindi lumahok, kaya walang naitalang sagot.',
-  'Thank you. This survey is only for adult owners, tenants, and household members of Camella Homes Tibig.':
-    'Salamat. Ang survey na ito ay para lamang sa mga nasa hustong gulang na may-ari, nangungupahan, at miyembro ng sambahayan sa Camella Homes Tibig.',
+  'Thank you. This survey is only for adult owners, tenants, and household members of Camella Homes Lipa.':
+    'Salamat. Ang survey na ito ay para lamang sa mga nasa hustong gulang na may-ari, nangungupahan, at miyembro ng sambahayan sa Camella Homes Lipa.',
   'Please review your answers and try again.': 'Pakisuri ang iyong mga sagot at subukang muli.',
   'Please take a moment to review your answers before submitting.':
     'Maglaan ng sandali upang suriin ang iyong mga sagot bago isumite.',
@@ -202,8 +202,8 @@ const FIL: Record<string, string> = {
     'Komportable akong magbukas ng website sa browser ng aking telepono sa halip na mag-install ng app.',
 
   // ---- Step 5 / 6 ----
-  'Imagine a website that Camella Homes Tibig residents could open on a phone or computer to do some HOA transactions from home. The following questions describe some things this website could do. Please tell us how likely you would be to use each one. There are no right or wrong answers.':
-    'Isipin ang isang website na mabubuksan ng mga residente ng Camella Homes Tibig sa telepono o computer upang gawin ang ilang transaksyon sa HOA mula sa bahay. Inilalarawan ng mga sumusunod na tanong ang ilang magagawa ng website na ito. Sabihin kung gaano mo malamang gamitin ang bawat isa. Walang tama o maling sagot.',
+  'Imagine a website that Camella Homes Lipa residents could open on a phone or computer to do some HOA transactions from home. The following questions describe some things this website could do. Please tell us how likely you would be to use each one. There are no right or wrong answers.':
+    'Isipin ang isang website na mabubuksan ng mga residente ng Camella Homes Lipa sa telepono o computer upang gawin ang ilang transaksyon sa HOA mula sa bahay. Inilalarawan ng mga sumusunod na tanong ang ilang magagawa ng website na ito. Sabihin kung gaano mo malamang gamitin ang bawat isa. Walang tama o maling sagot.',
   'How likely are you to use online pre-registration for visitors and workers, with a temporary pass?':
     'Gaano mo kalamang gamitin ang online na pre-registration para sa mga bisita at manggagawa, na may pansamantalang pass?',
   'How likely are you to use an online request for street or event closure permits, with notices sent to residents of the affected phase?':
@@ -435,7 +435,7 @@ const FIL: Record<string, string> = {
   "Your email is stored separately from your survey answers and is used only to contact you about a possible interview.": "Hiwalay na nakaimbak ang iyong email sa mga sagot mo sa survey at gagamitin lamang upang kontakin ka tungkol sa posibleng panayam.",
   "Preferred interview format": "Gustong format ng panayam",
   "Online — via Google Meet; a link will be emailed before the interview": "Online — sa pamamagitan ng Google Meet; ipapadala ang link sa email bago ang panayam",
-  "Face-to-face — at Dear Joe, just outside Camella Homes Tibig, open daily from 8:00 AM to 10:00 PM": "Harapan — sa Dear Joe, sa labas lamang ng Camella Homes Tibig, bukas araw-araw mula 8:00 AM hanggang 10:00 PM",
+  "Face-to-face — at Dear Joe, just outside Camella Homes Lipa, open daily from 8:00 AM to 10:00 PM": "Harapan — sa Dear Joe, sa labas lamang ng Camella Homes Lipa, bukas araw-araw mula 8:00 AM hanggang 10:00 PM",
   "Preferred day(s), select all that apply": "Gustong araw, piliin ang lahat ng naaangkop",
   "Monday": "Lunes",
   "Tuesday": "Martes",

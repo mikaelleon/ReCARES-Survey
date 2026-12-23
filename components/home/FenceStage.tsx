@@ -11,9 +11,9 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react';
-import { THEME_SHIFT } from '@/lib/theme/ThemeProvider';
 import { LANDING_MOTION, prefersReducedMotion, skipLandingMotion } from '@/lib/ui/useTear';
 import { glide, GLIDE_MS } from '@/lib/ui/glide';
+import { StageScene } from '@/components/home/StageScene';
 import {
   isStageSection,
   STAGE_GO,
@@ -27,13 +27,12 @@ import {
 /**
  * The landing page: one locked screen, a long fence rail, notices hung from it.
  * You move along the fence by swiping, pressing Next or Previous, using the navbar,
- * the arrow keys, the mouse wheel, or dragging the photo. Native scroll-snap does
+ * the arrow keys, the mouse wheel, or dragging the drawing. Native scroll-snap does
  * the movement, so touch momentum, trackpads and assistive tech all work.
  *
  * Storyboard of a move (all derived from the real scroll position):
  *   - a click glides to the next stop (lib/ui/glide.ts); keys jump
  *   - the rail, notices and drawn background travel 1:1 with the scroll
- *   - the photo behind travels at drift/scrollRange of that speed (depth)
  *   - each hanging notice lags the rail and swings back (follow-through)
  */
 
@@ -124,14 +123,12 @@ export function StageCell({
 
 /* --------------------------------------------------------------------------- */
 
-export function FenceStage({ photo, children }: { photo: ReactNode; children: ReactNode }) {
+export function FenceStage({ children }: { children: ReactNode }) {
   const stageRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const photoRef = useRef<HTMLDivElement>(null);
   const stopsRef = useRef<Stop[]>([]);
   const indexRef = useRef(0);
-  const driftRef = useRef(0);
   const kickSway = useRef<() => void>(() => {});
   const stopGlide = useRef<(() => void) | null>(null);
 
@@ -143,7 +140,6 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     const wrap = wrapRef.current;
     const stage = stageRef.current;
     const track = trackRef.current;
-    const photoEl = photoRef.current;
     if (!wrap || !stage || !track) return;
 
     const found: Stop[] = [];
@@ -167,17 +163,14 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
         return same ? prev : next;
       });
     }
-    driftRef.current = photoEl ? Math.max(0, photoEl.offsetWidth - track.clientWidth) : 0;
   }, []);
 
-  /** Photo depth, and which stop is nearest. */
+  /** Which stop is nearest. */
   const measure = useCallback(() => {
     const track = trackRef.current;
-    const photoEl = photoRef.current;
     if (!track) return;
     if (isVertical()) {
       /* Reading a page: the notice that has reached the upper part of the screen is "here". */
-      if (photoEl) photoEl.style.transform = '';
       const line = NAV_H + (window.innerHeight - NAV_H) * 0.4;
       let here = 0;
       stopsRef.current.forEach((s, i) => {
@@ -193,10 +186,6 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     }
     const x = track.scrollLeft;
     const max = Math.max(0, track.scrollWidth - track.clientWidth);
-    if (photoEl && LANDING_MOTION) {
-      const p = max > 0 ? clamp(x / max, 0, 1) : 0;
-      photoEl.style.transform = `translate3d(${(-p * driftRef.current).toFixed(2)}px,0,0)`;
-    }
     if (stopGlide.current) return; // the destination is already marked; don't flash the stops passed
     let best = 0;
     let bestDistance = Infinity;
@@ -338,68 +327,6 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     };
   }, [goTo]);
 
-  /* --- Theme change: day -> dusk -> night, night -> dawn -> day -------------------------
-     Storyboard (ambient light, not a UI response, so slower and softer than a move; the two
-     crossfades overlap, the way light actually drifts, instead of stopping at the middle):
-       0ms     the middle shot starts fading in over the one on screen
-       450ms   the final shot starts fading in, while the middle one is still arriving
-       1250ms  both done; inline styles drop and the theme's CSS holds the final shot
-     Interrupted: running fades jump to their end, then the new sequence starts from there. */
-  useEffect(() => {
-    const photoEl = photoRef.current;
-    if (!photoEl) return;
-    const FADE_MS = 800;
-    const OFFSET_MS = 450;
-    const EASE = 'cubic-bezier(0.45, 0, 0.55, 1)'; // sine in and out: light eases, it does not snap
-    let z = 10;
-    let running: Animation[] = [];
-    let timer = 0;
-
-    const shot = (name: string) => photoEl.querySelector<HTMLElement>(`[data-shot="${name}"]`);
-    const settle = () => {
-      running.forEach((a) => a.cancel());
-      running = [];
-      photoEl.querySelectorAll<HTMLElement>('[data-shot]').forEach((el) => el.removeAttribute('style'));
-    };
-
-    const onShift = (e: Event) => {
-      const to = (e as CustomEvent<'light' | 'dark'>).detail;
-      window.clearTimeout(timer);
-      if (skipLandingMotion()) {
-        settle();
-        return;
-      }
-      /* Whatever is on screen now stays fully opaque underneath the new shot. */
-      const from = shot(to === 'dark' ? 'day' : 'night');
-      const mid = shot(to === 'dark' ? 'dusk' : 'dawn');
-      const end = shot(to === 'dark' ? 'night' : 'day');
-      if (!from || !mid || !end) return;
-      running.forEach((a) => a.finish());
-      photoEl.querySelectorAll<HTMLElement>('[data-shot]').forEach((el) => {
-        el.style.opacity = el === from ? '1' : '0';
-        el.style.zIndex = '1';
-      });
-      const fade = (el: HTMLElement, delay: number) => {
-        el.style.zIndex = String(++z);
-        const a = el.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: FADE_MS,
-          delay,
-          easing: EASE,
-          fill: 'both',
-        });
-        running.push(a);
-      };
-      fade(mid, 0);
-      fade(end, OFFSET_MS);
-      timer = window.setTimeout(settle, OFFSET_MS + FADE_MS + 60);
-    };
-    window.addEventListener(THEME_SHIFT, onShift);
-    return () => {
-      window.removeEventListener(THEME_SHIFT, onShift);
-      window.clearTimeout(timer);
-    };
-  }, []);
-
   /* --- Keyboard ----------------------------------------------------------------- */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -532,7 +459,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     };
     track.addEventListener('wheel', onWheel, { passive: false });
 
-    /* Mouse drag on the photo and rail (never on a notice, so text stays selectable). */
+    /* Mouse drag on the drawing and rail (never on a notice, so text stays selectable). */
     let drag: { x: number; left: number; moved: boolean; from: number } | null = null;
     let suppressClick = false;
     const onDown = (e: PointerEvent) => {
@@ -613,13 +540,9 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       aria-roledescription="carousel"
       aria-label="About the survey"
     >
-      <div ref={photoRef} className="stage__photo">
-        {photo}
-      </div>
-
       <div ref={trackRef} className="stage__track">
         <div ref={wrapRef} className="stage__wrap">
-          <div className="stage__scene" aria-hidden="true" />
+          <StageScene />
           <div className="stage__rail" aria-hidden="true" />
           <i className="stage__post stage__post--start" aria-hidden="true" />
           <i className="stage__post stage__post--end" aria-hidden="true" />

@@ -37,7 +37,7 @@ That intro is accurate for identity (no name field) but understates that the for
 ### 2.1 Page chrome (resident shell)
 
 - **Sticky header:** Dark emerald bar with ReCARES mark (left), nav links **HOME / ABOUT / FAQ**, primary CTA **START THE SURVEY** (orange/amber fill in the capture), theme toggle (moon).
-- **Footer:** Dark emerald; project blurb, collaboration note with Camella Homes Tibig HOA, contact / inquiry form / proponent access; bottom strip with **EN / FIL** language pills, academic disclaimer, and scroll-to-top.
+- **Footer:** Dark emerald; project blurb, collaboration note with Camella Homes Lipa HOA, contact / inquiry form / proponent access; bottom strip with **EN / FIL** language pills, academic disclaimer, and scroll-to-top.
 
 The survey step itself sits in the light page background (`#e5ebe8`-class page surface) with a centered column (~720px max width in code).
 
@@ -109,7 +109,7 @@ Screening answers are mapped through `toScreeningData` / `computeGates` in `Surv
 
 | Screening signal | Gate | Effect on later flow |
 | --- | --- | --- |
-| Resident type = Renter or lessee | `showTenantSection` | Unlocks **Renting or Leasing in Camella Homes Tibig** |
+| Resident type = Renter or lessee | `showTenantSection` | Unlocks **Renting or Leasing in Camella Homes Lipa** |
 | Construction / outside workers = Yes | `showEntranceQueueExtended` | Unlocks **Construction Worker and Security Permits**. The base entrance section is always shown. |
 | PWD self = Yes | `showSection7a` | Unlocks **Section 7a** (accessibility — own needs); also reveals disability-type multi on this screen |
 | PWD household = Yes | `showSection7b` | Unlocks **Section 7b** (accessibility — household member) |

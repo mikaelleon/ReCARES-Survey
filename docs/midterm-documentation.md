@@ -2,7 +2,7 @@
 
 **Course:** Midterm Exam, Individual Canvas Submission
 **Institution:** University of Batangas, Lipa Campus (4th-year Information Technology)
-**Project:** ReCARES (Resident Centered Assistance for Reporting and Emergency System), a needs-assessment website for residents of Camella Homes Tibig, Lipa City
+**Project:** ReCARES (Resident Centered Accessible Requests and Essential Services), a needs-assessment website for residents of Camella Homes Lipa, Lipa City
 
 | Submission item | Value |
 | --- | --- |

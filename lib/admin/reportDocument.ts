@@ -86,7 +86,7 @@ export interface ReportDocument {
 export const SCREENSHOT_DIR = '/report-screenshots';
 export const SCREENSHOTS: Array<{ side: 'resident' | 'admin'; file: string; title: string; note: string }> = [
   { side: 'resident', file: 'resident-01-welcome.png', title: 'Resident Welcome Screen', note: 'Note. Residents choose English or Tagalog and start the survey or resume a draft saved on the device.' },
-  { side: 'resident', file: 'resident-02-consent.png', title: 'Consent and Eligibility Screen', note: 'Note. Two required confirmations: agreement to take part, and being 18 or older and a Camella Homes Tibig owner, tenant, or household member.' },
+  { side: 'resident', file: 'resident-02-consent.png', title: 'Consent and Eligibility Screen', note: 'Note. Two required confirmations: agreement to take part, and being 18 or older and a Camella Homes Lipa owner, tenant, or household member.' },
   { side: 'resident', file: 'resident-03-household.png', title: 'Survey Step: About Your Household', note: 'Note. The screening answers decide which later question sets are shown.' },
   { side: 'resident', file: 'resident-04-digital-access.png', title: 'Survey Step: Digital Access', note: 'Note. Device, connection, and cost questions.' },
   { side: 'resident', file: 'resident-05-likert.png', title: 'Survey Step with Five-Point Statements', note: 'Note. Agreement and likelihood items use five labeled points, with Not applicable where it fits.' },
@@ -258,7 +258,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
       {
         kind: 'p',
         text: sentences(
-          'The proponents of ReCARES analyzed how residents of Camella Homes Tibig reach the services of the Homeowners Association (HOA) and which online features they would use.',
+          'The proponents of ReCARES analyzed how residents of Camella Homes Lipa reach the services of the Homeowners Association (HOA) and which online features they would use.',
           `The analysis draws on the Resident Needs Assessment Survey, which collected anonymous responses from ${n} residents between ${first} and ${last}.`,
           `Respondents came from ${coveredPhases.length} of ${phases.length} phases, and ${phoneShare}% of them answered on a phone.`,
           'The survey asked about access to HOA services, readiness to use online services, interest in six proposed features, and problems experienced in the community.',
@@ -301,7 +301,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
       {
         kind: 'p',
         text: sentences(
-          'Camella Homes Tibig is a subdivision in Lipa City, Batangas, where the Homeowners Association serves residents mainly through walk-in transactions and through messages sent to a private Facebook account.',
+          'Camella Homes Lipa is a subdivision in Lipa City, Batangas, where the Homeowners Association serves residents mainly through walk-in transactions and through messages sent to a private Facebook account.',
           'The proponents observed that downloadable forms must still be printed, filled in by hand, and delivered to the office, so the work remains in person even when the document is online.',
           'These conditions are hardest for residents with disabilities or mobility limitations, who may be unable to reach the office during its limited hours.',
           'Republic Act No. 7277, the Magna Carta for Disabled Persons, requires Philippine institutions to provide services that persons with disabilities can use (Republic of the Philippines, 1992).',
@@ -325,7 +325,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
         text: sentences(
           'The initial proposal states five objectives, of which the first three are supported by this analysis.',
           'Objective 1 is to analyze the concepts that guide the platform, including web accessibility standards.',
-          'Objective 2 is to design and develop ReCARES and its features, and Objective 3 is to propose and implement the platform for the Camella Homes Tibig Homeowners Association as the primary client.',
+          'Objective 2 is to design and develop ReCARES and its features, and Objective 3 is to propose and implement the platform for the Camella Homes Lipa Homeowners Association as the primary client.',
           'Objectives 4 and 5 concern evaluation after development, so they fall outside this report.',
           'Six analysis questions translate the first three objectives into measurable terms, and Table 1 lists each question with the measure used to answer it.',
         ),
@@ -405,9 +405,9 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
       {
         kind: 'p',
         text: sentences(
-          'Participation was voluntary and open to adults who own, rent, or live in a home in Camella Homes Tibig, and eligibility was confirmed on the first screen of the survey.',
+          'Participation was voluntary and open to adults who own, rent, or live in a home in Camella Homes Lipa, and eligibility was confirmed on the first screen of the survey.',
           'The sample is therefore a non-probability, self-selected sample and not a random one.',
-          `The sample size is n = ${n}, and ${need('the total number of households in Camella Homes Tibig, so that coverage can be reported')}.`,
+          `The sample size is n = ${n}, and ${need('the total number of households in Camella Homes Lipa, so that coverage can be reported')}.`,
           `Responses came from ${coveredPhases.length} of ${phases.length} phases${missingPhases.length ? `, and none came from ${joinAnd(missingPhases)}` : ''}.`,
           'Because respondents were not drawn from a sampling frame, the results describe those who answered and may not apply to every household.',
           'No answer can be traced to a person or a unit, which protects respondents but also prevents the proponents from checking whether one household answered more than once.',
@@ -1127,7 +1127,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
           missingPhases.length
             ? `No responses came from ${joinAnd(missingPhases)}, so the results do not describe those phases.`
             : 'Responses per phase are uneven, so phase comparisons rest on small groups.',
-          `The total number of households was not available, so coverage could not be calculated ${need('the total number of households in Camella Homes Tibig, so that coverage can be reported')}.`,
+          `The total number of households was not available, so coverage could not be calculated ${need('the total number of households in Camella Homes Lipa, so that coverage can be reported')}.`,
           'All answers are self-reported perceptions, and none was checked against HOA records such as visit logs or request counts.',
           'Ratings were summarized with means, which treat ordinal answers as equally spaced, so the means should be read with the percent agreement and the answer distributions.',
           'The Welch tests were exploratory, used small groups, and were run six times without a formal correction, so the p values should be read with caution.',

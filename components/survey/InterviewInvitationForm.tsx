@@ -24,7 +24,7 @@ const FORMATS: { id: InterviewInvitation['interviewFormat']; label: string }[] =
   {
     id: 'Face-to-face',
     label:
-      'Face-to-face — at Dear Joe, just outside Camella Homes Tibig, open daily from 8:00 AM to 10:00 PM',
+      'Face-to-face — at Dear Joe, just outside Camella Homes Lipa, open daily from 8:00 AM to 10:00 PM',
   },
 ];
 

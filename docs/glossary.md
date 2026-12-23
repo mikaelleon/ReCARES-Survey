@@ -4,8 +4,8 @@ Words used the same way across ReCARES documentation.
 
 | Term | Meaning |
 | --- | --- |
-| **ReCARES** | Resident Centered Assistance for Reporting and Emergency System — the research concept. This website is the needs-assessment survey for that concept. |
-| **Resident** | Someone using the public site, typically living in (or connected to a unit in) Camella Homes Tibig. |
+| **ReCARES** | Resident Centered Accessible Requests and Essential Services — the research concept. This website is the needs-assessment survey for that concept. |
+| **Resident** | Someone using the public site, typically living in (or connected to a unit in) Camella Homes Lipa. |
 | **Proponent** | Research-team member. In the database this role is stored as `admin`. |
 | **Superadmin** | Team member who can invite, approve, remove, and rotate the access code. |
 | **Adviser** | Academic adviser role in the admin workspace. |

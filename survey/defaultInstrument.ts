@@ -90,7 +90,7 @@ const steps: StepDef[] = [
       {
         kind: 'intro',
         text:
-          'Imagine a website that Camella Homes Tibig residents could open on a phone or computer to do some HOA transactions from home. The following questions describe some things this website could do. Please tell us how likely you would be to use each one. There are no right or wrong answers.',
+          'Imagine a website that Camella Homes Lipa residents could open on a phone or computer to do some HOA transactions from home. The following questions describe some things this website could do. Please tell us how likely you would be to use each one. There are no right or wrong answers.',
       },
     ],
     review: { code: 'F', title: 'Feature interest' },

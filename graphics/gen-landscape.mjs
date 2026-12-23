@@ -26,7 +26,7 @@ const grad=(s,a='150')=>`<print-gradient stops="${s}" angle="${a}" warp="0.08" g
 const V={};
 
 V['fb-qr-1-emerald']=head+C('#0C4A2C',`${grad('0:#1E8453, 0.45:#13693F, 1:#0A3F25')}
-<img class="logo" src="pic/logo-dark.svg" style="left:48px;top:31px"><p class="t eyebrow" style="left:144px;color:${AM}" data-step="3">Resident survey · Camella Homes Tibig</p>
+<img class="logo" src="pic/logo-dark.svg" style="left:48px;top:31px"><p class="t eyebrow" style="left:144px;color:${AM}" data-step="3">Resident survey · Camella Homes Lipa</p>
 <h1 class="t head" style="left:48px;top:122px;font-size:96px;line-height:1.1;color:${BO}" data-step="3">Scan to share<br><span style="color:${AM}">what you need.</span></h1>
 <p class="t" style="left:48px;top:356px;width:700px;font-size:44px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:${BO}" data-step="3">Help us decide what to build.</p>
 ${facts(48,AM,BO)}
@@ -38,14 +38,14 @@ V['fb-qr-2-light']=head+C(BO,`
 <div style="position:absolute;left:48px;top:48px;width:520px;height:575px;border-radius:20px;background:${EM}" data-step="2"></div>
 <div class="qr" style="left:108px;top:88px;width:400px;height:400px" data-step="4"></div>
 <div class="t pill" style="left:108px;top:524px;width:400px;background:${AM};color:${OA}" data-step="4">Scan to start the survey</div>
-<img class="logo" src="pic/logo-light.svg" style="left:620px;top:31px"><p class="t eyebrow" style="left:716px;color:${EM}" data-step="3">Resident survey · Camella Homes Tibig</p>
+<img class="logo" src="pic/logo-light.svg" style="left:620px;top:31px"><p class="t eyebrow" style="left:716px;color:${EM}" data-step="3">Resident survey · Camella Homes Lipa</p>
 <h1 class="t head" style="left:620px;top:124px;font-size:76px;line-height:1.1;color:${EM}" data-step="3">Scan to share<br><span style="color:${EM}">what you need.</span></h1>
 <p class="t" style="left:620px;top:308px;width:620px;font-size:44px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:${EM}" data-step="3">Help us decide what to build.</p>
 ${facts(620,EM,EM,[0,120,290])}
 <p class="t sm" style="left:620px;top:580px;width:620px;color:${EM}" data-step="4"><b>Open your phone camera</b> and point it at the code.</p>`,0.06);
 
 V['fb-qr-3-dark']=head+C(BK,`${grad('0:#0f3a24, 0.5:#0A0C0F, 1:#0A0C0F','60')}
-<img class="logo" src="pic/logo-dark.svg" style="left:48px;top:31px"><p class="t eyebrow" style="left:144px;color:${AM}" data-step="3">Resident survey · Camella Homes Tibig</p>
+<img class="logo" src="pic/logo-dark.svg" style="left:48px;top:31px"><p class="t eyebrow" style="left:144px;color:${AM}" data-step="3">Resident survey · Camella Homes Lipa</p>
 <h1 class="t head" style="left:48px;top:112px;font-size:88px;line-height:1.1;color:${BO}" data-step="3">Scan to share<br><span style="color:${AM}">what you need.</span></h1>
 <p class="t" style="left:48px;top:314px;width:700px;font-size:44px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:${BO}" data-step="3">Help us decide what to build.</p>
 <div class="rule" style="left:48px;width:660px;top:388px;background:rgba(229,235,232,.28)"></div>
@@ -62,7 +62,7 @@ V['fb-qr-3-dark']=head+C(BK,`${grad('0:#0f3a24, 0.5:#0A0C0F, 1:#0A0C0F','60')}
 <p class="t sm" style="left:816px;top:558px;width:400px;color:${BO};opacity:.9" data-step="4">Open your phone camera and point it at the code.</p>`,0.1);
 
 V['fb-qr-4-numeral']=head+C('#0C4A2C',`${grad('0:#1E8453, 0.5:#13693F, 1:#0A3F25')}
-<img class="logo" src="pic/logo-dark.svg" style="left:48px;top:31px"><p class="t eyebrow" style="left:144px;color:${AM}" data-step="3">Resident survey · Camella Homes Tibig</p>
+<img class="logo" src="pic/logo-dark.svg" style="left:48px;top:31px"><p class="t eyebrow" style="left:144px;color:${AM}" data-step="3">Resident survey · Camella Homes Lipa</p>
 <div class="t" style="left:32px;top:112px;font-size:400px;line-height:.8;font-weight:700;letter-spacing:-.06em;color:${AM}" data-step="3">13</div>
 <div class="t" style="left:450px;top:124px;width:370px;color:${BO}" data-step="3"><b class="b" style="font-size:64px;color:${BO};letter-spacing:-.025em;line-height:1.04">Scan to<br>share what<br><span style="color:${AM}">you need.</span></b></div>
 <p class="t" style="left:450px;top:344px;width:370px;font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:${BO}" data-step="3">Help us decide what to build.</p>
@@ -72,7 +72,7 @@ V['fb-qr-4-numeral']=head+C('#0C4A2C',`${grad('0:#1E8453, 0.5:#13693F, 1:#0A3F25
 ${cam(842,BO)}${base('rgba(229,235,232,.7)')}`);
 
 V['fb-qr-5-amber']=head+C(AM,`${grad('0:#FFD94A, 0.6:#FECA09, 1:#F5B800','140')}
-<img class="logo" src="pic/logo-light.svg" style="left:48px;top:31px;background:#E5EBE8;border-radius:16px;padding:6px"><p class="t eyebrow" style="left:144px;color:${EM}" data-step="3">Resident survey · Camella Homes Tibig</p>
+<img class="logo" src="pic/logo-light.svg" style="left:48px;top:31px;background:#E5EBE8;border-radius:16px;padding:6px"><p class="t eyebrow" style="left:144px;color:${EM}" data-step="3">Resident survey · Camella Homes Lipa</p>
 <h1 class="t head" style="left:48px;top:122px;font-size:96px;line-height:1.1;color:${OA}" data-step="3">Scan to share<br><span style="color:${EM}">what you need.</span></h1>
 <p class="t" style="left:48px;top:356px;width:700px;font-size:44px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:${OA}" data-step="3">Help us decide what to build.</p>
 ${['13 steps','11–13 minutes','English · Tagalog','Anonymous'].map((t,i)=>`<div class="t pill" style="left:${48+(i%2)*350}px;top:${420+Math.floor(i/2)*76}px;width:330px;background:${EM};color:${BO}" data-step="4">${t}</div>`).join('')}

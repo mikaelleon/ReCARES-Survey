@@ -18,7 +18,7 @@ I'm Hoxan, and I will explain the resident side of the system, which is the surv
 
 The survey is part of the public website, which also explains the study and its goals, and it takes about eleven to thirteen minutes to complete. It begins with a welcome screen where a resident can start a new response or resume a draft saved on the same device, and if the device has already submitted a response, the screen shows a warning so that a second person in the same household does not assume they are replacing the first response, although a different person may continue.
 
-The next screen is consent and eligibility, which has two required checkboxes. The first confirms that the resident agrees to take part, and the second confirms that the resident is at least 18 years old and owns, rents, or lives in a home in Camella Homes Tibig. The numbered questions appear only after both boxes are ticked, and a resident who does not agree or does not qualify can use one of two links below the checkboxes to reach a thank-you page, in which case no answers are recorded.
+The next screen is consent and eligibility, which has two required checkboxes. The first confirms that the resident agrees to take part, and the second confirms that the resident is at least 18 years old and owns, rents, or lives in a home in Camella Homes Lipa. The numbered questions appear only after both boxes are ticked, and a resident who does not agree or does not qualify can use one of two links below the checkboxes to reach a thank-you page, in which case no answers are recorded.
 
 ## 3. The thirteen steps
 

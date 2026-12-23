@@ -49,7 +49,7 @@ ${cols}`);}
 { V['n2-disc']=head+paper(`
 <print-gradient class="field overprint" stops="0:#2A9A63, 0.5:#0F5A35, 1:#06180F" angle="60" warp="0.06" grain="0.09" coarse="1.6" style="left:760px;top:-150px;width:820px;height:820px;border-radius:50%" data-step="2"></print-gradient>
 <img class="logo" src="pic/logo-light.svg" style="left:48px;top:40px" data-step="4">
-<p class="t m ink-solid" style="left:150px;top:44px;width:640px;font-size:20px;line-height:1.4;font-weight:700" data-step="4">Resident Centered Accessible Requests<br>and Everyday Services</p>
+<p class="t m ink-solid" style="left:150px;top:44px;width:640px;font-size:20px;line-height:1.4;font-weight:700" data-step="4">Resident Centered Accessible Requests<br>and Essential Services</p>
 <p class="t m" style="left:150px;top:102px;width:640px;font-size:20px;line-height:1.4;color:var(--hot)" data-step="4">${SUB}</p>
 <h1 class="t words grot-x ink-solid" style="left:48px;top:150px;font-size:84px" data-step="3">${T1}
 <span style="color:var(--hot)">${T2}</span></h1>

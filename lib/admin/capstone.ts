@@ -4,8 +4,8 @@
  */
 
 export const CAPSTONE = {
-  title: 'ReCARES: Resident Centered Assistance for Reporting and Emergency System',
-  subtitle: 'A Web-Based Subdivision Community Safety, Resident Services, and Incident Reporting Platform for Camella Homes Tibig',
+  title: 'ReCARES: Resident Centered Accessible Requests and Essential Services',
+  subtitle: 'A Web-Based Subdivision Community Safety, Resident Services, and Incident Reporting Platform for Camella Homes Lipa',
   program: 'Bachelor of Science in Information Technology',
   college: 'College of Information Technology, Entertainment, and Communication',
   university: 'University of Batangas – Lipa City',

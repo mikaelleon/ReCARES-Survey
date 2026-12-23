@@ -12,14 +12,14 @@ export interface ProjectObjective {
 }
 
 export const PROJECT_OBJECTIVES: ProjectObjective[] = [
-  { id: "O-GEN", label: "Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Tibig HOA", paperRef: "1.3 general objective (aim of the study)" },
+  { id: "O-GEN", label: "Propose and develop ReCARES, an accessible resident services platform (digital accessibility) for Camella Homes Lipa HOA", paperRef: "1.3 general objective (aim of the study)" },
   { id: "O1", label: "Analyze accessibility standards and RA 7277, digital access and readiness of residents, RBAC, data privacy (RA 10173), ID validation and geographic notification", paperRef: "1.3, Objective 1" },
   { id: "O2.1", label: "Accessible resident service portal: online forms, requests, status tracking, accessible version, delegated submission, tenant forms", paperRef: "1.3, Objective 2.1" },
   { id: "O2.2", label: "Online registration with ID upload, locally trained document check, Board verification queue, privacy disclosure and retention rule", paperRef: "1.3, Objective 2.2" },
   { id: "O2.3", label: "Visitor and worker pre-registration with a credential Security can look up", paperRef: "1.3, Objective 2.3" },
   { id: "O2.4", label: "Street and event closure permit with allowed-hours check, approval, phase-wide notice and rerouting map", paperRef: "1.3, Objective 2.4" },
   { id: "O2.5", label: "Official announcement channel, role-based access control and association dashboard", paperRef: "1.3, Objective 2.5" },
-  { id: "O3", label: "Propose and implement the platform to Camella Homes Tibig HOA as primary client", paperRef: "1.3, Objective 3" },
+  { id: "O3", label: "Propose and implement the platform to Camella Homes Lipa HOA as primary client", paperRef: "1.3, Objective 3" },
   { id: "O4", label: "Evaluate adherence to ISO/IEC 25010 (functional suitability, performance, usability, security)", paperRef: "1.3, Objective 4" },
   { id: "O5", label: "Assess usability through UAT with the System Usability Scale (SUS)", paperRef: "1.3, Objective 5" },
   { id: "O-ROUTE", label: "Routing and comparison groups", paperRef: "Not numbered in the paper; supports section 3.3 Table 1 (screening and profile defines comparison groups)" },

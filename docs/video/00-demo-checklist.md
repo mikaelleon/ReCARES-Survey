@@ -25,7 +25,7 @@
 ## 2. Everything we must showcase
 
 ### Opening and architecture (Kim)
-- [ ] Project title, group name, members, University of Batangas Lipa, Camella Homes Tibig
+- [ ] Project title, group name, members, University of Batangas Lipa, Camella Homes Lipa
 - [ ] The hosted public URL in the address bar (**confirm** `https://recares-survey.web.app`, taken from the Firebase project id `recares-survey`)
 - [ ] Architecture diagram: Next.js static export → Firebase Hosting; Firebase Auth; Firestore
 - [ ] Roles: Resident, Proponent, Adviser, Superadmin

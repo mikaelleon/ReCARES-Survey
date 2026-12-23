@@ -54,7 +54,7 @@ const MESSAGE_TEMPLATES: { label: string; status: SurveyWindowStatus; text: stri
   {
     label: 'Thank you',
     status: 'closed',
-    text: 'Our needs assessment is now closed. Thank you to every resident of Camella Homes Tibig who took part.',
+    text: 'Our needs assessment is now closed. Thank you to every resident of Camella Homes Lipa who took part.',
   },
 ];
 
@@ -826,7 +826,7 @@ export function SurveyControlPanel() {
                       {effective === 'open' ? (
                         <>
                           <p className="survey-preview__body">
-                            The survey takes about 15 to 20 minutes. Your answers are anonymous.
+                            The survey takes at least 15 minutes. Your answers are anonymous.
                           </p>
                           <span className="survey-preview__btn">Start the survey</span>
                         </>

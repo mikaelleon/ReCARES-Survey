@@ -233,7 +233,7 @@ export function buildEvidenceSummary(records: SampleRecord[]): EvidenceSummary {
   const topFeature = features[0];
   const topProblem = problems[0];
   const intro = [
-    `This report summarises what ${n} ${n === 1 ? 'resident' : 'residents'} of Camella Homes Tibig told the study in the Resident Needs Assessment Survey. The survey is the study's evidence for two things: the problems residents face when dealing with the HOA, and which features of ReCARES are worth building first.`,
+    `This report summarises what ${n} ${n === 1 ? 'resident' : 'residents'} of Camella Homes Lipa told the study in the Resident Needs Assessment Survey. The survey is the study's evidence for two things: the problems residents face when dealing with the HOA, and which features of ReCARES are worth building first.`,
     `Each chart in the report is explained in the same four steps: what it shows, what it proves, why that matters to residents, and what it means for planning the system. The charts are numbered so each explanation can be matched to its figure.`,
     `In short: ${[
       hours?.n && visits?.n ? `${positive(visits)}% of residents must visit the office in person even for simple matters` : '',

@@ -30,7 +30,7 @@ Likert counts per live category: B 3, F 7, S 3, P 3, C 2, R 2, H 2, T 2, AC 2. T
 ### 2.1 Respondent journey
 
 1. **Welcome**: introduction, start or resume a draft saved on this device.
-2. **Consent and eligibility**: two required checkboxes (agree to take part; confirm 18 or older and a Camella Homes Tibig owner, tenant or household member).
+2. **Consent and eligibility**: two required checkboxes (agree to take part; confirm 18 or older and a Camella Homes Lipa owner, tenant or household member).
 3. **Steps 1 to 13**: the numbered survey. Required items carry an asterisk.
 4. **Review**: summary of answers, then submit.
 5. **Thank you**: confirmation, with the optional interview note for those who opted in.

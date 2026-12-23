@@ -44,7 +44,7 @@ Pilot hypothesis: a typical respondent finishes in 35 minutes or less. Placehold
 
 ## 3. Who to recruit
 
-3 to 5 people per type, so about 25 to 30 people. Residents of Camella Homes Tibig only. Not the proponents. Spread across phases.
+3 to 5 people per type, so about 25 to 30 people. Residents of Camella Homes Lipa only. Not the proponents. Spread across phases.
 
 | Group | Minimum |
 | --- | --- |

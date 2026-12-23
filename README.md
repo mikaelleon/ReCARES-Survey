@@ -1,6 +1,6 @@
 # ReCARES Survey
 
-**ReCARES** (Resident Centered Assistance for Reporting and Emergency System) is a **needs-assessment website** for residents of **Camella Homes Tibig, Lipa City**.
+**ReCARES** (Resident Centered Accessible Requests and Essential Services) is a **needs-assessment website** for residents of **Camella Homes Lipa, Lipa City**.
 
 It is a capstone project by fourth-year Information Technology students at the **University of Batangas, Lipa Campus**. The team is studying whether a future reporting-and-emergency system would help this community.
 
@@ -45,7 +45,7 @@ If a word is unfamiliar, open the [glossary](docs/glossary.md).
 **Resident site**
 
 - Plain-language homepage: purpose, goals, FAQ, contact form.
-- A **branching 13-step survey** (about 11 to 13 minutes) with a two-checkbox consent and eligibility gate, a review screen, and a thank-you page. Details: [The survey](docs/survey.md).
+- A **branching 13-step survey** (at least 15 minutes) with a two-checkbox consent and eligibility gate, a review screen, and a thank-you page. Details: [The survey](docs/survey.md).
 - **English / Tagalog toggle** on every survey screen. Only the displayed text changes; stored answers stay in English so analysis is consistent.
 - **Open problem discovery** that covers water supply or interruptions, power, garbage, lights, roads and drainage, noise, parking, security, permits, pets, common areas, and neighbor disputes.
 - **Drafts stay on the resident’s device.** Answers go online only on **submit**. A “Leave the survey” dialog lets residents keep or erase their local draft.
@@ -221,6 +221,6 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## Academic note and license
 
-Nothing on this site represents an established partnership with the Camella Homes Tibig Homeowners Association. The team is assessing whether a future system would be useful **before** it is designed or built. Individual survey answers are not sent to the HOA as household reports.
+Nothing on this site represents an established partnership with the Camella Homes Lipa Homeowners Association. The team is assessing whether a future system would be useful **before** it is designed or built. Individual survey answers are not sent to the HOA as household reports.
 
 There is no open-source license file in this repository. Treat the code and survey instrument as **the student team’s academic work** unless the team publishes other terms.

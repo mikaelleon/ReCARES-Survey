@@ -143,7 +143,7 @@ export function FactsNotice() {
     >
       <Fact
         title="Time needed"
-        body="About 15 to 20 minutes. You can stop and continue later on the same device."
+        body="At least 15 minutes. You can stop and continue later on the same device."
       />
       <Fact title="Your choice" body="Taking part is voluntary." />
       <Fact title="Private" body="Your name is not attached to your survey answers." />

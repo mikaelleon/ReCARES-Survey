@@ -8,21 +8,21 @@ export const CONSENT_NOTICE_VERSION = '2026-12-20';
  */
 export const COPY = {
   welcomeIntro:
-    'This survey is part of a capstone study by **BSIT students of the University of Batangas, Lipa Campus**. The study looks at how online services could make everyday transactions easier for residents of Camella Homes Tibig, including residents who find it hard to visit the HOA office. The study team is exploring a possible collaboration with the Homeowners Association. This is a **student survey and is not an official HOA survey**.',
-  welcomeTime: 'The survey takes about **15 to 20 minutes**. Your answers are anonymous.',
+    'This survey is part of a capstone study by **BSIT students of the University of Batangas, Lipa Campus**. The study looks at how online services could make everyday transactions easier for residents of Camella Homes Lipa, including residents who find it hard to visit the HOA office. The study team is exploring a possible collaboration with the Homeowners Association. This is a **student survey and is not an official HOA survey**.',
+  welcomeTime: 'The survey takes **at least 15 minutes**. Your answers are anonymous.',
   alreadySent:
     'A response was already sent from this device. Continue only if you are a different person. This reminder cannot block a second response.',
   resume: 'Your answers so far are saved on this device. Starting the survey again erases them.',
   reconsent:
     'The data privacy notice was updated after you saved these answers. Please read it and confirm both statements again to continue. Your answers are kept.',
-  welcomeSummary: 'This survey is a capstone study by fourth-year Information Technology students of the University of Batangas, Lipa Campus. It takes about **15 to 20 minutes** to complete.',
+  welcomeSummary: 'This survey is a capstone study by fourth-year Information Technology students of the University of Batangas, Lipa Campus. It takes **at least 15 minutes** to complete.',
   welcomePoint1: 'Taking part is **voluntary**, and you may stop at any time before you send your answers.',
   welcomePoint2: 'The survey questions do not ask for your name or any contact details.',
   welcomePoint3: 'The survey does ask for your **age group** and whether you have a **disability**, which the law treats as sensitive information, and you may choose "Prefer not to say" for either one.',
   welcomePoint4: 'Only the research team and its adviser can see individual answers, and the results are reported as totals, which may be shared with the Homeowners Association.',
   welcomePoint5: 'Leaving contact details for a follow-up interview is **optional**, and they are kept separate from your answers.',
   consentAgree: 'I have read the summary above and agree to take part, in accordance with the Data Privacy Act of 2012 (Republic Act No. 10173).',
-  consentEligible: 'I am at least 18 years old and live in a home in Camella Homes Tibig, owned or rented.',
+  consentEligible: 'I am at least 18 years old and live in a home in Camella Homes Lipa, owned or rented.',
   privacyMore: 'Read the full data privacy notice',
   privacyTitle: 'Data privacy notice',
   privacyPurpose: '**Why we ask.** This survey is for a capstone study by fourth-year Information Technology students. We use your answers only for this study, with your consent, under the Data Privacy Act of 2012 (Republic Act No. 10173).',
@@ -36,7 +36,7 @@ export const COPY = {
 
   thanksTitle: 'Thank you for taking part.',
   thanksLead:
-    'Your response was **submitted and saved**. Thank you for giving your time to this study. Every answer helps us understand what **Camella Homes Tibig residents** need most.',
+    'Your response was **submitted and saved**. Thank you for giving your time to this study. Every answer helps us understand what **Camella Homes Lipa residents** need most.',
   thanksInterview:
     'Your interview interest was **saved separately** from your survey answers. We will **email you ahead of time** before scheduling anything.',
   nextTitle: 'What happens next',
@@ -62,23 +62,23 @@ export const COPY = {
 
 export const COPY_FIL: Record<string, string> = {
   [COPY.welcomeIntro]:
-    'Ang survey na ito ay bahagi ng capstone study ng mga **mag-aaral ng BSIT ng University of Batangas, Lipa Campus**. Tinitingnan ng pag-aaral kung paano mapapadali ng mga online na serbisyo ang pang-araw-araw na transaksyon ng mga residente ng Camella Homes Tibig, kasama ang mga residenteng nahihirapang pumunta sa opisina ng HOA. Sinusuri ng grupo ang posibleng pakikipagtulungan sa Homeowners Association. Ito ay **survey ng mga mag-aaral at hindi opisyal na survey ng HOA**.',
+    'Ang survey na ito ay bahagi ng capstone study ng mga **mag-aaral ng BSIT ng University of Batangas, Lipa Campus**. Tinitingnan ng pag-aaral kung paano mapapadali ng mga online na serbisyo ang pang-araw-araw na transaksyon ng mga residente ng Camella Homes Lipa, kasama ang mga residenteng nahihirapang pumunta sa opisina ng HOA. Sinusuri ng grupo ang posibleng pakikipagtulungan sa Homeowners Association. Ito ay **survey ng mga mag-aaral at hindi opisyal na survey ng HOA**.',
   [COPY.welcomeTime]:
-    'Tumatagal ang survey nang humigit-kumulang **15 hanggang 20 minuto**. Anonymous ang iyong mga sagot.',
+    'Tumatagal ang survey nang **hindi bababa sa 15 minuto**. Anonymous ang iyong mga sagot.',
   [COPY.alreadySent]:
     'May naipadala nang sagot mula sa device na ito. Magpatuloy lamang kung ibang tao ka. Hindi hinaharang ng paalalang ito ang pangalawang sagot.',
   [COPY.reconsent]:
     'Na-update ang paunawa sa pagkapribado ng datos matapos mong i-save ang mga sagot na ito. Pakibasa ito at kumpirmahing muli ang dalawang pahayag upang makapagpatuloy. Mananatili ang iyong mga sagot.',
   [COPY.resume]:
     'Ang mga sagot mo sa ngayon ay nase-save sa device na ito. Ang pagsisimulang muli ng survey ay magbubura sa mga ito.',
-  [COPY.welcomeSummary]: 'Ang survey na ito ay capstone study ng mga fourth-year na estudyante ng Information Technology ng University of Batangas, Lipa Campus. Aabot ito ng mga **15 hanggang 20 minuto**.',
+  [COPY.welcomeSummary]: 'Ang survey na ito ay capstone study ng mga fourth-year na estudyante ng Information Technology ng University of Batangas, Lipa Campus. Aabot ito ng **hindi bababa sa 15 minuto**.',
   [COPY.welcomePoint1]: '**Kusang-loob** ang pagsali, at puwede kayong huminto anumang oras bago ninyo ipadala ang inyong mga sagot.',
   [COPY.welcomePoint2]: 'Hindi hinihingi ng mga tanong ng survey ang inyong pangalan o anumang contact details.',
   [COPY.welcomePoint3]: 'Tinatanong ng survey ang inyong **age group** at kung mayroon kayong **kapansanan**, na itinuturing ng batas na sensitibong impormasyon, at maaari ninyong piliin ang "Mas gusto kong hindi sabihin" sa alinman sa dalawa.',
   [COPY.welcomePoint4]: 'Tanging ang research team at ang adviser nito ang makakakita ng bawat sagot, at iniuulat ang resulta bilang kabuuang bilang na maaaring ibahagi sa Homeowners Association.',
   [COPY.welcomePoint5]: '**Opsyonal** ang pag-iwan ng contact details para sa follow-up interview, at itinatabi ang mga ito nang hiwalay sa inyong mga sagot.',
   [COPY.consentAgree]: 'Nabasa ko ang buod sa itaas at sumasang-ayon akong sumali, ayon sa Data Privacy Act of 2012 (Republic Act No. 10173).',
-  [COPY.consentEligible]: 'Ako ay hindi bababa sa 18 taong gulang at nakatira sa isang bahay sa Camella Homes Tibig, pagmamay-ari man o inuupahan.',
+  [COPY.consentEligible]: 'Ako ay hindi bababa sa 18 taong gulang at nakatira sa isang bahay sa Camella Homes Lipa, pagmamay-ari man o inuupahan.',
   [COPY.privacyMore]: 'Basahin ang buong data privacy notice',
   [COPY.privacyTitle]: 'Paunawa tungkol sa Data Privacy',
   [COPY.privacyPurpose]: '**Layunin at pahintulot.** Ang survey na ito ay bahagi ng capstone study ng mga fourth-year na estudyante ng Information Technology. Ang inyong mga sagot ay gagamitin lamang para sa pag-aaral na ito, nang may inyong pahintulot at alinsunod sa Data Privacy Act of 2012 (Republic Act No. 10173).',
@@ -92,7 +92,7 @@ export const COPY_FIL: Record<string, string> = {
 
   [COPY.thanksTitle]: 'Salamat sa iyong pakikilahok.',
   [COPY.thanksLead]:
-    'Ang sagot mo ay **naisumite at nai-save na**. Salamat sa oras na inilaan mo sa pag-aaral na ito. Bawat sagot ay tumutulong sa amin na maunawaan kung ano ang pinakakailangan ng mga **residente ng Camella Homes Tibig**.',
+    'Ang sagot mo ay **naisumite at nai-save na**. Salamat sa oras na inilaan mo sa pag-aaral na ito. Bawat sagot ay tumutulong sa amin na maunawaan kung ano ang pinakakailangan ng mga **residente ng Camella Homes Lipa**.',
   [COPY.thanksInterview]:
     'Ang iyong interes sa panayam ay **hiwalay na nai-save** sa iyong mga sagot sa survey. **Mag-eemail kami nang maaga** bago magtakda ng anumang iskedyul.',
   [COPY.nextTitle]: 'Ano ang susunod na mangyayari',

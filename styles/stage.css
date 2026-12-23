@@ -45,59 +45,6 @@ html:has(.stage) body {
   }
 }
 
-/* --- Photo: wider than the screen, so there is somewhere to drift ---------------- */
-.stage__photo {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: -2;
-  aspect-ratio: 4 / 3;
-  min-width: 125%;
-  will-change: transform;
-  pointer-events: none;
-}
-
-.stage__photo picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.stage__photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 100%;
-}
-
-/* Four shots of one court, stacked: day, dusk, night, dawn. At rest the theme shows one.
-   Changing theme plays two crossfades through the shot in between (FenceStage). */
-.stage__shot {
-  position: absolute;
-  inset: 0;
-  display: block;
-  opacity: 0;
-}
-
-[data-theme='light'] .stage__shot--day,
-[data-theme='dark'] .stage__shot--night {
-  opacity: 1;
-}
-
-.stage::after {
-  /* Settles the bright sky, and gives the nav and the controls something to sit on. */
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(120% 90% at 62% 40%, transparent 55%, rgba(4, 18, 10, 0.22) 100%),
-    linear-gradient(0deg, rgba(4, 18, 10, 0.4), transparent 20%);
-}
-
 /* --- Track ------------------------------------------------------------------------ */
 .stage__track {
   position: absolute;
@@ -388,11 +335,23 @@ html:has(.stage) body {
   gap: 16px;
 }
 
-.goal__stamp {
+.goal__icon {
+  --goal-on-from: #ffcb0a;
+  --goal-on-to: #ffe57a;
+  --goal-leaf-from: #1f7a4c;
+  --goal-leaf-to: #0f4a2e;
+  --goal-ink: #14231b;
   flex: none;
   width: 88px;
-  height: auto;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18)) drop-shadow(0 3px 6px rgb(0 0 0 / 0.14));
+  height: 88px;
+}
+
+[data-theme='dark'] .goal__icon {
+  --goal-on-from: #ebcb68;
+  --goal-on-to: #b99c45;
+  --goal-leaf-from: #3c9b6b;
+  --goal-leaf-to: #1f6343;
+  --goal-ink: #ede9df;
 }
 
 @media (max-width: 480px) {
@@ -400,8 +359,9 @@ html:has(.stage) body {
     gap: 12px;
   }
 
-  .goal__stamp {
+  .goal__icon {
     width: 72px;
+    height: 72px;
   }
 }
 
@@ -649,10 +609,6 @@ html:has(.stage) body {
   .faq__q {
     transition: none;
   }
-
-  .stage__photo {
-    transform: none !important;
-  }
 }
 
 /* Big screens: the same notices, larger, so the fence is not mostly empty photo. */
@@ -682,8 +638,8 @@ html:has(.stage) body {
 
 /* ==========================================================================
    Phone: an ordinary page you scroll down.
-   A photo first screen with the question and one button; then one continuous sheet
-   of paper that slides up over the fixed photo, its sections ruled apart by hairlines.
+   A drawn first screen with the question and one button; then the sections of the sheet,
+   each opened by a band of the same drawing with its numeral.
    Same markup as the fence (Notice, StageCell); only what it looks like changes here.
    FenceStage reads window scroll instead of the track.
    ========================================================================== */
@@ -701,19 +657,6 @@ html:has(.stage) body {
     min-height: calc(100vh - var(--nav-h));
     min-height: calc(100dvh - var(--nav-h));
     overflow: visible;
-  }
-
-  .stage__photo {
-    position: fixed;
-    inset: 0;
-    min-width: 0;
-    aspect-ratio: auto;
-    transform: none !important;
-    will-change: auto; /* it never drifts here */
-  }
-
-  .stage::after {
-    position: fixed;
   }
 
   .stage__track {
@@ -790,13 +733,6 @@ html:has(.stage) body {
     padding-bottom: 32px;
   }
 
-  /* The first section after the photo is the top edge of the sheet. */
-  .stage__panel[data-section='about'] .stage__cell:first-child .notice {
-    border-top: 0;
-    border-radius: 20px 20px 0 0;
-    box-shadow: 0 -6px 24px rgba(4, 18, 10, 0.28);
-  }
-
   .stage .notice__title {
     font-size: 24px;
     line-height: 1.2;
@@ -838,33 +774,31 @@ html:has(.stage) body {
     padding-bottom: calc(var(--widget-clear) + 20px);
   }
 
-  /* --- First screen: the photo, the question, one button ------------------------------- */
+  /* --- First screen: the drawing, the question, one button ----------------------------- */
+  .stage {
+    background: var(--ps-ground);
+  }
+
   .stage__panel[data-section='survey'] .stage__cell {
     display: flex;
-    /* The sheet's top edge shows below it: there is more, and it scrolls. */
+    /* The next section's band shows below it: there is more, and it scrolls. */
     min-height: calc(100vh - var(--nav-h) - 72px);
     min-height: calc(100dvh - var(--nav-h) - 72px);
   }
 
   .stage__panel[data-section='survey'] .stage__hang {
     display: flex;
+    flex-direction: column;
   }
 
   .stage .hero-notice {
-    flex: 1;
-    background: linear-gradient(
-      to top,
-      rgba(4, 18, 10, 0.88) 0%,
-      rgba(4, 18, 10, 0.78) 55%,
-      rgba(4, 18, 10, 0) 100%
-    );
+    flex: none;
+    background: var(--ps-ground);
     border-top: 0;
-    --notice-pad-top: 120px;
+    --notice-pad-top: 20px;
   }
 
   .stage .hero-notice .notice__paper {
-    flex: 1;
-    justify-content: flex-end;
     padding-bottom: 20px;
   }
 
@@ -955,10 +889,6 @@ html:has(.stage) body {
   --accent-hover: oklch(0.72 0.13 52);
 }
 
-[data-theme='dark'] .goal__stamp {
-  filter: saturate(0.8) brightness(0.92) drop-shadow(0 1px 1px rgb(0 0 0 / 0.18)) drop-shadow(0 3px 6px rgb(0 0 0 / 0.14));
-}
-
 /* Landing page colour corrections, both themes. Text on amber is a dark shade of the amber
    itself, hover keeps the same hue, and near-blacks are tinted toward the brand green. */
 body:has(.stage) {
@@ -1003,8 +933,9 @@ body:has(.stage) {
 }
 
 /* Wider than a phone, a drawn neighbourhood replaces the photo. It is one strip across all the
-   stops and scrolls with the notices, so each stop has its own sun. Made by
-   graphics/backgrounds/v3b-horizon/gen.mjs. Phones keep the photo. */
+   stops and scrolls with the notices, so each stop has its own sun and its numeral
+   (components/home/StageScene.tsx). The drawing and the grain tile are made by
+   graphics/backgrounds/v6-neoswiss/gen.mjs. Phones draw their own (PhoneScene.tsx). */
 .stage__scene {
   display: none;
 }
@@ -1023,30 +954,84 @@ body:has(.stage) {
     background-image: url('/images/landing/horizon-dark.svg');
   }
 
-  .stage__photo,
-  .stage::after {
-    display: none;
+  /* Film grain over the drawing and the numerals. */
+  .stage__scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/images/landing/grain.png');
+    mix-blend-mode: overlay;
+    opacity: 0.62;
   }
-}
 
-/* Each goal stamp has a paper version for the dark board and a swapped-colour one for light paper. */
-[data-theme='dark'] .goal__stamp--light,
-html:not([data-theme='dark']) .goal__stamp--dark {
-  display: none;
+  [data-theme='dark'] .stage__scene::after {
+    opacity: 0.42;
+  }
+
+  .stage__num {
+    position: absolute;
+    width: max-content;
+    font-size: 100px;
+    color: #14231b;
+    visibility: hidden; /* until it has a clear spot */
+  }
+
+  .stage__num[data-placed] {
+    visibility: visible;
+  }
+
+  .stage__num b {
+    display: block;
+    width: max-content;
+    padding-right: 0.045em;
+    font-size: 1em;
+    font-weight: 900;
+    font-stretch: 125%;
+    line-height: 0.74;
+    letter-spacing: -0.045em;
+  }
+
+  .stage__num span {
+    display: block;
+    width: max-content;
+    margin-top: 22px;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .stage__num span::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 4px;
+    margin-bottom: 8px;
+    background: #ffcb0a;
+  }
+
+  .stage__num[data-compact] span {
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  .stage__num[data-compact] span i {
+    display: block; /* breaks each line in two */
+  }
+
+  [data-theme='dark'] .stage__num {
+    color: #ede9df;
+  }
+
+  [data-theme='dark'] .stage__num span::before {
+    background: #e9c456;
+  }
 }
 
 /* Dark theme: ticks on the photo. */
 [data-theme='dark'] .stage__ticks i:not([data-on='true']) {
   background: rgba(255, 255, 255, 0.45);
-}
-
-@media (max-width: 699px) {
-  /* The sheet's lit top edge on a dark page. */
-  [data-theme='dark'] .stage__panel[data-section='about'] .stage__cell:first-child .notice {
-    box-shadow:
-      0 -1px 0 rgba(255, 255, 255, 0.12),
-      0 -6px 24px rgba(0, 0, 0, 0.5);
-  }
 }
 
 /* ==========================================================================
@@ -1066,10 +1051,6 @@ html:has(.stage[data-motion='off']) {
 
 .stage[data-motion='off'] .stage__track {
   scroll-behavior: auto;
-}
-
-.stage[data-motion='off'] .stage__photo {
-  will-change: auto;
 }
 
 /* Still on with motion off: a press easing back, and a new FAQ answer fading in. Both only
@@ -1141,3 +1122,140 @@ html:has(.stage[data-motion='off']) {
     padding-inline: 4px;
   }
 }
+
+/* ==========================================================================
+   The phone's drawing (components/home/PhoneScene.tsx): a first screen and a band per section.
+   ========================================================================== */
+.ps {
+  display: none;
+}
+
+@media (max-width: 699px) {
+  .ps {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .ps--hero {
+    flex: 1;
+    min-height: 250px;
+  }
+
+  .ps--band {
+    height: 176px;
+  }
+
+  .ps svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ps::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/images/landing/grain.png');
+    mix-blend-mode: overlay;
+    opacity: 0.62;
+  }
+
+  [data-theme='dark'] .ps::after {
+    opacity: 0.42;
+  }
+
+  .ps__num {
+    position: absolute;
+    left: 20px;
+    bottom: 27px;
+    color: #14231b;
+  }
+
+  .ps__num b {
+    display: block;
+    font-size: 104px;
+    font-weight: 900;
+    font-stretch: 125%;
+    line-height: 0.74;
+    letter-spacing: -0.045em;
+  }
+
+  .ps--hero .ps__num {
+    top: 28px;
+    bottom: auto;
+  }
+
+  .ps--hero .ps__num b {
+    font-size: 112px;
+  }
+
+  .ps__num span {
+    display: block;
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .ps__num span::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 4px;
+    margin-bottom: 8px;
+    background: #ffcb0a;
+  }
+
+  [data-theme='dark'] .ps__num {
+    color: #ede9df;
+  }
+
+  [data-theme='dark'] .ps__num span::before {
+    background: #e9c456;
+  }
+}
+
+.stage {
+  --ps-ground: #0f2b1f;
+}
+
+[data-theme='dark'] .stage {
+  --ps-ground: #08110c;
+}
+
+.ps-sky0 { stop-color: #e9e5d8; }
+.ps-sky1 { stop-color: #dee0cc; }
+.ps-sky2 { stop-color: #a9cbb0; }
+.ps-sky3 { stop-color: #3f9871; }
+.ps-sun0 { stop-color: #f6b900; }
+.ps-sun1 { stop-color: #ffd426; }
+.ps-sun2 { stop-color: #ffe886; }
+.ps-glow { stop-color: #ffe16b; }
+.ps-glow[offset='0'] { stop-opacity: 0.55; }
+.ps-far { fill: #4c9a75; }
+.ps-near { fill: #123a29; }
+.ps-tree { fill: #1f6b48; }
+.ps-ground { fill: #0f2b1f; }
+.ps-kerb, .ps-lit { fill: #ffcb0a; }
+.ps-door { fill: #bfd6c2; }
+
+[data-theme='dark'] .ps-sky0 { stop-color: #0d1410; }
+[data-theme='dark'] .ps-sky1 { stop-color: #122019; }
+[data-theme='dark'] .ps-sky2 { stop-color: #1b3a2c; }
+[data-theme='dark'] .ps-sky3 { stop-color: #2e6247; }
+[data-theme='dark'] .ps-sun0 { stop-color: #ebcb68; }
+[data-theme='dark'] .ps-sun1 { stop-color: #bfa04a; }
+[data-theme='dark'] .ps-sun2 { stop-color: #6e6a35; }
+[data-theme='dark'] .ps-glow { stop-color: #a8913c; }
+[data-theme='dark'] .ps-glow[offset='0'] { stop-opacity: 0.3; }
+[data-theme='dark'] .ps-far { fill: #224634; }
+[data-theme='dark'] .ps-near { fill: #08110c; }
+[data-theme='dark'] .ps-tree { fill: #10291c; }
+[data-theme='dark'] .ps-ground { fill: #08110c; }
+[data-theme='dark'] .ps-kerb { fill: #c9a43e; }
+[data-theme='dark'] .ps-lit { fill: #e9c456; }
+[data-theme='dark'] .ps-door { fill: #1e3d2d; }
