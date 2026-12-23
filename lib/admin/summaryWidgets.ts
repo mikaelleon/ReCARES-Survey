@@ -11,23 +11,24 @@ import {
 
 export const DEFAULT_SUMMARY_WIDGETS: string[] = [
   ...SUMMARY_PIE_IDS,
-  ...SUMMARY_FULL_IDS,
+  // The by-resident average is pinned only by choice.
+  ...SUMMARY_FULL_IDS.filter((id) => id !== 'comm-by-resident'),
   ...DEFAULT_EXTENDED_WIDGETS,
 ];
 
 export type WidgetTag =
-  | 'Resident Profile'
-  | 'Branch Coverage'
-  | 'Communication Quality'
-  | 'Feature Priority'
-  | 'Digital Access'
-  | 'Service Quality'
+  | 'Resident profile'
+  | 'Branch coverage'
+  | 'Feature interest'
+  | 'Feature priority'
+  | 'Digital access'
+  | 'Service quality'
   | 'Permits'
   | 'Accessibility'
-  | 'Open Discovery'
+  | 'Open discovery'
   | 'Privacy & AI'
   | 'Recruitment'
-  | 'Response Health';
+  | 'Response health';
 
 export type WidgetKind = 'pie' | 'hbar' | 'stat' | 'gauge' | 'composite';
 
@@ -40,18 +41,18 @@ export interface SummaryWidgetMeta {
 }
 
 function tagFor(id: string): WidgetTag {
-  if (id.startsWith('s2_') || id === 'comm-by-resident') return 'Communication Quality';
-  if (id === 'gated') return 'Branch Coverage';
-  return 'Resident Profile';
+  if (id.startsWith('s2_') || id === 'comm-by-resident') return 'Feature interest';
+  if (id === 'gated') return 'Branch coverage';
+  return 'Resident profile';
 }
 
 function descriptionFor(id: string, title: string): string {
   if (id === 'gated') return 'Which gated survey branches respondents actually saw.';
-  if (id === 'comm-by-resident') return 'Mean communication Likert score grouped by resident type.';
+  if (id === 'comm-by-resident') return 'Average likelihood of using four proposed features (v1), by resident type.';
   if (id.startsWith('s2_')) {
-    return `Distribution of answers for ${title.replace('Communication quality — ', '')}.`;
+    return `Distribution of answers for ${title}`;
   }
-  return `Breakdown of ${title.toLowerCase()}.`;
+  return 'Share of responses for each answer.';
 }
 
 const BASE_CATALOG: SummaryWidgetMeta[] = RESPONSE_QUESTIONS.map((q) => ({

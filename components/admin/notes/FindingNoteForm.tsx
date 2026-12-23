@@ -1,16 +1,15 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Select } from '@/components/ui/Select';
-import { Textarea } from '@/components/ui/Textarea';
-import { RESPONSE_QUESTION_OPTIONS } from '@/lib/admin/responseQuestions';
+import { QuestionWording } from '@/components/admin/notes/QuestionWording';
+import { Button, Select, TextInput, Textarea } from '@/components/admin/ui';
+import { RESPONSE_QUESTION_OPTIONS } from '@/lib/admin/questionIndex';
 import {
   FINDING_STATUS_LABELS,
   FINDING_STATUSES,
   FINDING_TAG_LABELS,
   FINDING_TAGS,
+  questionTitle,
   validateNoteInput,
   type FindingNoteInput,
   type FindingNoteRow,
@@ -18,27 +17,9 @@ import {
   type FindingTag,
 } from '@/lib/firebase/findingNotes';
 
-const TAG_OPTIONS = FINDING_TAGS.map((t) => FINDING_TAG_LABELS[t]);
-const STATUS_OPTIONS = FINDING_STATUSES.map((s) => FINDING_STATUS_LABELS[s]);
-const QUESTION_OPTIONS = RESPONSE_QUESTION_OPTIONS.map((q) => q.title);
-
-function tagFromLabel(label: string): FindingTag {
-  const hit = FINDING_TAGS.find((t) => FINDING_TAG_LABELS[t] === label);
-  return hit ?? 'theme';
-}
-
-function statusFromLabel(label: string): FindingStatus {
-  const hit = FINDING_STATUSES.find((s) => FINDING_STATUS_LABELS[s] === label);
-  return hit ?? 'draft';
-}
-
-function questionIdFromTitle(title: string): string {
-  return RESPONSE_QUESTION_OPTIONS.find((q) => q.title === title)?.id ?? '';
-}
-
-function questionTitleFromId(id: string): string {
-  return RESPONSE_QUESTION_OPTIONS.find((q) => q.id === id)?.title ?? '';
-}
+const TAG_OPTIONS = FINDING_TAGS.map((t) => ({ value: t, label: FINDING_TAG_LABELS[t] }));
+const STATUS_OPTIONS = FINDING_STATUSES.map((s) => ({ value: s, label: FINDING_STATUS_LABELS[s] }));
+const QUESTION_OPTIONS = RESPONSE_QUESTION_OPTIONS.map((q) => ({ value: q.id, label: q.title }));
 
 /**
  * Create / edit form for a finding note.
@@ -51,6 +32,7 @@ export function FindingNoteForm({
   busy,
   onSubmit,
   onCancel,
+  onDirtyChange,
 }: {
   mode: 'create' | 'edit';
   initial?: FindingNoteRow | null;
@@ -59,29 +41,44 @@ export function FindingNoteForm({
   busy: boolean;
   onSubmit: (input: FindingNoteInput) => Promise<void>;
   onCancel: () => void;
+  onDirtyChange: (dirty: boolean) => void;
 }) {
-  const [title, setTitle] = useState(initial?.title ?? '');
-  const [body, setBody] = useState(initial?.body ?? '');
-  const [tag, setTag] = useState<FindingTag>(initial?.tag ?? 'theme');
-  const [status, setStatus] = useState<FindingStatus>(initial?.status ?? 'draft');
-  const [questionId, setQuestionId] = useState(
-    initial?.questionId || presetQuestionId || RESPONSE_QUESTION_OPTIONS[0]?.id || '',
-  );
+  // The parent keys this form by note, so these initial values never need re-syncing.
+  const [start] = useState(() => ({
+    title: initial?.title ?? '',
+    body: initial?.body ?? '',
+    tag: (initial?.tag ?? 'theme') as FindingTag,
+    status: (initial?.status ?? 'draft') as FindingStatus,
+    questionId: initial?.questionId || presetQuestionId || '',
+  }));
+  const [title, setTitle] = useState(start.title);
+  const [body, setBody] = useState(start.body);
+  const [tag, setTag] = useState(start.tag);
+  const [status, setStatus] = useState(start.status);
+  const [questionId, setQuestionId] = useState(start.questionId);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const unlockOnly = Boolean(lockedFinal);
 
+  const dirty =
+    !unlockOnly &&
+    (title !== start.title ||
+      body !== start.body ||
+      tag !== start.tag ||
+      status !== start.status ||
+      questionId !== start.questionId);
   useEffect(() => {
-    setTitle(initial?.title ?? '');
-    setBody(initial?.body ?? '');
-    setTag(initial?.tag ?? 'theme');
-    setStatus(initial?.status ?? 'draft');
-    setQuestionId(
-      initial?.questionId || presetQuestionId || RESPONSE_QUESTION_OPTIONS[0]?.id || '',
-    );
-    setFieldErrors({});
-    setFormError(null);
-  }, [initial, presetQuestionId]);
+    onDirtyChange(dirty);
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty, onDirtyChange]);
+
+  const questionOptions =
+    questionId && !QUESTION_OPTIONS.some((o) => o.value === questionId)
+      ? [...QUESTION_OPTIONS, { value: questionId, label: questionTitle(questionId) }]
+      : QUESTION_OPTIONS;
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -112,13 +109,13 @@ export function FindingNoteForm({
   };
 
   return (
-    <form className="finding-note-form" onSubmit={(e) => void handleSubmit(e)}>
+    <form className="finding-note-form" onSubmit={(e) => void handleSubmit(e)} noValidate>
       {unlockOnly ? (
         <p className="finding-note-form__banner" role="status">
           This note is <strong>final</strong>. Revert to draft to edit title, body, tag, or question.
         </p>
       ) : null}
-      <Input
+      <TextInput
         id="finding-title"
         label="Title"
         value={title}
@@ -140,29 +137,33 @@ export function FindingNoteForm({
       <Select
         id="finding-tag"
         label="Tag"
+        placeholder={null}
         options={TAG_OPTIONS}
-        value={FINDING_TAG_LABELS[tag]}
-        onChange={(e) => setTag(tagFromLabel(e.target.value))}
+        value={tag}
+        onChange={(e) => setTag(e.target.value as FindingTag)}
         error={fieldErrors.tag ?? null}
         disabled={busy || unlockOnly}
       />
       <Select
         id="finding-question"
         label="Linked question"
-        options={QUESTION_OPTIONS}
-        value={questionTitleFromId(questionId)}
-        onChange={(e) => setQuestionId(questionIdFromTitle(e.target.value))}
+        placeholder="Choose a question"
+        options={questionOptions}
+        value={questionId}
+        onChange={(e) => setQuestionId(e.target.value)}
         error={fieldErrors.questionId ?? null}
         disabled={busy || unlockOnly}
       />
+      <QuestionWording questionId={questionId} />
       <Select
         id="finding-status"
         label="Status"
-        options={unlockOnly ? [FINDING_STATUS_LABELS.draft] : STATUS_OPTIONS}
-        value={unlockOnly ? FINDING_STATUS_LABELS.draft : FINDING_STATUS_LABELS[status]}
-        onChange={(e) => setStatus(statusFromLabel(e.target.value))}
+        placeholder={null}
+        options={unlockOnly ? STATUS_OPTIONS.slice(0, 1) : STATUS_OPTIONS}
+        value={unlockOnly ? 'draft' : status}
+        onChange={(e) => setStatus(e.target.value as FindingStatus)}
         error={fieldErrors.status ?? null}
-        disabled={busy}
+        disabled={busy || mode === 'create'}
         helperText={
           mode === 'create'
             ? 'New notes start as draft.'
@@ -175,10 +176,10 @@ export function FindingNoteForm({
         </p>
       ) : null}
       <div className="finding-note-form__actions">
-        <Button variant="secondary" type="button" onClick={onCancel} disabled={busy}>
+        <Button variant="secondary" onClick={onCancel} disabled={busy}>
           Cancel
         </Button>
-        <Button variant="primary" type="submit" loading={busy} disabled={busy}>
+        <Button type="submit" loading={busy}>
           {mode === 'create' ? 'Create note' : unlockOnly ? 'Revert to draft' : 'Save changes'}
         </Button>
       </div>

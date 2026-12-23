@@ -946,12 +946,7 @@ body:has(.stage) {
     position: absolute;
     inset: 0;
     z-index: 0;
-    pointer-events: none;
-    background: url('/images/landing/horizon-light.svg') left bottom / cover no-repeat;
-  }
-
-  [data-theme='dark'] .stage__scene {
-    background-image: url('/images/landing/horizon-dark.svg');
+    pointer-events: none; /* the suns and moons turn it back on (stage-sky.css) */
   }
 
   /* Film grain over the drawing and the numerals. */
@@ -1125,6 +1120,7 @@ html:has(.stage[data-motion='off']) {
 
 /* ==========================================================================
    The phone's drawing (components/home/PhoneScene.tsx): a first screen and a band per section.
+   Sky, sun, moon and house colours are in phone-sky.css.
    ========================================================================== */
 .ps {
   display: none;
@@ -1226,36 +1222,3 @@ html:has(.stage[data-motion='off']) {
 [data-theme='dark'] .stage {
   --ps-ground: #08110c;
 }
-
-.ps-sky0 { stop-color: #e9e5d8; }
-.ps-sky1 { stop-color: #dee0cc; }
-.ps-sky2 { stop-color: #a9cbb0; }
-.ps-sky3 { stop-color: #3f9871; }
-.ps-sun0 { stop-color: #f6b900; }
-.ps-sun1 { stop-color: #ffd426; }
-.ps-sun2 { stop-color: #ffe886; }
-.ps-glow { stop-color: #ffe16b; }
-.ps-glow[offset='0'] { stop-opacity: 0.55; }
-.ps-far { fill: #4c9a75; }
-.ps-near { fill: #123a29; }
-.ps-tree { fill: #1f6b48; }
-.ps-ground { fill: #0f2b1f; }
-.ps-kerb, .ps-lit { fill: #ffcb0a; }
-.ps-door { fill: #bfd6c2; }
-
-[data-theme='dark'] .ps-sky0 { stop-color: #0d1410; }
-[data-theme='dark'] .ps-sky1 { stop-color: #122019; }
-[data-theme='dark'] .ps-sky2 { stop-color: #1b3a2c; }
-[data-theme='dark'] .ps-sky3 { stop-color: #2e6247; }
-[data-theme='dark'] .ps-sun0 { stop-color: #ebcb68; }
-[data-theme='dark'] .ps-sun1 { stop-color: #bfa04a; }
-[data-theme='dark'] .ps-sun2 { stop-color: #6e6a35; }
-[data-theme='dark'] .ps-glow { stop-color: #a8913c; }
-[data-theme='dark'] .ps-glow[offset='0'] { stop-opacity: 0.3; }
-[data-theme='dark'] .ps-far { fill: #224634; }
-[data-theme='dark'] .ps-near { fill: #08110c; }
-[data-theme='dark'] .ps-tree { fill: #10291c; }
-[data-theme='dark'] .ps-ground { fill: #08110c; }
-[data-theme='dark'] .ps-kerb { fill: #c9a43e; }
-[data-theme='dark'] .ps-lit { fill: #e9c456; }
-[data-theme='dark'] .ps-door { fill: #1e3d2d; }

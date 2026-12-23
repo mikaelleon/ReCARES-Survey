@@ -1,0 +1,43 @@
+/* members: rules for this screen only. Tokens come from ../admin-theme.css.
+   Controls are styled by ../admin-controls.css. */
+
+/* ── Roster: one card, the same as every other admin panel ── */
+.admin-app.admin-app .members-page :is(.mem-list, .mem-state) {
+  box-sizing: border-box;
+  background: var(--adm-card);
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+  box-shadow: var(--adm-shadow);
+}
+
+.admin-app.admin-app .members-page .mem-list {
+  padding: 4px 20px;
+}
+
+.admin-app.admin-app .members-page .mem-state {
+  padding: 24px;
+}
+
+.admin-app .members-page .mem-row:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .admin-app.admin-app .members-page .mem-list {
+    padding: 4px 16px;
+  }
+}
+
+/* ── Drawers (portaled to body) ── */
+body:has(.members-page) .members-drawer .access-code-box {
+  background: var(--adm-card-2);
+  border-color: var(--adm-line);
+}
+
+body:has(.members-page) .members-drawer .access-code-box__value {
+  line-height: 1.3;
+}
+
+body:has(.members-page) .ui-modal__panel {
+  border-radius: 16px !important;
+}

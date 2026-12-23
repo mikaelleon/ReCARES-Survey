@@ -1,0 +1,226 @@
+/* notes: layout for this screen only. Controls are styled by admin-controls.css.
+   Tokens come from ../admin-theme.css. */
+
+/* The drawer and delete dialog portal to <body>, so they take the tokens here too. */
+body:has(.admin-shell) .admin-app .finding-notes-page,
+body:has(.admin-shell) .finding-note-drawer,
+body:has(.finding-notes-page) .ui-modal__panel:has(.confirm-delete__danger) {
+  --dash-ink: var(--adm-ink);
+  --dash-ink-soft: var(--adm-ink-soft);
+  --dash-muted: var(--adm-ink-soft);
+  --dash-card-bg: var(--adm-card);
+  --dash-card-border: var(--adm-line);
+  --dash-card-shadow: var(--adm-shadow);
+  --dash-card-shadow-hover: var(--adm-shadow);
+  --dash-icon-bg: var(--adm-tint);
+  --dash-accent-soft: var(--adm-card-2);
+}
+
+[data-theme='dark'] body:has(.admin-shell) :is(.finding-notes-page, .finding-note-drawer) {
+  color-scheme: dark;
+}
+
+/* ── Toolbar ── */
+body:has(.admin-shell) .admin-app .finding-notes-page > .inq-toolbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  align-items: center;
+}
+
+body:has(.admin-shell) .admin-app .finding-notes-page > .inq-toolbar > :is(.adm-search, .adm-switch) {
+  grid-column: 1 / -1;
+}
+
+body:has(.admin-shell) .admin-app .finding-notes-page > .inq-toolbar > * {
+  max-width: none;
+  min-width: 0;
+  margin-left: 0;
+}
+
+@media (min-width: 1200px) {
+  body:has(.admin-shell) .admin-app .finding-notes-page > .inq-toolbar {
+    grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)) auto;
+  }
+
+  body:has(.admin-shell) .admin-app .finding-notes-page > .inq-toolbar > :is(.adm-search, .adm-switch) {
+    grid-column: auto;
+  }
+}
+
+body:has(.admin-shell) .admin-app.admin-app .finding-notes-page .finding-notes-grid > li {
+  animation: none;
+}
+
+/* ── Note cards ── */
+body:has(.admin-shell) .admin-app .finding-notes-page .finding-note-card {
+  border-radius: 16px;
+}
+
+@media (hover: hover) {
+  body:has(.admin-shell) .admin-app .finding-notes-page .finding-note-card:hover {
+    border-color: var(--adm-line-strong);
+  }
+}
+
+body:has(.admin-shell) .finding-notes-page .finding-note-card__title button:hover {
+  color: var(--adm-emerald);
+}
+
+@media (max-width: 900px) {
+  body:has(.admin-shell) .finding-notes-page .finding-notes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body:has(.admin-shell) .admin-app .finding-notes-page :is(.finding-tag--theme, .finding-status--final) {
+  --tone: var(--adm-emerald);
+  color: var(--adm-emerald);
+}
+
+body:has(.admin-shell) .admin-app .finding-notes-page .finding-status--draft {
+  --tone: var(--adm-ink-soft);
+  color: var(--adm-ink-soft);
+  opacity: 1;
+}
+
+body:has(.admin-shell) .admin-app .finding-notes-page .finding-tag--barrier {
+  --tone: var(--adm-amber);
+  background: var(--adm-amber);
+  border-color: transparent;
+  color: var(--adm-on-amber);
+}
+
+/* ── Drawer: detail and form ── */
+body:has(.admin-shell) .finding-note-drawer {
+  background: var(--adm-card);
+  color: var(--adm-ink);
+}
+
+/* The detail header matches the shared drawer header the form uses */
+body:has(.admin-shell) .finding-note-drawer .finding-note-detail__head {
+  margin: -20px -20px 0;
+  padding: 18px 18px 14px 20px;
+  background: var(--dark-emerald);
+}
+
+body:has(.admin-shell) .finding-note-drawer :is(.finding-note-detail__title, .finding-note-detail__meta) {
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+body:has(.admin-shell) .finding-note-drawer :is(.finding-note-detail__dl, .finding-note-detail__body, .finding-note-detail__feedback) {
+  box-shadow: none;
+}
+
+body:has(.admin-shell) .finding-note-drawer .finding-note-detail__text {
+  overflow-wrap: anywhere;
+}
+
+body:has(.admin-shell) .finding-note-drawer .finding-note-detail__sub {
+  color: var(--adm-emerald);
+}
+
+/* Review filters inside the drawer: two even columns instead of a ragged stack */
+body:has(.admin-shell) .finding-note-drawer .rv-compact .inq-toolbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+body:has(.admin-shell) .finding-note-drawer .rv-compact .inq-toolbar > * {
+  min-width: 0;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  body:has(.admin-shell) .finding-note-drawer .finding-note-detail__dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Delete dialog ── */
+body:has(.finding-notes-page) .ui-modal__panel:has(.confirm-delete__danger) {
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* ── Empty and error states ── */
+body:has(.admin-shell) .admin-app .finding-notes-empty {
+  align-items: flex-start;
+  gap: 8px;
+  padding: 24px 0;
+}
+
+/* ── Type: sentence case, regular body, tight headings ── */
+body:has(.admin-shell) .admin-app .finding-notes-page :is(.finding-tag, .finding-status, dt, .finding-notes-page__readonly),
+body:has(.admin-shell) .finding-note-drawer :is(.finding-note-detail__sub, dt) {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+body:has(.admin-shell) .admin-app .finding-notes-page :is(.finding-tag, .finding-status) {
+  padding: 4px 8px;
+  line-height: 1.4;
+}
+
+body:has(.admin-shell) .admin-app .finding-notes-page .finding-note-card__meta dd,
+body:has(.admin-shell) .finding-note-drawer .finding-note-detail__dl dd {
+  margin-top: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+body:has(.admin-shell) .finding-note-drawer .finding-note-detail__title {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+body:has(.admin-shell) .finding-note-drawer .finding-note-detail__meta {
+  margin-top: 13px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+body:has(.admin-shell) .finding-note-drawer .finding-note-detail__text {
+  line-height: 1.5;
+}
+
+body:has(.admin-shell) .finding-note-drawer .finding-note-form__banner {
+  padding: 12px 16px;
+}
+
+/* ── Linked question wording ── */
+body:has(.admin-shell) .finding-wording {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--adm-ink-soft);
+}
+
+body:has(.admin-shell) .finding-wording li + li {
+  margin-top: 8px;
+}
+
+body:has(.admin-shell) .finding-wording__ref {
+  color: var(--adm-ink);
+}
+
+body:has(.admin-shell) .finding-note-drawer .finding-note-detail__question {
+  grid-column: 1 / -1;
+}
+
+/* ── Delete sits alone at the far end from the other actions ── */
+body:has(.admin-shell) .finding-delete {
+  margin-inline-end: auto;
+}
+
+body:has(.admin-shell) .finding-note-card__foot,
+body:has(.admin-shell) .finding-note-detail__actions {
+  justify-content: flex-end;
+}

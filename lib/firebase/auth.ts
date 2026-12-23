@@ -20,6 +20,7 @@ import {
   collection,
   doc,
   getDoc,
+  getDocFromCache,
   getDocs,
   query,
   serverTimestamp,
@@ -45,7 +46,7 @@ import {
   needsTokenRefresh,
   runAuthFlow,
 } from '@/lib/auth/inviteFlow';
-import { getFirebaseAuth, getFirestoreDb } from '@/lib/firebase/config';
+import { getFirebaseAuth, clearLocalData, getFirestoreDb } from '@/lib/firebase/config';
 
 export type { AdminProfile, AdminInvite, AdminRole, AdminStatus, AdminPermissions };
 export { getAdminAccessState } from '@/lib/admin/access';
@@ -166,6 +167,18 @@ export async function saveSummaryWidgets(uid: string, widgetIds: string[]): Prom
   await updateDoc(doc(db, 'admins', uid), {
     summaryWidgets: normalizeSummaryWidgets(widgetIds, { allowEmpty: true }),
   });
+}
+
+/** The profile as last saved on this device, without touching the network. Null when not cached. */
+export async function getCachedAdminProfile(uid: string): Promise<AdminProfile | null> {
+  const db = getFirestoreDb();
+  if (!db) return null;
+  try {
+    const snapshot = await getDocFromCache(doc(db, 'admins', uid));
+    return snapshot.exists() ? mapAdminDoc(snapshot.data() as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getAdminProfile(uid: string): Promise<AdminProfile | null> {
@@ -809,6 +822,8 @@ export async function logoutAdmin(): Promise<void> {
   const auth = getFirebaseAuth();
   if (!auth) return;
   await signOut(auth);
+  // Shared computers: nothing the admin read stays on the device after signing out.
+  await clearLocalData();
 }
 
 /** Full navigation reset after logout (static export + trailingSlash). */

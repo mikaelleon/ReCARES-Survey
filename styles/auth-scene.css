@@ -1,0 +1,301 @@
+/* The sign-in scene (components/admin/AuthScene.tsx) and the logo lockup above the card.
+   Layers, back to front: sky, sun or moon, street, grain, page content. */
+
+body:has(.admin-shell) .auth-page {
+  box-sizing: border-box; /* or the padding adds to 100vh and the street drops below the screen */
+  background: var(--adm-canvas);
+}
+
+.auth-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.auth-sky > :is(.auth-sky__day, .auth-sky__night, .auth-sky__dusk, .auth-sky__grain) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.auth-sky__day {
+  background: linear-gradient(180deg, #e9e5d8 0%, #dee0cc 36%, #a9cbb0 70%, #3f9871 100%);
+}
+
+.auth-sky__night {
+  opacity: 0;
+}
+
+[data-theme='dark'] .auth-sky__night {
+  opacity: 1;
+}
+
+div.auth-sky__night {
+  background: linear-gradient(180deg, #0d1410 0%, #122019 42%, #1b3a2c 74%, #2e6247 100%);
+}
+
+.auth-sky__night i {
+  position: absolute;
+  background: #ede9df;
+  animation: auth-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes auth-twinkle {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 0.2; }
+}
+
+/* Only seen while the sun is on the move. */
+.auth-sky__dusk {
+  opacity: 0;
+  background: linear-gradient(180deg, #1d3a2e 0%, #4f6b4c 45%, #c9a94f 78%, #f3d77a 100%);
+}
+
+/* ── Sun and moon ─────────────────────────────────────────────────────── */
+/* Sized by the room left of the card, so it is never hidden behind it. */
+.auth-sky__orb {
+  position: absolute;
+  top: max(16px, 11%);
+  left: max(16px, calc(25vw - 210px));
+  width: clamp(56px, calc(50vw - 340px), 188px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.auth-sky__orb:focus-visible {
+  outline: 3px solid var(--adm-emerald);
+  outline-offset: 6px;
+}
+
+.auth-sky__sun,
+.auth-sky__moon {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transition: scale 200ms ease, filter 200ms ease;
+}
+
+.auth-sky__sun {
+  background: linear-gradient(180deg, #f6b900, #ffd426 55%, #ffe886);
+  box-shadow:
+    0 0 0 14px rgba(255, 225, 107, 0.3),
+    0 0 0 32px rgba(255, 225, 107, 0.16);
+  animation: auth-glow 6s ease-in-out infinite;
+}
+
+.auth-sky__moon {
+  opacity: 0;
+  background:
+    radial-gradient(circle at 34% 34%, #cdc7ae 0 9%, transparent 9.5%),
+    radial-gradient(circle at 64% 58%, #cdc7ae 0 13%, transparent 13.5%),
+    radial-gradient(circle at 42% 72%, #cdc7ae 0 6%, transparent 6.5%),
+    #ede9d6;
+  box-shadow:
+    0 0 0 12px rgba(237, 233, 214, 0.1),
+    0 0 0 28px rgba(237, 233, 214, 0.05);
+}
+
+[data-theme='dark'] .auth-sky__moon {
+  opacity: 1;
+}
+
+[data-theme='dark'] .auth-sky__sun {
+  opacity: 0;
+}
+
+@keyframes auth-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 14px rgba(255, 225, 107, 0.3),
+      0 0 0 32px rgba(255, 225, 107, 0.16);
+  }
+  50% {
+    box-shadow:
+      0 0 0 20px rgba(255, 225, 107, 0.26),
+      0 0 0 46px rgba(255, 225, 107, 0.1);
+  }
+}
+
+@media (hover: hover) {
+  .auth-sky__orb:hover > span {
+    scale: 1.07;
+    filter: brightness(1.06);
+  }
+}
+
+.auth-sky__orb:active > span {
+  scale: 0.96;
+}
+
+/* ── Street ───────────────────────────────────────────────────────────── */
+.auth-sky__street {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(220px, 44vh, 440px);
+  pointer-events: none;
+}
+
+.auth-sky__day-paint {
+  --far: #6fae8a;
+  --mid: #2f7d57;
+  --near: #123a29;
+  --tree-far: #5c9f7a;
+  --tree-mid: #1f6b48;
+  --tree-near: #2b7a54;
+  --glass: #bfd6c2;
+  --lit: #bfd6c2;
+  --kerb: #ffcb0a;
+  --ground: #0f2b1f;
+}
+
+.auth-sky__night-paint {
+  --far: #24493a;
+  --mid: #142d21;
+  --near: #08110c;
+  --tree-far: #1f4033;
+  --tree-mid: #10291c;
+  --tree-near: #173527;
+  --glass: #e9c456;
+  --lit: #e9c456;
+  --kerb: #c9a43e;
+  --ground: #08110c;
+}
+
+.s-row--far .s-body { fill: var(--far); }
+.s-row--far .s-tree { fill: var(--tree-far); }
+.s-row--mid .s-body { fill: var(--mid); }
+.s-row--mid .s-tree { fill: var(--tree-mid); }
+.s-row--near .s-body { fill: var(--near); }
+.s-row--near .s-tree { fill: var(--tree-near); }
+.s-glass { fill: var(--glass); }
+.s-lit { fill: var(--lit); }
+.s-kerb { fill: var(--kerb); }
+.s-ground { fill: var(--ground); }
+
+.auth-sky__grain {
+  background: url('/images/landing/grain.png');
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+}
+
+/* ── Content above the scene ──────────────────────────────────────────── */
+body:has(.admin-shell) .auth-page__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-page .auth-page__tools {
+  z-index: 2;
+}
+
+/* Logo, name and "Survey administration" as one lockup, straight on the sky: no card. */
+body:has(.admin-shell) .auth-page__brand {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 14px;
+  width: auto;
+  margin: 0 0 24px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+}
+
+body:has(.admin-shell) .auth-page__brand > :first-child {
+  grid-row: 1 / 3;
+}
+
+body:has(.admin-shell) .auth-page__brand .recares-wordmark {
+  justify-content: flex-start;
+  align-self: end;
+}
+
+/* The name keeps the logo's own orange; only the admin's controls have no orange. */
+.auth-page .recares-wordmark__ar {
+  color: #e8730f;
+}
+
+body:has(.admin-shell) .auth-page__eyebrow {
+  align-self: start;
+  margin: 8px 0 0;
+  color: var(--adm-ink);
+}
+
+/* Phones: the sun or moon gets its own strip above the logo. */
+@media (max-width: 699px) {
+  body:has(.admin-shell) .auth-page {
+    padding-top: 96px;
+  }
+
+  .auth-sky__orb {
+    top: 22px;
+    left: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-sky__night i,
+  .auth-sky__sun {
+    animation: none;
+  }
+}
+
+/* "Back to the resident site": a small signpost, with the arrow in its own round badge. */
+body:has(.admin-shell) .auth-page__back {
+  margin: 20px 0 0;
+}
+
+body:has(.admin-shell) .auth-page__back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 20px 6px 6px;
+  border-radius: 999px;
+  background: var(--adm-card);
+  color: var(--adm-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  text-decoration: none;
+  box-shadow:
+    0 0 0 1px rgba(8, 17, 12, 0.08),
+    0 2px 4px rgba(8, 17, 12, 0.1),
+    0 12px 24px -8px rgba(8, 17, 12, 0.16);
+}
+
+body:has(.admin-shell) .auth-page__back a::before {
+  content: '';
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--adm-emerald);
+  /* Left arrow cut out of the badge. */
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill-rule='evenodd' d='M0 0h32v32H0Zm15.3 9.3-6.7 6.7 6.7 6.7 1.8-1.8-3.6-3.6H23v-2.6h-9.500l3.6-3.6Z'/></svg>") center / cover;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill-rule='evenodd' d='M0 0h32v32H0Zm15.3 9.3-6.7 6.7 6.7 6.7 1.8-1.8-3.6-3.6H23v-2.6h-9.500l3.6-3.6Z'/></svg>") center / cover;
+  transition: translate 180ms ease;
+}
+
+@media (hover: hover) {
+  body:has(.admin-shell) .auth-page__back a:hover {
+    color: var(--adm-emerald);
+  }
+
+  body:has(.admin-shell) .auth-page__back a:hover::before {
+    translate: -3px 0;
+  }
+}
+
+body:has(.admin-shell) .auth-page__back a:focus-visible {
+  outline: 3px solid var(--adm-emerald);
+  outline-offset: 3px;
+}

@@ -15,12 +15,14 @@ import {
   updateDoc,
   where,
   type Query,
+  type QueryDocumentSnapshot,
   type Timestamp,
   type Unsubscribe,
 } from 'firebase/firestore';
 import type { AdminRole } from '@/lib/admin/access';
-import { isKnownQuestionId } from '@/lib/admin/responseQuestions';
+import { isKnownQuestionId } from '@/lib/admin/questionIndex';
 import { getFirestoreDb } from '@/lib/firebase/config';
+import { confirmedWrite, linkedQuestion } from '@/lib/firebase/findingNotes';
 import { messageForFirestoreWriteError, requireDocumentId } from '@/lib/firebase/writeErrors';
 
 export const ADVISER_FEEDBACK_COLLECTION = 'adviserFeedback';
@@ -84,6 +86,8 @@ export interface FeedbackComment {
   resolvedAtMs: number | null;
   replyCount: number;
   edited: boolean;
+  /** Written on this device but not yet confirmed by the server. */
+  pending?: boolean;
 }
 
 export interface CommentFieldErrors {
@@ -182,7 +186,7 @@ export function validateCommentInput(
     errors.targetId = options.noteIds.length
       ? 'That finding note does not exist.'
       : 'No finding notes yet. Save a note before reviewing it.';
-  } else if (input.targetType === 'question' && !isKnownQuestionId(targetId)) {
+  } else if (input.targetType === 'question' && !(isKnownQuestionId(targetId) || linkedQuestion(targetId))) {
     errors.targetId = 'Choose a known survey question.';
   } else if (input.targetType === 'instrument' && !/^[\w.-]{1,40}$/.test(targetId)) {
     errors.targetId = 'Instrument id must be a short version label such as v1.';
@@ -231,12 +235,30 @@ function mapComment(id: string, data: Record<string, unknown>): FeedbackComment 
   };
 }
 
-function rowsFromSnap(
-  docs: { id: string; data: () => Record<string, unknown> }[],
-): FeedbackComment[] {
-  return docs
-    .map((item) => mapComment(item.id, item.data()))
-    .filter((row): row is FeedbackComment => Boolean(row));
+function rowsFromSnap(docs: QueryDocumentSnapshot[]): FeedbackComment[] {
+  const rows: FeedbackComment[] = [];
+  for (const item of docs) {
+    const row = mapComment(item.id, item.data({ serverTimestamps: 'estimate' }));
+    if (row) rows.push({ ...row, pending: item.metadata.hasPendingWrites });
+  }
+  return rows;
+}
+
+/** Cache first. An empty cache is not an empty inbox, so that one waits for the server. */
+function listen(
+  source: Query,
+  onRows: (rows: FeedbackComment[]) => void,
+  onError: (message: string) => void,
+): Unsubscribe {
+  return onSnapshot(
+    source,
+    { includeMetadataChanges: true },
+    (snap) => {
+      if (snap.metadata.fromCache && snap.empty) return;
+      onRows(rowsFromSnap(snap.docs));
+    },
+    (error) => onError(wrapWriteError(error, 'Could not load review comments.').message),
+  );
 }
 
 function wrapWriteError(error: unknown, fallback: string): Error {
@@ -272,11 +294,7 @@ export function subscribeFeedback(
     onError('Firebase is not configured. Add the project keys to .env.local.');
     return () => undefined;
   }
-  return onSnapshot(
-    collection(db, ADVISER_FEEDBACK_COLLECTION),
-    (snap) => onRows(rowsFromSnap(snap.docs)),
-    (error) => onError(wrapWriteError(error, 'Could not load review comments.').message),
-  );
+  return listen(collection(db, ADVISER_FEEDBACK_COLLECTION), onRows, onError);
 }
 
 /** Live comments for one target, oldest first. Uses the targetId + createdAt index. */
@@ -295,11 +313,7 @@ export function subscribeFeedbackForTarget(
     onError('Missing target id.');
     return () => undefined;
   }
-  return onSnapshot(
-    feedbackByTargetQuery(db, trimmed),
-    (snap) => onRows(rowsFromSnap(snap.docs)),
-    (error) => onError(wrapWriteError(error, 'Could not load review comments.').message),
-  );
+  return listen(feedbackByTargetQuery(db, trimmed), onRows, onError);
 }
 
 export function feedbackByTargetQuery(db: ReturnType<typeof requireDb>, targetId: string): Query {
@@ -393,6 +407,7 @@ export async function createComment(
   const comment = input.comment.trim();
   const severity = input.severity as FeedbackSeverity;
   try {
+    return await confirmedWrite(async () => {
     if (targetType === 'note') await assertNoteTarget(targetId);
     const db = requireDb();
     const ref = await addDoc(collection(db, ADVISER_FEEDBACK_COLLECTION), {
@@ -410,6 +425,7 @@ export async function createComment(
       edited: false,
     });
     return ref.id;
+    });
   } catch (error) {
     throw wrapWriteError(error, 'Could not save that review comment.');
   }
@@ -433,7 +449,7 @@ export async function createReply(
     const db = requireDb();
     const parentRef = doc(db, ADVISER_FEEDBACK_COLLECTION, requireDocumentId(parentId, 'thread'));
     const replyRef = doc(collection(db, ADVISER_FEEDBACK_COLLECTION));
-    await runTransaction(db, async (tx) => {
+    await confirmedWrite(() => runTransaction(db, async (tx) => {
       const parentSnap = await tx.get(parentRef);
       if (!parentSnap.exists()) throw new Error('That thread no longer exists.');
       const parent = parentSnap.data() as Record<string, unknown>;
@@ -458,7 +474,7 @@ export async function createReply(
         edited: false,
       });
       tx.update(parentRef, { replyCount: current + 1 });
-    });
+    }));
     return replyRef.id;
   } catch (error) {
     throw wrapWriteError(error, 'Could not save that reply.');
@@ -473,11 +489,13 @@ export async function updateComment(id: string, commentText: string): Promise<vo
   }
   try {
     const db = requireDb();
-    await updateDoc(doc(db, ADVISER_FEEDBACK_COLLECTION, requireDocumentId(id, 'comment')), {
-      comment: commentText.trim(),
-      edited: true,
-      updatedAt: serverTimestamp(),
-    });
+    await confirmedWrite(() =>
+      updateDoc(doc(db, ADVISER_FEEDBACK_COLLECTION, requireDocumentId(id, 'comment')), {
+        comment: commentText.trim(),
+        edited: true,
+        updatedAt: serverTimestamp(),
+      }),
+    );
   } catch (error) {
     throw wrapWriteError(error, 'Could not update that comment.');
   }
@@ -499,11 +517,13 @@ export async function setThreadStatus(
     if (!isAllowedStatusTransition(data.status, next, role)) {
       throw new Error('That status change is not allowed for your role.');
     }
-    await updateDoc(ref, {
-      status: next,
-      updatedAt: serverTimestamp(),
-      resolvedAt: next === 'resolved' ? serverTimestamp() : null,
-    });
+    await confirmedWrite(() =>
+      updateDoc(ref, {
+        status: next,
+        updatedAt: serverTimestamp(),
+        resolvedAt: next === 'resolved' ? serverTimestamp() : null,
+      }),
+    );
   } catch (error) {
     throw wrapWriteError(error, 'Could not update that thread.');
   }
@@ -517,7 +537,7 @@ export async function deleteComment(id: string): Promise<void> {
   try {
     const db = requireDb();
     const ref = doc(db, ADVISER_FEEDBACK_COLLECTION, requireDocumentId(id, 'comment'));
-    await runTransaction(db, async (tx) => {
+    await confirmedWrite(() => runTransaction(db, async (tx) => {
       const snap = await tx.get(ref);
       if (!snap.exists()) throw new Error('That comment was already deleted or could not be found.');
       const data = snap.data() as Record<string, unknown>;
@@ -538,7 +558,7 @@ export async function deleteComment(id: string): Promise<void> {
         const count = typeof current === 'number' ? current : 0;
         if (count > 0) tx.update(parentRef, { replyCount: count - 1 });
       }
-    });
+    }));
   } catch (error) {
     throw wrapWriteError(error, 'Could not delete that comment.');
   }

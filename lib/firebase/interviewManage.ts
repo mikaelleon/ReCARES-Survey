@@ -2,11 +2,13 @@
 
 import {
   collection,
+  arrayUnion,
   deleteDoc,
   doc,
-  getDocs,
+  onSnapshot,
   updateDoc,
   type Timestamp,
+  type Unsubscribe,
 } from 'firebase/firestore';
 import { getFirestoreDb } from '@/lib/firebase/config';
 import { messageForFirestoreWriteError, requireDocumentId } from '@/lib/firebase/writeErrors';
@@ -17,7 +19,50 @@ import type {
   InterviewNote,
 } from '@/survey/schema';
 
-export type InterviewInviteRow = InterviewInvitation & { id: string; addressAs?: AddressAs; preferredName?: string };
+export type InterviewInviteRow = InterviewInvitation & {
+  id: string;
+  addressAs?: AddressAs;
+  preferredName?: string;
+  /** A change to this invite is still only on this device. */
+  pending?: boolean;
+};
+
+/** `saved`: the server acknowledged it. `queued`: still waiting on this device. */
+export type WriteOutcome = 'saved' | 'queued';
+
+/**
+ * Firestore applies a write locally at once but resolves only when the server has it, so an
+ * unreachable server would leave the button spinning forever. Offline, nothing is written at all.
+ * With no acknowledgement in `waitMs` the write is reported as queued, never as saved;
+ * `onLateError` hears about a rejection that arrives after that.
+ */
+export function confirmWrite(
+  start: () => Promise<void>,
+  onLateError?: (error: unknown) => void,
+  waitMs = 8000,
+): Promise<WriteOutcome> {
+  if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    return Promise.reject(new Error('You’re offline, so nothing was changed. Reconnect and try again.'));
+  }
+  return new Promise((resolve, reject) => {
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      resolve('queued');
+    }, waitMs);
+    start().then(
+      () => {
+        clearTimeout(timer);
+        resolve('saved');
+      },
+      (error) => {
+        clearTimeout(timer);
+        if (timedOut) onLateError?.(error);
+        else reject(error);
+      },
+    );
+  });
+}
 
 function requireDb() {
   const db = getFirestoreDb();
@@ -104,13 +149,30 @@ function mapDoc(id: string, data: Record<string, unknown>): InterviewInviteRow {
   };
 }
 
-/** List interviewInterest docs — contact fields only, never survey answers. */
-export async function listInterviewInvites(): Promise<InterviewInviteRow[]> {
+/**
+ * Live list of interviewInterest docs (contact fields only, never survey answers).
+ * The saved copy paints first, then server changes arrive quietly.
+ */
+export function watchInterviewInvites(
+  onRows: (rows: InterviewInviteRow[]) => void,
+  onError: (error: unknown) => void,
+): Unsubscribe {
   const db = requireDb();
-  const snap = await getDocs(collection(db, 'interviewInterest'));
-  const rows = snap.docs.map((item) => mapDoc(item.id, item.data() as Record<string, unknown>));
-  rows.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
-  return rows;
+  return onSnapshot(
+    collection(db, 'interviewInterest'),
+    { includeMetadataChanges: true },
+    (snap) => {
+      // An empty saved copy is not yet an answer: keep loading until the server replies.
+      if (snap.empty && snap.metadata.fromCache) return;
+      const rows: InterviewInviteRow[] = snap.docs.map((item) => ({
+        ...mapDoc(item.id, item.data() as Record<string, unknown>),
+        pending: item.metadata.hasPendingWrites,
+      }));
+      rows.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+      onRows(rows);
+    },
+    onError,
+  );
 }
 
 export async function updateInterviewContactStatus(
@@ -127,7 +189,6 @@ export async function updateInterviewContactStatus(
 
 export async function addInterviewNote(
   id: string,
-  existing: InterviewNote[],
   note: Omit<InterviewNote, 'id' | 'at'> & { text: string },
 ): Promise<void> {
   const db = requireDb();
@@ -140,7 +201,8 @@ export async function addInterviewNote(
   };
   if (!next.text) return;
   await updateDoc(doc(db, 'interviewInterest', id), {
-    notes: [...existing, next],
+    // Appends on the server, so two people adding notes never overwrite each other.
+    notes: arrayUnion(next),
   });
 }
 

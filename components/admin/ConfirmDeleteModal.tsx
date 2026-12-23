@@ -31,7 +31,7 @@ export function ConfirmDeleteModal({
 
   return (
     <Modal open onClose={busy ? () => undefined : onCancel}>
-      <h2 style={{ margin: '0 0 8px', fontSize: 20, fontWeight: 700 }}>{title}</h2>
+      <h2 style={{ margin: '0 0 8px', fontSize: 20, fontWeight: 700, lineHeight: 1.3 }}>{title}</h2>
       <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.5, color: 'var(--text-caption)' }}>
         {body}
       </p>
@@ -44,15 +44,9 @@ export function ConfirmDeleteModal({
         <Button variant="secondary" onClick={onCancel} disabled={busy}>
           Cancel
         </Button>
-        <button
-          type="button"
-          className="confirm-delete__danger"
-          onClick={onConfirm}
-          disabled={busy}
-          aria-busy={busy}
-        >
+        <Button variant="danger" className="confirm-delete__danger" onClick={onConfirm} loading={busy}>
           {busy ? busyLabel : confirmLabel}
-        </button>
+        </Button>
       </div>
     </Modal>
   );

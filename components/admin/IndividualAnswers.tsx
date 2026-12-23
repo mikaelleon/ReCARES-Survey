@@ -1,6 +1,8 @@
 'use client';
 
 import { useMemo } from 'react';
+import { DelayedLoading } from '@/components/admin/ui';
+import { Button } from '@/components/ui/Button';
 import { buildIndividualAnswers } from '@/lib/admin/individualAnswers';
 import { useResponseInstrument } from '@/lib/admin/useResponseInstrument';
 import type { SampleRecord } from '@/lib/admin/sampleResponses';
@@ -11,12 +13,28 @@ import type { Answers } from '@/survey/model';
  * section, with their answer. Sections are native disclosures so they work by keyboard.
  */
 export function IndividualAnswers({ record }: { record: SampleRecord }) {
-  const { instrument, exact } = useResponseInstrument(record.instrumentVersion);
+  const { status, instrument, exact, retry } = useResponseInstrument(record.instrumentVersion);
   const hasAnswers = Boolean(record.answers && Object.keys(record.answers).length > 0);
   const result = useMemo(
-    () => (hasAnswers ? buildIndividualAnswers(instrument, (record.answers ?? {}) as Answers) : null),
+    () =>
+      hasAnswers && instrument
+        ? buildIndividualAnswers(instrument, (record.answers ?? {}) as Answers)
+        : null,
     [hasAnswers, instrument, record.answers],
   );
+
+  if (hasAnswers && status === 'unavailable') {
+    return (
+      <div className="gf-individual__empty" role="alert">
+        <p>The questions for survey version {record.instrumentVersion || 'v1'} could not be read.</p>
+        <Button variant="secondary" size="sm" onClick={retry}>
+          Try again
+        </Button>
+      </div>
+    );
+  }
+
+  if (hasAnswers && status === 'loading') return <DelayedLoading loading onRetry={retry} />;
 
   if (!result) {
     return (
@@ -40,10 +58,10 @@ export function IndividualAnswers({ record }: { record: SampleRecord }) {
           ? ` · ${result.notShownCount} not shown to this respondent`
           : ''}
       </p>
-      {!exact && record.instrumentVersion && record.instrumentVersion !== instrument.version ? (
+      {!exact ? (
         <p className="gf-answers__note" role="status">
-          Showing the original v1 wording, because version {record.instrumentVersion} could not be
-          read.
+          No questions are saved for version {record.instrumentVersion}. Residents on that version
+          were shown the built-in v1 survey, so its wording is used.
         </p>
       ) : null}
 

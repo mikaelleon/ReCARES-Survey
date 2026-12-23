@@ -1,17 +1,17 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { AdminAppShell } from '@/components/admin/AdminAppShell';
+import dynamic from 'next/dynamic';
 import { DashboardAnalyticsSections } from '@/components/admin/DashboardAnalyticsSections';
 import { DashboardLedger } from '@/components/admin/DashboardLedger';
 import { RecentSubmissionsTable } from '@/components/admin/RecentSubmissionsTable';
 import { DashboardHeaderTools } from '@/components/admin/DashboardHeaderTools';
 import { PageTitle } from '@/components/admin/PageTitle';
-import { DashboardSimpleView } from '@/components/admin/DashboardSimpleView';
 import { RecentActivityCard } from '@/components/admin/RecentActivityCard';
+import { Button, DelayedLoading, EmptyLayout, Ghost, GhostCard } from '@/components/admin/ui';
+import { ChartSkeleton, TableSkeleton } from '@/components/ui/Skeleton';
 import { computeKpis } from '@/lib/admin/analytics';
 import {
-  buildDashboardSimpleSnapshot,
   loadDashboardViewMode,
   storeDashboardViewMode,
   type DashboardViewMode,
@@ -31,6 +31,22 @@ import { useSurveyResponses } from '@/lib/admin/useSurveyResponses';
 import { useSurveyWindow } from '@/lib/admin/useSurveyWindow';
 import { useAuth } from '@/lib/auth/AuthProvider';
 
+// The second view is rarely opened, so it loads when asked for.
+const DashboardSimpleView = dynamic(
+  () => import('@/components/admin/DashboardSimpleView').then((m) => m.DashboardSimpleView),
+  { loading: () => <DelayedLoading loading skeleton={<ChartSkeleton height={180} />} /> },
+);
+
+function DashboardSkeleton() {
+  return (
+    <div className="dash-bento__main">
+      <ChartSkeleton height={150} />
+      <ChartSkeleton height={200} />
+      <TableSkeleton rows={3} />
+    </div>
+  );
+}
+
 function phaseBuckets(records: { phase: string }[]) {
   const total = records.length;
   return PHASE_OPTIONS.map((label) => {
@@ -43,10 +59,59 @@ function phaseBuckets(records: { phase: string }[]) {
   });
 }
 
+/** Nothing submitted yet: the same layout as the filled screen, drawn as still placeholders. */
+function EmptyDashboard({ simple, superadmin }: { simple: boolean; superadmin: boolean }) {
+  return (
+    <EmptyLayout
+      title="No responses yet"
+      reason="Submitted surveys show up here as soon as residents send them."
+      action={
+        superadmin ? (
+          <Button size="sm" href="/admin/survey/">
+            Check survey status
+          </Button>
+        ) : (
+          <Button size="sm" variant="secondary" href="/admin/responses/">
+            Open responses
+          </Button>
+        )
+      }
+    >
+      {simple ? (
+        <Ghost className="dash-simple">
+          <GhostCard title="Respondents" rows={1} />
+          <GhostCard title="What this means for the system plan" rows={3} />
+          <GhostCard title="Recent submissions" rows={3} />
+        </Ghost>
+      ) : (
+        <div className="dash-bento">
+          <Ghost className="dash-bento__main">
+            <GhostCard title="Respondents" rows={2} />
+            <div className="dash-bento__charts">
+              <GhostCard title="Responses by phase" />
+              <GhostCard title="Most requested features" />
+            </div>
+            <div className="dash-bento__detail">
+              <GhostCard title="Open problems" />
+              <GhostCard title="Accessibility needs" />
+            </div>
+          </Ghost>
+          <aside className="dash-bento__rail">
+            <RecentActivityCard limit={3} />
+            <Ghost>
+              <GhostCard title="Recent submissions" rows={3} />
+            </Ghost>
+          </aside>
+        </div>
+      )}
+    </EmptyLayout>
+  );
+}
+
 function DashboardContent() {
-  const { can } = useAuth();
-  const { records, status, source, usingDemoSample } = useSurveyResponses();
-  const { config: surveyWindow, acceptsResponses } = useSurveyWindow();
+  const { can, isSuperadmin } = useAuth();
+  const { records, status, source, usingDemoSample, reload } = useSurveyResponses();
+  const { config: surveyWindow, acceptsResponses, ready: windowReady } = useSurveyWindow();
   const [dateRange, setDateRange] = useState<DateRangeValue>(DEFAULT_DATE_RANGE);
   const [viewMode, setViewMode] = useState<DashboardViewMode>('detailed');
   // Stored range and view are read after mount; hold the skeleton until then so
@@ -65,15 +130,11 @@ function DashboardContent() {
   );
   const kpis = useMemo(() => computeKpis(ranged), [ranged]);
   const phases = useMemo(() => phaseBuckets(ranged), [ranged]);
-  const simpleSnapshot = useMemo(
-    () => buildDashboardSimpleSnapshot(ranged, kpis),
-    [ranged, kpis],
-  );
   const canResponses = can('responsesDashboard');
 
   const loading = status === 'loading' || !restored;
   const failed = status === 'error' && !usingDemoSample;
-  const empty = !loading && status !== 'error' && ranged.length === 0;
+  const empty = !loading && !failed && ranged.length === 0;
   const allTimeCount = records.length;
 
   const periodTrend = useMemo(() => {
@@ -88,6 +149,11 @@ function DashboardContent() {
     if (delta === 0) return 'Same as prior period';
     return delta > 0 ? `+${delta} from prior period` : `${delta} from prior period`;
   }, [records, dateRange, source, usingDemoSample]);
+
+  const changeDateRange = (next: DateRangeValue) => {
+    setDateRange(next);
+    storeDateRange(next);
+  };
 
   return (
     <section
@@ -105,30 +171,29 @@ function DashboardContent() {
             <div>
               <PageTitle pageId="admin-overview-title">Dashboard</PageTitle>
               <p className="visually-hidden">A live summary of survey responses. Use the date range to focus on a period, and the cards to jump into detail.</p>
-              <p
-                className={`survey-window-chip survey-window-chip--${surveyWindow.status}`}
-                style={{ marginTop: 8 }}
-                title={
-                  acceptsResponses
-                    ? 'New submissions are being accepted'
-                    : 'Residents cannot submit until a superadmin reopens the survey'
-                }
-              >
-                {acceptsResponses
-                  ? 'Survey open'
-                  : surveyWindow.status === 'paused'
-                    ? 'Survey paused'
-                    : 'Survey closed'}
-                <span aria-hidden="true"> · </span>
-                {surveyWindow.instrumentVersion}
-              </p>
+              {/* Hidden until the real setting arrives, so it never claims the wrong state. */}
+              {windowReady ? (
+                <p
+                  className={`survey-window-chip survey-window-chip--${surveyWindow.status}`}
+                  title={
+                    acceptsResponses
+                      ? 'New submissions are being accepted'
+                      : 'Residents cannot submit until a superadmin reopens the survey'
+                  }
+                >
+                  {acceptsResponses
+                    ? 'Survey open'
+                    : surveyWindow.status === 'paused'
+                      ? 'Survey paused'
+                      : 'Survey closed'}
+                  <span aria-hidden="true"> · </span>
+                  {surveyWindow.instrumentVersion}
+                </p>
+              ) : null}
             </div>
             <DashboardHeaderTools
               dateRange={dateRange}
-              onDateRangeChange={(next) => {
-                setDateRange(next);
-                storeDateRange(next);
-              }}
+              onDateRangeChange={changeDateRange}
               viewMode={viewMode}
               onViewModeChange={(mode) => {
                 setViewMode(mode);
@@ -137,11 +202,23 @@ function DashboardContent() {
             />
           </div>
 
-          {status === 'error' && !usingDemoSample ? (
-            <p className="na-error" role="alert">
-              Could not load live responses from Firestore. Numbers below are empty until the
-              query succeeds — not sample data.
-            </p>
+          {failed ? (
+            <div className="dash-notice" role="alert">
+              <p className="dash-notice__title">Could not load responses</p>
+              <p>The numbers stay empty until the connection works again.</p>
+              <Button variant="secondary" size="sm" onClick={() => void reload()}>
+                Try again
+              </Button>
+            </div>
+          ) : null}
+          {empty && allTimeCount > 0 ? (
+            <div className="dash-notice" role="status">
+              <p className="dash-notice__title">No responses in this date range</p>
+              <p>{allTimeCount} were submitted at other times.</p>
+              <Button size="sm" onClick={() => changeDateRange(DEFAULT_DATE_RANGE)}>
+                Show all time
+              </Button>
+            </div>
           ) : null}
           {usingDemoSample ? (
             <p className="na-error" role="status">
@@ -149,53 +226,44 @@ function DashboardContent() {
             </p>
           ) : null}
 
-          <div
-            key={viewMode}
-            id="dash-view-panel"
-            role="tabpanel"
-            aria-labelledby={`dash-view-tab-${viewMode}`}
-            className="admin-view-transition"
-          >
-            {viewMode === 'simple' ? (
-              <DashboardSimpleView
-                snapshot={simpleSnapshot}
-                records={ranged}
-                loading={loading}
-                empty={empty}
-              />
-            ) : (
-              <div className="dash-bento">
-                <div className="dash-bento__main">
-                  <div className="dash-bento__kpis">
-                    <DashboardLedger
-                      kpis={kpis}
+          <div id="dash-view-panel" role="tabpanel" aria-labelledby={`dash-view-tab-${viewMode}`}>
+            <DelayedLoading
+              loading={loading}
+              skeleton={<DashboardSkeleton />}
+              onRetry={() => void reload()}
+              label="Loading dashboard"
+            >
+              {empty && allTimeCount === 0 ? (
+                <EmptyDashboard simple={viewMode === 'simple'} superadmin={isSuperadmin} />
+              ) : viewMode === 'simple' ? (
+                <DashboardSimpleView kpis={kpis} records={ranged} empty={empty || failed} />
+              ) : (
+                <div className="dash-bento">
+                  <div className="dash-bento__main">
+                    <div className="dash-bento__kpis">
+                      <DashboardLedger
+                        kpis={kpis}
+                        records={ranged}
+                        empty={empty || failed}
+                        periodTrend={periodTrend}
+                      />
+                    </div>
+
+                    <DashboardAnalyticsSections
                       records={ranged}
-                      loading={loading}
+                      phases={phases}
                       empty={empty || failed}
-                      periodTrend={periodTrend}
+                      allTimeCount={allTimeCount}
                     />
                   </div>
 
-                  <DashboardAnalyticsSections
-                    records={ranged}
-                    phases={phases}
-                    loading={loading}
-                    empty={empty}
-                    allTimeCount={allTimeCount}
-                  />
+                  <aside className="dash-bento__rail">
+                    <RecentActivityCard limit={3} />
+                    <RecentSubmissionsTable records={ranged} limit={3} />
+                  </aside>
                 </div>
-
-                <aside className="dash-bento__rail">
-                  <RecentActivityCard limit={3} />
-                  <RecentSubmissionsTable
-                    records={ranged}
-                    limit={3}
-                    loading={loading}
-                    variant="panel"
-                  />
-                </aside>
-              </div>
-            )}
+              )}
+            </DelayedLoading>
           </div>
         </>
       )}
@@ -207,9 +275,5 @@ function DashboardContent() {
  * Dashboard — summary over live Firestore responses (Detailed default; Simple optional).
  */
 export default function AdminDashboardPage() {
-  return (
-    <AdminAppShell fitViewport>
-      <DashboardContent />
-    </AdminAppShell>
-  );
+  return <DashboardContent />;
 }

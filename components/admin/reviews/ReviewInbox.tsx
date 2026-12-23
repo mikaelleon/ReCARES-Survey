@@ -7,9 +7,9 @@ import styles from '@/components/admin/reviews/styles';
 import { ThreadList } from '@/components/admin/reviews/ThreadList';
 import { ThreadPanel } from '@/components/admin/reviews/ThreadPanel';
 import { ConfirmDeleteModal } from '@/components/admin/ConfirmDeleteModal';
-import { Select } from '@/components/ui/Select';
+import { Button, DelayedLoading, Select, Switch } from '@/components/admin/ui';
+import { SkelLine, TableSkeleton } from '@/components/ui/Skeleton';
 import { canCreateRootFeedback, type AdminRole } from '@/lib/admin/access';
-import { getQuestionById } from '@/lib/admin/responseQuestions';
 import { useSurveyWindow } from '@/lib/admin/useSurveyWindow';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import {
@@ -30,7 +30,7 @@ import {
   type FeedbackTargetType,
   type RootCommentInput,
 } from '@/lib/firebase/adviserFeedback';
-import { subscribeNotes } from '@/lib/firebase/findingNotes';
+import { questionTitle, subscribeNotes } from '@/lib/firebase/findingNotes';
 import { useQueryParam } from '@/lib/navigation/useQueryParam';
 
 const SEVERITY_FILTERS = ['All severities', 'Suggestion', 'Required fix', 'Approved'];
@@ -87,8 +87,10 @@ export function ReviewInbox({
   const fixedId = fixedTarget?.targetId ?? '';
 
   const [comments, setComments] = useState<FeedbackComment[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [haveData, setHaveData] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
   const [banner, setBanner] = useState<string | null>(null);
   const [notes, setNotes] = useState<ReviewNoteOption[]>([]);
   const [notesLoading, setNotesLoading] = useState(!fixedTarget);
@@ -111,33 +113,25 @@ export function ReviewInbox({
   /** Full-page: composer collapsed so the inbox stays above the fold. Compact keeps it open. */
   const [composerOpen, setComposerOpen] = useState(compact);
 
+  const uid = user?.uid;
   useEffect(() => {
-    if (!user) {
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
+    if (!uid) return;
     setError(null);
     const onRows = (rows: FeedbackComment[]) => {
       setComments(rows);
-      setLoading(false);
+      setHaveData(true);
+      setError(null);
     };
-    const onError = (message: string) => {
-      setError(message);
-      setLoading(false);
-    };
-    const unsub = fixedId
-      ? subscribeFeedbackForTarget(fixedId, onRows, onError)
-      : subscribeFeedback(onRows, onError);
-    return () => unsub();
-  }, [user, fixedId]);
+    return fixedId
+      ? subscribeFeedbackForTarget(fixedId, onRows, setError)
+      : subscribeFeedback(onRows, setError);
+  }, [uid, fixedId, reloadKey]);
 
   useEffect(() => {
-    if (!user || fixedId) {
+    if (!uid || fixedId) {
       setNotesLoading(false);
       return;
     }
-    setNotesLoading(true);
     const unsub = subscribeNotes(
       (rows) => {
         setNotes(rows.map((row) => ({ id: row.id, title: row.title })));
@@ -150,7 +144,7 @@ export function ReviewInbox({
       },
     );
     return () => unsub();
-  }, [user, fixedId]);
+  }, [uid, fixedId, reloadKey]);
 
   const noteTitle = useMemo(() => {
     const map = new Map(notes.map((note) => [note.id, note.title]));
@@ -162,7 +156,7 @@ export function ReviewInbox({
       return fixedTarget.label;
     }
     if (row.targetType === 'note') return noteTitle.get(row.targetId) || 'Finding note';
-    if (row.targetType === 'question') return getQuestionById(row.targetId)?.title || row.targetId;
+    if (row.targetType === 'question') return questionTitle(row.targetId);
     return `Instrument ${row.targetId}`;
   };
 
@@ -220,23 +214,33 @@ export function ReviewInbox({
     replyCounts,
   ]);
 
-  useEffect(() => {
-    if (!threadParam || fixedTarget) return;
-    if (roots.some((row) => row.id === threadParam)) setSelectedId(threadParam);
-  }, [threadParam, roots, fixedTarget]);
+  const allRoots = useMemo(
+    () =>
+      comments.filter(
+        (row) =>
+          !row.parentId &&
+          (!fixedTarget ||
+            (row.targetType === fixedTarget.targetType && row.targetId === fixedTarget.targetId)),
+      ),
+    [comments, fixedTarget],
+  );
 
+  // Open a linked thread once; later updates must not pull the reader back to it.
+  const openedThread = useRef<string | null>(null);
   useEffect(() => {
-    if (loading || !selectedId) return;
-    if (roots.some((row) => row.id === selectedId)) return;
-    setSelectedId(null);
-  }, [loading, roots, selectedId]);
+    if (!threadParam || fixedTarget || openedThread.current === threadParam) return;
+    if (!allRoots.some((row) => row.id === threadParam)) return;
+    openedThread.current = threadParam;
+    setSelectedId(threadParam);
+  }, [threadParam, allRoots, fixedTarget]);
 
   useEffect(() => {
     if (!compact || selectedId || threadParam) return;
     if (roots.length === 1) setSelectedId(roots[0]?.id ?? null);
   }, [compact, selectedId, threadParam, roots]);
 
-  const selected = roots.find((row) => row.id === selectedId) ?? null;
+  // The open thread stays open when a status change or filter drops it from the list.
+  const selected = allRoots.find((row) => row.id === selectedId) ?? null;
 
   useEffect(() => {
     if (!pickedByTap.current || !selectedId) return;
@@ -253,42 +257,19 @@ export function ReviewInbox({
   }, [comments, selected]);
 
   const approved =
-    fixedTarget?.targetType === 'note' &&
-    comments.some(
-      (row) =>
-        !row.parentId &&
-        row.targetType === 'note' &&
-        row.targetId === fixedTarget.targetId &&
-        row.severity === 'approved',
-    );
+    fixedTarget?.targetType === 'note' && allRoots.some((row) => row.severity === 'approved');
 
   const author = user ? authorFrom(user) : null;
   const instrumentId = config.instrumentVersion || 'v1';
-  const lockedNotes: ReviewNoteOption[] | undefined = fixedTarget
-    ? [{ id: fixedTarget.targetId, title: fixedTarget.label || targetLabelFor({
-        id: fixedTarget.targetId,
-        targetType: fixedTarget.targetType,
-        targetId: fixedTarget.targetId,
-        comment: '',
-        severity: null,
-        status: null,
-        parentId: null,
-        authorUid: '',
-        authorName: '',
-        authorRole: '',
-        createdAtMs: 0,
-        updatedAtMs: 0,
-        resolvedAtMs: null,
-        replyCount: 0,
-        edited: false,
-      }) }]
+  const lockedNotes: ReviewNoteOption[] = fixedTarget
+    ? [{ id: fixedTarget.targetId, title: fixedTarget.label || 'Finding note' }]
     : notes;
 
   const run = async (work: () => Promise<void>, success: string) => {
     if (!author) throw new Error('Sign in again before commenting.');
     setBusy(true);
     setBanner(null);
-    setError(null);
+    setActionError(null);
     try {
       await work();
       setBanner(success);
@@ -322,12 +303,12 @@ export function ReviewInbox({
   const handleStatus = async (id: string, status: FeedbackStatus) => {
     setBusy(true);
     setBanner(null);
-    setError(null);
+    setActionError(null);
     try {
       await setThreadStatus(id, status, role);
       setBanner(`Marked ${STATUS_LABELS[status].toLowerCase()}.`);
     } catch (err) {
-      setError(err instanceof Error && err.message ? err.message : 'Could not update that thread.');
+      setActionError(err instanceof Error && err.message ? err.message : 'Could not update that thread.');
     } finally {
       setBusy(false);
     }
@@ -356,17 +337,13 @@ export function ReviewInbox({
     mineOnly;
 
   const shellClass = [styles.shell, compact ? styles.compact : null].filter(Boolean).join(' ');
-  const allRoots = useMemo(
-    () => comments.filter((row) => !row.parentId),
-    [comments],
-  );
   const kpis = useMemo(() => {
     const open = allRoots.filter((r) => r.status === 'open').length;
     const addressed = allRoots.filter((r) => r.status === 'addressed').length;
     const resolved = allRoots.filter((r) => r.status === 'resolved').length;
     return { total: allRoots.length, open, addressed, resolved };
   }, [allRoots]);
-  const emptyDataset = !loading && !error && allRoots.length === 0;
+  const emptyDataset = haveData && allRoots.length === 0;
 
   const toggleStatus = (label: string) =>
     setStatusFilter((current) => (current === label ? 'All statuses' : label));
@@ -378,103 +355,50 @@ export function ReviewInbox({
     setMineOnly(false);
   };
 
+  const filterSelect = (
+    label: string,
+    options: string[],
+    value: string,
+    onChange: (next: string) => void,
+  ) => (
+    <div className="inq-toolbar__sort">
+      <Select
+        label={label}
+        hideLabel
+        placeholder={null}
+        options={options}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    </div>
+  );
+
   return (
     <div className={shellClass}>
       {approved ? <p className={styles.approved}>Approved</p> : null}
 
-      {!compact ? (
-        <CountLedger
-          ariaLabel="Reviews by status"
-          label="Threads"
-          total={kpis.total}
-          totalNote="review comments"
-          empty={emptyDataset}
-          loading={loading}
-          rows={[
-            {
-              label: 'Open',
-              value: kpis.open,
-              note: 'awaiting response',
-              active: statusFilter === 'Open',
-              onSelect: () => toggleStatus('Open'),
-            },
-            {
-              label: 'Addressed',
-              value: kpis.addressed,
-              note: 'proponent replied',
-              active: statusFilter === 'Addressed',
-              onSelect: () => toggleStatus('Addressed'),
-            },
-            {
-              label: 'Resolved',
-              value: kpis.resolved,
-              note: 'closed by adviser',
-              active: statusFilter === 'Resolved',
-              onSelect: () => toggleStatus('Resolved'),
-            },
-          ]}
-        />
-      ) : null}
-
       <div className="inq-toolbar" role="search">
-        {compact ? (
-          <div className="inq-toolbar__sort">
-            <Select
-              label="Status"
-              options={['All statuses', 'Open', 'Addressed', 'Resolved']}
-              value={statusFilter}
-              onChange={(event) => setStatusFilter(event.target.value)}
-            />
-          </div>
-        ) : null}
-        <div className="inq-toolbar__sort">
-          <Select
-            label="Severity"
-            options={SEVERITY_FILTERS}
-            value={severityFilter}
-            onChange={(event) => setSeverityFilter(event.target.value)}
-          />
-        </div>
-        {fixedTarget ? null : (
-          <div className="inq-toolbar__sort">
-            <Select
-              label="Target"
-              options={TARGET_FILTERS}
-              value={targetFilter}
-              onChange={(event) => setTargetFilter(event.target.value)}
-            />
-          </div>
-        )}
-        <div className="inq-toolbar__sort">
-          <Select
-            label="Sort"
-            options={SORTS}
-            value={sortBy}
-            onChange={(event) => setSortBy(event.target.value)}
-          />
-        </div>
+        {compact
+          ? filterSelect('Status', ['All statuses', 'Open', 'Addressed', 'Resolved'], statusFilter, setStatusFilter)
+          : null}
+        {filterSelect('Severity', SEVERITY_FILTERS, severityFilter, setSeverityFilter)}
+        {fixedTarget ? null : filterSelect('Target', TARGET_FILTERS, targetFilter, setTargetFilter)}
+        {filterSelect('Sort', SORTS, sortBy, setSortBy)}
         <div className={styles.toolbarEnd}>
-          <label className="ws-toggle">
-            <input
-              type="checkbox"
-              checked={mineOnly}
-              onChange={(event) => setMineOnly(event.target.checked)}
-            />
-            Mine
-          </label>
+          <Switch label="Mine" checked={mineOnly} onChange={setMineOnly} />
           {canStart && !compact ? (
-            <button
-              type="button"
-              className={`${styles.btn}${composerOpen ? '' : ` ${styles.btnPrimary}`}`}
+            <Button
+              variant={composerOpen ? 'secondary' : 'primary'}
+              size="sm"
               aria-expanded={composerOpen}
               onClick={() => setComposerOpen((open) => !open)}
             >
               {composerOpen ? 'Hide form' : 'New review'}
-            </button>
+            </Button>
           ) : null}
         </div>
         <p className="visually-hidden" aria-live="polite">
-          {loading || error ? '' : `${roots.length} thread${roots.length === 1 ? '' : 's'}`}
+          {haveData ? `${roots.length} thread${roots.length === 1 ? '' : 's'}` : ''}
         </p>
       </div>
 
@@ -489,7 +413,9 @@ export function ReviewInbox({
             </p>
           ) : null}
           <CommentForm
+            key={fixedId || 'new'}
             mode="root"
+            draftKey={`root:${fixedId || 'new'}`}
             lockedTarget={
               fixedTarget
                 ? {
@@ -518,7 +444,15 @@ export function ReviewInbox({
         <div className={styles.state} role="alert">
           <h2 className={styles.heading}>Could not load reviews</h2>
           <p className={styles.empty}>{error}</p>
+          <Button variant="secondary" size="sm" onClick={() => setReloadKey((k) => k + 1)}>
+            Try again
+          </Button>
         </div>
+      ) : null}
+      {actionError ? (
+        <p role="alert" className="na-error">
+          {actionError}
+        </p>
       ) : null}
       {banner ? (
         <p role="status" className={styles.note}>
@@ -526,11 +460,47 @@ export function ReviewInbox({
         </p>
       ) : null}
 
-      {loading ? (
-        <p className={styles.note} role="status">
-          Loading reviews…
-        </p>
-      ) : error ? null : emptyDataset ? (
+      <DelayedLoading
+        loading={!haveData && !error}
+        label="Loading reviews"
+        onRetry={() => setReloadKey((k) => k + 1)}
+        skeleton={compact ? <SkelLine size="md" /> : <TableSkeleton rows={4} />}
+      >
+      {!haveData ? null : (
+      <>
+      {!compact ? (
+        <CountLedger
+          ariaLabel="Reviews by status"
+          label="Threads"
+          total={kpis.total}
+          totalNote="review comments"
+          empty={emptyDataset}
+          rows={[
+            {
+              label: 'Open',
+              value: kpis.open,
+              note: 'awaiting response',
+              active: statusFilter === 'Open',
+              onSelect: () => toggleStatus('Open'),
+            },
+            {
+              label: 'Addressed',
+              value: kpis.addressed,
+              note: 'proponent replied',
+              active: statusFilter === 'Addressed',
+              onSelect: () => toggleStatus('Addressed'),
+            },
+            {
+              label: 'Resolved',
+              value: kpis.resolved,
+              note: 'closed by adviser',
+              active: statusFilter === 'Resolved',
+              onSelect: () => toggleStatus('Resolved'),
+            },
+          ]}
+        />
+      ) : null}
+      {emptyDataset ? (
         <div className={styles.state} role="status">
           <h2 className={styles.heading}>
             {fixedTarget ? 'No comments on this note yet' : 'No review threads yet'}
@@ -540,15 +510,26 @@ export function ReviewInbox({
               ? 'Adviser feedback will appear here when a review is started.'
               : 'Advisers can start a thread on a note, question, or instrument version.'}
           </p>
+          {fixedTarget ? null : canStart ? (
+            composerOpen ? null : (
+              <Button variant="secondary" size="sm" onClick={() => setComposerOpen(true)}>
+                Start a review
+              </Button>
+            )
+          ) : (
+            <Button variant="secondary" size="sm" href="/admin/notes/">
+              Open Findings log
+            </Button>
+          )}
         </div>
-      ) : roots.length === 0 ? (
+      ) : roots.length === 0 && !selected ? (
         <div className={styles.state} role="status">
           <h2 className={styles.heading}>No threads match</h2>
-          <p className={styles.empty}>Try a different filter.</p>
+          <p className={styles.empty}>Nothing matches these filters.</p>
           {filtersActive ? (
-            <button type="button" className={styles.btn} onClick={clearFilters}>
+            <Button variant="secondary" size="sm" onClick={clearFilters}>
               Reset filters
-            </button>
+            </Button>
           ) : null}
         </div>
       ) : (
@@ -562,6 +543,8 @@ export function ReviewInbox({
               showTarget={!fixedTarget}
               onSelect={(id) => {
                 pickedByTap.current = true;
+                setBanner(null);
+                setActionError(null);
                 setSelectedId(id);
               }}
             />
@@ -569,6 +552,7 @@ export function ReviewInbox({
           <div className={styles.panel} ref={panelRef}>
             {selected ? (
               <ThreadPanel
+                key={selected.id}
                 root={selected}
                 replies={replies}
                 role={role}
@@ -595,6 +579,9 @@ export function ReviewInbox({
           </div>
         </div>
       )}
+      </>
+      )}
+      </DelayedLoading>
 
       <ConfirmDeleteModal
         open={Boolean(deleteTarget)}

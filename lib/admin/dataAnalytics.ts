@@ -68,6 +68,17 @@ export interface ScaleDef {
   label: string;
   /** Codes that replaced this question in a newer survey version (read when `code` is absent). */
   alt?: string[];
+  /** Codes that meant this question before v4 only (v4 reuses them for something else). */
+  legacyAlt?: string[];
+  /** Read `code` only from this survey version on (older versions used it for another question). */
+  from?: number;
+}
+
+/** The answer keys that carry this question for one record. */
+function codesFor(record: Pick<SampleRecord, 'instrumentVersion'>, def: Omit<ScaleDef, 'label'>): string[] {
+  const version = versionNumber(record.instrumentVersion);
+  if (def.from && version < def.from) return [];
+  return [def.code, ...(def.alt ?? []), ...(version < 4 ? (def.legacyAlt ?? []) : [])];
 }
 
 /**
@@ -83,10 +94,10 @@ function versionNumber(version: string | undefined): number {
 }
 
 /** Score 1 to 5 for one record on one question (or its replacement code), or null when it was not asked. */
-export function itemScore(record: SampleRecord, def: Pick<ScaleDef, 'code' | 'alt'>): number | null {
+export function itemScore(record: SampleRecord, def: Omit<ScaleDef, 'label'>): number | null {
   const answers = record.answers as Record<string, unknown> | undefined;
   if (!answers) return null;
-  for (const code of [def.code, ...(def.alt ?? [])]) {
+  for (const code of codesFor(record, def)) {
     const score = scaleScore(answers[code]);
     if (score == null) continue;
     const mirrored = V4_MIRRORED_CODES.has(code) && versionNumber(record.instrumentVersion) >= 4;
@@ -117,9 +128,17 @@ export const FEATURE_ITEMS: ScaleDef[] = [
   { code: 'F3', label: 'Tenant registration forms (homeowners)', alt: ['FN2'] },
   { code: 'F4', label: 'Online registration with ID', alt: ['FN3'] },
   { code: 'F5', label: 'Request and form status tracking', alt: ['FN4'] },
-  { code: 'F6', label: 'Accessible version of the website' },
-  { code: 'FN13', label: 'Forms and notices read aloud' },
+  // FN13 was "easier to see and use" in v2 and became "read aloud" in v4.
+  { code: 'F6', label: 'Accessible version of the website', legacyAlt: ['FN13'] },
+  { code: 'FN13', label: 'Forms and notices read aloud', from: 4 },
   { code: 'FN17', label: 'Usual approval waiting time' },
+  { code: 'FN5', label: 'Construction permits and worker IDs' },
+  { code: 'FN6', label: 'Amenity reservations and availability calendar' },
+  { code: 'FN8', label: 'Announcement board and community calendar' },
+  { code: 'FN9', label: 'Printable copies of forms' },
+  { code: 'FN10', label: 'Computer check of forms and ID photos' },
+  { code: 'FN11', label: 'Letting a representative use the website' },
+  { code: 'FN12', label: 'Booking a time online for office steps' },
 ];
 
 export const ACCESS_ITEMS: ScaleDef[] = [
@@ -143,7 +162,7 @@ export function scaleRows(records: SampleRecord[], items: ScaleDef[]): ScaleRow[
     let notApplicable = 0;
     for (const r of records) {
       const answers = r.answers as Record<string, unknown> | undefined;
-      if ([code, ...(def.alt ?? [])].some((c) => answers?.[c] === 'not_applicable')) {
+      if (codesFor(r, def).some((c) => answers?.[c] === 'not_applicable')) {
         notApplicable += 1;
         continue;
       }
@@ -175,11 +194,12 @@ const AGE_LABELS: Array<[string, string]> = [
   ['45-54', '45–54'],
   ['55-64', '55–64'],
   ['65+', '65+'],
-  ['prefer_not_to_say', 'No answer'],
+  ['prefer_not_to_say', 'Prefer not to say'],
 ];
 
 export function ageBuckets(records: SampleRecord[]): CountBucket[] {
-  const total = records.length;
+  // Share of those who answered, so a missing answer is not counted against any range.
+  const total = records.filter((r) => AGE_LABELS.some(([id]) => r.answers?.A6 === id)).length;
   return AGE_LABELS.map(([id, label]) => {
     const count = records.filter((r) => r.answers?.A6 === id).length;
     return { label, count, pct: pct(count, total) };
@@ -216,8 +236,13 @@ export interface ProblemRow {
   pct: number;
 }
 
+/** Residents who answered the open problem question (O1). v4 dropped it, so they are the base. */
+export function problemBase(records: SampleRecord[]): SampleRecord[] {
+  return records.filter((r) => Array.isArray(r.answers?.O1) && (r.answers.O1 as string[]).length > 0);
+}
+
 export function problemRanking(records: SampleRecord[]): ProblemRow[] {
-  const total = records.length;
+  const total = problemBase(records).length;
   return O1_CATEGORIES.map((c) => {
     const count = records.filter((r) => (r.answers?.O1 as string[] | undefined)?.includes(c.id)).length;
     return { id: c.id, label: c.label, count, pct: pct(count, total) };
@@ -235,9 +260,10 @@ export function problemsByPhase(records: SampleRecord[], top = 6): { phases: str
   const ranked = problemRanking(records).filter((p) => p.count > 0).slice(0, top);
   const phases = [...PHASE_OPTIONS];
   let max = 0;
+  const asked = problemBase(records);
   const rows = ranked.map((problem) => {
     const cells = phases.map((phase) => {
-      const inPhase = records.filter((r) => r.phase === phase);
+      const inPhase = asked.filter((r) => r.phase === phase);
       const count = inPhase.filter((r) => (r.answers?.O1 as string[] | undefined)?.includes(problem.id)).length;
       const share = pct(count, inPhase.length);
       if (share > max) max = share;
@@ -287,7 +313,7 @@ export function highlightLines(records: SampleRecord[], last7: number): string[]
 
   const topProblem = problemRanking(records)[0];
   if (topProblem && topProblem.count > 0) {
-    lines.push(`Most reported problem: ${topProblem.label} (${topProblem.pct}% of residents)`);
+    lines.push(`Most reported problem: ${topProblem.label} (${topProblem.pct}% of those asked)`);
   }
 
   const phase = phaseBuckets(records).sort((a, b) => b.count - a.count)[0];

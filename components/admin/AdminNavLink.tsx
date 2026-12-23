@@ -1,13 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import type { MouseEvent, ReactNode } from 'react';
-import { runWithViewTransition } from '@/lib/navigation/viewTransition';
+import type { ReactNode } from 'react';
 
-/**
- * Admin sidebar link — uses View Transitions when the browser supports them.
- */
+/** Admin sidebar link: a plain client navigation, no transition between screens. */
 export function AdminNavLink({
   href,
   className,
@@ -23,33 +19,13 @@ export function AdminNavLink({
   onNavigate?: () => void;
   children: ReactNode;
 }) {
-  const router = useRouter();
-
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    ) {
-      return;
-    }
-    event.preventDefault();
-    onNavigate?.();
-    runWithViewTransition(() => {
-      router.push(href);
-    });
-  };
-
   return (
     <Link
       href={href}
       className={className}
       title={title}
       aria-current={ariaCurrent}
-      onClick={handleClick}
+      onClick={onNavigate}
     >
       {children}
     </Link>

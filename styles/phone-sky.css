@@ -1,0 +1,201 @@
+/* Sunset on the phone landing page (699px and down). */
+
+@media (max-width: 699px) {
+  /* Lets the sun and moon be placed in the same units as the drawing (--s: one viewBox unit). */
+  .ps {
+    container-type: size;
+    overflow: clip; /* never scrolls, even when the switch takes focus */
+  }
+
+  .ps--band {
+    width: 100%; /* size containment gives no width of its own */
+  }
+
+  .ps__sky,
+  .ps__dusk {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  .ps--hero .ps__sky {
+    height: max(100cqw * 420 / 390, 100cqh);
+  }
+
+  .ps--band .ps__sky {
+    height: 100%;
+  }
+
+  .ps--hero .ps__sky--day {
+    background: linear-gradient(#e9e5d8, #dee0cc 32%, #a9cbb0 62%, #3f9871 94%);
+  }
+
+  .ps--band .ps__sky--day {
+    background: linear-gradient(#e9e5d8, #dee0cc 29%, #a9cbb0 56%, #3f9871 85%);
+  }
+
+  .ps--hero .ps__sky--night {
+    background: linear-gradient(#0d1410, #122019 32%, #1b3a2c 62%, #2e6247 94%);
+  }
+
+  .ps--band .ps__sky--night {
+    background: linear-gradient(#0d1410, #122019 29%, #1b3a2c 56%, #2e6247 85%);
+  }
+
+  /* Only seen while the sun is on the move. */
+  .ps__dusk {
+    top: 0;
+    opacity: 0;
+    background: linear-gradient(#1d3a2e 0%, #4f6b4c 45%, #c9a94f 78%, #f3d77a 100%);
+  }
+
+  .ps__night {
+    opacity: 0;
+  }
+
+  [data-theme='dark'] .ps__night {
+    opacity: 1;
+  }
+
+  /* ── Sun and moon ──────────────────────────────────────────────────── */
+  .ps__disc,
+  .ps__orb {
+    position: absolute;
+    width: calc(var(--r) * 2 * var(--s));
+    height: calc(var(--r) * 2 * var(--s));
+    bottom: calc((var(--y) - var(--r)) * var(--s));
+    border-radius: 50%;
+  }
+
+  .ps--hero :is(.ps__disc, .ps__orb) {
+    --s: max(100cqw / 390, 100cqh / 420);
+    left: calc(50cqw + (var(--x) - var(--r)) * var(--s));
+  }
+
+  .ps--band .ps__disc {
+    --s: max(100cqw / 700, 100cqh / 176);
+    right: calc((var(--x) - var(--r)) * var(--s));
+  }
+
+  .ps__disc {
+    transition: scale 200ms ease;
+  }
+
+  /* Halo, then the body over it. */
+  .ps__disc::before,
+  .ps__disc::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .ps__disc::before {
+    inset: -55%;
+  }
+
+  .ps__disc::after {
+    inset: 0;
+  }
+
+  .ps__sun::before {
+    background: radial-gradient(closest-side, rgba(255, 225, 107, 0.55), rgba(255, 225, 107, 0));
+  }
+
+  .ps__sun::after {
+    background: linear-gradient(#f6b900, #ffd426 48%, #ffe886 80%, rgba(255, 232, 134, 0));
+  }
+
+  .ps__moon::before {
+    background: radial-gradient(closest-side, rgba(237, 233, 214, 0.22), rgba(237, 233, 214, 0));
+  }
+
+  .ps__moon::after {
+    background:
+      radial-gradient(circle at 34% 34%, #cdc7ae 0 9%, transparent 9.5%),
+      radial-gradient(circle at 64% 58%, #cdc7ae 0 13%, transparent 13.5%),
+      radial-gradient(circle at 42% 72%, #cdc7ae 0 6%, transparent 6.5%),
+      #ede9d6;
+  }
+
+  .ps__moon,
+  [data-theme='dark'] .ps__sun {
+    opacity: 0;
+  }
+
+  [data-theme='dark'] .ps__moon {
+    opacity: 1;
+  }
+
+  /* The hero's disc is the light switch. */
+  .ps__orb {
+    --x: 94; /* HERO_DISC in PhoneScene.tsx, from the middle and the bottom */
+    --y: 140;
+    --r: 78;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ps__orb:focus-visible {
+    outline: 3px solid #14231b;
+    outline-offset: 4px;
+  }
+
+  [data-theme='dark'] .ps__orb:focus-visible {
+    outline-color: #ede9df;
+  }
+
+  .ps:has(.ps__orb:active) .ps__disc {
+    scale: 0.96;
+  }
+
+  /* ── Numeral and street ────────────────────────────────────────────── */
+  .ps__num--night,
+  [data-theme='dark'] .ps__num--night {
+    color: #ede9df;
+  }
+
+  .ps__num--night span::before {
+    background: #e9c456;
+  }
+
+  /* The dark numeral stays dark underneath; the cream one covers it at night. */
+  [data-theme='dark'] .ps__num:not(.ps__num--night) {
+    color: #14231b;
+  }
+
+  .ps__paint-day {
+    --far: #6fae8a;
+    --mid: #2f7d57;
+    --near: #123a29;
+    --tree-far: #5c9f7a;
+    --tree-mid: #1f6b48;
+    --tree-near: #2b7a54;
+    --glass: #bfd6c2;
+    --lit: #bfd6c2;
+    --ground: #0f2b1f;
+    --kerb: #ffcb0a;
+  }
+
+  .ps__paint-night {
+    --far: #24493a;
+    --mid: #142d21;
+    --near: #08110c;
+    --tree-far: #1f4033;
+    --tree-mid: #10291c;
+    --tree-near: #173527;
+    --glass: #e9c456;
+    --lit: #e9c456;
+    --ground: #08110c;
+    --kerb: #c9a43e;
+  }
+
+  .ps-ground { fill: var(--ground); }
+  .ps-kerb { fill: var(--kerb); }
+}
+

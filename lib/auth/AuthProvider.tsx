@@ -21,8 +21,14 @@ import {
 } from '@/lib/admin/access';
 import { DEFAULT_SUMMARY_WIDGETS } from '@/lib/admin/summaryWidgets';
 import { EmailVerificationRequiredError, whenAuthFlowIdle } from '@/lib/auth/inviteFlow';
-import { ensureAdminProfile, logoutAdmin, signInMethodLabel, SIGN_IN_BLOCKED } from '@/lib/firebase/auth';
-import { getFirebaseAuth } from '@/lib/firebase/config';
+import {
+  ensureAdminProfile,
+  getCachedAdminProfile,
+  logoutAdmin,
+  signInMethodLabel,
+  SIGN_IN_BLOCKED,
+} from '@/lib/firebase/auth';
+import { claimLocalData, clearLocalData, getFirebaseAuth } from '@/lib/firebase/config';
 
 export interface AdminUser {
   uid: string;
@@ -62,14 +68,34 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 const FIRESTORE_BLOCKED_MESSAGE =
   'Could not reach Cloud Firestore. If you use Brave or an ad blocker, allow trackers/shields for this site, then refresh.';
 
+function userFromProfile(
+  current: User,
+  profile: Awaited<ReturnType<typeof ensureAdminProfile>>,
+): AdminUser {
+  const accessState = getAdminAccessState(profile);
+  return {
+    uid: current.uid,
+    email: profile?.email || (current.email ?? ''),
+    name: profile?.fullName || undefined,
+    role: profile?.role ?? null,
+    status: profile?.status,
+    requestedRole: profile?.requestedRole,
+    permissions: profile?.permissions ?? {},
+    summaryWidgets: profile?.summaryWidgets ?? [...DEFAULT_SUMMARY_WIDGETS],
+    accessState,
+    signInMethod: signInMethodLabel(current.providerData[0]?.providerId),
+    hasProfile: Boolean(profile),
+    authorized: accessState === 'active',
+  };
+}
+
 async function sessionFromUser(
   current: User,
-): Promise<{ user: AdminUser; firestoreError: string | null }> {
-  const uid = current.uid;
-  const email = current.email ?? '';
-  const providerId = current.providerData[0]?.providerId;
+): Promise<{ user: AdminUser; firestoreError: string | null; unreachable: boolean }> {
   let profile = null;
   let firestoreError: string | null = null;
+  // True only for a network-type failure; a refusal by the rules is an answer, not an outage.
+  let unreachable = false;
   try {
     profile = await ensureAdminProfile(current);
     if (!profile) {
@@ -81,27 +107,13 @@ async function sessionFromUser(
     const expected =
       error instanceof EmailVerificationRequiredError ||
       (error instanceof Error && (Object.values(SIGN_IN_BLOCKED) as string[]).includes(error.message));
-    if (!expected) firestoreError = FIRESTORE_BLOCKED_MESSAGE;
+    if (!expected) {
+      firestoreError = FIRESTORE_BLOCKED_MESSAGE;
+      unreachable = (error as { code?: string } | null)?.code !== 'permission-denied';
+    }
   }
 
-  const accessState = getAdminAccessState(profile);
-  return {
-    firestoreError,
-    user: {
-      uid,
-      email: profile?.email || email,
-      name: profile?.fullName || undefined,
-      role: profile?.role ?? null,
-      status: profile?.status,
-      requestedRole: profile?.requestedRole,
-      permissions: profile?.permissions ?? {},
-      summaryWidgets: profile?.summaryWidgets ?? [...DEFAULT_SUMMARY_WIDGETS],
-      accessState,
-      signInMethod: signInMethodLabel(providerId),
-      hasProfile: Boolean(profile),
-      authorized: accessState === 'active',
-    },
-  };
+  return { user: userFromProfile(current, profile), firestoreError, unreachable };
 }
 
 /**
@@ -109,7 +121,11 @@ async function sessionFromUser(
  * Authenticated without an admins document stays unauthorized.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<AdminUser | null>(null);
+  const [user, setUserState] = useState<AdminUser | null>(null);
+  // A quiet refresh that changes nothing keeps the same object, so subscribers do not restart.
+  const setUser = useCallback((next: AdminUser | null) => {
+    setUserState((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+  }, []);
   const [ready, setReady] = useState(false);
   const [firestoreError, setFirestoreError] = useState<string | null>(null);
 
@@ -127,7 +143,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (auth.currentUser?.uid !== current.uid) return;
     setUser(next.user);
     setFirestoreError(next.firestoreError);
-  }, []);
+  }, [setUser]);
 
   useEffect(() => {
     const auth = getFirebaseAuth();
@@ -137,23 +153,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    let signedInUid: string | null = null;
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       if (!firebaseUser) {
+        // Signed out elsewhere (another tab, expired session): erase this device's copy too.
+        if (signedInUid) void clearLocalData();
+        signedInUid = null;
         setUser(null);
         setFirestoreError(null);
         setReady(true);
         return;
       }
+      signedInUid = firebaseUser.uid;
       // A sign-in or sign-up may still be writing the profile; read it once that has finished.
       const stale = () => auth.currentUser?.uid !== firebaseUser.uid;
       void whenAuthFlowIdle()
         .then(async () => {
           if (stale()) return;
+          await claimLocalData(firebaseUser.uid);
+          // Open from the saved profile when it was active, then confirm with the server. The
+          // security rules still decide every read and write.
+          const cached = await getCachedAdminProfile(firebaseUser.uid);
+          if (stale()) return;
+          const optimistic = getAdminAccessState(cached) === 'active';
+          if (optimistic) {
+            setUser(userFromProfile(firebaseUser, cached));
+            setReady(true);
+          }
           const session = await sessionFromUser(firebaseUser);
           if (stale()) return;
+          if (optimistic && session.unreachable) return;
           setUser(session.user);
           setFirestoreError(session.firestoreError);
           setReady(true);
+          if (optimistic && session.user.accessState !== 'active') await clearLocalData();
         })
         .catch(() => {
           setFirestoreError(FIRESTORE_BLOCKED_MESSAGE);
@@ -173,13 +206,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
 
     return unsubscribe;
-  }, []);
+  }, [setUser]);
 
   const logout = useCallback(async () => {
     await logoutAdmin();
     setUser(null);
     setFirestoreError(null);
-  }, []);
+  }, [setUser]);
 
   const can = useCallback(
     (key: PermissionKey) => {

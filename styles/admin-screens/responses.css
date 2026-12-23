@@ -1,0 +1,302 @@
+/* responses: rules for this screen only. Tokens come from ../admin-theme.css.
+   !important only where the value it beats is inline (shared Button) or itself !important. */
+
+/* ── Toolbar buttons ── */
+.admin-app.admin-app .admin-app__main .resp-page :is(.inq-btn) {
+  min-height: var(--ws-hit);
+  border: 1px solid var(--adm-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--adm-ink);
+}
+
+@media (hover: hover) {
+  .admin-app.admin-app .admin-app__main .resp-page :is(.inq-btn):hover:not(:disabled) {
+    border-color: var(--adm-emerald);
+    background: var(--adm-tint);
+  }
+}
+
+/* ── View switcher row ── */
+.admin-app.admin-app .resp-page .gf-panel__bar {
+  border-bottom: 0;
+}
+
+/* ── Cards: every chart, answer group, table and empty state ── */
+.admin-app.admin-app .resp-page :is(.gf-card, .gf-individual__card, .gf-list .members-table-wrap, .gf-answers__group, .gf-tabpanel .admin-empty, .gf-summary__empty-widgets, .members-bulk, div.admin-panel:not(.gf-panel)) {
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+  background: var(--adm-card);
+  box-shadow: var(--adm-shadow);
+}
+
+.admin-app.admin-app .resp-page :is(.gf-card, .gf-individual__card) {
+  padding: clamp(16px, 2vw, 24px);
+}
+
+.admin-app.admin-app .resp-page .gf-bento__full .gf-card,
+.admin-app.admin-app .resp-page .gf-bento__likert .gf-card {
+  padding-bottom: clamp(16px, 2vw, 24px);
+}
+
+.admin-app.admin-app .resp-page .gf-individual__card .gf-answers__group {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.admin-app.admin-app .resp-page .gf-summary__empty-widgets {
+  padding: 24px;
+}
+
+.admin-app.admin-app .resp-page .gf-answers__note {
+  border-radius: 12px;
+}
+
+/* ── Card controls and pagers ── */
+.admin-app.admin-app .admin-app__main .resp-page :is(.gf-card__copy, .gf-card__remove) {
+  border-radius: 999px;
+  color: var(--adm-ink);
+}
+
+.admin-app.admin-app .admin-app__main .resp-page .gf-card__copy:not(:hover) {
+  border-color: var(--adm-line);
+}
+
+.admin-app.admin-app .admin-app__main .resp-page :is(.gf-card__copy, .gf-card__remove):hover {
+  background: var(--adm-tint);
+}
+
+/* ── Data: emerald bars, readable low ranks ── */
+.admin-app.admin-app .resp-page .gf-hbar__track {
+  background-color: var(--adm-card-2);
+}
+
+.admin-app.admin-app .resp-page .gf-hbar__row .gf-hbar__fill {
+  background: var(--adm-emerald);
+}
+
+.admin-app.admin-app .resp-page .gf-hbar__row.is-muted .gf-hbar__fill {
+  background: color-mix(in srgb, var(--adm-emerald) 55%, var(--adm-card-2));
+}
+
+.admin-app.admin-app .resp-page .gf-hbar__row .gf-hbar__fill.is-empty {
+  background: color-mix(in srgb, var(--adm-emerald) 22%, transparent);
+}
+
+.admin-app.admin-app .resp-page .gf-hbar__row:is(.is-muted, .is-zero) :is(.gf-hbar__label, .gf-hbar__value) {
+  color: var(--adm-ink-soft);
+  opacity: 1;
+}
+
+/* ── Answers by question ── */
+.admin-app.admin-app .resp-page :is(.resp-answers, .resp-answers__list) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Headings sit at least twice as far from what is above as from their content. */
+.admin-app.admin-app .resp-page .resp-answers__heading {
+  margin: 48px 0 8px;
+  line-height: 1.25;
+}
+
+.admin-app.admin-app .resp-page :is(.gf-card__title, .gf-individual__sub, .gf-summary__empty-widgets h3) {
+  line-height: 1.3;
+}
+
+.admin-app.admin-app .resp-page .resp-answers__section {
+  margin: 0;
+  color: var(--adm-ink-soft);
+}
+
+.admin-app.admin-app .resp-page .gf-pager {
+  align-items: flex-end;
+}
+
+.admin-app.admin-app .resp-page .gf-pager:not(:has(.field)) {
+  align-items: center;
+}
+
+.admin-app.admin-app .resp-page .gf-pager .field {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.admin-app.admin-app .resp-page .gf-pager .adm-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.admin-app.admin-app .resp-page .gf-answers__head {
+  align-items: baseline;
+}
+
+.admin-app.admin-app .resp-page .resp-texts ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-app.admin-app .resp-page .resp-texts li {
+  padding: 8px 0;
+  border-top: 1px solid var(--adm-line);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.admin-app.admin-app .resp-page .resp-texts__label {
+  margin: 8px 0 0;
+  color: var(--adm-ink-soft);
+}
+
+/* Delete stands apart from the selection buttons. */
+.admin-app.admin-app .resp-page .resp-bulk__end {
+  margin-inline-start: auto;
+}
+
+/* ── Dialogs opened from this screen (outside .resp-page) ── */
+body:has(.resp-page) .widget-modal {
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+  background: var(--adm-card);
+}
+
+body:has(.resp-page) .widget-modal__close {
+  border-radius: 999px;
+}
+
+body:has(.resp-page) .widget-pick {
+  background: var(--adm-card);
+  border-color: var(--adm-line);
+}
+
+body:has(.resp-page) .widget-pick.is-selected {
+  border-color: var(--adm-emerald);
+  background: var(--adm-tint);
+  box-shadow: none;
+}
+
+body:has(.resp-page) .widget-pick__tag {
+  color: var(--adm-emerald);
+}
+
+@media (max-width: 640px) {
+  body:has(.resp-page) .widget-pick {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  body:has(.resp-page) .widget-pick > button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Nothing cut off: pie titles and legends wrap in full ── */
+.admin-app.admin-app .resp-page .gf-bento__pies .gf-card {
+  padding: 16px;
+}
+
+.admin-app.admin-app .resp-page .gf-bento__pies :is(.gf-card__title, .gf-pie__legend-label) {
+  display: block;
+  max-height: none;
+  overflow: visible;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+}
+
+/* ── Phones ── */
+
+@media (max-width: 640px) {
+  .admin-app.admin-app .resp-page .responses-toolbar .inq-toolbar__sort {
+    flex: 1 1 calc(50% - 12px);
+    min-width: 0;
+  }
+
+  /* The list stacks each response instead of scrolling sideways. */
+  .admin-app.admin-app .resp-page .gf-list :is(.members-table, thead, tbody) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-app.admin-app .resp-page .gf-list .members-table tr {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--adm-line);
+  }
+
+  .admin-app.admin-app .resp-page .gf-list .members-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .admin-app.admin-app .resp-page .gf-list .members-table tr.is-selected {
+    background: var(--adm-tint);
+  }
+
+  .admin-app.admin-app .resp-page .gf-list .members-table :is(th, td) {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .admin-app.admin-app .resp-page .gf-list .members-table thead th:nth-child(n + 3) {
+    display: none;
+  }
+
+  .admin-app.admin-app .resp-page .gf-list .members-table .members-table__check {
+    grid-area: 1 / 1 / span 3 / 2;
+    width: 44px;
+    text-align: center;
+  }
+
+  .admin-app.admin-app .resp-page .gf-list .members-table td:nth-child(2) {
+    grid-area: 1 / 2;
+    font-weight: 700;
+  }
+
+  .admin-app.admin-app .resp-page .gf-list .members-table td:nth-child(3) {
+    grid-area: 1 / 3;
+    color: var(--adm-ink-soft);
+  }
+
+  .admin-app.admin-app .resp-page .gf-list .members-table td:nth-child(4) {
+    grid-area: 2 / 2 / 3 / 4;
+  }
+
+  .admin-app.admin-app .resp-page .gf-list .members-table td:nth-child(5) {
+    grid-area: 3 / 2 / 4 / 4;
+    color: var(--adm-ink-soft);
+  }
+}
+
+/* ── View tabs take the whole row on phones ── */
+@media (max-width: 720px) {
+  body:has(.admin-shell) .resp-page .gf-panel__bar .adm-seg.adm-seg {
+    display: flex;
+    grid-column: 1;
+  }
+
+  body:has(.admin-shell) .resp-page .gf-panel__bar .adm-seg.adm-seg .adm-seg__btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+}
+
+/* Chart counts line up digit under digit; low ranks stay regular weight. */
+.admin-app.admin-app .resp-page .gf-hbar__value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-app.admin-app .resp-page .gf-hbar__row:is(.is-muted, .is-zero) :is(.gf-hbar__label, .gf-hbar__value) {
+  font-weight: 400;
+}

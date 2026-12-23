@@ -1,0 +1,177 @@
+/* inquiries: rules for this screen only. Tokens come from ../admin-theme.css.
+   Everything is scoped under .inquiries-page: other screens reuse the .inq-* classes. */
+
+/* ── Cards: summary, results, empty state ─────────────────────────────── */
+.admin-app.admin-app .inquiries-page :is(.inq-state, .inq-table-wrap, .inq-list, .inq-card) {
+  box-sizing: border-box;
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+  background: var(--adm-card);
+  box-shadow: var(--adm-shadow);
+}
+
+.inquiries-page .ledger__row {
+  border-bottom-color: var(--adm-line);
+}
+
+.inquiries-page .ledger__row:last-child {
+  border-bottom: 0;
+}
+
+.inquiries-page .ledger__link--button[aria-pressed='true'] {
+  color: var(--adm-emerald);
+  font-weight: 700;
+}
+
+.admin-app.admin-app .inquiries-page .inq-state {
+  padding: 32px;
+}
+
+.admin-app .inquiries-page .inq-actions {
+  gap: 8px;
+}
+
+.inquiries-page .inq-email {
+  color: var(--adm-emerald);
+}
+
+.inquiries-page .inq-note--error {
+  color: var(--adm-ink);
+}
+
+.inquiries-page .inq-note--error::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--status-error, var(--error-red));
+}
+
+.admin-app .inquiries-page :is(.inq-sort, .inq-email, .ledger__link--button):focus-visible {
+  outline: 2px solid var(--adm-emerald);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+@media (hover: hover) {
+  .admin-app .inquiries-page .inq-email:hover {
+    color: var(--adm-emerald);
+  }
+}
+
+/* Every select keeps a visible label */
+.admin-app.admin-app .inquiries-page .inq-toolbar__sort label {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+}
+
+.admin-app .inquiries-page .inq-toolbar {
+  align-items: flex-end;
+}
+
+.admin-app .inquiries-page .inq-state .admin-empty__title {
+  line-height: 1.3;
+}
+
+/* The sender's name is the one bold value in a row */
+.admin-app .inquiries-page .inq-status--new {
+  font-weight: 400;
+}
+
+.inquiries-page .inq-card .inq-more {
+  align-self: flex-start;
+}
+
+/* ── Cards view ───────────────────────────────────────────────────────── */
+.inquiries-page .inq-card__foot {
+  gap: 8px 12px;
+  padding-top: 8px;
+}
+
+/* ── List view: rows inside one card ──────────────────────────────────── */
+.inquiries-page .inq-list__row {
+  grid-template-columns: 88px minmax(160px, 1fr) minmax(0, 2fr) 148px 312px;
+  padding: 10px 16px;
+  border-bottom-color: var(--adm-line);
+}
+
+.inquiries-page .inq-list__row:last-child {
+  border-bottom: 0;
+}
+
+@container (max-width: 999px) {
+  .inquiries-page .inq-list__row {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'sender sender'
+      'msg msg'
+      'status when'
+      'actions actions';
+    gap: 6px 16px;
+    padding: 14px 16px;
+  }
+
+  .inquiries-page .inq-list__row > .inq-actions {
+    justify-self: start;
+    flex-wrap: wrap;
+  }
+}
+
+.inquiries-page .inq-list--skel .inq-list__row {
+  grid-template-areas: none;
+  grid-template-columns: 88px minmax(0, 1fr) minmax(0, 2fr);
+}
+
+/* ── Table view ───────────────────────────────────────────────────────── */
+.inquiries-page .inq-table {
+  min-width: 1040px;
+}
+
+.inquiries-page .inq-table :is(th, td):first-child {
+  padding-left: 16px;
+}
+
+.inquiries-page .inq-table :is(th, td):last-child {
+  padding-right: 16px;
+}
+
+.inquiries-page .inq-table th:nth-child(1) {
+  width: 180px;
+}
+
+.inquiries-page .inq-table th:nth-child(2) {
+  width: 200px;
+}
+
+.inquiries-page .inq-table th.inq-table__actions-col {
+  width: 328px;
+}
+
+.inquiries-page .inq-table :is(th, td) {
+  border-top-color: var(--adm-line);
+}
+
+.inquiries-page .inq-table thead th {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  background: var(--adm-card);
+  box-shadow: inset 0 -1px 0 var(--adm-line-strong);
+}
+
+@media (hover: hover) {
+  .inquiries-page .inq-table tbody tr:hover td {
+    background: var(--adm-tint);
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-app.admin-app .inquiries-page .ledger.count-ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}

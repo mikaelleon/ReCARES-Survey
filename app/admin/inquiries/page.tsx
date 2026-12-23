@@ -1,10 +1,9 @@
 'use client';
 
-import { LayoutGrid, List, Rows3, Search, Table2, X } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { LayoutGrid, List, Rows3, Table2 } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { CountLedger } from '@/components/admin/CountLedger';
 import { PageHeading } from '@/components/admin/PageHeading';
-import { AdminAppShell } from '@/components/admin/AdminAppShell';
 import { ConfirmDeleteModal } from '@/components/admin/ConfirmDeleteModal';
 import { InquiryCards } from '@/components/admin/inquiries/InquiryCards';
 import { InquiryList, InquiryTable } from '@/components/admin/inquiries/InquiryRows';
@@ -20,20 +19,28 @@ import {
   statusFromFilter,
   type InquiryViewMode,
 } from '@/components/admin/inquiries/inquiryMeta';
-import { Select } from '@/components/ui/Select';
+import { Button, DelayedLoading, SearchField, Select } from '@/components/admin/ui';
 import { ViewSwitcher, type ViewOption } from '@/components/ui/ViewSwitcher';
 import { useViewMode } from '@/lib/admin/useViewMode';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import {
   deleteInquiry,
-  listInquiries,
   updateInquiryStatus,
+  watchInquiries,
   type InquiryRow,
 } from '@/lib/firebase/inquiryManage';
+import { confirmWrite } from '@/lib/firebase/interviewManage';
+import { messageForFirestoreWriteError } from '@/lib/firebase/writeErrors';
 import type { InquiryStatus } from '@/survey/schema';
 
 const VIEW_STORAGE_KEY = 'recares.admin.inquiries.view';
 const NOTE_MS = 6000;
+const QUEUED =
+  'Not confirmed by the server yet. The change is waiting on this device and will send when the connection returns.';
+
+function failure(err: unknown, fallback: string): string {
+  return messageForFirestoreWriteError(err, fallback, { resourceHint: 'inquiries' });
+}
 
 const VIEW_OPTIONS: ViewOption<InquiryViewMode>[] = [
   { id: 'table', label: 'Table', icon: <Table2 size={16} aria-hidden="true" /> },
@@ -44,14 +51,15 @@ const VIEW_OPTIONS: ViewOption<InquiryViewMode>[] = [
 
 function InquiryInboxContent() {
   const [rows, setRows] = useState<InquiryRow[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [ready, setReady] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [filter, setFilter] = useState('All');
   const [sortBy, setSortBy] = useState(SORT_NEWEST);
   const [query, setQuery] = useState('');
-  const [busyId, setBusyId] = useState<string | null>(null);
+  const [busyIds, setBusyIds] = useState<ReadonlySet<string>>(new Set());
   const [deleteTarget, setDeleteTarget] = useState<InquiryRow | null>(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -62,25 +70,25 @@ function InquiryInboxContent() {
     'list',
   );
 
-  const refresh = useCallback(async () => {
-    const next = await listInquiries();
-    setRows(next);
-  }, []);
-
-  const load = useCallback(() => {
-    setLoading(true);
+  // A live listener: the saved copy paints first, then the server's changes arrive quietly.
+  useEffect(() => {
     setLoadError(null);
-    void refresh()
-      .catch(() => setLoadError('Could not load inquiries from Firestore.'))
-      .finally(() => setLoading(false));
-  }, [refresh]);
+    const fail = () => setLoadError('Could not load inquiries from Firestore.');
+    try {
+      return watchInquiries((next) => {
+        setRows(next);
+        setReady(true);
+      }, fail);
+    } catch {
+      fail();
+      return undefined;
+    }
+  }, [attempt]);
+
+  const reload = () => setAttempt((n) => n + 1);
 
   useEffect(() => {
-    load();
-  }, [load]);
-
-  useEffect(() => {
-    if (!note) return;
+    if (!note || note === QUEUED) return;
     const timer = window.setTimeout(() => setNote(null), NOTE_MS);
     return () => window.clearTimeout(timer);
   }, [note]);
@@ -111,43 +119,63 @@ function InquiryInboxContent() {
     return list;
   }, [searched, filter, sortBy]);
 
+  const setBusy = (id: string, on: boolean) =>
+    setBusyIds((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+
   const setStatus = async (row: InquiryRow, status: InquiryStatus) => {
-    setBusyId(row.id);
+    const fallback = 'Could not update that inquiry.';
+    setBusy(row.id, true);
     setError(null);
     setNote(null);
     try {
-      await updateInquiryStatus(row.id, status);
-      await refresh();
-      setNote(`Marked ${row.email || 'inquiry'} as ${filterLabel(status).toLowerCase()}.`);
+      const outcome = await confirmWrite(
+        () => updateInquiryStatus(row.id, status),
+        (late) => setError(failure(late, fallback)),
+      );
+      setNote(
+        outcome === 'saved'
+          ? `Marked ${row.email || 'inquiry'} as ${filterLabel(status).toLowerCase()}.`
+          : QUEUED,
+      );
     } catch (err) {
-      setError(err instanceof Error && err.message ? err.message : 'Could not update that inquiry.');
+      setError(failure(err, fallback));
     } finally {
-      setBusyId(null);
+      setBusy(row.id, false);
     }
   };
 
   const confirmDelete = async () => {
     if (!deleteTarget) return;
+    const fallback = 'Could not delete that inquiry.';
     setDeleteBusy(true);
     setDeleteError(null);
     setError(null);
     setNote(null);
     try {
-      await deleteInquiry(deleteTarget.id);
-      await refresh();
-      setNote(`Deleted inquiry from ${deleteTarget.email || deleteTarget.name || 'unknown sender'}.`);
+      const outcome = await confirmWrite(
+        () => deleteInquiry(deleteTarget.id),
+        (late) => setError(failure(late, fallback)),
+      );
+      setNote(
+        outcome === 'saved'
+          ? `Deleted inquiry from ${deleteTarget.email || deleteTarget.name || 'unknown sender'}.`
+          : QUEUED,
+      );
       setDeleteTarget(null);
     } catch (err) {
-      setDeleteError(
-        err instanceof Error && err.message ? err.message : 'Could not delete that inquiry.',
-      );
+      setDeleteError(failure(err, fallback));
     } finally {
       setDeleteBusy(false);
     }
   };
 
   const handlers = {
-    busyId,
+    busyIds,
     locked: deleteBusy,
     onStatus: (row: InquiryRow, status: InquiryStatus) => void setStatus(row, status),
     onDelete: (row: InquiryRow) => {
@@ -172,18 +200,6 @@ function InquiryInboxContent() {
   }));
 
   const renderResults = () => {
-    if (loading) return <InquirySkeleton mode={mode} />;
-    if (loadError) {
-      return (
-        <div className="admin-empty inq-state" role="alert">
-          <p className="admin-empty__title">Inquiries did not load</p>
-          <p className="admin-empty__body">{loadError} Check your connection, then try again.</p>
-          <button type="button" className="inq-btn" onClick={load}>
-            Retry
-          </button>
-        </div>
-      );
-    }
     if (rows.length === 0) {
       return (
         <div className="admin-empty inq-state" role="status">
@@ -192,19 +208,24 @@ function InquiryInboxContent() {
             When someone submits the contact form on the resident homepage, their message will
             appear here.
           </p>
+          <Button variant="secondary" href="/#contact">
+            Open contact form
+          </Button>
         </div>
       );
     }
     if (shown.length === 0) {
       return (
         <div className="admin-empty inq-state" role="status">
-          <p className="admin-empty__title">No inquiries match</p>
+          <p className="admin-empty__title">
+            {query.trim() ? `No inquiries match “${query.trim()}”` : `No ${filter.toLowerCase()} inquiries`}
+          </p>
           <p className="admin-empty__body">
             Nothing fits the current search or status. Clear them to see all {rows.length} inquiries.
           </p>
-          <button type="button" className="inq-btn" onClick={clearFilters}>
+          <Button variant="secondary" onClick={clearFilters}>
             Clear search and filter
-          </button>
+          </Button>
         </div>
       );
     }
@@ -223,6 +244,35 @@ function InquiryInboxContent() {
         <PageHeading id="inquiries-title" title="Inquiries" sub={"Messages from the homepage contact form. Reply from your own email, then set a status so the team knows where each one stands."} />
       </div>
 
+      {loadError && ready ? (
+        <p className="na-error" role="alert">
+          {loadError}{' '}
+          <Button size="sm" variant="secondary" onClick={reload}>
+            Try again
+          </Button>
+        </p>
+      ) : null}
+
+      {loadError && !ready ? (
+        <div className="admin-empty" role="alert">
+          <p className="admin-empty__title">Inquiries did not load</p>
+          <p className="admin-empty__body">{loadError} Check your connection, then try again.</p>
+          <Button variant="secondary" onClick={reload}>
+            Try again
+          </Button>
+        </div>
+      ) : (
+        <DelayedLoading
+          loading={!ready}
+          onRetry={reload}
+          label="Loading inquiries"
+          skeleton={
+            <>
+              <CountLedger ariaLabel="Inquiries summary" label="Inquiries" total={0} totalNote="" rows={[]} loading />
+              <InquirySkeleton mode={mode} />
+            </>
+          }
+        >
       <CountLedger
         ariaLabel="Inquiries summary"
         label="Inquiries"
@@ -233,28 +283,13 @@ function InquiryInboxContent() {
             : `Showing ${filter.toLowerCase()} only. Select it again to see all`
         }
         empty={rows.length === 0}
-        loading={loading}
         rows={ledgerRows}
       />
 
       <div className="inq-toolbar">
-        <div className="inq-toolbar__search">
-          <Search size={16} aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search"
-            aria-label="Search name, email or message"
-          />
-          {query ? (
-            <button type="button" aria-label="Clear search" onClick={() => setQuery('')}>
-              <X size={16} aria-hidden="true" />
-            </button>
-          ) : null}
-        </div>
+        <SearchField ariaLabel="Search name, email or message" value={query} onChange={setQuery} />
         <div className="inq-toolbar__sort">
-          <Select label="Sort" options={SORT_OPTIONS} value={sortBy} onChange={(e) => setSortBy(e.target.value)} />
+          <Select label="Sort" placeholder={null} options={SORT_OPTIONS} value={sortBy} onChange={(e) => setSortBy(e.target.value)} />
         </div>
         <ViewSwitcher label="Inquiry view" value={mode} options={VIEW_OPTIONS} onChange={setMode} />
       </div>
@@ -273,12 +308,15 @@ function InquiryInboxContent() {
       </div>
 
       {renderResults()}
+        </DelayedLoading>
+      )}
 
       <ConfirmDeleteModal
         open={Boolean(deleteTarget)}
         title={`Delete inquiry from ${deleteTarget?.email || deleteTarget?.name || 'this person'}?`}
         body="Permanently removes this homepage contact message from Firestore. This cannot be undone."
         busy={deleteBusy}
+        confirmLabel="Delete inquiry"
         error={deleteError}
         onCancel={() => {
           if (deleteBusy) return;
@@ -295,7 +333,7 @@ export default function AdminInquiriesPage() {
   const { canTeamOps } = useAuth();
 
   return (
-    <AdminAppShell>
+    <>
       {canTeamOps ? (
         <InquiryInboxContent />
       ) : (
@@ -309,6 +347,6 @@ export default function AdminInquiriesPage() {
           </p>
         </section>
       )}
-    </AdminAppShell>
+    </>
   );
 }

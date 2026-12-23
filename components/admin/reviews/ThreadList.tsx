@@ -51,6 +51,7 @@ export function ThreadList({
         }
         if (row.status) parts.push(STATUS_LABELS[row.status]);
         parts.push(row.authorName);
+        if (row.pending) parts.push('Not synced yet');
         parts.push(formatWhen(row.updatedAtMs));
         parts.push(`${replies} ${replies === 1 ? 'reply' : 'replies'}`);
         if (showTarget) parts.push(targetLabel(row));

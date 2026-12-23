@@ -2,7 +2,6 @@
 
 import { PageHeading } from '@/components/admin/PageHeading';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AdminAppShell } from '@/components/admin/AdminAppShell';
 import { DateRangePicker } from '@/components/dashboard/DateRangePicker';
 import { DeleteConfirmModal } from '@/components/admin/DeleteConfirmModal';
 import { ResponseEmptyState } from '@/components/admin/ResponseEmptyState';
@@ -35,9 +34,13 @@ import { useAuth } from '@/lib/auth/AuthProvider';
 import { saveSummaryWidgets } from '@/lib/firebase/auth';
 import { deleteNeedsAssessment, deleteNeedsAssessments } from '@/lib/firebase/firestore';
 import { ConfirmDeleteModal } from '@/components/admin/ConfirmDeleteModal';
+import { DelayedLoading } from '@/components/admin/ui';
+import { Button } from '@/components/ui/Button';
 import { useQueryParam } from '@/lib/navigation/useQueryParam';
 
 type DemoState = 'data' | 'loading' | 'empty' | 'error';
+
+const OFFLINE_DELETE = 'You are offline. Reconnect, then delete.';
 
 function ResponsesContent() {
   const { can, user, reloadProfile } = useAuth();
@@ -90,6 +93,14 @@ function ResponsesContent() {
     setDateRange(loadStoredDateRange());
   }, []);
 
+  useEffect(
+    () => () => {
+      if (undoTimer.current) clearTimeout(undoTimer.current);
+      if (noteTimer.current) clearTimeout(noteTimer.current);
+    },
+    [],
+  );
+
   useEffect(() => {
     if (user?.summaryWidgets) {
       setSummaryWidgets(
@@ -124,7 +135,7 @@ function ResponsesContent() {
     list.sort((a, b) => {
       let cmp = 0;
       if (sortKey === 'phase') cmp = a.phase.localeCompare(b.phase);
-      else cmp = a.submittedAt.localeCompare(b.submittedAt);
+      if (cmp === 0) cmp = a.submittedAt.localeCompare(b.submittedAt);
       return sortDir === 'asc' ? cmp : -cmp;
     });
     return list;
@@ -248,6 +259,11 @@ function ResponsesContent() {
     const removed = records[index];
 
     if (liveDelete) {
+      // Offline, the write would only queue and the dialog would never finish.
+      if (!navigator.onLine) {
+        setDeleteError(OFFLINE_DELETE);
+        return;
+      }
       setDeleteBusy(true);
       setDeleteError(null);
       try {
@@ -297,6 +313,10 @@ function ResponsesContent() {
     const count = idSet.size;
 
     if (liveDelete) {
+      if (!navigator.onLine) {
+        setDeleteError(OFFLINE_DELETE);
+        return;
+      }
       setDeleteBusy(true);
       setDeleteError(null);
       try {
@@ -404,14 +424,22 @@ function ResponsesContent() {
                     }
                     onReset={
                       demoState === 'error'
-                        ? () => window.location.assign('/admin/responses/')
+                        ? () => {
+                            // Drop ?state=error without reloading the app.
+                            window.history.replaceState(null, '', '/admin/responses/');
+                            window.dispatchEvent(new PopStateEvent('popstate'));
+                          }
                         : () => void reload()
                     }
                   />
                 </div>
-              ) : demoState === 'loading' ? (
-                <ResponsesSkeleton />
               ) : (
+                <DelayedLoading
+                  loading={demoState === 'loading'}
+                  skeleton={<ResponsesSkeleton />}
+                  onRetry={() => void reload()}
+                  label="Loading responses"
+                >
                 <ResponseViewsPanel
                   rangeEmpty={rangeEmpty}
                   onResetDateRange={() => handleDateChange(DEFAULT_DATE_RANGE)}
@@ -431,7 +459,15 @@ function ResponsesContent() {
                   onRemoveWidget={(id) => handleToggleWidget(id)}
                   initialTab={initialTab}
                   focusResponseId={responseIdParam}
+                  filterDetail={[
+                    query.trim() ? `“${query.trim()}”` : '',
+                    phase,
+                    branch === 'tenant' ? 'tenant / lessee' : branch === 'homeowner' ? 'homeowner' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(', ')}
                 />
+                </DelayedLoading>
               )}
             </div>
           </>
@@ -468,7 +504,7 @@ function ResponsesContent() {
         }
         busy={deleteBusy}
         error={deleteError}
-        confirmLabel="Delete all"
+        confirmLabel={`Delete ${bulkTargets?.length ?? 0} ${bulkTargets?.length === 1 ? 'response' : 'responses'}`}
         onCancel={() => {
           if (deleteBusy) return;
           setBulkTargets(null);
@@ -480,9 +516,9 @@ function ResponsesContent() {
       {undo && !liveDelete ? (
         <div className="admin-undo" role="status">
           <span>Deleted {undo.record.id}</span>
-          <button type="button" onClick={handleUndo}>
-            Undo
-          </button>
+          <Button variant="secondary" size="sm" onDark onClick={handleUndo}>
+            Undo delete
+          </Button>
         </div>
       ) : null}
     </>
@@ -491,12 +527,10 @@ function ResponsesContent() {
 
 /**
  * Responses analysis — Summary / Question / Individual.
- * Hook runs inside AdminAppShell (SurveyResponsesProvider).
+ * Hook runs inside AdminAppShell (app/admin/layout.tsx provides SurveyResponsesProvider).
  */
 export default function AdminResponsesPage() {
   return (
-    <AdminAppShell>
-      <ResponsesContent />
-    </AdminAppShell>
+    <ResponsesContent />
   );
 }

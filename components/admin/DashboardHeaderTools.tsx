@@ -1,67 +1,40 @@
 'use client';
 
-import { useSlidingThumb } from '@/lib/ui/useSlidingThumb';
+import { SegmentedControl } from '@/components/admin/ui';
 import { DateRangePicker } from '@/components/dashboard/DateRangePicker';
 import type { DateRangeValue } from '@/lib/admin/dateRange';
 import type { DashboardViewMode } from '@/lib/admin/dashboardView';
 
-export interface DashboardHeaderToolsProps {
-  dateRange: DateRangeValue;
-  onDateRangeChange: (next: DateRangeValue) => void;
-  viewMode?: DashboardViewMode;
-  onViewModeChange?: (mode: DashboardViewMode) => void;
-}
+const VIEWS: { value: DashboardViewMode; label: string }[] = [
+  { value: 'detailed', label: 'Detailed' },
+  { value: 'simple', label: 'Simple' },
+];
 
 /**
- * Dashboard header — view toggle + always-open date range presets.
+ * Dashboard header: view tabs and the date range.
  */
 export function DashboardHeaderTools({
   dateRange,
   onDateRangeChange,
-  viewMode = 'detailed',
+  viewMode,
   onViewModeChange,
-}: DashboardHeaderToolsProps) {
-  const thumbRef = useSlidingThumb<HTMLDivElement>(viewMode);
+}: {
+  dateRange: DateRangeValue;
+  onDateRangeChange: (next: DateRangeValue) => void;
+  viewMode: DashboardViewMode;
+  onViewModeChange: (mode: DashboardViewMode) => void;
+}) {
   return (
-    <div className="dash-page__tools" aria-label="Dashboard filters">
-      {onViewModeChange ? (
-        <div
-          ref={thumbRef}
-          className="dash-view-toggle"
-          role="tablist"
-          aria-label="Dashboard view"
-          data-mode={viewMode}
-          onKeyDown={(event) => {
-            // Arrow keys move between the two views, as tabs do everywhere else.
-            const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
-            if (!keys.includes(event.key)) return;
-            event.preventDefault();
-            const next: DashboardViewMode =
-              event.key === 'Home' || event.key === 'ArrowLeft' ? 'detailed' : 'simple';
-            onViewModeChange(next);
-            document.getElementById(`dash-view-tab-${next}`)?.focus();
-          }}
-        >
-          {(['detailed', 'simple'] as const).map((mode) => (
-            <button
-              key={mode}
-              id={`dash-view-tab-${mode}`}
-              type="button"
-              role="tab"
-              aria-selected={viewMode === mode}
-              aria-controls="dash-view-panel"
-              tabIndex={viewMode === mode ? 0 : -1}
-              className={`dash-view-toggle__btn${viewMode === mode ? ' is-active' : ''}`}
-              onClick={() => onViewModeChange(mode)}
-            >
-              {mode === 'detailed' ? 'Detailed' : 'Simple'}
-            </button>
-          ))}
-        </div>
-      ) : null}
-      <div className="dash-page__filter-open">
-        <DateRangePicker value={dateRange} onChange={onDateRangeChange} />
-      </div>
+    <div className="dash-page__tools">
+      <SegmentedControl<DashboardViewMode>
+        label="Dashboard view"
+        mode="tabs"
+        idBase="dash-view"
+        options={VIEWS}
+        value={viewMode}
+        onChange={onViewModeChange}
+      />
+      <DateRangePicker value={dateRange} onChange={onDateRangeChange} />
     </div>
   );
 }

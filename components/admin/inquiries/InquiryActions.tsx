@@ -1,6 +1,6 @@
 'use client';
 
-import { RowMenu, type RowMenuItem } from '@/components/admin/RowMenu';
+import { Button, RowMenu, type RowMenuItem } from '@/components/admin/ui';
 import type { InquiryRow } from '@/lib/firebase/inquiryManage';
 import type { InquiryStatus } from '@/survey/schema';
 import { senderLabel, type InquiryHandlers } from './inquiryMeta';
@@ -27,12 +27,12 @@ function movesFor(status: InquiryStatus): { primary: StatusMove; more: StatusMov
  */
 export function InquiryActions({
   row,
-  busyId,
+  busyIds,
   locked,
   onStatus,
   onDelete,
 }: { row: InquiryRow } & InquiryHandlers) {
-  const busy = busyId === row.id;
+  const busy = busyIds.has(row.id);
   const disabled = busy || locked;
   const { primary, more } = movesFor(row.status);
   const who = senderLabel(row);
@@ -44,7 +44,7 @@ export function InquiryActions({
   }));
   items.push({
     key: 'delete',
-    label: 'Delete…',
+    label: 'Delete message…',
     danger: true,
     onSelect: () => onDelete(row),
   });
@@ -52,20 +52,25 @@ export function InquiryActions({
   return (
     <div className="inq-actions">
       {row.email ? (
-        <a className="inq-act" href={`mailto:${row.email}`} aria-label={`Reply by email to ${who}`}>
+        <Button
+          size="sm"
+          variant="quiet"
+          href={`mailto:${row.email}`}
+          aria-label={`Reply by email to ${who}`}
+        >
           Reply
-        </a>
+        </Button>
       ) : null}
-      <button
-        type="button"
-        className="inq-act inq-act--primary"
+      <Button
+        size="sm"
+        variant="secondary"
+        loading={busy}
         disabled={disabled}
-        aria-busy={busy || undefined}
         aria-label={`${primary.label}: ${who}`}
         onClick={() => onStatus(row, primary.to)}
       >
-        {busy ? 'Saving…' : primary.label}
-      </button>
+        {primary.label}
+      </Button>
       <RowMenu label={`More actions for ${who}`} items={items} disabled={disabled} />
     </div>
   );

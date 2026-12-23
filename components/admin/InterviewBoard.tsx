@@ -1,8 +1,10 @@
 'use client';
 
-import { formatClock, formatDate } from '@/survey/interviewSchedule';
+import { formatClock } from '@/survey/interviewSchedule';
 import { useEffect, useMemo, useState } from 'react';
 import { InterviewNotesDrawer } from '@/components/admin/InterviewNotesDrawer';
+import { Button, Checkbox, IconButton } from '@/components/admin/ui';
+import { Trash2 } from 'lucide-react';
 import type { InterviewInviteRow } from '@/lib/firebase/interviewManage';
 import type { InterviewContactStatus } from '@/survey/schema';
 
@@ -27,6 +29,18 @@ function formatSubmitted(iso: string): string {
   }
 }
 
+/** Short enough to stay on one line in a column; the year shows only when it is not this year. */
+function formatDay(iso: string): string {
+  const d = new Date(`${iso}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString(undefined, {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric',
+  });
+}
+
 function timeLabel(row: InterviewInviteRow): string {
   if (row.preferredClock) return formatClock(row.preferredClock);
   if (row.preferredTime === 'Other' && row.preferredTimeOther) {
@@ -38,7 +52,7 @@ function timeLabel(row: InterviewInviteRow): string {
 /** One phrase per invite: format, when, time. */
 function whenLabel(row: InterviewInviteRow): string {
   const day = row.preferredDate
-    ? formatDate(row.preferredDate)
+    ? formatDay(row.preferredDate)
     : row.preferredDays.length > 0
       ? row.preferredDays.map((d) => d.slice(0, 3)).join(', ')
       : '';
@@ -54,12 +68,13 @@ function boardColumnFor(status: InterviewContactStatus): BoardColumnId {
 function InviteRow({
   row,
   columnId,
-  busyId,
+  busyIds,
   onMarkContacted,
   onConfirm,
   onRequestDelete,
   onOpenNotes,
   canDelete,
+  canEdit,
   selection,
   enter,
 }: {
@@ -67,8 +82,9 @@ function InviteRow({
   selection?: InviteSelection;
   row: InterviewInviteRow;
   canDelete: boolean;
+  canEdit: boolean;
   columnId: BoardColumnId;
-  busyId: string | null;
+  busyIds: ReadonlySet<string>;
   onMarkContacted: (id: string, email: string) => void;
   onConfirm: (id: string, email: string) => void;
   onRequestDelete: (row: InterviewInviteRow) => void;
@@ -77,28 +93,38 @@ function InviteRow({
   const noteCount = row.notes?.length ?? 0;
   const selecting = Boolean(selection?.active);
   const isSelected = Boolean(selection?.selected.has(row.id));
-  const busy = busyId === row.id;
+  const busy = busyIds.has(row.id);
   return (
     <li
       className={`iv-row${isSelected ? ' is-selected' : ''}${enter ? ' is-entering' : ''}${busy ? ' is-busy' : ''}`}
       aria-busy={busy || undefined}
     >
       {selecting ? (
-        <label className="iv-select" title={`Select ${row.email}`}>
-          <input
-            type="checkbox"
+        <div className="iv-select">
+          <Checkbox
+            ariaLabel={`Select ${row.email}`}
             checked={isSelected}
-            disabled={busyId === '__bulk__'}
-            aria-label={`Select ${row.email}`}
             onChange={() => selection?.onToggle(row.id)}
           />
-        </label>
+        </div>
       ) : null}
       <div className="iv-row__body">
         <div className="iv-row__main">
-          <p className="iv-row__email" title={row.email}>
-            {row.email}
-          </p>
+          <div className="iv-row__head">
+            <p className="iv-row__email" title={row.email}>
+              {row.email}
+            </p>
+            {canDelete ? (
+              <IconButton
+                className="iv-row__delete"
+                variant="danger"
+                label={`Delete invite for ${row.email}`}
+                icon={<Trash2 size={18} />}
+                disabled={busy}
+                onClick={() => onRequestDelete(row)}
+              />
+            ) : null}
+          </div>
           <p className="iv-row__when">{whenLabel(row)}</p>
           {row.preferredName ? <p className="iv-row__meta">Name: {row.preferredName}</p> : null}
           {row.addressAs ? <p className="iv-row__meta">Address as: {row.addressAs}</p> : null}
@@ -107,41 +133,24 @@ function InviteRow({
               ? `Confirmed ${formatSubmitted(row.confirmedDateTime)}`
               : `Submitted ${formatSubmitted(row.submittedAt)}`}
           </p>
+          {row.pending ? <p className="iv-row__meta">Waiting to sync</p> : null}
         </div>
         <div className="iv-row__actions">
-          {columnId === 'not_contacted' ? (
-            <button
-              type="button"
-              className="iv-act iv-act--primary"
-              disabled={busy}
-              onClick={() => onMarkContacted(row.id, row.email)}
+          {canEdit && columnId !== 'confirmed' ? (
+            <Button
+              size="sm"
+              variant="secondary"
+              loading={busy}
+              onClick={() =>
+                (columnId === 'not_contacted' ? onMarkContacted : onConfirm)(row.id, row.email)
+              }
             >
-              {busy ? 'Saving…' : 'Mark contacted'}
-            </button>
+              {columnId === 'not_contacted' ? 'Mark contacted' : 'Mark confirmed'}
+            </Button>
           ) : null}
-          {columnId === 'pending_confirmation' ? (
-            <button
-              type="button"
-              className="iv-act iv-act--primary"
-              disabled={busy}
-              onClick={() => onConfirm(row.id, row.email)}
-            >
-              {busy ? 'Saving…' : 'Confirm'}
-            </button>
-          ) : null}
-          <button type="button" className="iv-act" onClick={() => onOpenNotes(row)}>
-            Notes{noteCount > 0 ? ` (${noteCount})` : ''}
-          </button>
-          {canDelete ? (
-            <button
-              type="button"
-              className="iv-act iv-act--danger"
-              disabled={busy}
-              onClick={() => onRequestDelete(row)}
-            >
-              Delete
-            </button>
-          ) : null}
+          <Button size="sm" variant="quiet" onClick={() => onOpenNotes(row)}>
+            View notes{noteCount > 0 ? ` (${noteCount})` : ''}
+          </Button>
         </div>
       </div>
     </li>
@@ -160,34 +169,35 @@ export interface InviteSelection {
  */
 export function InterviewBoard({
   rows,
-  busyId,
+  busyIds,
+  error,
+  status,
   onMarkContacted,
   onConfirm,
   onRequestDelete,
   onAddNote,
-  canDelete = true,
+  canDelete,
+  canEdit,
   selection,
 }: {
   selection?: InviteSelection;
-  canDelete?: boolean;
+  canDelete: boolean;
+  canEdit: boolean;
   rows: InterviewInviteRow[];
-  busyId: string | null;
+  busyIds: ReadonlySet<string>;
+  error: string | null;
+  status: string | null;
   onMarkContacted: (id: string, email: string) => void;
   onConfirm: (id: string, email: string) => void;
   onRequestDelete: (row: InterviewInviteRow) => void;
-  onAddNote: (id: string, existing: InterviewInviteRow['notes'], text: string) => void;
+  onAddNote: (id: string, text: string) => Promise<boolean>;
 }) {
-  const [notesRow, setNotesRow] = useState<InterviewInviteRow | null>(null);
+  const [notesId, setNotesId] = useState<string | null>(null);
+  /** Read from the live rows, so a deleted invite closes its drawer. */
+  const notesRow = rows.find((r) => r.id === notesId) ?? null;
   /** Rows that exist at first paint stay still; only rows that arrive or move afterwards ease in. */
   const [settled, setSettled] = useState(false);
   useEffect(() => setSettled(true), []);
-
-  useEffect(() => {
-    setNotesRow((current) => {
-      if (!current) return null;
-      return rows.find((r) => r.id === current.id) ?? current;
-    });
-  }, [rows]);
 
   const byColumn = useMemo(() => {
     const map: Record<BoardColumnId, InterviewInviteRow[]> = {
@@ -202,12 +212,13 @@ export function InterviewBoard({
   }, [rows]);
 
   const rowProps = {
-    busyId,
+    busyIds,
     onMarkContacted,
     onConfirm,
     onRequestDelete,
-    onOpenNotes: setNotesRow,
+    onOpenNotes: (row: InterviewInviteRow) => setNotesId(row.id),
     canDelete,
+    canEdit,
     selection,
     enter: settled,
   };
@@ -238,12 +249,12 @@ export function InterviewBoard({
 
       <InterviewNotesDrawer
         row={notesRow}
-        busy={Boolean(notesRow && busyId === notesRow.id)}
-        onClose={() => setNotesRow(null)}
-        onAddNote={(text) => {
-          if (!notesRow) return;
-          onAddNote(notesRow.id, notesRow.notes, text);
-        }}
+        busy={Boolean(notesRow && busyIds.has(notesRow.id))}
+        error={error}
+        status={status}
+        canEdit={canEdit}
+        onClose={() => setNotesId(null)}
+        onAddNote={(text) => (notesRow ? onAddNote(notesRow.id, text) : Promise.resolve(false))}
       />
     </div>
   );

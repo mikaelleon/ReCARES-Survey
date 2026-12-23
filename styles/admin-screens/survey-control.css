@@ -1,0 +1,276 @@
+/* survey-control: layout and type for this screen only. Controls are styled by
+   admin-controls.css, tokens come from ../admin-theme.css. */
+
+.sc-page .dash-page__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sc-card,
+.sc-status {
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+  background: var(--adm-card);
+  box-shadow: var(--adm-shadow);
+}
+
+/* ── State colours: green open, ochre paused, red closed ───────────────── */
+.admin-app .sc-page :is(.sc-status, .sc-preview) {
+  --sc-state: var(--adm-emerald);
+}
+
+.admin-app .sc-page :is(.sc-status--paused, .sc-status--scheduled, .sc-preview--paused) {
+  --sc-state: var(--adm-warn-ink);
+}
+
+.admin-app .sc-page :is(.sc-status--closed, .sc-status--ended, .sc-preview--closed) {
+  --sc-state: var(--adm-danger);
+}
+
+/* --adm-danger is a fill in dark mode and too dim for text */
+[data-theme='dark'] .admin-app .sc-page :is(.sc-status--closed, .sc-status--ended, .sc-preview--closed) {
+  --sc-state: #ff9a90;
+}
+
+/* ── Current state ─────────────────────────────────────────────────────── */
+.sc-status {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: 2px solid var(--sc-state);
+}
+
+.sc-page .sc-status__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 15px; /* the detail line's size */
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--sc-state);
+}
+
+.sc-status__dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sc-status__detail {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--adm-ink);
+}
+
+.sc-status__actions,
+.sc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Closing ends collection: it sits apart from the others */
+.sc-status__actions .sc-status__close {
+  margin-left: auto;
+}
+
+.sc-feedback {
+  min-height: 21px;
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--adm-ink-soft);
+}
+
+.sc-feedback--ok {
+  color: var(--adm-emerald);
+}
+
+.sc-feedback--error {
+  color: var(--adm-danger);
+}
+
+[data-theme='dark'] .sc-feedback--error {
+  color: #ff9a90;
+}
+
+.sc-alert {
+  margin: 0 0 16px;
+  padding: 12px 24px;
+  border: 1px solid var(--adm-amber);
+  border-left-width: 6px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--adm-ink);
+}
+
+.sc-alert p {
+  margin: 0 0 8px;
+}
+
+/* ── Layout ────────────────────────────────────────────────────────────── */
+.sc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+@media (min-width: 1100px) {
+  .sc-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+
+.sc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+}
+
+/* 24px of card padding above, 8px below */
+.sc-page .sc-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--adm-ink);
+}
+
+.sc-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.sc-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sc-field > .field {
+  align-self: stretch;
+}
+
+.sc-hint {
+  margin: 8px 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--adm-ink-soft);
+}
+
+/* ── Unsaved changes: stays in reach at the bottom of the form. Discard sits far left,
+   away from Save. ──────────────────────────────────────────────────────── */
+.sc-savebar {
+  position: sticky;
+  bottom: 8px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: 16px;
+  background: var(--adm-card);
+  box-shadow: var(--adm-shadow);
+}
+
+.sc-savebar p {
+  flex: 1 1 160px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: right;
+  color: var(--adm-ink);
+}
+
+/* ── Rail ──────────────────────────────────────────────────────────────── */
+.sc-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--adm-line);
+  border-radius: 12px;
+}
+
+.sc-preview p {
+  margin: 0;
+  line-height: 22px;
+  color: var(--adm-ink);
+}
+
+.sc-preview .sc-preview__kicker {
+  margin-bottom: 13px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sc-state);
+}
+
+.sc-preview__heading {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sc-preview__body {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* A picture of the resident button, not a control */
+.sc-preview__btn {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 1px dashed var(--adm-line-strong);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--adm-ink-soft);
+}
+
+.sc-history {
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.sc-history li {
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--adm-ink);
+  overflow-wrap: anywhere;
+}
+
+.sc-history p {
+  margin: 0;
+}
+
+.sc-history__meta {
+  font-size: 13px;
+  color: var(--adm-ink-soft);
+}
+
+@media (max-width: 640px) {
+  .sc-card,
+  .sc-status {
+    padding: 16px;
+  }
+}

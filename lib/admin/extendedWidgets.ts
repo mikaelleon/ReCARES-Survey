@@ -69,6 +69,10 @@ export function scaleScore(value: unknown): number | null {
   return null;
 }
 
+function isV4(record: SampleRecord): boolean {
+  return Number(/(\d+)/.exec(record.instrumentVersion ?? '')?.[1] ?? 0) >= 4;
+}
+
 function pct(part: number, total: number): number {
   if (total <= 0) return 0;
   return Math.round((part / total) * 1000) / 10;
@@ -81,7 +85,7 @@ function mean(values: number[]): { average: number; n: number } {
 }
 
 export interface FeatureRanking {
-  featureId: 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6' | 'FN13' | 'FN17';
+  featureId: string;
   label: string;
   averageLikelihood: number;
   responseCount: number;
@@ -102,10 +106,17 @@ const FEATURE_DEFS: { featureId: FeatureRanking['featureId']; label: string }[] 
   },
   { featureId: 'FN13', label: 'Forms and notices read aloud' },
   { featureId: 'FN17', label: 'Usual approval waiting time' },
+  { featureId: 'FN5', label: 'Construction permits and worker IDs' },
+  { featureId: 'FN6', label: 'Amenity reservations and availability calendar' },
+  { featureId: 'FN8', label: 'Announcement board and community calendar' },
+  { featureId: 'FN9', label: 'Printable copies of forms' },
+  { featureId: 'FN10', label: 'Computer check of forms and ID photos' },
+  { featureId: 'FN11', label: 'Letting a representative use the website' },
+  { featureId: 'FN12', label: 'Booking a time online for office steps' },
 ];
 
 /** v4 importance question that replaced each v2/v3 likelihood item. */
-const FEATURE_ALT: Partial<Record<FeatureRanking['featureId'], string>> = {
+const FEATURE_ALT: Record<string, string> = {
   F1: 'FN1',
   F2: 'FN7',
   F3: 'FN2',
@@ -116,7 +127,14 @@ const FEATURE_ALT: Partial<Record<FeatureRanking['featureId'], string>> = {
 export function rankFeatures(records: SampleRecord[]): FeatureRanking[] {
   const ranked = FEATURE_DEFS.map(({ featureId, label }) => {
     const scores = records
-      .map((r) => scaleScore((r.answers as Record<string, unknown> | undefined)?.[featureId] ?? (r.answers as Record<string, unknown> | undefined)?.[FEATURE_ALT[featureId] ?? featureId]))
+      .map((r) => {
+        const answers = r.answers as Record<string, unknown> | undefined;
+        const v4 = isV4(r);
+        // FN13 was "easier to see and use" (same as F6) in v2 and became "read aloud" in v4.
+        if (featureId === 'FN13' && !v4) return null;
+        const alt = featureId === 'F6' && !v4 ? 'FN13' : (FEATURE_ALT[featureId] ?? featureId);
+        return scaleScore(answers?.[featureId] ?? answers?.[alt]);
+      })
       .filter((n): n is number => n != null);
     const { average, n } = mean(scores);
     return { featureId, label, averageLikelihood: average, responseCount: n };
@@ -133,7 +151,8 @@ export function digitalFeasibility(records: SampleRecord[]): {
   count: number;
   total: number;
 } {
-  const capable = records.filter((r) => {
+  const answered = records.filter((r) => Array.isArray(r.answers?.B1) && r.answers.B1.length > 0 && r.answers.B3);
+  const capable = answered.filter((r) => {
     const b1 = r.answers?.B1 ?? [];
     const hasDevice =
       b1.includes('smartphone') || b1.includes('laptop_desktop') || b1.includes('tablet');
@@ -147,8 +166,8 @@ export function digitalFeasibility(records: SampleRecord[]): {
   });
   return {
     count: capable.length,
-    total: records.length,
-    pct: pct(capable.length, records.length),
+    total: answered.length,
+    pct: pct(capable.length, answered.length),
   };
 }
 
@@ -165,7 +184,11 @@ export function serviceQualityGauge(records: SampleRecord[]): {
   for (const r of records) {
     let any = false;
     for (const key of ['S1', 'S2', 'S3'] as const) {
-      const s = scaleScore(r.answers?.[key]);
+      const raw = scaleScore(r.answers?.[key]);
+      // Higher must mean better service. S1 ("office hours make it hard") and S2 ("I have to visit")
+      // measure a burden; v4 asks S1 as "how easy", which already reads the right way.
+      const flip = key === 'S2' || (key === 'S1' && !isV4(r));
+      const s = raw != null && flip ? 6 - raw : raw;
       if (s != null) {
         scores.push(s);
         any = true;
@@ -299,7 +322,8 @@ export function openProblems(records: SampleRecord[]): CountBucket[] {
     { id: 'other', label: 'Other' },
     { id: 'none_of_these', label: 'None of these' },
   ];
-  const total = records.length;
+  // v4 does not ask O1, so the share is of those who were asked.
+  const total = records.filter((r) => (r.answers?.O1 ?? []).length > 0).length;
   return cats
     .map(({ id, label }) => {
       const count = records.filter((r) => (r.answers?.O1 ?? []).includes(id)).length;
@@ -343,7 +367,7 @@ export function registrationRetention(records: SampleRecord[]): CountBucket[] {
     'no_preference',
     'not_sure',
   ] as const;
-  const total = records.length;
+  const total = records.filter((r) => labels.some((id) => r.answers?.R3 === id)).length;
   return labels.map((id) => {
     const count = records.filter((r) => r.answers?.R3 === id).length;
     return { label: R3_LABELS[id], count, pct: pct(count, total) };
@@ -360,7 +384,6 @@ export function responseHealth(records: SampleRecord[]): {
   completionAvailable: boolean;
   completionPct: number | null;
   deviceBuckets: CountBucket[];
-  languageBuckets: CountBucket[];
 } {
   // Drafts are localStorage-only; SurveyFlow only writes status: 'complete'.
   // Do not invent a started-vs-submitted rate from missing server drafts.
@@ -369,8 +392,6 @@ export function responseHealth(records: SampleRecord[]): {
   const completeCount = records.filter((r) => r.status === 'complete').length;
   const phone = records.filter((r) => (r.deviceClass ?? 'phone') === 'phone').length;
   const computer = records.filter((r) => r.deviceClass === 'computer').length;
-  const en = records.filter((r) => r.language === 'EN').length;
-  const fil = records.filter((r) => r.language === 'FIL').length;
 
   return {
     completionAvailable: hasPartial,
@@ -379,83 +400,79 @@ export function responseHealth(records: SampleRecord[]): {
       { label: 'Phone', count: phone, pct: pct(phone, total) },
       { label: 'Computer', count: computer, pct: pct(computer, total) },
     ],
-    languageBuckets: [
-      { label: 'EN', count: en, pct: pct(en, total) },
-      { label: 'FIL', count: fil, pct: pct(fil, total) },
-    ],
   };
 }
 
 export const EXTENDED_WIDGET_META = [
   {
     id: 'top-features',
-    title: 'Top Requested Features',
-    description: 'Average likelihood (F1–F6) ranked highest first — what to build first.',
-    tag: 'Feature Priority' as const,
+    title: 'Top requested features',
+    description: 'Average interest in each feature (1–5), highest first.',
+    tag: 'Feature priority' as const,
     kind: 'hbar' as const,
   },
   {
     id: 'digital-feasibility',
-    title: 'Digital Feasibility',
+    title: 'Digital feasibility',
     description: 'Share with smartphone (or better) plus working internet (B1 + B3).',
-    tag: 'Digital Access' as const,
+    tag: 'Digital access' as const,
     kind: 'stat' as const,
   },
   {
     id: 'service-quality',
-    title: 'Current Service Quality',
-    description: 'Average of S1–S3 (current HOA service access) as a 1–5 → % gauge.',
-    tag: 'Service Quality' as const,
+    title: 'Current service quality',
+    description: 'Average of S1–S3 (HOA service access), scored so higher means better.',
+    tag: 'Service quality' as const,
     kind: 'gauge' as const,
   },
   {
     id: 'wait-time',
-    title: 'Entrance Wait Time',
+    title: 'Entrance wait time',
     description: 'Average reported gate wait (P4), with answer base N.',
     tag: 'Permits' as const,
     kind: 'stat' as const,
   },
   {
     id: 'street-closure',
-    title: 'Street Closure Awareness & Satisfaction',
+    title: 'Street closure awareness and satisfaction',
     description: 'C1 breakdown plus C2/C3 satisfaction (99s excluded).',
     tag: 'Permits' as const,
     kind: 'composite' as const,
   },
   {
     id: 'accessibility-needs',
-    title: 'Accessibility Needs Breakdown',
+    title: 'Accessibility needs',
     description: 'AC1 multi-select among respondents who saw the accessibility items.',
     tag: 'Accessibility' as const,
     kind: 'hbar' as const,
   },
   {
     id: 'open-problems',
-    title: 'Open Problem Discovery',
+    title: 'Open problem discovery',
     description: 'O1 categories ranked — problems beyond the named survey topics.',
-    tag: 'Open Discovery' as const,
+    tag: 'Open discovery' as const,
     kind: 'hbar' as const,
   },
   {
     id: 'registration-ai',
-    title: 'Registration & AI Comfort',
+    title: 'Registration and AI comfort',
     description: 'R1/R2 comfort plus R3 retention preference — AI ID-validation scope.',
     tag: 'Privacy & AI' as const,
     kind: 'composite' as const,
   },
   {
     id: 'interview-recruitment',
-    title: 'Interview Recruitment',
+    title: 'Interview recruitment',
     description: 'Count of IV1 = Yes, with shortcut to Interview Invites.',
     tag: 'Recruitment' as const,
     kind: 'stat' as const,
   },
   {
     id: 'response-health',
-    title: 'Response Health',
+    title: 'Response health',
     description:
-      'Device class and language split; completion only when server-side partials exist.',
-    tag: 'Response Health' as const,
+      'Device split; completion only when server-side partials exist.',
+    tag: 'Response health' as const,
     kind: 'stat' as const,
   },
 ];

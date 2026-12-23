@@ -121,7 +121,7 @@ export function loadStoredDateRange(): DateRangeValue {
     const raw = sessionStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_DATE_RANGE;
     const parsed = JSON.parse(raw) as DateRangeValue;
-    if (!parsed || typeof parsed.preset !== 'string') return DEFAULT_DATE_RANGE;
+    if (!parsed || !['7d', '30d', 'all', 'custom'].includes(parsed.preset)) return DEFAULT_DATE_RANGE;
     return parsed;
   } catch {
     return DEFAULT_DATE_RANGE;

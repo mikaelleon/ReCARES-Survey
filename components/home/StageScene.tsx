@@ -1,13 +1,18 @@
 'use client';
 
 import { Archivo, JetBrains_Mono } from 'next/font/google';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useTheme } from '@/lib/theme/ThemeProvider';
+import { fadeNight, flashDusk, onSkyShift, swapOrbs } from '@/lib/ui/skyShift';
 import type { StageSection } from '@/lib/ui/stage';
 
 /**
  * The drawn neighbourhood behind the notices (stage.css) and its stop numerals, 01 to 04.
  * Each numeral goes in the biggest clear spot of its section's screen: never on a notice and
  * never cut by the edge of a neighbouring stop. Phones hide the whole scene.
+ *
+ * Layers, back to front: sky, dusk, suns or moons (also light/dark switches), houses and route,
+ * numerals. On a theme switch the discs on screen set and rise (lib/ui/skyShift.ts).
  */
 
 const grot = Archivo({ subsets: ['latin'], axes: ['wdth'], display: 'swap', preload: false });
@@ -22,10 +27,12 @@ const ART_H = 844;
 const DISCS = [
   [390, 440, 188],
   [2590, 410, 92],
-  [3800, 700, 128],
+  [3800, 500, 128],
   [5284, 452, 118],
 ];
-const ROOFS_Y = 615; // numerals stay above the houses when there is room
+const FRONTS = ['/images/landing/horizon-front-light.svg', '/images/landing/horizon-front-dark.svg'];
+const pct = (part: number, whole: number) => `${(part / whole) * 100}%`;
+const ROOFS_Y = 540; // numerals stay above the houses when there is room
 const LOW_Y = 700; // and may stand in front of them when there is not
 const MAX_SIZE = 216;
 const MIN_SIZE = 64;
@@ -116,6 +123,82 @@ export function StageScene() {
   const sceneRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [spots, setSpots] = useState<(Spot | null)[]>([]);
+  const artRef = useRef<HTMLDivElement>(null);
+  const { toggleTheme, themeLabel } = useTheme();
+  const press = useRef<{ x: number; y: number; mouse: boolean } | null>(null);
+
+  /* The stage captures a mouse drag, which takes the click away from whatever was pressed. So a
+     disc is not a <button> (the drag would skip it): a mouse press that does not travel toggles
+     on release, while touch and pen use the ordinary click. */
+  const onPointerDown = (e: PointerEvent) => {
+    const mouse = e.pointerType === 'mouse';
+    press.current = { x: e.clientX, y: e.clientY, mouse };
+    if (!mouse || e.button !== 0) return;
+    window.addEventListener(
+      'pointerup',
+      (up) => {
+        if (Math.hypot(up.clientX - e.clientX, up.clientY - e.clientY) <= 4) toggleTheme();
+      },
+      { once: true },
+    );
+  };
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    const art = artRef.current;
+    const track = scene?.parentElement?.parentElement;
+    if (!scene || !art || !track) return;
+    const orbs = Array.from(art.querySelectorAll<HTMLElement>('.stage__orb'));
+
+    /* Only a disc fully in view can be tabbed to, and only discs in view are animated. */
+    const seen = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
+          if (isIntersecting) seen.add(target);
+          else seen.delete(target);
+          const whole = intersectionRatio > 0.9;
+          target.setAttribute('tabindex', whole ? '0' : '-1');
+          target.setAttribute('aria-hidden', String(!whole));
+        });
+      },
+      { root: track, threshold: [0, 0.91] },
+    );
+    orbs.forEach((orb) => observer.observe(orb));
+
+    /* Fetch the other theme's drawing once the page is quiet, so the first switch has it. */
+    const warm = () => {
+      if (!window.matchMedia('(min-width: 700px)').matches) return;
+      FRONTS.forEach((src) => (new Image().src = src));
+      scene.setAttribute('data-warm', '');
+    };
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(warm)
+      : window.setTimeout(warm, 2500);
+
+    const stop = onSkyShift((toDark) => {
+      scene.setAttribute('data-warm', '');
+      const height = art.offsetHeight;
+      orbs.forEach((orb, i) => {
+        const [sun, moon] = Array.from(orb.children);
+        if (!seen.has(orb) || !sun || !moon) return;
+        const [, y, r] = DISCS[i];
+        const drop = Math.round((height * (ART_H - y + r * 1.5)) / ART_H);
+        if (toDark) swapOrbs(sun, moon, drop);
+        else swapOrbs(moon, sun, drop);
+      });
+      scene.querySelectorAll('.stage__night').forEach((layer) => fadeNight(layer, toDark));
+      const dusk = scene.querySelector('.stage__dusk');
+      if (dusk) flashDusk(dusk);
+    });
+
+    return () => {
+      stop();
+      observer.disconnect();
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+    };
+  }, []);
 
   useEffect(() => {
     const scene = sceneRef.current;
@@ -152,12 +235,48 @@ export function StageScene() {
   }, []);
 
   return (
-    <div ref={sceneRef} className="stage__scene" aria-hidden="true">
+    <div ref={sceneRef} className="stage__scene">
+      <div ref={artRef} className="stage__art">
+        <div className="stage__sky stage__sky--day" />
+        <div className="stage__sky stage__night" />
+        <div className="stage__dusk" />
+        {DISCS.map(([x, y, r], phase) => (
+          <div
+            key={x}
+            className="stage__orb"
+            role="button"
+            tabIndex={-1}
+            aria-label={themeLabel}
+            title={themeLabel}
+            style={{
+                left: pct(x - r, ART_W),
+                top: pct(y - r, ART_H),
+                width: pct(2 * r, ART_W),
+            }}
+            onPointerDown={onPointerDown}
+            onClick={(e) => {
+              if (!press.current?.mouse || e.detail === 0) toggleTheme();
+              press.current = null;
+            }}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' && e.key !== ' ') return;
+              e.preventDefault();
+              if (!e.repeat) toggleTheme();
+            }}
+          >
+            <span className="stage__sun" data-phase={phase + 1} />
+            <span className="stage__moon" data-phase={phase + 1} />
+          </div>
+        ))}
+        <div className="stage__front stage__front--day" />
+        <div className="stage__front stage__night" />
+      </div>
       {SECTIONS.map((section, i) => {
         const spot = spots[i];
         return (
           <div
             key={section}
+            aria-hidden="true"
             ref={(el) => {
               itemRefs.current[i] = el;
             }}

@@ -1,0 +1,238 @@
+/* dashboard: rules for this screen only. Tokens come from ../admin-theme.css. */
+
+/* The dashboard's own older tokens, remapped to the admin theme (both themes follow). */
+.admin-app.admin-app section.dash-page[aria-labelledby='admin-overview-title'] {
+  --dash-ink: var(--adm-ink);
+  --dash-ink-soft: var(--adm-ink-soft);
+  --dash-muted: var(--adm-ink-soft);
+  --dash-card-bg: var(--adm-card);
+  --dash-card-border: var(--adm-line);
+  --dash-card-shadow: var(--adm-shadow);
+  --dash-card-shadow-hover: var(--adm-shadow);
+  --dash-track: var(--adm-tint);
+  --dash-fill: var(--adm-emerald);
+  --dash-fill-secondary: color-mix(in srgb, var(--adm-emerald) 72%, var(--adm-card));
+  --dash-fill-zero: var(--adm-line);
+  --dash-accent: var(--adm-emerald);
+  --dash-accent-soft: var(--adm-tint);
+  --dash-icon-bg: var(--adm-tint);
+
+  .dash-page__header :is(h1, h1 > *) {
+    text-transform: none;
+    color: var(--adm-emerald);
+  }
+
+  :is(.dash-insight, .dash-activity, .dash-recent-panel) {
+    background: var(--adm-card);
+    border: 1px solid var(--adm-line);
+    border-radius: 16px;
+    box-shadow: var(--adm-shadow);
+  }
+
+  :is(.dash-activity__item, .field-code-hint__btn:hover) {
+    border-radius: 12px;
+  }
+
+  /* one small yellow highlight in place of the four-colour stripe */
+  .ledger__count::before {
+    background: var(--adm-amber);
+  }
+
+  .field-code-hint__btn:is(:hover, :focus-visible),
+  .dash-activity__icon {
+    background: var(--adm-tint);
+    color: var(--adm-emerald);
+  }
+
+  .dash-activity__icon--account_deleted {
+    color: var(--status-error);
+  }
+
+  :is(.dash-insight__link, .dash-activity__link, .dash-recent-panel__link) {
+    color: var(--adm-emerald);
+  }
+
+  :is(.dash-insight__link, .dash-activity__link, .dash-recent-panel__link):hover {
+    color: var(--adm-ink);
+  }
+
+  /* lesser-ranked rows stay readable */
+  .gf-hbar__row.is-muted,
+  .gf-hbar__row.is-muted :is(.gf-hbar__label, .gf-hbar__value) {
+    color: var(--adm-ink-soft);
+    opacity: 1;
+  }
+
+  .gf-hbar__row.is-muted .gf-hbar__fill:not(.is-empty) {
+    background: color-mix(in srgb, var(--adm-emerald) 55%, var(--adm-card));
+  }
+}
+
+/* Stacked layout: the activity card keeps its own height instead of being squeezed. */
+@media (max-width: 768px) {
+  .admin-app.admin-app section.dash-page[aria-labelledby='admin-overview-title'] .dash-bento__rail > .dash-activity {
+    flex: 0 0 auto;
+    min-height: max-content;
+    max-height: none;
+  }
+}
+
+/* Zero rows are quiet but still readable. */
+.admin-app.admin-app section.dash-page[aria-labelledby='admin-overview-title'] .gf-hbar__row.is-zero {
+  opacity: 1;
+}
+
+/* ── Type, spacing and alignment ── */
+.admin-app.admin-app section.dash-page[aria-labelledby='admin-overview-title'] {
+  line-height: 1.45;
+
+  :is(h2, .dash-simple__plan-value) {
+    line-height: 1.25;
+  }
+
+  .ledger__figure {
+    line-height: 1.1;
+  }
+
+  :is(.ledger__row, .ledger__row dd) {
+    align-items: baseline;
+  }
+
+  :is(.ledger__value, .dash-simple__rank-score, .dash-recent-panel__sub) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :is(.dash-insight__head, .dash-activity__head, .dash-recent-panel__head) {
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+
+  .dash-simple {
+    gap: 24px;
+  }
+
+  .dash-simple__section-title {
+    margin: 0 0 8px;
+  }
+
+  .dash-simple__plan-next {
+    color: var(--adm-emerald);
+  }
+
+  :is(.gf-hbar__row.is-zero :is(.gf-hbar__label, .gf-hbar__value), .phase-bars__label) {
+    color: var(--adm-ink-soft);
+    opacity: 1;
+  }
+
+  /* small controls keep their size and get a 44px hit area */
+  :is(.dash-insight__link, .dash-activity__link, .dash-recent-panel__link, .field-code-hint__btn) {
+    position: relative;
+  }
+
+  :is(.dash-insight__link, .dash-activity__link, .dash-recent-panel__link)::after {
+    content: '';
+    position: absolute;
+    inset: -14px 0;
+  }
+
+  .field-code-hint__btn::after {
+    content: '';
+    position: absolute;
+    inset: -13px;
+  }
+
+  .dash-activity__empty p {
+    margin: 0 0 8px;
+  }
+
+  /* one message above the panels when there is nothing to show */
+  .dash-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    padding: 16px 24px;
+    background: var(--adm-card);
+    border: 1px solid var(--adm-line);
+    border-radius: 16px;
+    color: var(--adm-ink);
+    font-size: 14px;
+  }
+
+  .dash-notice p {
+    margin: 0;
+  }
+
+  .dash-notice .dash-notice__title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .dash-notice .adm-btn {
+    margin-top: 12px;
+  }
+}
+
+/* ── Date range (also used on Responses and Analytics) ── */
+.admin-app.admin-app .date-range {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.admin-app.admin-app .date-range__range {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.admin-app.admin-app .date-range__dates {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.admin-app.admin-app .date-range__dates .field {
+  flex: 0 1 190px;
+  min-width: 0;
+  margin: 0;
+}
+
+.admin-app.admin-app .date-range__note {
+  margin: 0;
+  color: var(--adm-ink-soft);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.admin-app.admin-app section.dash-page[aria-labelledby='admin-overview-title'] .dash-page__header {
+  align-items: flex-start;
+}
+
+.admin-app.admin-app section.dash-page[aria-labelledby='admin-overview-title'] .dash-page__tools {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+  .admin-app.admin-app .date-range,
+  .admin-app.admin-app .date-range__range {
+    align-items: flex-start;
+  }
+
+  .admin-app.admin-app .date-range__range,
+  .admin-app.admin-app .date-range__dates {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .admin-app.admin-app .date-range__dates .field {
+    flex: 1 1 140px;
+  }
+}

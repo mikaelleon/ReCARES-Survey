@@ -1,6 +1,9 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { AuthScene } from '@/components/admin/AuthScene';
+import { Button, DelayedLoading } from '@/components/admin/ui';
+import { SkelLine } from '@/components/ui/Skeleton';
 import { RecaresMark } from '@/components/brand/RecaresMark';
 import { RecaresWordmark } from '@/components/brand/RecaresWordmark';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
@@ -12,7 +15,7 @@ import { useTheme } from '@/lib/theme/ThemeProvider';
  */
 export function AuthPageShell({
   children,
-  eyebrow = 'Survey Administration',
+  eyebrow = 'Survey administration',
   sessionEmail,
   onLogout,
 }: {
@@ -25,11 +28,7 @@ export function AuthPageShell({
 
   return (
     <div className="auth-page">
-      <div className="auth-page__atmosphere" aria-hidden="true">
-        <span className="auth-page__orb auth-page__orb--emerald" />
-        <span className="auth-page__orb auth-page__orb--orange" />
-        <span className="auth-page__grid" />
-      </div>
+      <AuthScene />
 
       <div
         className={`auth-page__tools${sessionEmail || onLogout ? '' : ' auth-page__tools--bare'}`}
@@ -40,9 +39,9 @@ export function AuthPageShell({
           </span>
         ) : null}
         {onLogout ? (
-          <button type="button" className="auth-page__logout" onClick={onLogout}>
+          <Button variant="quiet" size="sm" onClick={onLogout}>
             Log out
-          </button>
+          </Button>
         ) : null}
         <ThemeToggle aria-label={themeLabel} onClick={toggleTheme} />
       </div>
@@ -56,5 +55,26 @@ export function AuthPageShell({
         {children}
       </div>
     </div>
+  );
+}
+
+/**
+ * The card while the session is being checked. Render it inside AuthPageShell, so the scene is
+ * there at once and stays put: nothing for a moment, a skeleton if slow, a retry if offline.
+ */
+export function AuthCardLoading({ label }: { label: string }) {
+  return (
+    <DelayedLoading
+      loading
+      label={label}
+      skeleton={
+        <div className="auth-card auth-card--status" data-auth="" aria-hidden="true">
+          <SkelLine size="md" style={{ height: 28 }} />
+          <SkelLine size="full" />
+          <SkelLine size="full" style={{ height: 44 }} />
+          <SkelLine size="full" style={{ height: 44 }} />
+        </div>
+      }
+    />
   );
 }

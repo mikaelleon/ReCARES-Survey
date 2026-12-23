@@ -1,0 +1,97 @@
+/* reviews: rules for this screen only. Tokens come from ../admin-theme.css.
+   Everything is under .rv-page, so the thread embedded in the Findings Log drawer is untouched. */
+
+.admin-app.admin-app .rv-page {
+  --dash-ink: var(--adm-ink);
+  --dash-ink-soft: var(--adm-ink-soft);
+  --dash-muted: var(--adm-ink-soft);
+  --dash-card-border: var(--adm-line);
+  --ws-rule: var(--adm-line);
+  color: var(--adm-ink-soft);
+}
+
+/* ── Cards: ledger, toolbar, composer, thread list, open thread, empty state ──────────── */
+.admin-app.admin-app .rv-page :is(.rv-composer, .rv-thread-list, .rv-panel:has(.rv-thread), .rv-state) {
+  box-sizing: border-box;
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+  background: var(--adm-card);
+}
+
+.admin-app.admin-app .rv-page .rv-composer {
+  margin: 0 0 16px;
+  padding: 20px;
+}
+
+.admin-app.admin-app .rv-page .rv-state {
+  margin: 0;
+  padding: 32px 20px;
+}
+
+/* ── Ledger rows as filters: selected is an emerald fill ─────────────────────────────── */
+.admin-app.admin-app .rv-page .ledger__row {
+  padding: 0 12px;
+}
+
+.admin-app.admin-app .rv-page .ledger__link--button[aria-pressed='true'] {
+  color: inherit;
+  text-decoration: none;
+}
+
+.admin-app.admin-app .rv-page .ledger__row:has([aria-pressed='true']) {
+  border-radius: 12px;
+  background: var(--adm-emerald);
+}
+
+.admin-app.admin-app .rv-page .ledger__row:has([aria-pressed='true']) :is(dt, .ledger__value, .ledger__note) {
+  color: var(--adm-on-emerald);
+}
+
+@media (hover: hover) {
+  .admin-app.admin-app .rv-page .ledger__row:has(.ledger__link:hover):not(:has([aria-pressed='true'])) {
+    border-radius: 12px;
+    background: var(--adm-tint);
+  }
+
+  .admin-app.admin-app .rv-page .ledger__row .ledger__link:hover {
+    color: inherit;
+  }
+}
+
+.admin-app.admin-app .rv-page .rv-thread-btn:focus-visible {
+  outline-color: var(--adm-emerald);
+}
+
+.admin-app.admin-app .rv-page .rv-link {
+  color: var(--adm-emerald);
+}
+
+/* ── Thread list ─────────────────────────────────────────────────────────────────────── */
+.admin-app.admin-app .rv-page .rv-thread-list {
+  padding: 8px;
+}
+
+.admin-app.admin-app .rv-page .rv-thread-list > li {
+  border: 0;
+}
+
+.admin-app.admin-app .rv-page .rv-thread-list > li + li {
+  margin-top: 4px;
+}
+
+.admin-app.admin-app .rv-page .rv-thread-btn {
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+
+.admin-app.admin-app .rv-page .rv-thread-btn[aria-current='true'] {
+  border-color: var(--adm-emerald);
+  background: var(--adm-tint);
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .admin-app.admin-app .rv-page .rv-thread-btn:hover {
+    background: var(--adm-tint);
+  }
+}

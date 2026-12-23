@@ -135,13 +135,19 @@ export function likertMeans(records: SampleRecord[]): LikertMean[] {
   return out.length ? out : LIKERT_LABELS.map(({ key, label }) => ({ key, label, mean: 0 }));
 }
 
-/** Mean communication-quality score (all Likert keys) by resident type. */
-export function communicationByResident(records: SampleRecord[]): CountBucket[] {
+/**
+ * Mean of the four "how likely are you to use" items (v1 F1 to F4) by resident type.
+ * Later versions reworded or dropped them, so only v1 answers are pooled.
+ */
+export function featureInterestByResident(records: SampleRecord[]): CountBucket[] {
+  const keys = ['s2_adequacy', 's2_frequency', 's2_satisfaction', 's2_effectiveness'] as const;
   const groups = new Map<string, { sum: number; n: number }>();
   for (const r of records) {
-    const keys = LIKERT_LABELS.map((l) => l.key);
+    if (r.answers && (r.instrumentVersion || 'v1') !== 'v1') continue;
     const answered = keys.map((k) => r.section2[k]).filter((v): v is NonNullable<typeof v> => v != null);
-    const avg = answered.length ? answered.reduce((acc, v) => acc + v, 0) / answered.length : 0;
+    // Someone who answered none of these must not pull the group average toward zero.
+    if (answered.length === 0) continue;
+    const avg = answered.reduce((acc, v) => acc + v, 0) / answered.length;
     const cur = groups.get(r.resident) ?? { sum: 0, n: 0 };
     cur.sum += avg;
     cur.n += 1;
@@ -150,11 +156,11 @@ export function communicationByResident(records: SampleRecord[]): CountBucket[] 
   return Array.from(groups.entries())
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([label, { sum, n }]) => {
-      const mean = n ? Math.round((sum / n) * 10) / 10 : 0;
+      const mean = Math.round((sum / n) * 10) / 10;
       return {
-        label,
+        label: `${label} (average ${mean} of 5)`,
         count: n,
-        /** Reuse pct slot as mean×20 so bar charts have a 0–100-ish scale (mean 5 → 100). */
+        /** Bar length: mean x 20, so 5 fills the bar. */
         pct: Math.round(mean * 20),
       };
     });
@@ -176,7 +182,6 @@ export function buildCsv(records: SampleRecord[]): string {
     'accessibility',
     'permitsExtended',
     'deviceDependent',
-    'language',
     'instrumentVersion',
     ...LIKERT_LABELS.map((l) => l.key),
   ];
@@ -192,7 +197,6 @@ export function buildCsv(records: SampleRecord[]): string {
       r.accessibility,
       r.permitsExtended,
       r.deviceDependent,
-      r.language,
       r.instrumentVersion ?? '',
       ...LIKERT_LABELS.map((l) => r.section2[l.key] ?? ''),
     ]
@@ -210,7 +214,6 @@ export function buildSummaryText(records: SampleRecord[]): string {
     `Last 7 days: ${kpis.last7DaysCount}`,
     `Tenant/lessee branch: ${kpis.tenantCount} (${kpis.tenantPct}%)`,
     `Homeowner branch: ${kpis.homeownerCount} (${kpis.homeownerPct}%)`,
-    `Accessibility path: ${kpis.accessibilityCount} (${kpis.accessibilityPct}%)`,
     `PWD screening (Yes): ${kpis.pwdRelatedCount} (${kpis.pwdRelatedPct}%)`,
     `Accessibility path: ${kpis.accessibilityCount} (${kpis.accessibilityPct}%)`,
   ].join('\n');

@@ -11,7 +11,8 @@ import {
   type ReactNode,
   type SetStateAction,
 } from 'react';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, onSnapshot } from 'firebase/firestore';
+import { usePathname } from 'next/navigation';
 import { mapResponseDocs } from '@/lib/admin/mapSurveyResponse';
 import { SAMPLE_RESPONSES, type SampleRecord } from '@/lib/admin/sampleResponses';
 import { withSubmissionNumbers } from '@/lib/admin/submissionLabel';
@@ -58,18 +59,24 @@ export function SurveyResponsesProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const reload = useCallback(async () => {
-    setStatus('loading');
+  // The provider outlives navigation, so ?demo=sample is re-read when the screen changes.
+  const pathname = usePathname();
+  const [demo, setDemo] = useState<boolean | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    setDemo(wantsDemoSample());
+  }, [pathname, attempt]);
 
-    if (wantsDemoSample()) {
+  // A live listener: the saved copy paints first, then the server's changes arrive quietly.
+  useEffect(() => {
+    if (demo === null) return;
+    setUsingDemoSample(demo);
+    if (demo) {
       setRecords(SAMPLE_RESPONSES);
       setSource('unavailable');
-      setUsingDemoSample(true);
       setStatus('ready');
       return;
     }
-
-    setUsingDemoSample(false);
     const db = getFirestoreDb();
     if (!db) {
       setRecords([]);
@@ -77,23 +84,30 @@ export function SurveyResponsesProvider({ children }: { children: ReactNode }) {
       setStatus('error');
       return;
     }
+    return onSnapshot(
+      collection(db, 'needsAssessmentResponses'),
+      { includeMetadataChanges: true },
+      (snap) => {
+        // An empty saved copy is not yet an answer: keep loading until the server replies.
+        if (snap.empty && snap.metadata.fromCache) return;
+        setRecords(mapResponseDocs(snap.docs));
+        setSource('firestore');
+        setStatus('ready');
+      },
+      (error) => {
+        console.warn('useSurveyResponses: Firestore read failed', error);
+        setRecords([]);
+        setSource('error');
+        setStatus('error');
+      },
+    );
+  }, [demo, attempt, setRecords]);
 
-    try {
-      const snap = await getDocs(collection(db, 'needsAssessmentResponses'));
-      setRecords(mapResponseDocs(snap.docs));
-      setSource('firestore');
-      setStatus('ready');
-    } catch (error) {
-      console.warn('useSurveyResponses: Firestore read failed', error);
-      setRecords([]);
-      setSource('error');
-      setStatus('error');
-    }
-  }, [setRecords]);
-
-  useEffect(() => {
-    void reload();
-  }, [reload]);
+  /** Restarts the listener. Data already on screen stays there. */
+  const reload = useCallback(async () => {
+    setStatus((prev) => (prev === 'ready' ? 'ready' : 'loading'));
+    setAttempt((n) => n + 1);
+  }, []);
 
   const value = useMemo(
     () => ({ records, setRecords, status, source, usingDemoSample, reload }),

@@ -1,10 +1,13 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
-import { Select } from '@/components/ui/Select';
-import { Textarea } from '@/components/ui/Textarea';
-import { RESPONSE_QUESTION_OPTIONS, isKnownQuestionId } from '@/lib/admin/responseQuestions';
+import { QuestionWording } from '@/components/admin/notes/QuestionWording';
+import { useDraft } from '@/components/admin/reviews/useDraft';
+import { Button, Select, Textarea } from '@/components/admin/ui';
+import { RESPONSE_QUESTION_OPTIONS, isKnownQuestionId } from '@/lib/admin/questionIndex';
 import {
+  FEEDBACK_SEVERITIES,
+  FEEDBACK_TARGET_TYPES,
   SEVERITY_LABELS,
   TARGET_LABELS,
   commentInputHasErrors,
@@ -16,20 +19,9 @@ import {
 } from '@/lib/firebase/adviserFeedback';
 import styles from '@/components/admin/reviews/styles';
 
-const TARGET_OPTIONS = ['Note', 'Question', 'Instrument'];
-const SEVERITY_OPTIONS = ['Suggestion', 'Required fix', 'Approved'];
-
-function targetFromLabel(label: string): FeedbackTargetType {
-  if (label === 'Question') return 'question';
-  if (label === 'Instrument') return 'instrument';
-  return 'note';
-}
-
-function severityFromLabel(label: string): FeedbackSeverity {
-  if (label === 'Required fix') return 'required_fix';
-  if (label === 'Approved') return 'approved';
-  return 'suggestion';
-}
+const TARGET_OPTIONS = FEEDBACK_TARGET_TYPES.map((t) => ({ value: t, label: TARGET_LABELS[t] }));
+const SEVERITY_OPTIONS = FEEDBACK_SEVERITIES.map((s) => ({ value: s, label: SEVERITY_LABELS[s] }));
+const QUESTION_OPTIONS = RESPONSE_QUESTION_OPTIONS.map((q) => ({ value: q.id, label: q.title }));
 
 export interface ReviewNoteOption {
   id: string;
@@ -41,6 +33,7 @@ export interface ReviewNoteOption {
  */
 export function CommentForm({
   mode,
+  draftKey,
   lockedTarget,
   notes,
   notesLoading = false,
@@ -50,6 +43,8 @@ export function CommentForm({
   onSubmit,
 }: {
   mode: 'root' | 'reply';
+  /** Where the unsaved text is remembered. One per thread or target. */
+  draftKey: string;
   lockedTarget?: { targetType: FeedbackTargetType; targetId: string; label: string } | null;
   notes?: ReviewNoteOption[];
   notesLoading?: boolean;
@@ -58,38 +53,35 @@ export function CommentForm({
   submitLabel?: string;
   onSubmit: (input: RootCommentInput) => Promise<void>;
 }) {
-  const [targetType, setTargetType] = useState<FeedbackTargetType>(lockedTarget?.targetType ?? 'note');
-  const [targetId, setTargetId] = useState(lockedTarget?.targetId ?? '');
-  const [severityLabel, setSeverityLabel] = useState('Suggestion');
-  const [comment, setComment] = useState('');
+  const [targetType, setTargetType] = useDraft(`${draftKey}:type`, 'note', false) as unknown as [
+    FeedbackTargetType,
+    (value: FeedbackTargetType) => void,
+  ];
+  const [targetId, setTargetId] = useDraft(`${draftKey}:target`, '', false);
+  const [severity, setSeverity] = useDraft(`${draftKey}:severity`, 'suggestion', false);
+  const [comment, setComment, clearComment] = useDraft(draftKey);
   const [errors, setErrors] = useState<CommentFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (lockedTarget) {
-      setTargetType(lockedTarget.targetType);
-      setTargetId(lockedTarget.targetId);
-      return;
+    if (lockedTarget) return;
+    if (targetType === 'note') {
+      const list = notes ?? [];
+      // Keep a remembered pick while the notes are still arriving.
+      if (list.length && !list.some((note) => note.id === targetId)) setTargetId(list[0]!.id);
+    } else if (targetType === 'question') {
+      if (!isKnownQuestionId(targetId)) setTargetId(RESPONSE_QUESTION_OPTIONS[0]?.id ?? '');
+    } else if (instrumentId && targetId !== instrumentId) {
+      setTargetId(instrumentId);
     }
-    setTargetId((current) => {
-      if (targetType === 'note') {
-        const list = notes ?? [];
-        if (list.some((note) => note.id === current)) return current;
-        return list[0]?.id ?? '';
-      }
-      if (targetType === 'question') {
-        if (isKnownQuestionId(current)) return current;
-        return RESPONSE_QUESTION_OPTIONS[0]?.id ?? '';
-      }
-      return instrumentId || current;
-    });
-  }, [targetType, lockedTarget, notes, instrumentId]);
+  }, [targetType, targetId, setTargetId, lockedTarget, notes, instrumentId]);
 
   const onFormSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (saving) return;
     const nextTargetType = lockedTarget?.targetType ?? targetType;
     const nextTargetId = lockedTarget?.targetId ?? targetId;
-    const severity = severityFromLabel(severityLabel);
     const fieldErrors = validateCommentInput(
       {
         comment,
@@ -105,24 +97,39 @@ export function CommentForm({
     setErrors(fieldErrors);
     setFormError(null);
     if (commentInputHasErrors(fieldErrors)) return;
+    setSaving(true);
     try {
       await onSubmit({
         targetType: nextTargetType,
         targetId: nextTargetId,
         comment: comment.trim(),
-        severity,
+        severity: severity as FeedbackSeverity,
       });
-      setComment('');
+      clearComment();
       setErrors({});
     } catch (error) {
       setFormError(error instanceof Error && error.message ? error.message : 'Could not save that comment.');
+    } finally {
+      setSaving(false);
     }
   };
 
-  const noteChoices = notes ?? [];
+  const noteChoices = (notes ?? []).map((note) => ({ value: note.id, label: note.title }));
+  const severitySelect = (
+    <Select
+      label="Severity"
+      placeholder={null}
+      options={SEVERITY_OPTIONS}
+      value={severity}
+      onChange={(event) => setSeverity(event.target.value)}
+      error={errors.severity}
+      disabled={busy}
+      required
+    />
+  );
 
   return (
-    <form className="inquiry-note-form" onSubmit={(event) => void onFormSubmit(event)}>
+    <form className="inquiry-note-form" onSubmit={(event) => void onFormSubmit(event)} noValidate>
       {mode === 'root' && lockedTarget ? (
         <p className={styles.lockedNote}>On {lockedTarget.label}</p>
       ) : null}
@@ -130,94 +137,46 @@ export function CommentForm({
         <>
           <Select
             label="Target"
+            placeholder={null}
             options={TARGET_OPTIONS}
-            value={TARGET_LABELS[targetType]}
-            onChange={(event) => setTargetType(targetFromLabel(event.target.value))}
+            value={targetType}
+            onChange={(event) => setTargetType(event.target.value as FeedbackTargetType)}
             error={errors.targetType}
+            disabled={busy}
           />
           {targetType === 'note' ? (
-            <label className="field">
-              <span className="field__label">
-                Finding note
-                <span className="field__req" aria-hidden="true">
-                  *
-                </span>
-              </span>
-              <select
-                className={`field__input${errors.targetId ? ' is-invalid' : ''}`}
-                value={targetId}
-                disabled={busy || notesLoading || noteChoices.length === 0}
-                onChange={(event) => setTargetId(event.target.value)}
-                aria-invalid={errors.targetId ? true : undefined}
-              >
-                {noteChoices.length === 0 ? (
-                  <option value="">{notesLoading ? 'Loading notes…' : 'No finding notes yet'}</option>
-                ) : (
-                  noteChoices.map((note) => (
-                    <option key={note.id} value={note.id}>
-                      {note.title}
-                    </option>
-                  ))
-                )}
-              </select>
-              {errors.targetId ? (
-                <span className="field__error" role="alert">
-                  {errors.targetId}
-                </span>
-              ) : null}
-            </label>
+            <Select
+              label="Finding note"
+              placeholder={notesLoading ? 'Loading notes…' : noteChoices.length ? null : 'No finding notes yet'}
+              options={noteChoices}
+              value={targetId}
+              onChange={(event) => setTargetId(event.target.value)}
+              error={errors.targetId}
+              disabled={busy || noteChoices.length === 0}
+              required
+            />
           ) : null}
           {targetType === 'question' ? (
-            <label className="field">
-              <span className="field__label">
-                Question
-                <span className="field__req" aria-hidden="true">
-                  *
-                </span>
-              </span>
-              <select
-                className={`field__input${errors.targetId ? ' is-invalid' : ''}`}
+            <>
+              <Select
+                label="Question"
+                placeholder={null}
+                options={QUESTION_OPTIONS}
                 value={targetId}
-                disabled={busy}
                 onChange={(event) => setTargetId(event.target.value)}
-                aria-invalid={errors.targetId ? true : undefined}
-              >
-                {RESPONSE_QUESTION_OPTIONS.map((question) => (
-                  <option key={question.id} value={question.id}>
-                    {question.title}
-                  </option>
-                ))}
-              </select>
-              {errors.targetId ? (
-                <span className="field__error" role="alert">
-                  {errors.targetId}
-                </span>
-              ) : null}
-            </label>
+                error={errors.targetId}
+                disabled={busy}
+                required
+              />
+              <QuestionWording questionId={targetId} />
+            </>
           ) : null}
           {targetType === 'instrument' ? (
             <p className={styles.lockedNote}>Instrument {instrumentId || 'v1'}</p>
           ) : null}
-          <Select
-            label="Severity"
-            options={SEVERITY_OPTIONS}
-            value={severityLabel}
-            onChange={(event) => setSeverityLabel(event.target.value)}
-            error={errors.severity}
-            required
-          />
         </>
       ) : null}
-      {mode === 'root' && lockedTarget ? (
-        <Select
-          label="Severity"
-          options={SEVERITY_OPTIONS}
-          value={severityLabel}
-          onChange={(event) => setSeverityLabel(event.target.value)}
-          error={errors.severity}
-          required
-        />
-      ) : null}
+      {mode === 'root' ? severitySelect : null}
       <Textarea
         label={mode === 'reply' ? 'Reply' : 'Comment'}
         value={comment}
@@ -226,7 +185,7 @@ export function CommentForm({
         rows={4}
         error={errors.comment}
         helperText={`${comment.trim().length}/1000`}
-        disabled={busy}
+        disabled={saving}
       />
       {formError ? (
         <p className="na-error" role="alert">
@@ -234,9 +193,9 @@ export function CommentForm({
         </p>
       ) : null}
       <div className={styles.actions}>
-        <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`} disabled={busy}>
-          {busy ? 'Saving…' : submitLabel || (mode === 'reply' ? 'Reply' : 'Add review')}
-        </button>
+        <Button type="submit" loading={saving} disabled={busy}>
+          {submitLabel || (mode === 'reply' ? 'Send reply' : 'Add review')}
+        </Button>
       </div>
     </form>
   );

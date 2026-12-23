@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { Inbox, RefreshCw, SearchX, TriangleAlert, CalendarX } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
 
 type EmptyKind = 'filtered' | 'empty' | 'error' | 'range';
 
@@ -17,7 +17,7 @@ export function ResponseEmptyState({
   kind: EmptyKind;
   /** Retry (error), clear filters (filtered) or widen the range (range). */
   onReset?: () => void;
-  /** Optional specific reason, shown for the error state. */
+  /** Error: the specific reason. Filtered: the search and filters that matched nothing. */
   detail?: string;
 }) {
   if (kind === 'error') {
@@ -29,10 +29,13 @@ export function ResponseEmptyState({
           {detail ?? 'Something went wrong while loading. Check your connection, then try again.'}
         </p>
         {onReset ? (
-          <button type="button" className="admin-empty__btn" onClick={onReset}>
-            <RefreshCw size={16} strokeWidth={2.2} aria-hidden="true" />
-            Retry
-          </button>
+          <Button
+            variant="secondary"
+            onClick={onReset}
+            icon={<RefreshCw size={16} aria-hidden="true" />}
+          >
+            Try again
+          </Button>
         ) : null}
       </div>
     );
@@ -46,9 +49,9 @@ export function ResponseEmptyState({
         <p className="admin-empty__body">
           When residents submit the survey, aggregates and responses will appear here.
         </p>
-        <Link className="admin-empty__btn" href="/admin/">
-          Back to dashboard
-        </Link>
+        <Button variant="secondary" href="/admin/dashboard/">
+          Go to dashboard
+        </Button>
       </div>
     );
   }
@@ -60,9 +63,9 @@ export function ResponseEmptyState({
         <p className="admin-empty__title">No responses in this date range</p>
         <p className="admin-empty__body">Responses exist, but none were submitted in the selected range.</p>
         {onReset ? (
-          <button type="button" className="admin-empty__btn" onClick={onReset}>
+          <Button variant="secondary" onClick={onReset}>
             Show all time
-          </button>
+          </Button>
         ) : null}
       </div>
     );
@@ -72,11 +75,13 @@ export function ResponseEmptyState({
     <div className="admin-empty">
       <SearchX className="admin-empty__icon" size={28} strokeWidth={2} aria-hidden="true" />
       <p className="admin-empty__title">No responses match</p>
-      <p className="admin-empty__body">Try a different search or clear the filters.</p>
+      <p className="admin-empty__body">
+        {detail ? `Nothing matches ${detail}.` : 'Try a different search or clear the filters.'}
+      </p>
       {onReset ? (
-        <button type="button" className="admin-empty__btn" onClick={onReset}>
+        <Button variant="secondary" onClick={onReset}>
           Clear filters
-        </button>
+        </Button>
       ) : null}
     </div>
   );

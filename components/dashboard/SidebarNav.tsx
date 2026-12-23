@@ -1,7 +1,6 @@
 'use client';
 
 import { RecaresMark } from '@/components/brand/RecaresMark';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   useEffect,
@@ -18,14 +17,15 @@ import {
   CalendarHeart,
   ChartNoAxesCombined,
   ChevronLeft,
-  GitBranch,
   Inbox,
   KeyRound,
   LayoutDashboard,
   LogOut,
   MessageSquare,
+  Moon,
   NotebookPen,
   Settings2,
+  Sun,
   Users,
   X,
 } from 'lucide-react';
@@ -34,7 +34,7 @@ import { ChangePasswordDialog } from '@/components/admin/ChangePasswordDialog';
 import { isSignInAllowed, roleLabel } from '@/lib/admin/access';
 import { useAdminNotifications } from '@/lib/admin/useAdminNotifications';
 import { formatAbsoluteTime, formatRelativeTime, hasRealTime } from '@/lib/admin/relativeTime';
-import { ThemeToggle } from '@/components/layout/ThemeToggle';
+import { IconButton } from '@/components/admin/ui/IconButton';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { goToAdminLogin } from '@/lib/firebase/auth';
 import { useTheme } from '@/lib/theme/ThemeProvider';
@@ -94,7 +94,7 @@ export function SidebarNav({
     markAllRead,
   } = useAdminNotifications();
   const [now, setNow] = useState(() => Date.now());
-  const { toggleTheme, themeLabel } = useTheme();
+  const { theme, toggleTheme, themeLabel } = useTheme();
   const titleId = useId();
   const bellId = useId();
   const [bellOpen, setBellOpen] = useState(false);
@@ -220,19 +220,19 @@ export function SidebarNav({
     { href: '/admin/dashboard/', label: 'Dashboard', Icon: LayoutDashboard, show: true },
     {
       href: '/admin/analytics/',
-      label: 'Data Analytics',
+      label: 'Data analytics',
       Icon: ChartNoAxesCombined,
       show: can('responsesDashboard'),
     },
     {
       href: '/admin/interviews/',
-      label: 'Interview Invites',
+      label: 'Interview invites',
       Icon: CalendarHeart,
       show: can('interviewInvites'),
     },
     {
       href: '/admin/notes/',
-      label: 'Findings Log',
+      label: 'Findings log',
       Icon: NotebookPen,
       show: can('findingNotes'),
     },
@@ -247,9 +247,8 @@ export function SidebarNav({
 
   const manageLinks: { href: string; label: string; Icon: IconType; show: boolean }[] = [
     { href: '/admin/inquiries/', label: 'Inquiries', Icon: Inbox, show: canTeamOps },
-    { href: '/admin/members/', label: 'Members & Invites', Icon: Users, show: canTeamOps },
+    { href: '/admin/members/', label: 'Members and invites', Icon: Users, show: canTeamOps },
     { href: '/admin/survey/', label: 'Survey control', Icon: Settings2, show: isSuperadmin },
-    { href: '/admin/survey/builder/', label: 'Survey builder', Icon: GitBranch, show: canTeamOps },
   ];
 
   const displayName = user.name || user.email.split('@')[0] || user.email;
@@ -287,12 +286,12 @@ export function SidebarNav({
             href="/admin/dashboard/"
             className="admin-sidebar__logo"
             onNavigate={() => onOpenChange(false)}
-            title="ReCARES Survey Administration"
+            title="ReCARES survey administration"
           >
             <RecaresMark size={36} on="dark" />
             <span className="admin-sidebar__logo-text">
               <span className="admin-sidebar__logo-name">ReCARES</span>
-              <span className="admin-sidebar__logo-sub">Survey Administration</span>
+              <span className="admin-sidebar__logo-sub">Survey administration</span>
             </span>
           </AdminNavLink>
           {onCollapsedChange ? (
@@ -415,7 +414,20 @@ export function SidebarNav({
                     ) : null}
                   </div>
                   {notifications.length === 0 ? (
-                    <p className="admin-sidebar__popover-empty">You&apos;re all caught up.</p>
+                    <div className="admin-sidebar__empty">
+                      <p>You&apos;re all caught up</p>
+                      <p>New inquiries, interview opt-ins and access requests appear here.</p>
+                      <AdminNavLink
+                        href="/admin/dashboard/"
+                        className="adm-btn adm-btn--secondary adm-btn--sm is-on-dark"
+                        onNavigate={() => {
+                          setBellOpen(false);
+                          onOpenChange(false);
+                        }}
+                      >
+                        Go to dashboard
+                      </AdminNavLink>
+                    </div>
                   ) : (
                     <ul className="admin-sidebar__notify-list">
                       {notifications.map((item) => {
@@ -474,7 +486,14 @@ export function SidebarNav({
                 </div>
               ) : null}
             </div>
-            <ThemeToggle aria-label={themeLabel} onClick={toggleTheme} onDark quiet />
+            <IconButton
+              onDark
+              label={themeLabel}
+              onClick={toggleTheme}
+              icon={
+                theme === 'dark' ? <Sun size={18} strokeWidth={1.5} /> : <Moon size={18} strokeWidth={1.5} />
+              }
+            />
           </div>
 
           <div className="admin-sidebar__account">
@@ -512,7 +531,8 @@ export function SidebarNav({
             </button>
           </div>
 
-          <Link
+          {/* A full load: the resident site must not inherit the admin's on-device cache. */}
+          <a
             href="/"
             className="admin-sidebar__resident"
             title={collapsed ? 'Back to resident site' : undefined}
@@ -520,7 +540,7 @@ export function SidebarNav({
           >
             <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
             <span className="admin-sidebar__resident-label">Back to resident site</span>
-          </Link>
+          </a>
         </div>
       </aside>
 

@@ -63,13 +63,6 @@ export function residentSurveyMessage(config: SurveyConfig, now: number = Date.n
   return defaultResidentMessage(config.status);
 }
 
-/** Suggest the next label: v1 gives v2, v2.1 gives v2.2, anything else gets a "-2" suffix. */
-export function nextInstrumentVersion(current: string): string {
-  const match = /^(.*?)(\d+)$/.exec(current.trim());
-  if (!match) return `${current.trim() || DEFAULT_INSTRUMENT_VERSION}-2`;
-  return `${match[1]}${Number(match[2]) + 1}`;
-}
-
 export function isSurveyWindowStatus(value: unknown): value is SurveyWindowStatus {
   return value === 'open' || value === 'paused' || value === 'closed';
 }

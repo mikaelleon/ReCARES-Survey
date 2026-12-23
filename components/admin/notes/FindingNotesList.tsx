@@ -1,11 +1,11 @@
 'use client';
 
-import { Button } from '@/components/ui/Button';
+import { Button } from '@/components/admin/ui';
 import { StatusBadge } from '@/components/ui/StatusBadge';
-import { getQuestionById } from '@/lib/admin/responseQuestions';
 import {
   FINDING_STATUS_LABELS,
   FINDING_TAG_LABELS,
+  questionTitle,
   type FindingNoteRow,
 } from '@/lib/firebase/findingNotes';
 
@@ -35,16 +35,16 @@ function snippet(body: string, max = 140): string {
  */
 export function FindingNotesList({
   rows,
-  currentUid,
-  canWrite,
+  mayEdit,
+  mayDelete,
   approvedIds,
   onOpen,
   onEdit,
   onDelete,
 }: {
   rows: FindingNoteRow[];
-  currentUid: string;
-  canWrite: boolean;
+  mayEdit: (row: FindingNoteRow) => boolean;
+  mayDelete: (row: FindingNoteRow) => boolean;
   /** Note ids that have an adviser comment with severity approved. */
   approvedIds?: ReadonlySet<string>;
   onOpen: (row: FindingNoteRow) => void;
@@ -53,13 +53,10 @@ export function FindingNotesList({
 }) {
   return (
     <ul className="finding-notes-grid">
-      {rows.map((row, index) => {
-        const question = getQuestionById(row.questionId);
-        const isMine = row.authorUid === currentUid;
+      {rows.map((row) => {
         const locked = row.status === 'final';
-        const mayEdit = canWrite && isMine;
         return (
-          <li key={row.id} style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}>
+          <li key={row.id}>
             <article className="finding-note-card" aria-labelledby={`finding-card-${row.id}`}>
               <header className="finding-note-card__head">
                 <div className="finding-note-card__chips">
@@ -72,6 +69,7 @@ export function FindingNotesList({
                   {approvedIds?.has(row.id) ? (
                     <StatusBadge tone="emerald">Approved</StatusBadge>
                   ) : null}
+                  {row.pending ? <span className="finding-status">Not synced yet</span> : null}
                 </div>
                 <h3 id={`finding-card-${row.id}`} className="finding-note-card__title">
                   <button type="button" onClick={() => onOpen(row)}>
@@ -85,7 +83,7 @@ export function FindingNotesList({
               <dl className="finding-note-card__meta">
                 <div>
                   <dt>Question</dt>
-                  <dd>{question?.title || row.questionId}</dd>
+                  <dd>{questionTitle(row.questionId)}</dd>
                 </div>
                 <div>
                   <dt>Author</dt>
@@ -98,24 +96,26 @@ export function FindingNotesList({
               </dl>
 
               <footer className="finding-note-card__foot">
+                {mayDelete(row) ? (
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    className="finding-delete"
+                    disabled={locked}
+                    title={locked ? 'Revert to draft before deleting' : undefined}
+                    onClick={() => onDelete(row)}
+                  >
+                    Delete
+                  </Button>
+                ) : null}
+                {mayEdit(row) ? (
+                  <Button variant="secondary" size="sm" onClick={() => onEdit(row)}>
+                    {locked ? 'Unlock' : 'Edit'}
+                  </Button>
+                ) : null}
                 <Button variant="secondary" size="sm" onClick={() => onOpen(row)}>
                   View
                 </Button>
-                {mayEdit ? (
-                  <>
-                    <Button variant="secondary" size="sm" onClick={() => onEdit(row)}>
-                      {locked ? 'Unlock' : 'Edit'}
-                    </Button>
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      disabled={locked}
-                      onClick={() => onDelete(row)}
-                    >
-                      Delete
-                    </Button>
-                  </>
-                ) : null}
               </footer>
             </article>
           </li>

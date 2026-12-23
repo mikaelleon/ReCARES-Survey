@@ -1,13 +1,12 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { FIELD_CODE_HELP, FieldCodeHint } from '@/components/admin/FieldCodeHint';
 import { ResponsesDrilldownLink } from '@/components/admin/ResponsesDrilldownLink';
 import { AccessibilityNeedsRows } from '@/components/admin/charts/AccessibilityNeedsRows';
 import { HorizontalBars } from '@/components/admin/charts/HorizontalBars';
 import { MeanBars } from '@/components/admin/charts/MeanBars';
 import { PhaseBarChart } from '@/components/admin/charts/PhaseBarChart';
-import { ChartSkeleton } from '@/components/ui/Skeleton';
 import type { CountBucket } from '@/lib/admin/analytics';
 import {
   accessibilityNeeds,
@@ -20,14 +19,12 @@ function InsightTile({
   title,
   info,
   className = '',
-  loading,
   responsesFocus,
   children,
 }: {
   title: string;
   info?: string;
   className?: string;
-  loading?: boolean;
   responsesFocus?: string;
   children: ReactNode;
 }) {
@@ -37,11 +34,9 @@ function InsightTile({
         <h2 className="dash-insight__title">
           {info ? <FieldCodeHint content={info}>{title}</FieldCodeHint> : title}
         </h2>
-        {responsesFocus ? <ResponsesDrilldownLink focus={responsesFocus} /> : null}
+        {responsesFocus ? <ResponsesDrilldownLink focus={responsesFocus} topic={title} /> : null}
       </header>
-      <div className="dash-insight__body">
-        {loading ? <ChartSkeleton height={100} /> : children}
-      </div>
+      <div className="dash-insight__body">{children}</div>
     </article>
   );
 }
@@ -53,20 +48,21 @@ function InsightTile({
 export function DashboardAnalyticsSections({
   records,
   phases,
-  loading = false,
   empty = false,
   allTimeCount,
 }: {
   records: SampleRecord[];
   phases: CountBucket[];
-  loading?: boolean;
   empty?: boolean;
   allTimeCount: number;
 }) {
-  const features = rankFeatures(records);
-  const problems = openProblems(records);
-  const ac = accessibilityNeeds(records);
+  const features = useMemo(() => rankFeatures(records), [records]);
+  const problems = useMemo(() => openProblems(records), [records]);
+  const ac = useMemo(() => accessibilityNeeds(records), [records]);
   const responseCount = records.length;
+  // A tile with nothing answered says so instead of drawing a chart of zeros.
+  const noFeatures = empty || features.every((f) => f.responseCount === 0);
+  const noProblems = empty || problems.every((p) => p.count === 0);
 
   return (
     <div className="dash-bento__analytics">
@@ -80,18 +76,10 @@ export function DashboardAnalyticsSections({
                 : 'No responses in this date range. Try All time or widen the range.'
               : `${responseCount} response${responseCount === 1 ? '' : 's'} in the selected range. Hover a bar for count and share.`
           }
-          loading={loading}
           responsesFocus="phase"
         >
           {empty ? (
-            <div className="dash-empty dash-empty--compact" role="status">
-              <p className="dash-empty__title">No responses in this date range.</p>
-              <p className="dash-empty__secondary">
-                {allTimeCount === 0
-                  ? 'No live submissions in Firestore yet.'
-                  : 'Try “All time” or widen the range.'}
-              </p>
-            </div>
+            <p className="dash-tile__empty">No phase answers yet.</p>
           ) : (
             <PhaseBarChart buckets={phases} />
           )}
@@ -100,10 +88,9 @@ export function DashboardAnalyticsSections({
         <InsightTile
           title="Most requested features"
           info={`${FIELD_CODE_HELP.f1f6} Hover a feature for average and sample size.`}
-          loading={loading}
           responsesFocus="top-features"
         >
-          {empty ? (
+          {noFeatures ? (
             <p className="dash-tile__empty">No feature scores yet.</p>
           ) : (
             <MeanBars
@@ -124,11 +111,10 @@ export function DashboardAnalyticsSections({
         <InsightTile
           title="Open problems"
           info="Problems residents raised beyond the named survey topics. Hover a row for count and share."
-          loading={loading}
           responsesFocus="open-problems"
         >
-          {empty ? (
-            <p className="dash-tile__empty">No open-problem answers yet.</p>
+          {noProblems ? (
+            <p className="dash-tile__empty">No answers here. Only older survey versions asked this.</p>
           ) : (
             <HorizontalBars buckets={problems} valueMode="tooltip" />
           )}
@@ -141,11 +127,10 @@ export function DashboardAnalyticsSections({
               ? `${FIELD_CODE_HELP.ac1} Path base: ${ac.baseN} respondent${ac.baseN === 1 ? '' : 's'}. Hover a row for count and share.`
               : FIELD_CODE_HELP.ac1
           }
-          loading={loading}
           responsesFocus="accessibility-needs"
         >
           {empty || ac.baseN === 0 ? (
-            <p className="dash-tile__empty">No AC1 answers on the accessibility path yet.</p>
+            <p className="dash-tile__empty">No accessibility needs reported yet.</p>
           ) : (
             <AccessibilityNeedsRows buckets={ac.buckets} baseN={ac.baseN} />
           )}

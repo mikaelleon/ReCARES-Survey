@@ -1,0 +1,140 @@
+/* analytics: rules for this screen only. Tokens come from ../admin-theme.css.
+   Chart rules are scoped to .an-panel so the PDF/Word report (.an-report-root) is untouched. */
+
+/* Chart series: emerald, sage, the one yellow, then a teal that stays apart from both greens */
+body:has(.admin-shell) .admin-app .an-page > .an-panel {
+  --an-s1: var(--adm-emerald);
+  --an-s2: #6fbf8f;
+  --an-s3: var(--adm-amber);
+  --an-s4: #5a9aa8;
+  --an-lk-1: #c79a00;
+  --an-lk-2: #ecd583;
+  --an-lk-3: #cdd2c0;
+  --an-lk-4: #6fbf8f;
+  --an-lk-5: var(--adm-emerald);
+}
+
+[data-theme='dark'] body:has(.admin-shell) .admin-app .an-page > .an-panel {
+  --an-s1: #4fae7d;
+  --an-s2: #bfe8cf;
+  --an-s4: #7fc0d0;
+  --an-lk-1: #ebcb68;
+  --an-lk-2: #b3a05c;
+  --an-lk-3: #43574a;
+  --an-lk-4: #55a67c;
+  --an-lk-5: #a8e0c2;
+}
+
+/* ── Cards ─────────────────────────────────────────────────────────────────────── */
+.admin-app.admin-app .an-page :is(.an-card.dash-insight, .an-facts__card) {
+  background: var(--adm-card);
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+  box-shadow: var(--adm-shadow);
+}
+
+.admin-app.admin-app .an-page button.an-facts__card:hover {
+  border-color: var(--adm-emerald);
+}
+
+@media (min-width: 1100px) {
+  .admin-app.admin-app .an-page .an-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── Buttons, fields, switchers ────────────────────────────────────────────────── */
+
+
+
+.admin-app.admin-app .an-page :is(.an-facts__card, select, summary):focus-visible {
+  outline: 2px solid var(--adm-emerald);
+  outline-offset: 1px;
+}
+
+/* ── Charts ────────────────────────────────────────────────────────────────────── */
+.admin-app.admin-app .an-page > .an-panel .an-trend:not(.an-stack) {
+  --emerald-500: var(--adm-emerald);
+}
+
+.admin-app.admin-app .an-page > .an-panel .an-trend__line,
+.admin-app.admin-app .an-page > .an-panel .an-trend__stem,
+.admin-app.admin-app .an-page > .an-panel .an-trend__dot {
+  stroke: var(--adm-emerald);
+}
+
+.admin-app.admin-app .an-page > .an-panel .an-grp--owner { --grp: var(--an-s1); }
+.admin-app.admin-app .an-page > .an-panel .an-grp--away { --grp: var(--an-s2); }
+.admin-app.admin-app .an-page > .an-panel .an-grp--tenant { --grp: var(--an-s3); }
+.admin-app.admin-app .an-page > .an-panel .an-grp--household { --grp: var(--an-s4); }
+
+/* Pie slices take their colours inline from these names */
+.admin-app.admin-app .an-page > .an-panel .gf-pie {
+  --emerald-800: var(--an-s1);
+  --bright-amber: var(--an-s3);
+  --emerald-400: var(--an-s2);
+  --dim-grey: var(--an-s4);
+}
+
+[data-theme='dark'] .admin-app.admin-app .an-page > .an-panel .gf-pie__label {
+  fill: var(--adm-on-emerald) !important; /* the component sets fill inline */
+}
+
+.admin-app.admin-app .an-page > .an-panel .an-cmp__owner { background: var(--an-s1); }
+.admin-app.admin-app .an-page > .an-panel .an-cmp__tenant { background: var(--an-s3); }
+
+.admin-app.admin-app .an-page > .an-panel :is(.an-cmp__track, .an-scale__bar, .gf-hbar__track) {
+  background: var(--adm-card-2);
+}
+
+.admin-app.admin-app .an-page > .an-panel .gf-hbar__fill {
+  background: var(--adm-emerald);
+}
+
+.admin-app.admin-app .an-page > .an-panel :is(.gf-hbar__label, .gf-hbar__value) {
+  font-size: 13px;
+  color: var(--adm-ink);
+}
+
+.admin-app.admin-app .an-page > .an-panel .an-cols__track {
+  background: transparent;
+}
+
+.admin-app.admin-app .an-page > .an-panel .an-cols__fill {
+  background: var(--adm-emerald);
+}
+
+.admin-app.admin-app .an-page > .an-panel .an-scale__bar span { color: var(--adm-ink); }
+.admin-app.admin-app .an-page > .an-panel .an-scale__bar .an-lk-5 { color: var(--adm-on-emerald); }
+
+[data-theme='dark'] .admin-app.admin-app .an-page > .an-panel .an-scale__bar :is(.an-lk-1, .an-lk-2, .an-lk-4, .an-lk-5) {
+  color: var(--adm-on-emerald);
+}
+
+/* Heat map: capped depth, so ink text passes on every cell */
+.admin-app.admin-app .an-page > .an-panel .an-heat__cell {
+  background: color-mix(in srgb, var(--adm-emerald) calc(var(--heat, 0%) * 0.52), var(--adm-card-2));
+  color: var(--adm-ink);
+}
+
+.admin-app.admin-app .an-page > .an-panel .an-heat__cell.is-zero {
+  color: var(--adm-ink-soft);
+}
+
+.admin-app.admin-app .an-page > .an-panel :is(.an-heat__name, .an-heat__corner) {
+  background: var(--adm-card);
+}
+
+/* Phones: three columns a row, so phase names are not broken mid-word */
+@media (max-width: 640px) {
+  .admin-app.admin-app .an-page > .an-panel .an-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 150px;
+    gap: 16px 8px;
+    height: auto;
+  }
+}
+
+/* The date range is one segmented track; it starts at the left like the selects beside it. */
+.admin-app.admin-app .an-page .date-range { align-items: flex-start; }

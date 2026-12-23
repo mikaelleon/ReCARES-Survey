@@ -1,6 +1,14 @@
 'use client';
 
-import { collection, deleteDoc, doc, getDocs, updateDoc, type Timestamp } from 'firebase/firestore';
+import {
+  collection,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  updateDoc,
+  type Timestamp,
+  type Unsubscribe,
+} from 'firebase/firestore';
 import { getFirestoreDb } from '@/lib/firebase/config';
 import { messageForFirestoreWriteError, requireDocumentId } from '@/lib/firebase/writeErrors';
 import type { InquiryStatus } from '@/survey/schema';
@@ -13,6 +21,8 @@ export interface InquiryRow {
   status: InquiryStatus;
   createdAt: string;
   createdMs: number;
+  /** A change to this message is still only on this device. */
+  pending?: boolean;
 }
 
 function requireDb() {
@@ -46,24 +56,37 @@ function normalizeStatus(raw: unknown): InquiryStatus {
   return 'new';
 }
 
-export async function listInquiries(): Promise<InquiryRow[]> {
+/** Live inbox: the saved copy paints first, then server changes arrive quietly. */
+export function watchInquiries(
+  onRows: (rows: InquiryRow[]) => void,
+  onError: (error: unknown) => void,
+): Unsubscribe {
   const db = requireDb();
-  const snap = await getDocs(collection(db, 'inquiries'));
-  const rows = snap.docs.map((item) => {
-    const data = item.data() as Record<string, unknown>;
-    const ms = createdMs(data.createdAt);
-    return {
-      id: item.id,
-      name: typeof data.name === 'string' ? data.name : '',
-      email: typeof data.email === 'string' ? data.email : '',
-      message: typeof data.message === 'string' ? data.message : '',
-      status: normalizeStatus(data.status),
-      createdAt: ms ? new Date(ms).toISOString() : '',
-      createdMs: ms,
-    };
-  });
-  rows.sort((a, b) => b.createdMs - a.createdMs);
-  return rows;
+  return onSnapshot(
+    collection(db, 'inquiries'),
+    { includeMetadataChanges: true },
+    (snap) => {
+      // An empty saved copy is not yet an answer: keep loading until the server replies.
+      if (snap.empty && snap.metadata.fromCache) return;
+      const rows: InquiryRow[] = snap.docs.map((item) => {
+        const data = item.data() as Record<string, unknown>;
+        const ms = createdMs(data.createdAt);
+        return {
+          id: item.id,
+          name: typeof data.name === 'string' ? data.name : '',
+          email: typeof data.email === 'string' ? data.email : '',
+          message: typeof data.message === 'string' ? data.message : '',
+          status: normalizeStatus(data.status),
+          createdAt: ms ? new Date(ms).toISOString() : '',
+          createdMs: ms,
+          pending: item.metadata.hasPendingWrites,
+        };
+      });
+      rows.sort((a, b) => b.createdMs - a.createdMs);
+      onRows(rows);
+    },
+    onError,
+  );
 }
 
 export async function updateInquiryStatus(id: string, status: InquiryStatus): Promise<void> {

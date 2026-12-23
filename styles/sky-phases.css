@@ -1,0 +1,74 @@
+/* Each landing stop has its own time of day. By day the sun goes from a pale morning (01) through
+   noon (02) and gold (03) to a deep late afternoon (04), all within yellow. By night the moon wanes:
+   full, gibbous, half, crescent. data-phase is set by StageScene.tsx (wide) and PhoneScene.tsx. */
+
+[data-phase='1'] {
+  --sun-top: #ffd84a;
+  --sun-mid: #ffe78a;
+  --sun-low: #fff3bd;
+  --sun-halo: rgba(255, 240, 165, 0.5);
+  --sun-halo-mid: rgba(255, 240, 165, 0.24);
+  --moon-glow: 1;
+  --moon-lit: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50'/></svg>");
+}
+
+[data-phase='2'] {
+  --sun-top: #ffc800;
+  --sun-mid: #ffdf2e;
+  --sun-low: #fff19c;
+  --sun-halo: rgba(255, 228, 90, 0.68);
+  --sun-halo-mid: rgba(255, 228, 90, 0.36);
+  --moon-glow: 0.9;
+  --moon-lit: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 0A50 50 0 0 1 50 100A30 50 0 0 1 50 0Z'/></svg>");
+}
+
+[data-phase='3'] {
+  --sun-top: #eea800;
+  --sun-mid: #fcc21a;
+  --sun-low: #ffdd70;
+  --sun-halo: rgba(255, 208, 72, 0.55);
+  --sun-halo-mid: rgba(255, 208, 72, 0.28);
+  --moon-glow: 0.75;
+  --moon-lit: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 0A50 50 0 0 1 50 100Z'/></svg>");
+}
+
+[data-phase='4'] {
+  --sun-top: #d89600;
+  --sun-mid: #ebae14;
+  --sun-low: #f7cd5c;
+  --sun-halo: rgba(238, 188, 60, 0.45);
+  --sun-halo-mid: rgba(238, 188, 60, 0.22);
+  --moon-glow: 0.6;
+  --moon-lit: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 0A50 50 0 0 1 50 100A24 50 0 0 0 50 0Z'/></svg>");
+}
+
+:is(.stage__sun, .ps__sun)[data-phase]::after {
+  background: linear-gradient(var(--sun-top), var(--sun-mid) 48%, var(--sun-low) 80%, transparent);
+}
+
+:is(.stage__sun, .ps__sun)[data-phase]::before {
+  background: radial-gradient(closest-side, var(--sun-halo), var(--sun-halo-mid) 45%, transparent);
+}
+
+/* The whole disc stays faintly there, as the unlit side of a real moon does. */
+:is(.stage__moon, .ps__moon)[data-phase] {
+  background: rgba(237, 233, 214, 0.1);
+}
+
+:is(.stage__moon, .ps__moon)[data-phase]::before {
+  scale: var(--moon-glow);
+}
+
+:is(.stage__moon, .ps__moon)[data-phase]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 34%, #cdc7ae 0 9%, transparent 9.5%),
+    radial-gradient(circle at 64% 58%, #cdc7ae 0 13%, transparent 13.5%),
+    radial-gradient(circle at 70% 26%, #cdc7ae 0 6%, transparent 6.5%),
+    #ede9d6;
+  -webkit-mask: var(--moon-lit) center / 100% 100% no-repeat;
+  mask: var(--moon-lit) center / 100% 100% no-repeat;
+}

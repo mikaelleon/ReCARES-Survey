@@ -3,34 +3,33 @@
 import { PageHeading } from '@/components/admin/PageHeading';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CountLedger } from '@/components/admin/CountLedger';
-import { AdminAppShell } from '@/components/admin/AdminAppShell';
 import { ConfirmDeleteModal } from '@/components/admin/ConfirmDeleteModal';
 import { AdminOverlayPortal } from '@/components/admin/AdminOverlayPortal';
 import { useDrawerFocus } from '@/components/admin/useDrawerFocus';
 import { FindingNoteDetail } from '@/components/admin/notes/FindingNoteDetail';
 import { FindingNoteForm } from '@/components/admin/notes/FindingNoteForm';
 import { FindingNotesList } from '@/components/admin/notes/FindingNotesList';
+import { X } from 'lucide-react';
 import { subscribeFeedback } from '@/lib/firebase/adviserFeedback';
 import {
   FINDING_SORT_OPTIONS,
   FindingNotesToolbar,
   type FindingSortOption,
 } from '@/components/admin/notes/FindingNotesToolbar';
-import { Button } from '@/components/ui/Button';
+import { Button, DelayedLoading, IconButton } from '@/components/admin/ui';
+import { CardGridSkeleton } from '@/components/admin/notes/CardGridSkeleton';
 import { canWriteFindingNotes } from '@/lib/admin/access';
-import { RESPONSE_QUESTION_OPTIONS } from '@/lib/admin/responseQuestions';
+import { RESPONSE_QUESTION_OPTIONS } from '@/lib/admin/questionIndex';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import {
   createNote,
   deleteNote,
   FINDING_STATUS_LABELS,
-  FINDING_TAG_LABELS,
+  questionTitle,
   subscribeNotes,
   updateNote,
   type FindingNoteInput,
   type FindingNoteRow,
-  type FindingStatus,
-  type FindingTag,
 } from '@/lib/firebase/findingNotes';
 import { useQueryParam } from '@/lib/navigation/useQueryParam';
 
@@ -59,25 +58,6 @@ function DrawerPanel({
   );
 }
 
-function tagFromFilter(label: string): FindingTag | 'all' {
-  const hit = (Object.keys(FINDING_TAG_LABELS) as FindingTag[]).find(
-    (t) => FINDING_TAG_LABELS[t] === label,
-  );
-  return hit ?? 'all';
-}
-
-function statusFromFilter(label: string): FindingStatus | 'all' {
-  const hit = (Object.keys(FINDING_STATUS_LABELS) as FindingStatus[]).find(
-    (s) => FINDING_STATUS_LABELS[s] === label,
-  );
-  return hit ?? 'all';
-}
-
-function questionIdFromFilter(label: string): string | 'all' {
-  if (label === 'All questions') return 'all';
-  return RESPONSE_QUESTION_OPTIONS.find((q) => q.title === label)?.id ?? 'all';
-}
-
 function FindingNotesContent() {
   const { user, can, isSuperadmin } = useAuth();
   const canView = can('findingNotes');
@@ -101,14 +81,15 @@ function FindingNotesContent() {
 
   const [rows, setRows] = useState<FindingNoteRow[]>([]);
   const [approvedIds, setApprovedIds] = useState<ReadonlySet<string>>(new Set());
-  const [loading, setLoading] = useState(true);
+  const [haveData, setHaveData] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
 
   const [search, setSearch] = useState('');
-  const [tagFilter, setTagFilter] = useState('All tags');
-  const [statusFilter, setStatusFilter] = useState('All statuses');
-  const [questionFilter, setQuestionFilter] = useState('All questions');
+  const [tagFilter, setTagFilter] = useState('all');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [questionFilter, setQuestionFilter] = useState('all');
   const [sortBy, setSortBy] = useState<FindingSortOption>(FINDING_SORT_OPTIONS[0]);
   const [mineOnly, setMineOnly] = useState(false);
 
@@ -117,33 +98,32 @@ function FindingNotesContent() {
   const [editTarget, setEditTarget] = useState<FindingNoteRow | null>(null);
   const [presetQuestionId, setPresetQuestionId] = useState<string | null>(null);
   const [formBusy, setFormBusy] = useState(false);
+  const formDirty = useRef(false);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const setFormDirty = useCallback((dirty: boolean) => {
+    formDirty.current = dirty;
+  }, []);
 
   const [deleteTarget, setDeleteTarget] = useState<FindingNoteRow | null>(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
+  const uid = user?.uid;
   useEffect(() => {
-    if (!canView || !user) {
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
+    if (!canView || !uid) return;
     setError(null);
-    const unsub = subscribeNotes(
+    return subscribeNotes(
       (next) => {
         setRows(next);
-        setLoading(false);
+        setHaveData(true);
+        setError(null);
       },
-      (message) => {
-        setError(message);
-        setLoading(false);
-      },
+      (message) => setError(message),
     );
-    return () => unsub();
-  }, [canView, user]);
+  }, [canView, uid, reloadKey]);
 
   useEffect(() => {
-    if (!canView || !user) return;
+    if (!canView || !uid) return;
     return subscribeFeedback(
       (feedback) => {
         const ids = new Set<string>();
@@ -158,17 +138,17 @@ function FindingNotesContent() {
         /* The note detail reports review load errors. */
       },
     );
-  }, [canView, user]);
+  }, [canView, uid, reloadKey]);
 
   useEffect(() => {
-    if (!canView || !canWrite) return;
+    if (!canView || !canWrite || !can('findingNotesCreate')) return;
     if (newParam === '1' || (questionParam && questionParam.length > 0)) {
       setPresetQuestionId(questionParam || null);
       setFormMode('create');
       setEditTarget(null);
       setSelected(null);
     }
-  }, [canView, canWrite, newParam, questionParam]);
+  }, [canView, canWrite, can, newParam, questionParam]);
 
   useEffect(() => {
     if (!noteParam || newParam === '1' || openedNote.current === noteParam) return;
@@ -186,16 +166,28 @@ function FindingNotesContent() {
     else setSelected(null);
   }, [rows, selectedId]);
 
+  const canCreate = canWrite && can('findingNotesCreate');
+  // Authors and superadmins, matching the Firestore rules.
+  const owns = (row: FindingNoteRow) => row.authorUid === user?.uid || isSuperadmin;
+  const mayEdit = (row: FindingNoteRow) => canWrite && can('findingNotesEdit') && owns(row);
+  const mayDelete = (row: FindingNoteRow) => canWrite && can('findingNotesDelete') && owns(row);
+
+  const questionOptions = useMemo(() => {
+    const ids = new Set(RESPONSE_QUESTION_OPTIONS.map((q) => q.id));
+    for (const row of rows) ids.add(row.questionId);
+    return [
+      { value: 'all', label: 'All questions' },
+      ...Array.from(ids, (id) => ({ value: id, label: questionTitle(id) })),
+    ];
+  }, [rows]);
+
   const shown = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const tag = tagFromFilter(tagFilter);
-    const status = statusFromFilter(statusFilter);
-    const questionId = questionIdFromFilter(questionFilter);
     let list = rows.filter((row) => {
       if (mineOnly && user && row.authorUid !== user.uid) return false;
-      if (tag !== 'all' && row.tag !== tag) return false;
-      if (status !== 'all' && row.status !== status) return false;
-      if (questionId !== 'all' && row.questionId !== questionId) return false;
+      if (tagFilter !== 'all' && row.tag !== tagFilter) return false;
+      if (statusFilter !== 'all' && row.status !== statusFilter) return false;
+      if (questionFilter !== 'all' && row.questionId !== questionFilter) return false;
       if (q) {
         const hay = `${row.title} ${row.body}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -228,9 +220,9 @@ function FindingNotesContent() {
 
   const resetFilters = useCallback(() => {
     setSearch('');
-    setTagFilter('All tags');
-    setStatusFilter('All statuses');
-    setQuestionFilter('All questions');
+    setTagFilter('all');
+    setStatusFilter('all');
+    setQuestionFilter('all');
     setMineOnly(false);
     setSortBy(FINDING_SORT_OPTIONS[0]);
   }, []);
@@ -238,6 +230,12 @@ function FindingNotesContent() {
   const closeForm = useCallback(
     (force = false) => {
       if (formBusy && !force) return;
+      if (formDirty.current && !force) {
+        setConfirmDiscard(true);
+        return;
+      }
+      formDirty.current = false;
+      setConfirmDiscard(false);
       setFormMode(null);
       setEditTarget(null);
       setPresetQuestionId(null);
@@ -303,7 +301,7 @@ function FindingNotesContent() {
     return (
       <section className="dash-page finding-notes-page" aria-labelledby="finding-notes-title">
         <div className="dash-page__header">
-          <PageHeading id="finding-notes-title" title="Findings Log" sub={"Analysis notes linked to Responses questions. Advisers can read; only authors (and superadmins) can edit."} />
+          <PageHeading id="finding-notes-title" title="Findings log" sub={"Analysis notes linked to Responses questions. Advisers can read; only authors (and superadmins) can edit."} />
         </div>
         <div className="dash-empty" role="status">
           <p className="dash-empty__title">Findings log not enabled</p>
@@ -317,52 +315,49 @@ function FindingNotesContent() {
 
   const hasFilters =
     Boolean(search.trim()) ||
-    tagFilter !== 'All tags' ||
-    statusFilter !== 'All statuses' ||
-    questionFilter !== 'All questions' ||
+    tagFilter !== 'all' ||
+    statusFilter !== 'all' ||
+    questionFilter !== 'all' ||
     mineOnly;
 
-  const emptyDataset = !loading && !error && rows.length === 0;
+  const emptyDataset = haveData && rows.length === 0;
+  const startCreate = () => {
+    setPresetQuestionId(null);
+    setEditTarget(null);
+    setFormMode('create');
+    setSelected(null);
+  };
+  const startEdit = (row: FindingNoteRow) => {
+    setEditTarget(row);
+    setFormMode('edit');
+    setSelected(null);
+  };
+  const askDelete = (row: FindingNoteRow) => {
+    setDeleteError(null);
+    setDeleteTarget(row);
+  };
+  const summary = [
+    { label: 'Draft', value: kpis.draft, note: 'still being written' },
+    { label: 'Reviewed', value: kpis.reviewed, note: 'ready for feedback' },
+    { label: 'Final', value: kpis.final, note: 'locked until unlocked' },
+  ];
 
   return (
     <section className="dash-page finding-notes-page" aria-labelledby="finding-notes-title">
       <div className="dash-page__header">
-        <PageHeading id="finding-notes-title" title="Findings Log" sub={"Analysis notes linked to Responses questions. Advisers can read; only authors (and superadmins) can edit."} />
+        <PageHeading id="finding-notes-title" title="Findings log" sub={"Analysis notes linked to Responses questions. Advisers can read; only authors (and superadmins) can edit."} />
         <div className="dash-page__tools">
-          {canWrite ? (
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={() => {
-                setPresetQuestionId(null);
-                setEditTarget(null);
-                setFormMode('create');
-                setSelected(null);
-              }}
-            >
+          {canCreate ? (
+            <Button size="sm" onClick={startCreate}>
               New note
             </Button>
-          ) : (
+          ) : !canWrite ? (
             <p className="finding-notes-page__readonly" role="status">
               Read-only · Adviser
             </p>
-          )}
+          ) : null}
         </div>
       </div>
-
-      <CountLedger
-        ariaLabel="Findings summary"
-        label="Notes"
-        total={kpis.total}
-        totalNote="Across the team log"
-        empty={emptyDataset}
-        loading={loading}
-        rows={[
-          { label: 'Draft', value: kpis.draft, note: 'still being written' },
-          { label: 'Reviewed', value: kpis.reviewed, note: 'ready for feedback' },
-          { label: 'Final', value: kpis.final, note: 'locked until unlocked' },
-        ]}
-      />
 
       <FindingNotesToolbar
         search={search}
@@ -371,19 +366,23 @@ function FindingNotesContent() {
         onTagFilterChange={setTagFilter}
         statusFilter={statusFilter}
         onStatusFilterChange={setStatusFilter}
+        questionOptions={questionOptions}
         questionFilter={questionFilter}
         onQuestionFilterChange={setQuestionFilter}
         sortBy={sortBy}
         onSortByChange={setSortBy}
         mineOnly={mineOnly}
         onMineOnlyChange={setMineOnly}
-        resultCount={loading || error ? undefined : shown.length}
+        resultCount={haveData ? shown.length : undefined}
       />
 
-      {error && !deleteTarget ? (
-        <div className="dash-empty" role="alert">
+      {error ? (
+        <div className="dash-empty finding-notes-empty" role="alert">
           <p className="dash-empty__title">Could not load finding notes</p>
           <p className="dash-empty__secondary">{error}</p>
+          <Button variant="secondary" size="sm" onClick={() => setReloadKey((k) => k + 1)}>
+            Try again
+          </Button>
         </div>
       ) : null}
       {note ? (
@@ -392,47 +391,63 @@ function FindingNotesContent() {
         </p>
       ) : null}
 
-      {!loading && !error && shown.length === 0 ? (
-        <div className="dash-insight finding-notes-empty">
-          <div className="dash-empty" role="status">
-            <p className="dash-empty__title">
-              {rows.length === 0 ? 'No finding notes yet' : 'No notes match'}
-            </p>
-            <p className="dash-empty__secondary">
-              {rows.length === 0
-                ? canWrite
-                  ? 'Create a note to capture barriers, themes, anomalies, or recommendations.'
-                  : 'When proponents add analysis notes, they will appear here.'
-                : 'Try a different search or clear filters.'}
-            </p>
-            {hasFilters ? (
-              <button type="button" className="admin-empty__btn" onClick={resetFilters}>
-                Reset filters
-              </button>
-            ) : null}
-          </div>
-        </div>
-      ) : !loading && !error ? (
-        <FindingNotesList
-          rows={shown}
-          currentUid={user.uid}
-          canWrite={canWrite}
-          approvedIds={approvedIds}
-          onOpen={(row) => {
-            setSelected(row);
-            setFormMode(null);
-          }}
-          onEdit={(row) => {
-            setEditTarget(row);
-            setFormMode('edit');
-            setSelected(null);
-          }}
-          onDelete={(row) => {
-            setDeleteError(null);
-            setDeleteTarget(row);
-          }}
-        />
-      ) : null}
+      <DelayedLoading
+        loading={!haveData && !error}
+        label="Loading finding notes"
+        onRetry={() => setReloadKey((k) => k + 1)}
+        skeleton={<CardGridSkeleton />}
+      >
+        {haveData ? (
+          <>
+            <CountLedger
+              ariaLabel="Findings summary"
+              label="Notes"
+              total={kpis.total}
+              totalNote="Across the team log"
+              empty={emptyDataset}
+              rows={summary}
+            />
+            {shown.length === 0 ? (
+              <div className="dash-empty finding-notes-empty" role="status">
+                <p className="dash-empty__title">
+                  {rows.length === 0 ? 'No finding notes yet' : 'No notes match'}
+                </p>
+                <p className="dash-empty__secondary">
+                  {rows.length === 0
+                    ? canCreate
+                      ? 'Create a note to capture barriers, themes, anomalies, or recommendations.'
+                      : 'When proponents add analysis notes, they will appear here.'
+                    : search.trim()
+                      ? `Nothing matches “${search.trim()}” with these filters.`
+                      : 'Nothing matches these filters.'}
+                </p>
+                {hasFilters && rows.length > 0 ? (
+                  <Button variant="secondary" size="sm" onClick={resetFilters}>
+                    Reset filters
+                  </Button>
+                ) : canCreate && rows.length === 0 ? (
+                  <Button variant="secondary" size="sm" onClick={startCreate}>
+                    Write the first note
+                  </Button>
+                ) : null}
+              </div>
+            ) : (
+              <FindingNotesList
+                rows={shown}
+                mayEdit={mayEdit}
+                mayDelete={mayDelete}
+                approvedIds={approvedIds}
+                onOpen={(row) => {
+                  setSelected(row);
+                  setFormMode(null);
+                }}
+                onEdit={startEdit}
+                onDelete={askDelete}
+              />
+            )}
+          </>
+        ) : null}
+      </DelayedLoading>
 
       {selected ? (
         <AdminOverlayPortal>
@@ -446,16 +461,10 @@ function FindingNotesContent() {
             <DrawerPanel onClose={() => setSelected(null)} labelledBy="finding-detail-title">
               <FindingNoteDetail
                 note={selected}
-                canWrite={canWrite && selected.authorUid === user.uid}
-                onEdit={() => {
-                  setEditTarget(selected);
-                  setFormMode('edit');
-                  setSelected(null);
-                }}
-                onDelete={() => {
-                  setDeleteError(null);
-                  setDeleteTarget(selected);
-                }}
+                canEdit={mayEdit(selected)}
+                canDelete={mayDelete(selected)}
+                onEdit={() => startEdit(selected)}
+                onDelete={() => askDelete(selected)}
                 onClose={() => setSelected(null)}
               />
             </DrawerPanel>
@@ -477,25 +486,34 @@ function FindingNotesContent() {
                 <h2 id="finding-form-title" className="admin-drawer__title">
                   {formMode === 'create' ? 'New finding note' : 'Edit finding note'}
                 </h2>
-                <button type="button" className="admin-drawer__close" onClick={() => closeForm()}>
-                  Close
-                </button>
+                <IconButton onDark label="Close" icon={<X size={18} />} onClick={() => closeForm()} />
               </header>
               <div className="admin-drawer__body">
                 <FindingNoteForm
+                  key={editTarget?.id ?? `new:${presetQuestionId ?? ''}`}
+                  onDirtyChange={setFormDirty}
                   mode={formMode}
                   initial={formMode === 'edit' ? editTarget : null}
                   presetQuestionId={formMode === 'create' ? presetQuestionId : null}
                   lockedFinal={formMode === 'edit' && editTarget?.status === 'final'}
                   busy={formBusy}
                   onSubmit={formMode === 'create' ? handleCreate : handleUpdate}
-                  onCancel={closeForm}
+                  onCancel={() => closeForm()}
                 />
               </div>
             </DrawerPanel>
           </div>
         </AdminOverlayPortal>
       ) : null}
+
+      <ConfirmDeleteModal
+        open={confirmDiscard}
+        title="Discard unsaved changes?"
+        body="What you typed in this note has not been saved."
+        confirmLabel="Discard changes"
+        onCancel={() => setConfirmDiscard(false)}
+        onConfirm={() => closeForm(true)}
+      />
 
       <ConfirmDeleteModal
         open={Boolean(deleteTarget)}
@@ -516,8 +534,6 @@ function FindingNotesContent() {
 
 export default function AdminFindingNotesPage() {
   return (
-    <AdminAppShell>
-      <FindingNotesContent />
-    </AdminAppShell>
+    <FindingNotesContent />
   );
 }

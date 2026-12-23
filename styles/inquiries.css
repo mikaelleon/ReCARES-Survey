@@ -168,28 +168,6 @@
   transform: scale(0.96);
 }
 
-.inq-link-btn {
-  align-self: flex-start;
-  min-height: var(--ws-hit);
-  margin-block: -8px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--ws-ink-soft);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .inq-link-btn:hover {
-    color: var(--ws-fill);
-  }
-}
-
 /* Status is words. New is the one that still needs someone, so it is set darker */
 .inq-status {
   font-size: 13px;
@@ -247,57 +225,11 @@
   color: var(--ws-ink);
 }
 
-/* Actions: Reply and the next step are text; the menu is a quiet square, not a ringed pill */
 .inq-actions {
   display: inline-flex;
   align-items: center;
   gap: 0 12px;
   flex: none;
-}
-
-.inq-act {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--ws-hit);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ws-ink-soft);
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: color 150ms ease-in-out;
-}
-
-.inq-act--primary {
-  color: var(--text-headline);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.inq-act:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.inq-act:not(:disabled):active {
-  transform: scale(0.96);
-}
-
-@media (hover: hover) {
-  .inq-act:hover:not(:disabled) {
-    color: var(--ws-fill);
-  }
-}
-
-.admin-app.admin-app .inquiries-page .inq-actions .row-menu__trigger {
-  border: 0;
-  border-radius: 8px;
 }
 
 /* A row being saved dims what it says; its own action still reads "Saving…" */
@@ -578,7 +510,6 @@ th[aria-sort='descending'] .inq-sort {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .inq-act:active,
   .inq-btn:active {
     transform: none;
   }
@@ -587,7 +518,6 @@ th[aria-sort='descending'] .inq-sort {
   .inq-card__msg,
   .inq-list__row > *,
   .inq-table td,
-  .inq-act,
   .inq-btn {
     transition: none;
   }
@@ -674,38 +604,10 @@ body:has(.admin-drawer-root) {
     height: 44px;
   }
 
-  /* Interview board: 44px actions, with room between them */
-  .iv-row__actions {
-    flex-wrap: wrap;
-    gap: 0 4px;
-    margin-left: -8px;
-  }
-
-  .iv-act {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 8px;
-  }
-
-  .iv-row__actions .iv-act--danger {
-    margin-right: -8px;
-  }
-
-  .iv-bulk__danger,
-  .iv-bulk__cancel {
-    min-height: 44px;
-  }
-
   /* Checkboxes inside the 44px toggle labels get a thumb-sized box too */
   .admin-app .ws-toggle input {
     width: 20px;
     height: 20px;
-  }
-
-  /* Availability calendar: month arrows at 44px, tighter day cells so seven columns fit */
-  .iv-cal__nav-btn {
-    width: 44px;
-    height: 44px;
   }
 
   .admin-app.admin-app .iv-cal {
@@ -735,11 +637,8 @@ body:has(.admin-drawer-root) {
 
 /* ── Polish: focus, hit areas, numbers ─────────────────────────────────── */
 .inq-btn:focus-visible,
-.inq-act:focus-visible,
-.inq-link-btn:focus-visible,
 .inq-sort:focus-visible,
 .inq-email:focus-visible,
-.inq-toolbar__search button:focus-visible,
 .count-ledger .ledger__link--button:focus-visible {
   outline: 2px solid var(--ws-ink, currentColor);
   outline-offset: 2px;
@@ -751,35 +650,11 @@ body:has(.admin-drawer-root) {
   cursor: not-allowed;
 }
 
-.inq-act,
-.inq-link-btn,
 .inq-sort {
   position: relative;
 }
 
-/* Text actions are wider than their word: the target reaches 6px either side */
-.inq-act::after,
-.inq-link-btn::after {
-  content: '';
-  position: absolute;
-  inset: 0 -6px;
-}
-
 @media (max-width: 768px) {
-  .inq-act {
-    min-width: 44px;
-    justify-content: center;
-  }
-
-  .inq-act::after,
-  .inq-link-btn::after {
-    inset: 0;
-  }
-
-  .inq-actions {
-    gap: 0 4px;
-  }
-
   .inq-sort {
     min-width: 44px;
   }

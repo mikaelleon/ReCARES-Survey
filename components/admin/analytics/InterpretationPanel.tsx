@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/admin/ui';
 import { EvidenceSummaryView } from '@/components/admin/analytics/EvidenceSummaryView';
 import type { EvidenceSummary } from '@/lib/admin/evidence';
 import type { Interpretation } from '@/lib/admin/interpretation';
@@ -83,17 +84,16 @@ export function InterpretationPanel({
         <ol>
           {topics.map((t, i) => (
             <li key={t.id}>
-              <button
-                type="button"
+              <Button
+                variant={i === index ? 'secondary' : 'quiet'}
+                size="sm"
+                fullWidth
                 className="an-interp__link"
                 aria-current={i === index ? 'true' : undefined}
                 onClick={() => setTopic(t.id)}
               >
-                <span className="an-interp__n" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span>{t.label}</span>
-              </button>
+                {t.label}
+              </Button>
             </li>
           ))}
         </ol>
@@ -123,13 +123,10 @@ export function InterpretationPanel({
         ) : null}
 
         {next ? (
-          <button type="button" className="an-interp__next" onClick={() => setTopic(next.id)}>
-            <span>
-              <small>Next</small>
-              {next.label}
-            </span>
+          <Button variant="secondary" className="an-interp__next" onClick={() => setTopic(next.id)}>
+            Read next: {next.label}
             <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
-          </button>
+          </Button>
         ) : null}
       </article>
       </div>

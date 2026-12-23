@@ -1,12 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
-import { AuthPageShell } from '@/components/admin/AuthPageShell';
-import { Button } from '@/components/ui/Button';
-import { PageLoader } from '@/components/ui/PageLoader';
-import { Input } from '@/components/ui/Input';
-import { Select } from '@/components/ui/Select';
+import { useState, type FormEvent } from 'react';
+import { AuthCardLoading, AuthPageShell } from '@/components/admin/AuthPageShell';
+import { Button, Select, TextInput as Input } from '@/components/admin/ui';
 import { ADMIN_ROLE_LABELS, ADMIN_ROLE_OPTIONS, pathForAccessState } from '@/lib/admin/access';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { useAdminRouteGate } from '@/lib/auth/useAdminRouteGate';
@@ -37,7 +34,11 @@ export default function AdminCompletePage() {
   const [canResend, setCanResend] = useState(false);
 
   if (!ready || !allowRender || !user) {
-    return <PageLoader label="Checking your access…" />;
+    return (
+      <AuthPageShell>
+        <AuthCardLoading label="Checking your access" />
+      </AuthPageShell>
+    );
   }
 
   const handleLogout = () => {
@@ -88,7 +89,9 @@ export default function AdminCompletePage() {
     }
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (busy || checking || firestoreError) return;
     if (!code.trim()) {
       setFormError('Enter the access code.');
       return;
@@ -108,7 +111,7 @@ export default function AdminCompletePage() {
 
   return (
     <AuthPageShell sessionEmail={user.email} onLogout={handleLogout}>
-      <div className="auth-card auth-card--signup" data-auth="">
+      <form className="auth-card auth-card--signup" data-auth="" onSubmit={handleSubmit} noValidate>
         <div className="auth-card__intro">
           <h1 className="auth-card__title">Finish access</h1>
           <p className="auth-card__lead">
@@ -127,10 +130,10 @@ export default function AdminCompletePage() {
 
         <Button
           variant="secondary"
-          onDark
           fullWidth
           onClick={handleCheckAccess}
-          disabled={checking || busy}
+          loading={checking}
+          disabled={busy}
         >
           {checking ? 'Checking…' : 'Check access again'}
         </Button>
@@ -174,16 +177,15 @@ export default function AdminCompletePage() {
 
         <div className="auth-card__actions">
           <Button
-            variant="primary"
-            onDark
+            type="submit"
             fullWidth
-            onClick={handleSubmit}
-            disabled={busy || Boolean(firestoreError)}
+            loading={busy}
+            disabled={checking || Boolean(firestoreError)}
           >
-            {busy ? 'Saving…' : 'Submit for approval'}
+            {busy ? 'Requesting…' : 'Request approval'}
           </Button>
         </div>
-      </div>
+      </form>
 
       <p className="auth-page__back">
         <Link href="/">Back to the resident site</Link>

@@ -7,7 +7,7 @@ import {
   buildAvailabilityMonth,
   type AvailabilityDay,
 } from '@/lib/admin/interviewAnalytics';
-import { ChartSkeleton } from '@/components/ui/Skeleton';
+import { IconButton } from '@/components/admin/ui';
 import type { InterviewInviteRow } from '@/lib/firebase/interviewManage';
 
 const WEEK_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -41,13 +41,7 @@ function timeLabel(row: InterviewInviteRow): string {
  * Interactive month calendar — heat from preferredDays on open invites.
  * Click a day to inspect who is most available that weekday.
  */
-export function InterviewAvailabilityCalendar({
-  rows,
-  loading = false,
-}: {
-  rows: InterviewInviteRow[];
-  loading?: boolean;
-}) {
+export function InterviewAvailabilityCalendar({ rows }: { rows: InterviewInviteRow[] }) {
   const now = new Date();
   const [cursor, setCursor] = useState(() => new Date(now.getFullYear(), now.getMonth(), 1));
   const [selectedIso, setSelectedIso] = useState<string | null>(null);
@@ -59,24 +53,23 @@ export function InterviewAvailabilityCalendar({
 
   const selected: AvailabilityDay | null = useMemo(() => {
     if (!selectedIso) {
+      // With nobody to show, no day should look chosen.
+      if (maxCount === 0) return null;
       return days.find((d) => d.inMonth && d.isPeak) ?? days.find((d) => d.inMonth) ?? null;
     }
     return days.find((d) => d.isoDate === selectedIso) ?? null;
-  }, [days, selectedIso]);
+  }, [days, maxCount, selectedIso]);
 
   const monthLabel = cursor.toLocaleDateString(undefined, {
     month: 'long',
     year: 'numeric',
   });
 
-  if (loading) {
-    return (
-      <div className="iv-cal skel-region" aria-busy="true">
-        <span className="visually-hidden">Loading availability calendar</span>
-        <ChartSkeleton height={280} />
-      </div>
-    );
-  }
+  /** A picked day belongs to its month, so changing month goes back to that month's busiest day. */
+  const showMonth = (step: number) => {
+    setSelectedIso(null);
+    setCursor((d) => new Date(d.getFullYear(), d.getMonth() + step, 1));
+  };
 
   return (
     <div className="iv-cal" role="group" aria-labelledby="iv-cal-title">
@@ -85,35 +78,25 @@ export function InterviewAvailabilityCalendar({
           Availability
         </h2>
         <div className="iv-cal__nav">
-          <button
-            type="button"
-            className="iv-cal__nav-btn"
-            aria-label="Previous month"
-            onClick={() =>
-              setCursor((d) => new Date(d.getFullYear(), d.getMonth() - 1, 1))
-            }
-          >
-            <ChevronLeft size={18} strokeWidth={2.2} aria-hidden="true" />
-          </button>
+          <IconButton
+            label="Previous month"
+            icon={<ChevronLeft size={18} strokeWidth={2.2} />}
+            onClick={() => showMonth(-1)}
+          />
           <p className="iv-cal__month" aria-live="polite">
             {monthLabel}
           </p>
-          <button
-            type="button"
-            className="iv-cal__nav-btn"
-            aria-label="Next month"
-            onClick={() =>
-              setCursor((d) => new Date(d.getFullYear(), d.getMonth() + 1, 1))
-            }
-          >
-            <ChevronRight size={18} strokeWidth={2.2} aria-hidden="true" />
-          </button>
+          <IconButton
+            label="Next month"
+            icon={<ChevronRight size={18} strokeWidth={2.2} />}
+            onClick={() => showMonth(1)}
+          />
         </div>
       </header>
 
-      <div className="iv-cal__grid" role="grid" aria-label={`Availability for ${monthLabel}`}>
+      <div className="iv-cal__grid" role="group" aria-label={`Availability for ${monthLabel}`}>
         {WEEK_LABELS.map((label) => (
-          <div key={label} className="iv-cal__dow" role="columnheader">
+          <div key={label} className="iv-cal__dow" aria-hidden="true">
             {label}
           </div>
         ))}
@@ -129,7 +112,6 @@ export function InterviewAvailabilityCalendar({
             <button
               key={day.isoDate}
               type="button"
-              role="gridcell"
               className={[
                 'iv-cal__day',
                 heatClass(day.inMonth ? day.count : 0, maxCount),
@@ -141,7 +123,7 @@ export function InterviewAvailabilityCalendar({
                 .filter(Boolean)
                 .join(' ')}
               disabled={!day.inMonth}
-              aria-selected={selectedDay}
+              aria-pressed={selectedDay}
               aria-label={`${day.date.toLocaleDateString(undefined, {
                 weekday: 'long',
                 month: 'short',

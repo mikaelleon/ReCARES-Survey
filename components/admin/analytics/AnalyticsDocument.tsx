@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ColumnChart } from '@/components/admin/analytics/ColumnChart';
 import { GroupCompare } from '@/components/admin/analytics/GroupCompare';
@@ -164,8 +164,8 @@ function BlockView({ block, figures }: { block: Block; figures: Record<FigureId,
  * in light colours, whatever the theme.
  */
 export function AnalyticsDocument({ records, meta }: { records: SampleRecord[]; meta: ReportMeta }) {
-  const [host, setHost] = useState<HTMLElement | null>(null);
-  useEffect(() => setHost(document.body), []);
+  // Only ever mounted in the browser, so the report is there the moment it is asked for (printing).
+  const [host] = useState<HTMLElement | null>(() => (typeof document === 'undefined' ? null : document.body));
   const figures = useFigures(records);
 
   const doc = useMemo(() => {

@@ -1,9 +1,9 @@
 'use client';
 
-/**
- * The one search field for every admin toolbar: icon at the left, a clear button at the right
- * once something is typed. Styled by `.inq-toolbar__search` (styles/inquiries.css).
- */
+import { Search, X } from 'lucide-react';
+import { useRef } from 'react';
+
+/** The one search field for every admin toolbar: icon left, clear button once something is typed. */
 export function SearchField({
   value,
   onChange,
@@ -17,13 +17,12 @@ export function SearchField({
   ariaLabel: string;
   id?: string;
 }) {
+  const ref = useRef<HTMLInputElement>(null);
   return (
-    <div className="inq-toolbar__search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20 20-3.5-3.5" />
-      </svg>
+    <div className="adm-search">
+      <Search size={16} strokeWidth={2} aria-hidden="true" />
       <input
+        ref={ref}
         id={id}
         type="search"
         value={value}
@@ -32,10 +31,15 @@ export function SearchField({
         aria-label={ariaLabel}
       />
       {value ? (
-        <button type="button" aria-label="Clear search" onClick={() => onChange('')}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
+        <button
+          type="button"
+          aria-label="Clear search"
+          onClick={() => {
+            onChange('');
+            ref.current?.focus();
+          }}
+        >
+          <X size={16} strokeWidth={2} aria-hidden="true" />
         </button>
       ) : null}
     </div>

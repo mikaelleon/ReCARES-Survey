@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@/components/admin/ui';
 import type { InquiryRow } from '@/lib/firebase/inquiryManage';
 import { InquiryActions } from './InquiryActions';
 import { InquiryStatusPill } from './InquiryStatusPill';
@@ -22,7 +23,7 @@ function InquiryCard({
 
   return (
     <li
-      className={`inq-card inq-card--${variant}${handlers.busyId === row.id ? ' is-busy' : ''}`}
+      className={`inq-card inq-card--${variant}${handlers.busyIds.has(row.id) ? ' is-busy' : ''}`}
     >
       <div className="inq-card__head">
         <div className="inq-card__who">
@@ -44,18 +45,20 @@ function InquiryCard({
         {row.message}
       </p>
       {long ? (
-        <button
-          type="button"
-          className="inq-link-btn"
+        <Button
+          size="sm"
+          variant="quiet"
+          className="inq-more"
           aria-expanded={expanded}
           onClick={() => setExpanded((v) => !v)}
         >
           {expanded ? 'Show less' : 'Show more'}
-        </button>
+        </Button>
       ) : null}
       <div className="inq-card__foot">
         <time className="inq-meta" dateTime={row.createdAt || undefined}>
           {formatWhen(row.createdAt)}
+          {row.pending ? ' · Waiting to sync' : ''}
         </time>
         <InquiryActions row={row} {...handlers} />
       </div>

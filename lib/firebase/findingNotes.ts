@@ -18,7 +18,9 @@ import {
 } from 'firebase/firestore';
 import { getFirestoreDb } from '@/lib/firebase/config';
 import { messageForFirestoreWriteError, requireDocumentId } from '@/lib/firebase/writeErrors';
-import { isKnownQuestionId } from '@/lib/admin/responseQuestions';
+import { getQuestionById, isKnownQuestionId } from '@/lib/admin/questionIndex';
+import { DEFAULT_INSTRUMENT } from '@/survey/defaultInstrument';
+import { DRAFT_INSTRUMENT_V4 } from '@/survey/draftInstrumentV4';
 
 export const FINDING_TAGS = ['barrier', 'theme', 'anomaly', 'recommendation'] as const;
 export type FindingTag = (typeof FINDING_TAGS)[number];
@@ -40,6 +42,87 @@ export const FINDING_STATUS_LABELS: Record<FindingStatus, string> = {
 };
 
 export const MAX_NOTES_PER_AUTHOR = 100;
+
+/** Bundled survey versions, oldest first. */
+const INSTRUMENTS = [DEFAULT_INSTRUMENT, DRAFT_INSTRUMENT_V4];
+
+/** Survey codes each Responses chart is built from (see lib/admin/mapSurveyResponse.ts). */
+const CHART_SOURCES: Record<string, string[]> = {
+  phase: ['A2'],
+  resident: ['A1'],
+  pwd: ['A4'],
+  gated: [],
+  'comm-by-resident': ['F1', 'F2', 'F3', 'F4'],
+  s2_adequacy: ['F1'],
+  s2_frequency: ['F2'],
+  s2_satisfaction: ['F3'],
+  s2_effectiveness: ['F4'],
+  s2_agreement: ['F7', 'F5'],
+};
+
+export interface LinkedQuestion {
+  /** Chart title, or the question itself when the id is a survey code. */
+  title: string;
+  /** The wording residents saw, one entry per distinct code and text. */
+  wording: { code: string; text: string; versions: string[] }[];
+  /** Versions that do not ask any of the source questions. */
+  notAsked: string[];
+}
+
+/**
+ * What a saved question id means. Ids are Responses chart ids ("s2_adequacy") or survey
+ * codes ("A1"). Returns null for an id neither knows.
+ */
+export function linkedQuestion(id: string): LinkedQuestion | null {
+  const chart = getQuestionById(id);
+  const codes = chart ? CHART_SOURCES[id] ?? [] : [id];
+  const wording: LinkedQuestion['wording'] = [];
+  const notAsked: string[] = [];
+  for (const instrument of INSTRUMENTS) {
+    let asked = false;
+    for (const code of codes) {
+      const question = instrument.questions.find((q) => q.code === code);
+      if (!question) continue;
+      asked = true;
+      const same = wording.find((w) => w.code === code && w.text === question.text);
+      if (same) same.versions.push(instrument.version);
+      else wording.push({ code, text: question.text, versions: [instrument.version] });
+    }
+    if (!asked && codes.length > 0) notAsked.push(instrument.version);
+  }
+  if (chart) return { title: chart.title, wording, notAsked };
+  const latest = wording[wording.length - 1];
+  return latest ? { title: `${latest.code} · ${latest.text}`, wording, notAsked } : null;
+}
+
+export function questionTitle(id: string): string {
+  return linkedQuestion(id)?.title ?? `Unknown question (${id})`;
+}
+
+const OFFLINE_MESSAGE = 'You’re offline, so nothing was saved. Reconnect and try again.';
+const UNCONFIRMED_MESSAGE =
+  'The server has not confirmed this yet. It may still save when your connection recovers, so check the list before trying again.';
+
+/**
+ * Firestore write promises only settle once the server answers. Refuse to queue a write
+ * while offline, and stop waiting on a dead connection instead of spinning or claiming success.
+ */
+export async function confirmedWrite<T>(write: () => Promise<T>, timeoutMs = 15000): Promise<T> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    throw new Error(OFFLINE_MESSAGE);
+  }
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      write(),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(UNCONFIRMED_MESSAGE)), timeoutMs);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export interface FindingNoteInput {
   title: string;
@@ -71,6 +154,8 @@ export interface FindingNoteRow {
   updatedAt: string;
   createdMs: number;
   updatedMs: number;
+  /** Written on this device but not yet confirmed by the server. */
+  pending?: boolean;
 }
 
 function requireDb() {
@@ -129,7 +214,7 @@ export function validateNoteInput(
   } else if (options?.requireDraftStatus && input.status !== 'draft') {
     errors.status = 'New notes must start as draft.';
   }
-  if (!questionId || !isKnownQuestionId(questionId)) {
+  if (!questionId || !(isKnownQuestionId(questionId) || linkedQuestion(questionId))) {
     errors.questionId = 'Choose a known survey question.';
   }
   return errors;
@@ -176,10 +261,15 @@ export function subscribeNotes(
   const q = query(collection(db, 'findingNotes'), orderBy('updatedAt', 'desc'));
   return onSnapshot(
     q,
+    { includeMetadataChanges: true },
     (snap) => {
-      const rows = snap.docs
-        .map((item) => mapFindingNote(item.id, item.data() as Record<string, unknown>))
-        .filter((row): row is FindingNoteRow => Boolean(row));
+      // An empty cache is not an empty log: wait for the server before saying so.
+      if (snap.metadata.fromCache && snap.empty) return;
+      const rows: FindingNoteRow[] = [];
+      for (const item of snap.docs) {
+        const row = mapFindingNote(item.id, item.data({ serverTimestamps: 'estimate' }));
+        if (row) rows.push({ ...row, pending: item.metadata.hasPendingWrites });
+      }
       onRows(rows);
     },
     (error) => {
@@ -234,23 +324,25 @@ export async function createNote(
     throw new Error(errors.form || errors.title || errors.body || 'Fix the highlighted fields.');
   }
   try {
-    const db = requireDb();
-    const title = input.title.trim();
-    const body = input.body.trim();
-    const questionId = input.questionId.trim();
-    await assertAuthorLimits(author.uid, title, questionId);
-    const ref = await addDoc(collection(db, 'findingNotes'), {
-      title,
-      body,
-      tag: input.tag,
-      status: 'draft',
-      questionId,
-      authorUid: author.uid,
-      authorName: author.name.trim() || 'Team',
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
+    return await confirmedWrite(async () => {
+      const db = requireDb();
+      const title = input.title.trim();
+      const body = input.body.trim();
+      const questionId = input.questionId.trim();
+      await assertAuthorLimits(author.uid, title, questionId);
+      const ref = await addDoc(collection(db, 'findingNotes'), {
+        title,
+        body,
+        tag: input.tag,
+        status: 'draft',
+        questionId,
+        authorUid: author.uid,
+        authorName: author.name.trim() || 'Team',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      return ref.id;
     });
-    return ref.id;
   } catch (error) {
     throw new Error(
       messageForFirestoreWriteError(error, 'Could not create that finding note.', {
@@ -288,6 +380,7 @@ export async function updateNote(
   }
 
   try {
+    await confirmedWrite(async () => {
     const db = requireDb();
     const docId = requireDocumentId(id, 'finding note');
     const title = input.title.trim();
@@ -311,6 +404,7 @@ export async function updateNote(
       questionId,
       updatedAt: serverTimestamp(),
     });
+    });
   } catch (error) {
     throw new Error(
       messageForFirestoreWriteError(error, 'Could not update that finding note.', {
@@ -333,6 +427,7 @@ export async function deleteNote(
     throw new Error('Final notes cannot be deleted. Revert status to draft first.');
   }
   try {
+    await confirmedWrite(async () => {
     const db = requireDb();
     const docId = requireDocumentId(id, 'finding note');
     // Review threads point at the note; deleting it would orphan them.
@@ -350,6 +445,7 @@ export async function deleteNote(
       );
     }
     await deleteDoc(doc(db, 'findingNotes', docId));
+    });
   } catch (error) {
     throw new Error(
       messageForFirestoreWriteError(error, 'Could not delete that finding note.', {

@@ -1,48 +1,22 @@
+'use client';
+
 import { Archivo, JetBrains_Mono } from 'next/font/google';
-import { useId } from 'react';
+import { memo, useEffect, useId, useRef, type CSSProperties, type ReactNode } from 'react';
+import { streetMarkup } from '@/lib/scene/street';
+import { useTheme } from '@/lib/theme/ThemeProvider';
+import { fadeNight, flashDusk, onSkyShift, swapOrbs } from '@/lib/ui/skyShift';
 
 /**
  * The phone's version of the drawn neighbourhood (StageScene): a tall first screen with 01,
  * and a short band with its own numeral above each later section. Shown below 700px only.
- * Colours come from stage.css, so it follows the theme.
+ *
+ * On a theme switch the sun sets behind the houses while the moon rises (and back), as on the
+ * sign-in screens. The street is defined once and painted twice (day and night), and each layer is
+ * its own element so only opacity and transform move. Styled by styles/phone-sky.css.
  */
 
 const grot = Archivo({ subsets: ['latin'], axes: ['wdth'], display: 'swap', preload: false });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: '600', display: 'swap', preload: false });
-
-const LOBE_A = 'M0 0H266C413 0 532 119 532 266V532H266C119 532 0 413 0 266Z';
-const LOBE_B = 'M532 0V266C532 413 413 532 266 532H0V266C0 119 119 0 266 0Z';
-
-/* Far row: gables and capsules, alternating. Near row: houses [width, height, lit] and lobe trees
-   [size, trunk], repeated until the drawing is full. */
-const FAR_H = [74, 108, 66, 92, 58];
-const NEAR = [
-  { house: [58, 54], lit: false },
-  { tree: [40, 22], lobe: LOBE_A },
-  { house: [76, 72], lit: true },
-  { tree: [46, 26], lobe: LOBE_B },
-  { house: [62, 58], lit: false },
-  { tree: [36, 20], lobe: LOBE_A },
-  { house: [70, 64], lit: true },
-];
-
-const gable = (x: number, base: number, w: number, h: number) =>
-  `M${x} ${base}V${base - h + w * 0.31}L${x + w / 2} ${base - h}L${x + w} ${base - h + w * 0.31}V${base}Z`;
-
-function House({ x, base, w, h, lit }: { x: number; base: number; w: number; h: number; lit: boolean }) {
-  const top = base - h;
-  const cx = x + w / 2;
-  const rise = w * 0.31;
-  const leg = w * 0.25;
-  const inTop = top + leg * 1.15;
-  const inEave = inTop + (cx - x - leg) * 0.62;
-  return (
-    <>
-      <path className={lit ? 'ps-lit' : 'ps-door'} d={`M${x + leg} ${base}V${inEave}L${cx} ${inTop}L${x + w - leg} ${inEave}V${base}Z`} />
-      <path className="ps-near" d={`M${x} ${base}V${top + rise}L${cx} ${top}L${x + w} ${top + rise}V${base}H${x + w - leg}V${inEave}L${cx} ${inTop}L${x + leg} ${inEave}V${base}Z`} />
-    </>
-  );
-}
 
 interface SceneProps {
   width: number;
@@ -50,6 +24,8 @@ interface SceneProps {
   /** Where the houses stand. */
   base: number;
   disc: [x: number, y: number, r: number];
+  /** Which stop, 1 to 4: picks the sun's shade and the moon's phase (sky-phases.css). */
+  phase: number;
   /** Houses start here. */
   from: number;
   /** Size of houses and trees. */
@@ -57,101 +33,133 @@ interface SceneProps {
   align: 'xMidYMax' | 'xMaxYMax';
 }
 
-function Scene({ width, height, base, disc, from, scale: k, align }: SceneProps) {
+/** The layers, back to front: skies, sun and moon, day street, night street. */
+const Scene = memo(function Scene({ width, height, base, disc, from, phase, scale: k, align }: SceneProps) {
   const id = `ps${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const [cx, cy, r] = disc;
+  /* The drawing is anchored to the bottom, and to the middle or the right; so is the disc. */
+  const place = {
+    '--x': align === 'xMidYMax' ? cx - width / 2 : width - cx,
+    '--y': height - cy,
+    '--r': r,
+  } as CSSProperties;
 
-  const far = [];
-  for (let x = from - 10, i = 0; x < width; x += 64 * k, i++) {
-    const h = FAR_H[i % FAR_H.length] * k;
-    far.push(
-      i % 2 ? (
-        <rect key={i} x={x + 8} y={base - h} width={38 * k} height={h + 20} rx={19 * k} />
-      ) : (
-        <path key={i} d={gable(x, base, 68 * k, h)} />
-      ),
-    );
-  }
+  /* The shared street, drawn at k times its own size. */
+  const street = streetMarkup(from / k - 10, width / k + 20, base / k);
 
-  const near = [];
-  for (let x = from, i = 0; x < width; i++) {
-    const item = NEAR[i % NEAR.length];
-    const [a, b] = (item.house ?? item.tree).map((n) => n * k);
-    near.push(
-      item.house ? (
-        <House key={i} x={x} base={base} w={a} h={b} lit={item.lit} />
-      ) : (
-        <g key={i}>
-          <path className="ps-near" d={`M${x + a / 2 - 3} ${base - b - a / 2}h6V${base}h-6Z`} />
-          <path className="ps-tree" transform={`translate(${x} ${base - b - a}) scale(${a / 532})`} d={item.lobe} />
-        </g>
-      ),
-    );
-    x += a + 10 * k;
-  }
+  const frame = { viewBox: `0 0 ${width} ${height}`, preserveAspectRatio: `${align} slice`, 'aria-hidden': true, focusable: false } as const;
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio={`${align} slice`}>
-      <defs>
-        <linearGradient id={`${id}sky`} x1="0" y1="0" x2="0" y2={base} gradientUnits="userSpaceOnUse">
-          {[0, 0.34, 0.66, 1].map((offset, i) => (
-            <stop key={offset} offset={offset} className={`ps-sky${i}`} />
-          ))}
-        </linearGradient>
-        <linearGradient id={`${id}disc`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" className="ps-sun0" />
-          <stop offset="0.48" className="ps-sun1" />
-          <stop offset="0.8" className="ps-sun2" />
-          <stop offset="1" className="ps-sun2" stopOpacity="0" />
-        </linearGradient>
-        <radialGradient id={`${id}glow`}>
-          <stop offset="0" className="ps-glow" />
-          <stop offset="1" className="ps-glow" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <rect width={width} height={height} fill={`url(#${id}sky)`} />
-      <circle cx={cx} cy={cy} r={r * 2.1} fill={`url(#${id}glow)`} />
-      <circle cx={cx} cy={cy} r={r} fill={`url(#${id}disc)`} />
-      <g className="ps-far">{far}</g>
-      {near}
-      <rect className="ps-ground" y={base} width={width} height={height - base} />
-      <rect className="ps-kerb" y={base} width={width} height="3" />
-    </svg>
+    <>
+      <div className="ps__sky ps__sky--day" aria-hidden="true" />
+      <div className="ps__sky ps__sky--night ps__night" aria-hidden="true" />
+      <div className="ps__dusk" aria-hidden="true" />
+      <span className="ps__disc ps__sun" data-phase={phase} style={place} aria-hidden="true" />
+      <span className="ps__disc ps__moon" data-phase={phase} style={place} aria-hidden="true" />
+      <svg {...frame}>
+        <defs>
+          <g id={id}>
+            <g transform={`scale(${k})`} dangerouslySetInnerHTML={{ __html: street }} />
+            <rect className="ps-ground" y={base} width={width} height={height - base} />
+            <rect className="ps-kerb" y={base} width={width} height="3" />
+          </g>
+        </defs>
+        <use href={`#${id}`} className="ps__paint-day" />
+      </svg>
+      <svg {...frame} className="ps__night">
+        <use href={`#${id}`} className="ps__paint-night" />
+      </svg>
+    </>
+  );
+});
+
+/** A drawing that plays the sunset or sunrise, if it is on screen when the theme is switched. */
+function Sky({ className, children }: { className: string; children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(
+    () =>
+      onSkyShift((toDark) => {
+        const el = root.current;
+        if (!el) return;
+        const box = el.getBoundingClientRect();
+        if (!box.width || box.bottom <= 0 || box.top >= window.innerHeight) return;
+        const sun = el.querySelector<HTMLElement>('.ps__sun');
+        const moon = el.querySelector<HTMLElement>('.ps__moon');
+        const dusk = el.querySelector('.ps__dusk');
+        if (!sun || !moon || !dusk) return;
+        /* Far enough for the disc and its halo to leave the bottom of the drawing. */
+        const drop = Math.round(box.height - sun.offsetTop + sun.offsetHeight * 0.55);
+        if (toDark) swapOrbs(sun, moon, drop);
+        else swapOrbs(moon, sun, drop);
+        el.querySelectorAll('.ps__night').forEach((layer) => fadeNight(layer, toDark));
+        flashDusk(dusk);
+      }),
+    [],
+  );
+
+  return (
+    <div className={`ps ${className}`} ref={root}>
+      {children}
+    </div>
+  );
+}
+
+/** An unseen button over the hero's sun or moon, above the houses so its focus ring shows whole. */
+function OrbSwitch() {
+  const { toggleTheme, themeLabel } = useTheme();
+  return <button type="button" className="ps__orb" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel} />;
+}
+
+/** The numeral is set twice, dark and cream, so it can fade with the sky behind it. */
+function Numeral({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <div className="ps__num" aria-hidden="true">
+        {children}
+      </div>
+      <div className="ps__num ps__num--night ps__night" aria-hidden="true">
+        {children}
+      </div>
+    </>
   );
 }
 
 export function PhoneHeroArt() {
   return (
-    <div className="ps ps--hero" aria-hidden="true">
-      <Scene width={390} height={420} base={394} disc={[289, 306, 78]} from={4} scale={1} align="xMidYMax" />
-      <div className="ps__num">
+    <Sky className="ps--hero">
+      <Scene width={390} height={420} base={394} disc={HERO_DISC} from={4} phase={1} scale={0.72} align="xMidYMax" />
+      <Numeral>
         <b className={grot.className}>01</b>
         <span className={mono.className}>
           Camella Homes Lipa
           <br />
           Lipa City, Batangas
         </span>
-      </div>
-    </div>
+      </Numeral>
+      <OrbSwitch />
+    </Sky>
   );
 }
 
+const HERO_DISC: SceneProps['disc'] = [289, 280, 78];
+
 /* Where each band's disc hangs, measured from the right edge: [from right, y, r]. */
 const BAND_DISCS = [
-  [78, 92, 50],
-  [108, 118, 58],
-  [66, 70, 44],
+  [78, 60, 50],
+  [108, 66, 56],
+  [66, 52, 44],
 ];
 const BAND_W = 700;
 
 export function PhoneBand({ stop }: { stop: 2 | 3 | 4 }) {
   const [right, y, r] = BAND_DISCS[stop - 2];
   return (
-    <div className="ps ps--band" aria-hidden="true">
-      <Scene width={BAND_W} height={176} base={150} disc={[BAND_W - right, y, r]} from={BAND_W - 194} scale={0.72} align="xMaxYMax" />
-      <div className="ps__num">
+    <Sky className="ps--band">
+      <Scene width={BAND_W} height={176} base={150} disc={[BAND_W - right, y, r]} from={BAND_W - 194} phase={stop} scale={0.62} align="xMaxYMax" />
+      <Numeral>
         <b className={grot.className}>{`0${stop}`}</b>
-      </div>
-    </div>
+      </Numeral>
+    </Sky>
   );
 }

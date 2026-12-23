@@ -2,9 +2,11 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { QuestionWording } from '@/components/admin/notes/QuestionWording';
 import { CommentForm } from '@/components/admin/reviews/CommentForm';
+import { useDraft } from '@/components/admin/reviews/useDraft';
 import styles from '@/components/admin/reviews/styles';
-import { Textarea } from '@/components/ui/Textarea';
+import { Button, Textarea } from '@/components/admin/ui';
 import { canResolveThread, type AdminRole } from '@/lib/admin/access';
 import {
   SEVERITY_LABELS,
@@ -51,8 +53,10 @@ function CommentBlock({
   onEdit: (id: string, comment: string) => Promise<void>;
   onRequestDelete: (row: FeedbackComment) => void;
 }) {
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(row.comment);
+  // An unsaved edit survives switching threads; having one means the editor is still open.
+  const [draft, setDraft, clearDraft] = useDraft(`edit:${row.id}`, row.comment);
+  const [editing, setEditing] = useState(draft !== row.comment);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const mine = row.authorUid === currentUid;
   const mayDelete = mine || isSuperadmin;
@@ -64,12 +68,21 @@ function CommentBlock({
       return;
     }
     setError(null);
+    setSaving(true);
     try {
       await onEdit(row.id, draft.trim());
       setEditing(false);
     } catch (err) {
       setError(err instanceof Error && err.message ? err.message : 'Could not update that comment.');
+    } finally {
+      setSaving(false);
     }
+  };
+
+  const cancel = () => {
+    clearDraft();
+    setError(null);
+    setEditing(false);
   };
 
   return (
@@ -102,31 +115,43 @@ function CommentBlock({
         {' · '}
         {formatWhen(row.updatedAtMs)}
         {row.edited ? ' · Edited' : null}
+        {row.pending ? ' · Not synced yet' : null}
       </p>
       <div className={styles.actions}>
+        {mayDelete ? (
+          <Button
+            variant="danger"
+            size="sm"
+            className="rv-delete"
+            disabled={busy || !canDelete}
+            onClick={() => onRequestDelete(row)}
+          >
+            Delete
+          </Button>
+        ) : null}
         {mine && !editing ? (
-          <button type="button" className={styles.btn} disabled={busy} onClick={() => {
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={busy}
+            onClick={() => {
               setDraft(row.comment);
               setError(null);
               setEditing(true);
-            }}>
+            }}
+          >
             Edit
-          </button>
+          </Button>
         ) : null}
         {mine && editing ? (
           <>
-            <button type="button" className={`${styles.btn} ${styles.btnPrimary}`} disabled={busy} onClick={() => void save()}>
-              Save
-            </button>
-            <button type="button" className={styles.btn} disabled={busy} onClick={() => setEditing(false)}>
+            <Button variant="secondary" size="sm" disabled={saving} onClick={cancel}>
               Cancel
-            </button>
+            </Button>
+            <Button size="sm" loading={saving} disabled={busy} onClick={() => void save()}>
+              Save changes
+            </Button>
           </>
-        ) : null}
-        {mayDelete ? (
-          <button type="button" className={`${styles.btn} ${styles.btnDanger}`} disabled={busy || !canDelete} onClick={() => onRequestDelete(row)}>
-            Delete
-          </button>
         ) : null}
       </div>
       {mayDelete && !canDelete && deleteHint ? (
@@ -176,10 +201,11 @@ export function ThreadPanel({
     <div className={styles.thread}>
       <header className={styles.threadHead}>
         <h2 className={styles.heading}>{targetLabel}</h2>
+        {root.targetType === 'question' ? <QuestionWording questionId={root.targetId} /> : null}
         {noteHref ? (
           <p className={styles.meta}>
             <Link className={styles.link} href={noteHref}>
-              Open in Findings Log
+              Open in Findings log
             </Link>
           </p>
         ) : null}
@@ -197,19 +223,19 @@ export function ThreadPanel({
       />
       <div className={styles.actions}>
         {root.status === 'open' && staff ? (
-          <button type="button" className={styles.btn} disabled={busy} onClick={() => void onStatus(root.id, 'addressed')}>
+          <Button variant="secondary" size="sm" disabled={busy} onClick={() => void onStatus(root.id, 'addressed')}>
             Mark addressed
-          </button>
+          </Button>
         ) : null}
         {root.status === 'addressed' && canResolve ? (
-          <button type="button" className={styles.btn} disabled={busy} onClick={() => void onStatus(root.id, 'resolved')}>
+          <Button variant="secondary" size="sm" disabled={busy} onClick={() => void onStatus(root.id, 'resolved')}>
             Resolve
-          </button>
+          </Button>
         ) : null}
         {resolved && canResolve ? (
-          <button type="button" className={styles.btn} disabled={busy} onClick={() => void onStatus(root.id, 'open')}>
+          <Button variant="secondary" size="sm" disabled={busy} onClick={() => void onStatus(root.id, 'open')}>
             Reopen
-          </button>
+          </Button>
         ) : null}
       </div>
       {replies.length > 0 ? (
@@ -236,6 +262,7 @@ export function ThreadPanel({
       ) : staff ? (
         <CommentForm
           mode="reply"
+          draftKey={`reply:${root.id}`}
           busy={busy}
           onSubmit={async (input) => {
             await onReply(root.id, input.comment);

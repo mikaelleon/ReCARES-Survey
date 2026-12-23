@@ -17,7 +17,7 @@
   width: 100%;
 }
 
-/* ── Toolbar: three selects, Mine, and the one primary ───────────────────────────────── */
+/* ── Toolbar: selects, Mine, and the one primary ─────────────────────────────────────── */
 .rv-toolbar-end {
   display: flex;
   flex-wrap: wrap;
@@ -26,79 +26,19 @@
   margin-left: auto;
 }
 
-/* ── Buttons: hairline for anything pressable, one primary ───────────────────────────── */
-.rv-btn {
-  position: relative;
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--ws-hit, 40px);
-  margin: 0;
-  padding: 0 14px;
-  border: 1px solid var(--ws-control-border, var(--field-border));
-  border-radius: 8px;
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--ws-ink, var(--text-headline));
-  white-space: nowrap;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition:
-    background-color 150ms ease-in-out,
-    border-color 150ms ease-in-out;
-}
-
-.rv-btn:active:not(:disabled) {
-  transform: scale(0.96);
-}
-
-.rv-btn:focus-visible {
-  outline: 2px solid var(--ws-ink, currentColor);
-  outline-offset: 2px;
-}
-
-.rv-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-@media (hover: hover) {
-  .rv-btn:hover:not(:disabled) {
-    background: var(--ws-tint, transparent);
-    border-color: var(--ws-fill, var(--dark-emerald));
-  }
-}
-
-.rv-btn-primary {
-  border-color: transparent;
-  background: var(--harvest-orange);
-  color: var(--black);
-}
-
-@media (hover: hover) {
-  .rv-btn-primary:hover:not(:disabled) {
-    background: var(--accent-hover);
-    border-color: transparent;
-    color: var(--text-on-accent);
-  }
-}
-
-.rv-btn-danger {
-  color: color-mix(in srgb, var(--error-red) 70%, var(--black));
-}
-
-[data-theme='dark'] .rv-btn-danger {
-  color: color-mix(in srgb, var(--error-red) 40%, var(--white));
-}
-
 .rv-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+/* Edit, Cancel and Save sit at the far end; Delete stays alone at the start. */
+.rv-comment > .rv-actions {
+  justify-content: flex-end;
+}
+
+body:has(.admin-shell) .rv-delete {
+  margin-inline-end: auto;
 }
 
 /* ── New review: a flat section under the toolbar, not a card ────────────────────────── */
@@ -135,7 +75,7 @@
 .rv-note {
   margin: 0 0 12px;
   font-size: 14px;
-  line-height: 24px;
+  line-height: 1.5;
   color: var(--ws-ink-soft, var(--text-body));
 }
 
@@ -154,7 +94,7 @@
   margin-bottom: 4px;
 }
 
-.rv-state .rv-btn {
+body:has(.admin-shell) .rv-state .adm-btn {
   margin-top: 16px;
 }
 
@@ -226,8 +166,8 @@
 .rv-snippet {
   margin: 0;
   font-size: 14px;
-  font-weight: 700;
-  line-height: 1.45;
+  font-weight: 400;
+  line-height: 20px;
   color: var(--ws-ink, var(--text-headline));
   overflow-wrap: anywhere;
   display: -webkit-box;
@@ -237,9 +177,9 @@
 }
 
 .rv-meta {
-  margin: 4px 0 0;
+  margin: 0;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 20px;
   color: var(--ws-muted, var(--text-caption));
   font-variant-numeric: tabular-nums;
 }
@@ -273,6 +213,7 @@
 
 .rv-thread-head .rv-heading {
   font-size: 18px;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
@@ -314,7 +255,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--ws-ink, var(--text-headline));
 }
 
@@ -367,13 +308,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rv-btn,
   .rv-thread-btn {
     transition: none;
-  }
-
-  .rv-btn:active:not(:disabled) {
-    transform: none;
   }
 }
 
@@ -389,20 +325,5 @@
 @media (max-width: 900px) {
   .rv-thread-btn {
     min-height: 56px;
-  }
-}
-
-@media (max-width: 640px) {
-  .rv-actions > .rv-btn {
-    flex: 1 1 auto;
-    min-height: 44px;
-  }
-
-  .rv-btn {
-    min-height: 44px;
-  }
-
-  .rv-composer-head .rv-btn {
-    flex: none;
   }
 }

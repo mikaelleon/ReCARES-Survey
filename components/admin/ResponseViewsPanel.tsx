@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
@@ -8,8 +7,9 @@ import {
   ChevronRight,
   CircleCheck,
   CircleDashed,
+  ClipboardCopy,
+  Download,
   Minus,
-  MoreVertical,
   Plus,
   StickyNote,
   Trash2,
@@ -19,7 +19,10 @@ import { QuestionChartCard } from '@/components/admin/charts/QuestionChartCard';
 import { IndividualAnswers } from '@/components/admin/IndividualAnswers';
 import { ResponseEmptyState } from '@/components/admin/ResponseEmptyState';
 import { RowMenu } from '@/components/admin/RowMenu';
+import { DelayedLoading, IconButton, SegmentedControl } from '@/components/admin/ui';
 import { Button } from '@/components/ui/Button';
+import { Checkbox } from '@/components/ui/Checkbox';
+import { Select } from '@/components/ui/Select';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { canWriteFindingNotes } from '@/lib/admin/access';
 import {
@@ -29,27 +32,280 @@ import {
 } from '@/lib/admin/extendedWidgets';
 import { LIKERT_LABELS, type SampleRecord } from '@/lib/admin/sampleResponses';
 import {
-  RESPONSE_QUESTIONS,
   SUMMARY_FULL_IDS,
   SUMMARY_LIKERT_IDS,
   SUMMARY_PIE_IDS,
-  getQuestionById,
+  summarizeQuestion,
+  surveyQuestions,
+  versionOf,
 } from '@/lib/admin/responseQuestions';
+import { getQuestionById } from '@/lib/admin/questionIndex';
 import { formatSubmissionLabel } from '@/lib/admin/submissionLabel';
+import { useResponseInstrument } from '@/lib/admin/useResponseInstrument';
+import type { Answers, QuestionDef } from '@/survey/model';
 
 export type ResponseViewTab = 'summary' | 'question' | 'individual' | 'list';
 
-const TABS: { id: ResponseViewTab; label: string }[] = [
-  { id: 'summary', label: 'Summary' },
-  { id: 'question', label: 'Question' },
-  { id: 'individual', label: 'Individual' },
-  { id: 'list', label: 'List' },
+const TABS: { value: ResponseViewTab; label: string }[] = [
+  { value: 'summary', label: 'Summary' },
+  { value: 'question', label: 'Question' },
+  { value: 'individual', label: 'Individual' },
+  { value: 'list', label: 'List' },
 ];
+
+const LIST_PAGE_SIZE = 25;
+const QUESTION_BATCH = 8;
+const TEXT_BATCH = 10;
 
 const PIE_SET = new Set<string>(SUMMARY_PIE_IDS);
 const FULL_SET = new Set<string>([...SUMMARY_FULL_IDS, ...EXTENDED_FULL_IDS]);
 const LIKERT_SET = new Set<string>(SUMMARY_LIKERT_IDS);
 const EXT_COMPACT_SET = new Set<string>(EXTENDED_COMPACT_IDS);
+
+/** One survey question, counted over the respondents on the selected version. */
+function QuestionSummaryCard({
+  question,
+  respondents,
+}: {
+  question: QuestionDef;
+  respondents: Answers[];
+}) {
+  const summary = useMemo(
+    () => summarizeQuestion(question, respondents),
+    [question, respondents],
+  );
+  const [textLimit, setTextLimit] = useState(TEXT_BATCH);
+  const multi = question.type === 'multi' || question.type === 'nested_multi';
+  const written = question.type === 'text' || question.type === 'number';
+  const meta = [
+    `${summary.answered} answered of ${summary.shown} asked`,
+    summary.mean !== null ? `average ${summary.mean}` : null,
+    multi ? 'more than one choice allowed' : null,
+    question.textVariants?.length ? 'wording varied by respondent' : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const title = `${question.code} · ${question.text}`;
+  const more = Math.min(TEXT_BATCH * 2, summary.texts.length - textLimit);
+  const texts = summary.texts.length ? (
+    <div className="resp-texts">
+      {written ? null : <p className="resp-texts__label">“Other” answers</p>}
+      <ul>
+        {summary.texts.slice(0, textLimit).map((text, i) => (
+          <li key={i}>{text}</li>
+        ))}
+      </ul>
+      {more > 0 ? (
+        <Button variant="quiet" size="sm" onClick={() => setTextLimit((n) => n + TEXT_BATCH * 2)}>
+          Show {more} more answers
+        </Button>
+      ) : null}
+    </div>
+  ) : null;
+
+  return (
+    <div className="gf-bento__cell">
+      {written ? (
+        <article className="gf-card">
+          <h3 className="gf-card__title">{title}</h3>
+          {texts ?? <p className="gf-chart-empty">No responses yet for this question.</p>}
+        </article>
+      ) : (
+        <QuestionChartCard
+          title={title}
+          responseCount={summary.answered}
+          kind="hbar"
+          buckets={summary.buckets}
+        />
+      )}
+      <p className="gf-chart-hint">{meta}</p>
+      {written ? null : texts}
+    </div>
+  );
+}
+
+/**
+ * Answers laid out question by question, in the wording of one survey version at a time.
+ * Summary mode shows a section; question mode shows a single question.
+ */
+function SurveyAnswersView({
+  mode,
+  records,
+  version,
+  onVersionChange,
+  canAddFindingNote,
+}: {
+  mode: 'summary' | 'question';
+  records: SampleRecord[];
+  version: string | null;
+  onVersionChange: (next: string) => void;
+  canAddFindingNote: boolean;
+}) {
+  const versions = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const r of records) counts.set(versionOf(r), (counts.get(versionOf(r)) ?? 0) + 1);
+    return Array.from(counts).sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]));
+  }, [records]);
+  const current = versions.some(([v]) => v === version) ? version! : (versions[0]?.[0] ?? 'v1');
+  const { status, instrument, exact, retry } = useResponseInstrument(current);
+
+  const onVersion = useMemo(
+    () => records.filter((r) => versionOf(r) === current),
+    [records, current],
+  );
+  const respondents = useMemo(
+    () =>
+      onVersion
+        .filter((r) => r.answers && Object.keys(r.answers).length > 0)
+        .map((r) => r.answers as Answers),
+    [onVersion],
+  );
+  const questions = useMemo(() => (instrument ? surveyQuestions(instrument) : []), [instrument]);
+  const sections = useMemo(
+    () => Array.from(new Set(questions.map((q) => q.section))),
+    [questions],
+  );
+
+  const [code, setCode] = useState<string | null>(null);
+  const [sectionName, setSectionName] = useState<string | null>(null);
+  const [limit, setLimit] = useState(QUESTION_BATCH);
+
+  const index = Math.max(0, questions.findIndex((q) => q.question.code === code));
+  const sectionIndex = Math.max(0, sections.indexOf(sectionName ?? ''));
+  const inSection = questions.filter((q) => q.section === sections[sectionIndex]);
+  const total = mode === 'question' ? questions.length : sections.length;
+  const position = mode === 'question' ? index : sectionIndex;
+
+  const go = (next: number) => {
+    if (next < 0 || next >= total) return;
+    if (mode === 'question') setCode(questions[next]!.question.code);
+    else {
+      setSectionName(sections[next]!);
+      setLimit(QUESTION_BATCH);
+    }
+  };
+
+  const noun = mode === 'question' ? 'question' : 'section';
+  const active = questions[index];
+  const missing = onVersion.length - respondents.length;
+
+  return (
+    <div className="resp-answers">
+      {versions.length > 1 ? (
+        <Select
+          label="Survey version"
+          placeholder={null}
+          options={versions.map(([v, n]) => ({
+            value: v,
+            label: `${v} (${n} ${n === 1 ? 'response' : 'responses'})`,
+          }))}
+          value={current}
+          onChange={(e) => onVersionChange(e.target.value)}
+        />
+      ) : null}
+
+      {status === 'unavailable' ? (
+        <div className="gf-individual__empty" role="alert">
+          <p>The questions for survey version {current} could not be read.</p>
+          <Button variant="secondary" size="sm" onClick={retry}>
+            Try again
+          </Button>
+        </div>
+      ) : (
+        <DelayedLoading loading={status === 'loading'} onRetry={retry}>
+          {!exact ? (
+            <p className="gf-answers__note" role="status">
+              No questions are saved for version {current}, so the built-in v1 wording is used.
+            </p>
+          ) : null}
+          {missing > 0 ? (
+            <p className="gf-answers__note" role="status">
+              {missing} {missing === 1 ? 'response has' : 'responses have'} no stored answers and{' '}
+              {missing === 1 ? 'is' : 'are'} not counted below.
+            </p>
+          ) : null}
+          <div className="gf-pager">
+            <IconButton
+              variant="secondary"
+              label={`Previous ${noun}`}
+              icon={<ChevronLeft size={20} aria-hidden="true" />}
+              disabled={position <= 0}
+              onClick={() => go(position - 1)}
+            />
+            <Select
+              label={`${mode === 'question' ? 'Question' : 'Section'} ${position + 1} of ${total}`}
+              placeholder={null}
+              options={
+                mode === 'question'
+                  ? questions.map((q) => ({
+                      value: q.question.code,
+                      label: `${q.question.code} — ${q.question.text}`,
+                    }))
+                  : sections
+              }
+              value={
+                mode === 'question' ? (active?.question.code ?? '') : (sections[sectionIndex] ?? '')
+              }
+              onChange={(e) =>
+                go(
+                  mode === 'question'
+                    ? questions.findIndex((q) => q.question.code === e.target.value)
+                    : sections.indexOf(e.target.value),
+                )
+              }
+            />
+            <IconButton
+              variant="secondary"
+              label={`Next ${noun}`}
+              icon={<ChevronRight size={20} aria-hidden="true" />}
+              disabled={position >= total - 1}
+              onClick={() => go(position + 1)}
+            />
+          </div>
+
+          {mode === 'question' ? (
+            active ? (
+              <>
+                <p className="resp-answers__section">{active.section}</p>
+                <QuestionSummaryCard
+                  key={`${current}-${active.question.code}`}
+                  question={active.question}
+                  respondents={respondents}
+                />
+                {canAddFindingNote && getQuestionById(active.question.code) ? (
+                  <p className="gf-question__note-link">
+                    <Button
+                      variant="quiet"
+                      size="sm"
+                      href={`/admin/notes/?new=1&questionId=${encodeURIComponent(active.question.code)}`}
+                    >
+                      Add note for this question
+                    </Button>
+                  </p>
+                ) : null}
+              </>
+            ) : null
+          ) : (
+            <div className="resp-answers__list">
+              {inSection.slice(0, limit).map(({ question }) => (
+                <QuestionSummaryCard
+                  key={`${current}-${question.code}`}
+                  question={question}
+                  respondents={respondents}
+                />
+              ))}
+              {inSection.length > limit ? (
+                <Button variant="secondary" onClick={() => setLimit((n) => n + QUESTION_BATCH)}>
+                  Show {Math.min(QUESTION_BATCH, inSection.length - limit)} more questions
+                </Button>
+              ) : null}
+            </div>
+          )}
+        </DelayedLoading>
+      )}
+    </div>
+  );
+}
 
 function ChartById({
   id,
@@ -116,6 +372,7 @@ export function ResponseViewsPanel({
   focusResponseId,
   rangeEmpty = false,
   onResetDateRange,
+  filterDetail,
 }: {
   records: SampleRecord[];
   filtered: SampleRecord[];
@@ -137,6 +394,8 @@ export function ResponseViewsPanel({
   /** True when responses exist but the selected date range excludes all of them. */
   rangeEmpty?: boolean;
   onResetDateRange?: () => void;
+  /** The active search and filters in words, for the no-match state. */
+  filterDetail?: string;
 }) {
   const { user, can } = useAuth();
   const canAddFindingNote =
@@ -155,31 +414,13 @@ export function ResponseViewsPanel({
         : null,
     );
   const [tab, setTab] = useState<ResponseViewTab>(initialTab ?? 'summary');
-  const [questionIndex, setQuestionIndex] = useState(0);
-  const [individualIndex, setIndividualIndex] = useState(0);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [version, setVersion] = useState<string | null>(null);
+  // Tracked by id so live updates, sorting and filtering keep the same person on screen.
+  const [individualId, setIndividualId] = useState<string | null>(null);
+  const lastIndex = useRef(0);
+  const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-
-  const menuRef = useRef<HTMLDivElement | null>(null);
-
-  // The actions menu closes on Escape (focus returns to its button) and on a click elsewhere.
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onPointer = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) setMenuOpen(false);
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      setMenuOpen(false);
-      menuRef.current?.querySelector<HTMLElement>('.gf-panel__menu-btn')?.focus();
-    };
-    document.addEventListener('mousedown', onPointer);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onPointer);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [menuOpen]);
+  const focused = useRef<string | null>(null);
 
   useEffect(() => {
     setSelected(new Set());
@@ -195,8 +436,11 @@ export function ResponseViewsPanel({
     });
   }, [filtered]);
 
-  const allSelected = filtered.length > 0 && filtered.every((r) => selected.has(r.id));
-  const someSelected = selected.size > 0 && !allSelected;
+  const pageCount = Math.max(1, Math.ceil(filtered.length / LIST_PAGE_SIZE));
+  const safePage = Math.min(page, pageCount - 1);
+  const pageRows = filtered.slice(safePage * LIST_PAGE_SIZE, (safePage + 1) * LIST_PAGE_SIZE);
+  const pageSelected = pageRows.filter((r) => selected.has(r.id)).length;
+  const allOnPage = pageRows.length > 0 && pageSelected === pageRows.length;
 
   const toggleOne = (id: string) =>
     setSelected((prev) => {
@@ -206,31 +450,28 @@ export function ResponseViewsPanel({
       return next;
     });
 
-  const toggleAll = () =>
-    setSelected(allSelected ? new Set() : new Set(filtered.map((r) => r.id)));
+  const togglePage = () =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      for (const r of pageRows) {
+        if (allOnPage) next.delete(r.id);
+        else next.add(r.id);
+      }
+      return next;
+    });
 
   useEffect(() => {
-    if (
-      initialTab === 'summary' ||
-      initialTab === 'question' ||
-      initialTab === 'individual' ||
-      initialTab === 'list'
-    ) {
-      setTab(initialTab);
-    }
+    if (initialTab) setTab(initialTab);
   }, [initialTab]);
 
+  // A linked response is opened once; later data updates must not pull the reader back to it.
   useEffect(() => {
-    if (!focusResponseId) return;
-    const idx = filtered.findIndex((r) => r.id === focusResponseId);
-    if (idx >= 0) {
-      setTab('individual');
-      setIndividualIndex(idx);
-    }
+    if (!focusResponseId || focused.current === focusResponseId) return;
+    if (!filtered.some((r) => r.id === focusResponseId)) return;
+    focused.current = focusResponseId;
+    setTab('individual');
+    setIndividualId(focusResponseId);
   }, [focusResponseId, filtered]);
-
-  const chartSource = filtered.length > 0 ? filtered : records;
-  const responseCount = chartSource.length;
 
   const pieWidgets = summaryWidgets.filter((id) => PIE_SET.has(id));
   const fullWidgets = summaryWidgets.filter((id) => FULL_SET.has(id));
@@ -238,27 +479,31 @@ export function ResponseViewsPanel({
   const extCompactWidgets = summaryWidgets.filter((id) => EXT_COMPACT_SET.has(id));
   const otherWidgets = summaryWidgets.filter(
     (id) =>
-      !PIE_SET.has(id) &&
-      !FULL_SET.has(id) &&
-      !LIKERT_SET.has(id) &&
-      !EXT_COMPACT_SET.has(id),
+      !PIE_SET.has(id) && !FULL_SET.has(id) && !LIKERT_SET.has(id) && !EXT_COMPACT_SET.has(id),
   );
+  const responseCount = filtered.length;
 
-  const safeQuestionIndex = Math.min(questionIndex, RESPONSE_QUESTIONS.length - 1);
-  const currentQuestion = RESPONSE_QUESTIONS[safeQuestionIndex];
-
+  const foundIndex = filtered.findIndex((r) => r.id === individualId);
   const safeIndividualIndex =
-    filtered.length === 0 ? 0 : Math.min(individualIndex, filtered.length - 1);
-  const currentIndividual = filtered[safeIndividualIndex] ?? null;
+    foundIndex >= 0 ? foundIndex : Math.max(0, Math.min(lastIndex.current, filtered.length - 1));
+  const individualDetail = filtered[safeIndividualIndex] ?? null;
+  lastIndex.current = safeIndividualIndex;
+  const showIndividual = (i: number) => setIndividualId(filtered[i]?.id ?? null);
+
+  // Pin whoever is on screen, so a newly arriving response does not replace them.
+  useEffect(() => {
+    if (tab !== 'individual' || !individualDetail || individualDetail.id === individualId) return;
+    // A linked response still waiting to open takes priority over the first row.
+    if (focusResponseId && focused.current !== focusResponseId) return;
+    setIndividualId(individualDetail.id);
+  }, [tab, individualDetail, individualId, focusResponseId]);
 
   const hasStoredAnswers = Boolean(
-    currentIndividual?.answers && Object.keys(currentIndividual.answers).length > 0,
+    individualDetail?.answers && Object.keys(individualDetail.answers).length > 0,
   );
-
-  const individualDetail = useMemo(() => {
-    if (!currentIndividual) return null;
-    return currentIndividual;
-  }, [currentIndividual]);
+  /** The branch flags come from the v1 rules, so they only describe v1 responses. */
+  const showGates =
+    !hasStoredAnswers || (individualDetail !== null && versionOf(individualDetail) === 'v1');
 
   if (emptyDataset) {
     return (
@@ -275,42 +520,14 @@ export function ResponseViewsPanel({
     <div className="admin-panel gf-panel">
       <div className="gf-panel__bar">
         <span className="gf-panel__bar-spacer" aria-hidden="true" />
-        <div className="gf-tabs" role="tablist" aria-label="Response views">
-          {TABS.map((t, index) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              id={`gf-tab-${t.id}`}
-              aria-selected={tab === t.id}
-              aria-controls={`gf-panel-${t.id}`}
-              tabIndex={tab === t.id ? 0 : -1}
-              onKeyDown={(event) => {
-                // Arrow keys, Home and End move between views, as tabs do everywhere else.
-                const last = TABS.length - 1;
-                const target =
-                  event.key === 'ArrowRight'
-                    ? (index + 1) % TABS.length
-                    : event.key === 'ArrowLeft'
-                      ? (index - 1 + TABS.length) % TABS.length
-                      : event.key === 'Home'
-                        ? 0
-                        : event.key === 'End'
-                          ? last
-                          : -1;
-                if (target < 0) return;
-                event.preventDefault();
-                const next = TABS[target]!;
-                setTab(next.id);
-                document.getElementById(`gf-tab-${next.id}`)?.focus();
-              }}
-              className={`gf-tabs__tab${tab === t.id ? ' gf-tabs__tab--active' : ''}`}
-              onClick={() => setTab(t.id)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          label="Response views"
+          mode="tabs"
+          idBase="resp-view"
+          value={tab}
+          options={TABS}
+          onChange={setTab}
+        />
         <div className="gf-panel__actions">
           {tab === 'summary' ? (
             <Button variant="secondary" size="sm" onClick={onOpenWidgetPicker}>
@@ -318,65 +535,49 @@ export function ResponseViewsPanel({
               Add widget
             </Button>
           ) : null}
-          <div className="gf-panel__menu-wrap" ref={menuRef}>
-            <button
-              type="button"
-              className="gf-panel__menu-btn"
-              aria-label="More response actions"
-              aria-haspopup="menu"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((v) => !v)}
-            >
-              <MoreVertical size={18} strokeWidth={2.2} aria-hidden="true" />
-            </button>
-            {menuOpen ? (
-              <div className="gf-panel__menu" role="menu">
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    onCopySummary();
-                    setMenuOpen(false);
-                  }}
-                  disabled={records.length === 0}
-                >
-                  Copy summary text
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    onExport();
-                    setMenuOpen(false);
-                  }}
-                  disabled={exportDisabled}
-                >
-                  Download CSV
-                </button>
-              </div>
-            ) : null}
-          </div>
+          <RowMenu
+            label="More response actions"
+            items={[
+              {
+                key: 'copy',
+                label: 'Copy summary text',
+                icon: <ClipboardCopy size={16} aria-hidden="true" />,
+                disabled: records.length === 0,
+                onSelect: onCopySummary,
+              },
+              {
+                key: 'csv',
+                label: 'Download CSV',
+                icon: <Download size={16} aria-hidden="true" />,
+                disabled: exportDisabled,
+                onSelect: onExport,
+              },
+            ]}
+          />
         </div>
       </div>
 
       <div
-        id={`gf-panel-${tab}`}
+        id="resp-view-panel"
         role="tabpanel"
-        aria-labelledby={`gf-tab-${tab}`}
+        aria-labelledby={`resp-view-tab-${tab}`}
         className="gf-tabpanel"
       >
         {tab === 'summary' ? (
           <div className="gf-summary">
             {filtered.length === 0 ? (
-              <ResponseEmptyState kind="filtered" onReset={onResetFilters} />
-            ) : summaryWidgets.length === 0 ? (
-              <div className="gf-summary__empty-widgets">
-                <p>No widgets pinned. Add charts to build your Summary view.</p>
-                <Button variant="primary" onClick={onOpenWidgetPicker}>
-                  Add widget
-                </Button>
-              </div>
+              <ResponseEmptyState kind="filtered" onReset={onResetFilters} detail={filterDetail} />
             ) : (
+              <>
+                {summaryWidgets.length === 0 ? (
+                  <div className="gf-summary__empty-widgets">
+                    <h3 className="gf-card__title">No overview charts pinned</h3>
+                    <p>Pinned charts show here, above the answers to each question.</p>
+                    <Button variant="primary" onClick={onOpenWidgetPicker}>
+                      Add widget
+                    </Button>
+                  </div>
+                ) : (
               <div className="gf-bento">
                 {pieWidgets.length > 0 ? (
                   <div className="gf-bento__pies">
@@ -384,7 +585,7 @@ export function ResponseViewsPanel({
                       <ChartById
                         key={id}
                         id={id}
-                        records={chartSource}
+                        records={filtered}
                         responseCount={responseCount}
                         compact
                         onRemove={() => onRemoveWidget(id)}
@@ -398,7 +599,7 @@ export function ResponseViewsPanel({
                       <ChartById
                         key={id}
                         id={id}
-                        records={chartSource}
+                        records={filtered}
                         responseCount={responseCount}
                         onRemove={() => onRemoveWidget(id)}
                       />
@@ -411,7 +612,7 @@ export function ResponseViewsPanel({
                       <ChartById
                         key={id}
                         id={id}
-                        records={chartSource}
+                        records={filtered}
                         responseCount={responseCount}
                         compact
                         onRemove={() => onRemoveWidget(id)}
@@ -425,7 +626,7 @@ export function ResponseViewsPanel({
                       <ChartById
                         key={id}
                         id={id}
-                        records={chartSource}
+                        records={filtered}
                         responseCount={responseCount}
                         compact
                         onRemove={() => onRemoveWidget(id)}
@@ -439,7 +640,7 @@ export function ResponseViewsPanel({
                       <ChartById
                         key={id}
                         id={id}
-                        records={chartSource}
+                        records={filtered}
                         responseCount={responseCount}
                         onRemove={() => onRemoveWidget(id)}
                       />
@@ -447,95 +648,68 @@ export function ResponseViewsPanel({
                   </div>
                 ) : null}
               </div>
+                )}
+                <h3 className="resp-answers__heading">Answers by question</h3>
+                <SurveyAnswersView
+                  mode="summary"
+                  records={filtered}
+                  version={version}
+                  onVersionChange={setVersion}
+                  canAddFindingNote={canAddFindingNote}
+                />
+              </>
             )}
           </div>
         ) : null}
 
         {tab === 'question' ? (
           <div className="gf-question">
-            <div className="gf-pager">
-              <button
-                type="button"
-                className="gf-pager__btn"
-                disabled={safeQuestionIndex <= 0}
-                onClick={() => setQuestionIndex((i) => Math.max(0, i - 1))}
-                aria-label="Previous question"
-              >
-                <ChevronLeft size={20} strokeWidth={2.4} aria-hidden="true" />
-              </button>
-              <select
-                className="gf-pager__select"
-                aria-label="Jump to question"
-                value={safeQuestionIndex}
-                onChange={(e) => setQuestionIndex(Number(e.target.value))}
-              >
-                {RESPONSE_QUESTIONS.map((q, i) => (
-                  <option key={q.id} value={i}>
-                    {q.title}
-                  </option>
-                ))}
-              </select>
-              <span className="gf-pager__count">of {RESPONSE_QUESTIONS.length}</span>
-              <button
-                type="button"
-                className="gf-pager__btn"
-                disabled={safeQuestionIndex >= RESPONSE_QUESTIONS.length - 1}
-                onClick={() =>
-                  setQuestionIndex((i) => Math.min(RESPONSE_QUESTIONS.length - 1, i + 1))
-                }
-                aria-label="Next question"
-              >
-                <ChevronRight size={20} strokeWidth={2.4} aria-hidden="true" />
-              </button>
-            </div>
             {filtered.length === 0 ? (
-              <ResponseEmptyState kind="filtered" onReset={onResetFilters} />
-            ) : currentQuestion ? (
-              <>
-                <ChartById
-                  id={currentQuestion.id}
-                  records={chartSource}
-                  responseCount={responseCount}
-                />
-                {canAddFindingNote ? (
-                  <p className="gf-question__note-link">
-                    <Link
-                      href={`/admin/notes/?new=1&questionId=${encodeURIComponent(currentQuestion.id)}`}
-                    >
-                      Add note for this question
-                    </Link>
-                  </p>
-                ) : null}
-              </>
-            ) : null}
+              <ResponseEmptyState kind="filtered" onReset={onResetFilters} detail={filterDetail} />
+            ) : (
+              <SurveyAnswersView
+                mode="question"
+                records={filtered}
+                version={version}
+                onVersionChange={setVersion}
+                canAddFindingNote={canAddFindingNote}
+              />
+            )}
           </div>
         ) : null}
 
         {tab === 'list' ? (
           <div className="gf-list">
             {filtered.length === 0 ? (
-              <ResponseEmptyState kind="filtered" onReset={onResetFilters} />
+              <ResponseEmptyState kind="filtered" onReset={onResetFilters} detail={filterDetail} />
             ) : (
               <>
                 {selected.size > 0 ? (
                   <div className="members-bulk" role="region" aria-label="Bulk actions">
                     <span className="members-bulk__count">{selected.size} selected</span>
-                    <button
-                      type="button"
-                      className="members-bulk__clear"
-                      onClick={() => setSelected(new Set())}
-                    >
-                      Clear
-                    </button>
-                    {canDelete && onBulkDelete ? (
-                      <button
-                        type="button"
-                        className="members-bulk__danger"
-                        onClick={() => onBulkDelete(Array.from(selected))}
+                    <Button variant="quiet" size="sm" onClick={() => setSelected(new Set())}>
+                      Clear selection
+                    </Button>
+                    {selected.size < filtered.length ? (
+                      <Button
+                        variant="quiet"
+                        size="sm"
+                        onClick={() => setSelected(new Set(filtered.map((r) => r.id)))}
                       >
-                        <Trash2 size={16} aria-hidden="true" />
-                        Delete selected
-                      </button>
+                        Select all {filtered.length}
+                      </Button>
+                    ) : null}
+                    {canDelete && onBulkDelete ? (
+                      <span className="resp-bulk__end">
+                        <Button
+                          variant="danger"
+                          size="sm"
+                          onClick={() => onBulkDelete(Array.from(selected))}
+                          icon={<Trash2 size={16} aria-hidden="true" />}
+                        >
+                          Delete selected
+                        </Button>
+                      </span>
                     ) : null}
                   </div>
                 ) : null}
@@ -544,14 +718,11 @@ export function ResponseViewsPanel({
                     <thead>
                       <tr>
                         <th className="members-table__check" scope="col">
-                          <input
-                            type="checkbox"
-                            aria-label="Select all responses"
-                            checked={allSelected}
-                            ref={(el) => {
-                              if (el) el.indeterminate = someSelected;
-                            }}
-                            onChange={toggleAll}
+                          <Checkbox
+                            ariaLabel="Select all responses on this page"
+                            checked={allOnPage}
+                            indeterminate={pageSelected > 0 && !allOnPage}
+                            onChange={togglePage}
                           />
                         </th>
                         <th scope="col">Response</th>
@@ -561,7 +732,7 @@ export function ResponseViewsPanel({
                       </tr>
                     </thead>
                     <tbody>
-                      {filtered.map((r) => {
+                      {pageRows.map((r) => {
                         const label = formatSubmissionLabel(r.submissionNumber ?? 0, r.phase);
                         return (
                           <tr
@@ -569,9 +740,8 @@ export function ResponseViewsPanel({
                             className={`members-table__row${selected.has(r.id) ? ' is-selected' : ''}`}
                           >
                             <td className="members-table__check">
-                              <input
-                                type="checkbox"
-                                aria-label={`Select ${label}`}
+                              <Checkbox
+                                ariaLabel={`Select ${label}`}
                                 checked={selected.has(r.id)}
                                 onChange={() => toggleOne(r.id)}
                               />
@@ -586,6 +756,27 @@ export function ResponseViewsPanel({
                     </tbody>
                   </table>
                 </div>
+                {pageCount > 1 ? (
+                  <div className="gf-pager">
+                    <IconButton
+                      variant="secondary"
+                      label="Previous page"
+                      icon={<ChevronLeft size={20} aria-hidden="true" />}
+                      disabled={safePage <= 0}
+                      onClick={() => setPage(safePage - 1)}
+                    />
+                    <span className="gf-pager__count" aria-live="polite">
+                      Page {safePage + 1} of {pageCount}
+                    </span>
+                    <IconButton
+                      variant="secondary"
+                      label="Next page"
+                      icon={<ChevronRight size={20} aria-hidden="true" />}
+                      disabled={safePage >= pageCount - 1}
+                      onClick={() => setPage(safePage + 1)}
+                    />
+                  </div>
+                ) : null}
               </>
             )}
           </div>
@@ -594,43 +785,34 @@ export function ResponseViewsPanel({
         {tab === 'individual' ? (
           <div className="gf-individual">
             {filtered.length === 0 ? (
-              <ResponseEmptyState kind="filtered" onReset={onResetFilters} />
+              <ResponseEmptyState kind="filtered" onReset={onResetFilters} detail={filterDetail} />
             ) : (
               <>
                 <div className="gf-pager">
-                  <button
-                    type="button"
-                    className="gf-pager__btn"
+                  <IconButton
+                    variant="secondary"
+                    label="Previous response"
+                    icon={<ChevronLeft size={20} aria-hidden="true" />}
                     disabled={safeIndividualIndex <= 0}
-                    onClick={() => setIndividualIndex((i) => Math.max(0, i - 1))}
-                    aria-label="Previous response"
-                  >
-                    <ChevronLeft size={20} strokeWidth={2.4} aria-hidden="true" />
-                  </button>
-                  <select
-                    className="gf-pager__select"
-                    aria-label="Jump to response"
-                    value={safeIndividualIndex}
-                    onChange={(e) => setIndividualIndex(Number(e.target.value))}
-                  >
-                    {filtered.map((r, i) => (
-                      <option key={r.id} value={i}>
-                        {formatSubmissionLabel(r.submissionNumber ?? 0, r.phase)}
-                      </option>
-                    ))}
-                  </select>
-                  <span className="gf-pager__count">of {filtered.length}</span>
-                  <button
-                    type="button"
-                    className="gf-pager__btn"
+                    onClick={() => showIndividual(safeIndividualIndex - 1)}
+                  />
+                  <Select
+                    label={`Response ${safeIndividualIndex + 1} of ${filtered.length}`}
+                    placeholder={null}
+                    options={filtered.map((r) => ({
+                      value: r.id,
+                      label: formatSubmissionLabel(r.submissionNumber ?? 0, r.phase),
+                    }))}
+                    value={individualDetail?.id ?? ''}
+                    onChange={(e) => setIndividualId(e.target.value)}
+                  />
+                  <IconButton
+                    variant="secondary"
+                    label="Next response"
+                    icon={<ChevronRight size={20} aria-hidden="true" />}
                     disabled={safeIndividualIndex >= filtered.length - 1}
-                    onClick={() =>
-                      setIndividualIndex((i) => Math.min(filtered.length - 1, i + 1))
-                    }
-                    aria-label="Next response"
-                  >
-                    <ChevronRight size={20} strokeWidth={2.4} aria-hidden="true" />
-                  </button>
+                    onClick={() => showIndividual(safeIndividualIndex + 1)}
+                  />
                 </div>
 
                 {individualDetail ? (
@@ -655,6 +837,7 @@ export function ResponseViewsPanel({
                           </span>
                         </p>
                       </div>
+                      {canAddFindingNote || canDelete ? (
                       <RowMenu
                         label="More actions for this response"
                         items={[
@@ -668,15 +851,20 @@ export function ResponseViewsPanel({
                                 },
                               ]
                             : []),
-                          {
-                            key: 'delete',
-                            label: 'Delete response…',
-                            icon: <Trash2 size={16} aria-hidden="true" />,
-                            danger: true,
-                            onSelect: () => onDelete(individualDetail),
-                          },
+                          ...(canDelete
+                            ? [
+                                {
+                                  key: 'delete',
+                                  label: 'Delete response…',
+                                  icon: <Trash2 size={16} aria-hidden="true" />,
+                                  danger: true,
+                                  onSelect: () => onDelete(individualDetail),
+                                },
+                              ]
+                            : []),
                         ]}
                       />
+                      ) : null}
                     </header>
 
                     <div className="gf-individual__cols">
@@ -691,14 +879,14 @@ export function ResponseViewsPanel({
                             <dt>Resident type</dt>
                             <dd>{individualDetail.resident}</dd>
                           </div>
-                          <div>
-                            <dt>PWD (screening)</dt>
-                            <dd>{individualDetail.pwd}</dd>
-                          </div>
-                          <div>
-                            <dt>Language</dt>
-                            <dd>{individualDetail.language}</dd>
-                          </div>
+                          {hasStoredAnswers ? null : (
+                            <>
+                              <div>
+                                <dt>PWD (screening)</dt>
+                                <dd>{individualDetail.pwd}</dd>
+                              </div>
+                            </>
+                          )}
                           <div>
                             <dt>Survey version</dt>
                             <dd>{individualDetail.instrumentVersion || 'Not recorded'}</dd>
@@ -706,6 +894,7 @@ export function ResponseViewsPanel({
                         </dl>
                       </section>
 
+                      {showGates ? (
                       <section className="gf-individual__block" aria-labelledby="gf-ind-branch">
                         <h4 id="gf-ind-branch" className="gf-individual__sub">
                           Extra sections this person saw
@@ -732,10 +921,11 @@ export function ResponseViewsPanel({
                           ))}
                         </ul>
                       </section>
+                      ) : null}
 
                       {hasStoredAnswers ? null : (
                       <section className="gf-individual__block" aria-labelledby="gf-ind-comm">
-                        <h4 id="gf-ind-comm" className="gf-individual__sub">Communication quality</h4>
+                        <h4 id="gf-ind-comm" className="gf-individual__sub">Feature ratings</h4>
                         <ul className="gf-individual__likert">
                           {LIKERT_LABELS.filter(({ key }) => individualDetail.section2[key] != null).map(({ key, label }) => (
                             <li key={key}>
@@ -768,7 +958,7 @@ export function ResponseViewsPanel({
                       <h4 id="gf-ind-answers" className="gf-individual__sub">
                         Their answers
                       </h4>
-                      <IndividualAnswers record={individualDetail} />
+                      <IndividualAnswers key={individualDetail.id} record={individualDetail} />
                     </section>
                   </article>
                 ) : null}

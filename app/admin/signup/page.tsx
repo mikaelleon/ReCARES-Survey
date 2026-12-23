@@ -4,9 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { AuthPageShell } from '@/components/admin/AuthPageShell';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Select } from '@/components/ui/Select';
+import { Button, Select, TextInput as Input } from '@/components/admin/ui';
 import { ADMIN_ROLE_LABELS, ADMIN_ROLE_OPTIONS } from '@/lib/admin/access';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { useQueryParam } from '@/lib/navigation/useQueryParam';
@@ -178,10 +176,10 @@ export default function AdminSignupPage() {
             </p>
           ) : null}
           <div className="auth-card__actions">
-            <Button variant="primary" onDark fullWidth href="/admin/login/">
+            <Button variant="primary" fullWidth href="/admin/login/">
               Go to log in
             </Button>
-            <Button variant="secondary" onDark fullWidth onClick={() => void handleResend()} disabled={busy}>
+            <Button variant="secondary" fullWidth onClick={() => void handleResend()} loading={busy}>
               Resend verification email
             </Button>
           </div>
@@ -215,7 +213,6 @@ export default function AdminSignupPage() {
           name="name"
           label="Name"
           autoComplete="name"
-          placeholder="Full name"
           value={name}
           disabled={busy}
           onChange={(e) => {
@@ -264,7 +261,6 @@ export default function AdminSignupPage() {
               name="accessCode"
               label="Access code"
               autoComplete="one-time-code"
-              placeholder="Shared with the proponent team"
               value={code}
               disabled={busy}
               spellCheck={false}
@@ -274,7 +270,7 @@ export default function AdminSignupPage() {
               }}
               required
               error={codeError}
-              helperText="Required for self-registration. Case does not matter."
+              helperText="Ask the proponent team for it. Case does not matter."
             />
           </>
         ) : null}
@@ -317,7 +313,7 @@ export default function AdminSignupPage() {
         ) : null}
 
         <div className="auth-card__actions">
-          <Button variant="primary" onDark type="submit" fullWidth loading={busy} disabled={busy}>
+          <Button variant="primary" type="submit" fullWidth loading={busy}>
             {busy
               ? 'Creating account…'
               : inviteId

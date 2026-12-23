@@ -1,6 +1,6 @@
 'use client';
 
-import { useSlidingThumb } from '@/lib/ui/useSlidingThumb';
+import { SegmentedControl } from '@/components/admin/ui';
 import { useMemo, useState } from 'react';
 import { useChartWidth } from '@/components/admin/analytics/useChartWidth';
 import type { ResidentSeries } from '@/lib/admin/dataAnalytics';
@@ -32,7 +32,6 @@ export function StackedArea({
   initialMode?: Mode;
 }) {
   const [mode, setMode] = useState<Mode>(initialMode);
-  const segRef = useSlidingThumb<HTMLDivElement>(mode);
   const [active, setActive] = useState<number | null>(null);
   const [wrapRef, W] = useChartWidth(640);
   const H = W >= 640 ? 250 : Math.max(190, Math.round(W * 0.55));
@@ -85,14 +84,15 @@ export function StackedArea({
     <div className="an-trend an-stack" ref={wrapRef}>
       {readOnly ? null : (
         <div className="an-trend__bar">
-          <div ref={segRef} className="an-seg" role="group" aria-label="Chart type">
-            <button type="button" aria-pressed={mode === 'total'} onClick={() => setMode('total')}>
-              Running total
-            </button>
-            <button type="button" aria-pressed={mode === 'daily'} onClick={() => setMode('daily')}>
-              Per day
-            </button>
-          </div>
+          <SegmentedControl
+            label="Chart type"
+            value={mode}
+            options={[
+              { value: 'total', label: 'Running total' },
+              { value: 'daily', label: 'Per day' },
+            ]}
+            onChange={setMode}
+          />
           <p className="an-trend__read" aria-live="polite">
             {shown ? (
               <>

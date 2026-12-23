@@ -1,0 +1,180 @@
+/* One theme for every admin screen, taken from the landing page (notice.css, stage.css):
+   warm paper and deep green ink in light, night green in dark, yellow for the main action.
+   Loaded after the other admin sheets (app/layout.tsx). Per-screen rules live in
+   styles/admin-screens/ and use these tokens, never raw colours. */
+
+body:has(.admin-shell) {
+  --adm-canvas: #ecede2;
+  --adm-card: #f8f8f0;
+  --adm-card-2: #e8ebde;
+  --adm-line: rgba(20, 35, 27, 0.14);
+  --adm-line-strong: rgba(20, 35, 27, 0.34);
+  --adm-ink: #14231b;
+  --adm-ink-soft: #46574d;
+  --adm-emerald: #13693f; /* text, links, chart series, selected state */
+  --adm-on-emerald: #ffffff;
+  --adm-tint: rgba(19, 105, 63, 0.1);
+  --adm-amber: #ffcb0a; /* main action and one highlight */
+  --adm-amber-hover: #e9b800;
+  --adm-on-amber: #2c2203;
+  --adm-nav: #13693f;
+  /* Three layers: edge ring, contact, lift. The ink is the admin's own green-black. */
+  --adm-shadow: 0 0 0 1px rgba(20, 35, 27, 0.05), 0 2px 4px rgba(20, 35, 27, 0.06), 0 10px 24px -6px rgba(20, 35, 27, 0.12);
+  --adm-shadow-pop: 0 0 0 1px rgba(8, 17, 12, 0.08), 0 2px 4px rgba(8, 17, 12, 0.08), 0 12px 28px -6px rgba(8, 17, 12, 0.16);
+  --shadow-card: var(--adm-shadow);
+  --shadow-modal: var(--adm-shadow-pop);
+  --adm-danger: #b3261e;
+  --adm-danger-hover: #8f1d17;
+  --adm-warn-ink: #765a00; /* warning text on card and paper */
+
+  --page-bg: var(--adm-canvas);
+  --surface-1: var(--adm-card);
+  --surface-2: var(--adm-card-2);
+  --surface-3: var(--adm-card);
+  --surface-3-border: var(--adm-line);
+  --card-fill-neutral: var(--adm-card);
+  --field-bg: #fdfdf8;
+  --field-text: var(--adm-ink);
+  --field-placeholder: rgba(20, 35, 27, 0.52);
+  --field-border: var(--adm-line-strong);
+  --field-caret: var(--adm-ink);
+  --text-headline: var(--adm-emerald);
+  --text-section-heading: var(--adm-emerald);
+  --text-body: var(--adm-ink);
+  --text-caption: var(--adm-ink-soft);
+  --text-on-card-neutral: var(--adm-ink);
+  --text-on-accent: var(--adm-on-amber);
+  --border-default: var(--adm-line-strong);
+  --border-subtle: var(--adm-line);
+  --bright-amber: var(--adm-amber);
+  --accent-selected: var(--adm-amber);
+  --harvest-orange: var(--adm-amber); /* the admin has no orange accent */
+  --dim-grey: #82938a; /* green-tinted, for the spare chart series */
+}
+
+[data-theme='dark'] body:has(.admin-shell) {
+  --adm-canvas: #0d1410;
+  --adm-card: #15231b;
+  --adm-card-2: #1d2e24;
+  --adm-line: rgba(233, 240, 234, 0.13);
+  --adm-line-strong: rgba(233, 240, 234, 0.32);
+  --adm-ink: #e9f0ea;
+  --adm-ink-soft: #a9b8ae;
+  --adm-emerald: #99d2ad; /* 75% of the light chroma */
+  --adm-on-emerald: #08110c;
+  --adm-tint: rgba(153, 210, 173, 0.13);
+  --adm-amber: #ebcb68;
+  --adm-amber-hover: #d9b850;
+  --adm-on-amber: #2c2203;
+  --adm-nav: #16301f;
+  --adm-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.16), 0 12px 28px -6px rgba(0, 0, 0, 0.16);
+  --adm-shadow-pop: var(--adm-shadow);
+  --adm-danger: #a33c31;
+  --adm-danger-hover: #87322a;
+  --adm-warn-ink: #ebcb68;
+
+  --field-bg: #101c15;
+  --field-placeholder: rgba(233, 240, 234, 0.55);
+  --dark-emerald: #437959; /* a calmer fill that still reads on night green; white text passes */
+  --emerald-700: #548a69;
+}
+
+body:has(.admin-shell),
+body:has(.admin-shell) .admin-app {
+  --admin-canvas: var(--adm-canvas);
+  --accent-primary: var(--adm-emerald);
+  --accent-hover: var(--adm-amber-hover);
+  --text-on-primary: var(--adm-on-amber);
+  --ws-ink: var(--adm-ink);
+  --ws-ink-soft: var(--adm-ink-soft);
+  --ws-muted: var(--adm-ink-soft);
+  --ws-card-bg: var(--adm-card);
+  --ws-card-border: var(--adm-line);
+  --ws-card-shadow: var(--adm-shadow);
+  --ws-card-shadow-hover: var(--adm-shadow);
+  --ws-tint: var(--adm-tint);
+  --ws-fill: var(--dark-emerald);
+  --ws-on-fill: #ffffff;
+}
+
+body:has(.admin-shell) .admin-app {
+  background-color: var(--adm-canvas);
+  background-image: var(--paper-fibre);
+}
+
+.admin-shell a:not([class]):hover {
+  color: var(--adm-emerald);
+}
+
+body:has(.admin-shell) .admin-sidebar {
+  background: var(--adm-nav);
+}
+
+/* Sign-in and gate screens: a paper notice over the drawn scene (auth-scene.css). */
+body:has(.admin-shell) .auth-card {
+  background: var(--adm-card) var(--paper-fibre);
+  color: var(--adm-ink);
+  border: 1px solid var(--adm-line);
+  box-shadow: var(--adm-shadow-pop);
+  --text-body: var(--adm-ink);
+  --surface-2: var(--adm-card-2);
+  --text-caption: var(--adm-ink-soft);
+  --error-red: var(--status-error);
+  --status-error: #b3261e;
+}
+
+[data-theme='dark'] body:has(.admin-shell) .auth-card {
+  --status-error: #ff9a90;
+}
+
+body:has(.admin-shell) .auth-card :is(.auth-card__title) {
+  color: var(--adm-emerald);
+}
+
+body:has(.admin-shell) .auth-card :is(.auth-card__lead, .auth-card__meta, .auth-card__footer, .auth-card__split) {
+  color: var(--adm-ink-soft);
+}
+
+body:has(.admin-shell) .auth-card .auth-card__split::before,
+body:has(.admin-shell) .auth-card .auth-card__split::after {
+  background: var(--adm-line);
+}
+
+body:has(.admin-shell) .auth-card :is(.auth-card__link, .auth-card__code, .field__req) {
+  color: var(--adm-emerald);
+}
+
+body:has(.admin-shell) .auth-card .auth-card__alert {
+  background: var(--adm-card-2);
+  color: var(--adm-ink);
+}
+
+
+/* Sign-in and inquiry forms force white fields in globals.css; follow the theme instead. */
+body:has(.admin-shell) :is([data-auth], [data-inq]) {
+  --field-bg: #fdfdf8;
+  --field-text: var(--adm-ink);
+  --field-placeholder: rgba(20, 35, 27, 0.52);
+  --field-border: var(--adm-line-strong);
+  --field-caret: var(--adm-ink);
+}
+
+[data-theme='dark'] body:has(.admin-shell) :is([data-auth], [data-inq]) {
+  --field-bg: #101c15;
+  --field-placeholder: rgba(233, 240, 234, 0.55);
+}
+
+/* The paper grain greys the night green, so dark surfaces go without it. */
+[data-theme='dark'] body:has(.admin-shell) :is(.admin-app, .auth-card) {
+  background-image: none;
+}
+
+/* SearchField has its own clear button; hide the browser's second one. */
+.inq-toolbar__search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+body:has(.admin-shell) .overflow-menu__list {
+  background: var(--adm-card);
+  border-color: var(--adm-line);
+}

@@ -6,6 +6,7 @@ import {
   deviceBuckets,
   featureByResidentGroup,
   phaseBuckets,
+  problemBase,
   problemRanking,
   problemsByPhase,
   residentBuckets,
@@ -59,6 +60,13 @@ const FEATURE_PURPOSE: Record<string, string> = {
   F6: 'makes the same services usable with larger text, stronger contrast, and a screen reader',
   FN17: 'shows the usual number of days an approval takes, so residents know when to expect it',
   FN13: 'lets residents who find text hard to read listen to forms and notices instead',
+  FN5: 'moves construction permit and worker ID paperwork online',
+  FN6: 'shows which amenities are open and lets residents reserve them without a trip',
+  FN8: 'puts announcements, events, and assembly notices in one official place',
+  FN9: 'lets residents keep a paper copy of what they filed',
+  FN10: 'points out a missing or unreadable item before an HOA person reviews the form',
+  FN11: 'lets a trusted person act for a resident who cannot',
+  FN12: 'gives a set time for steps that still need the office',
 };
 
 /** Wording that fits the size of a share, so a minority is never described as the norm. */
@@ -91,7 +99,7 @@ export function buildEvidenceSummary(records: SampleRecord[]): EvidenceSummary {
   const residents = residentBuckets(records);
   const devices = deviceBuckets(records);
   const phoneShare = devices[0]?.pct ?? 0;
-  const ages = ageBuckets(records).filter((a) => a.label !== 'No answer');
+  const ages = ageBuckets(records).filter((a) => a.label !== 'Prefer not to say');
   const digital = digitalFeasibility(records);
   const features = scaleRows(records, FEATURE_ITEMS).filter((r) => r.n > 0).sort((a, b) => b.mean - a.mean);
   const readiness = scaleRows(records, READINESS_ITEMS).filter((r) => r.n > 0);
@@ -207,7 +215,7 @@ export function buildEvidenceSummary(records: SampleRecord[]): EvidenceSummary {
       title: 'The problems residents face',
       figures: [FIG.problems, FIG.heat],
       shows: `How many residents reported each kind of problem, and how the top problems are spread across phases.`,
-      proves: `${pct(any, n)}% reported at least one problem. The most common are ${list(top.map((p) => `${lowerFirst(p.label)} (${p.pct}%)`))}.${clusters.length ? ` Some are concentrated: ${list(clusters)}.` : ' No problem stands out in a single phase.'}`,
+      proves: `Of the ${problemBase(records).length} residents asked, ${pct(any, problemBase(records).length)}% reported at least one problem. The most common are ${list(top.map((p) => `${lowerFirst(p.label)} (${p.pct}%)`))}.${clusters.length ? ` Some are concentrated: ${list(clusters)}.` : ' No problem stands out in a single phase.'}`,
       meaning: `Residents bring a wide range of everyday problems to the HOA, many of them about services the HOA does not run itself, such as water or power. What the HOA controls is how those problems are received, recorded, and followed up.`,
       issue: `Today there is no structured way to do that. Reports share one inbox with routine requests, nothing marks which are urgent or recurring, and the board has no record to show which problems repeat. A problem that clusters in one phase can look like a one-off when it is not.`,
       plan: `Give residents one categorized channel to report problems, with a status they can follow. Let the HOA send notices to the phase affected, and give the board a view of recurring problems by category and phase. The system does not fix a water outage, but it makes sure the problem is recorded, routed to the right person, and not lost.${caveat(n)}`,

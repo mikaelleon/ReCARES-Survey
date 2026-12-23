@@ -10,6 +10,9 @@ import { ADVISER } from '@/survey/content';
 import '@/styles/notice.css';
 import '@/styles/stage.css';
 import '@/styles/hero.css';
+import '@/styles/stage-sky.css';
+import '@/styles/phone-sky.css';
+import '@/styles/sky-phases.css';
 
 const goals = [
   {

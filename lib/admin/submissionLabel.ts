@@ -12,7 +12,7 @@ export function withSubmissionNumbers(records: SampleRecord[]): SampleRecord[] {
   const numberById = new Map(ordered.map((record, index) => [record.id, index + 1]));
   return records.map((record) => ({
     ...record,
-    submissionNumber: numberById.get(record.id) ?? 0,
+    submissionNumber: (numberById.get(record.id) ?? 0) + (record.olderHidden ?? 0),
   }));
 }
 

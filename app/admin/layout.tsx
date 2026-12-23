@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { AdminAppShell } from '@/components/admin/AdminAppShell';
 import { FirestoreBlockedNotice } from '@/components/admin/FirestoreBlockedNotice';
 import { useAuth } from '@/lib/auth/AuthProvider';
 
@@ -34,7 +35,7 @@ function matchesPrefix(pathname: string, prefixes: string[]): boolean {
 
 /**
  * Admin chrome:
- * - Active app pages → AdminAppShell (sidebar only)
+ * - Active app pages → AdminAppShell (sidebar only), mounted here so it survives navigation
  * - Auth/gate pages → AuthPageShell (no top bar; theme toggle in page)
  */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -57,7 +58,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <FirestoreBlockedNotice message={firestoreError} />
         </div>
       ) : null}
-      {children}
+      {app ? (
+        <AdminAppShell fitViewport={matchesPrefix(pathname, ['/admin/dashboard'])}>
+          {children}
+        </AdminAppShell>
+      ) : (
+        children
+      )}
     </div>
   );
 }

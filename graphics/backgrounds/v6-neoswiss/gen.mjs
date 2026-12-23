@@ -1,34 +1,34 @@
 // Neo-Swiss take on the horizon background (graphics/backgrounds/v3b-horizon): same neighbourhood and
 // route, printed as two inks plus one yellow accent (a shade per theme), with grainy gradients. Stop numerals are placed
 // by components/home/StageScene.tsx, clear of the cards (its DISCS mirror SUNS here).
-// This is the landing page background: running this file writes horizon-light.svg, horizon-dark.svg
-// and grain.png into public/images/landing.
+// This is the landing page background: running this file writes horizon-front-light.svg,
+// horizon-front-dark.svg and grain.png into public/images/landing.
 // node graphics/backgrounds/v6-neoswiss/gen.mjs
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import zlib from 'zlib';
+import { streetMarkup } from '../../../lib/scene/street.ts';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const W = 5414, H = 844, BASE = 758;
+const STREET_SCALE = 1.35;
 const f = (n) => Math.round(n * 10) / 10;
 
-const LOBE_A = 'M0 0H266C413 0 532 119 532 266V532H266C119 532 0 413 0 266Z';
-const LOBE_B = 'M532 0V266C532 413 413 532 266 532H0V266C0 119 119 0 266 0Z';
 
 const THEMES = {
   light: {
     sky: [[0, '#E9E5D8'], [0.34, '#DEE0CC'], [0.66, '#A9CBB0'], [1, '#3F9871']],
-    far: '#4C9A75', near: '#123A29', tree: '#1F6B48', ground: '#0F2B1F', kerb: '#FFCB0A',
-    door: '#BFD6C2', lit: '#FFCB0A',
+    far: '#6FAE8A', mid: '#2F7D57', near: '#123A29', treeFar: '#5C9F7A', treeMid: '#1F6B48', tree: '#2B7A54', ground: '#0F2B1F', kerb: '#FFCB0A',
+    door: '#BFD6C2', lit: '#BFD6C2',
     sun: [[0, '#F6B900'], [0.48, '#FFD426'], [0.8, '#FFE886'], [1, '#FFE886', 0]],
     glow: '#FFE16B', glowOp: 0.55,
     route: '#14231B', routeOp: 0.7,
   },
   dark: {
     sky: [[0, '#0D1410'], [0.4, '#122019'], [0.72, '#1B3A2C'], [1, '#2E6247']],
-    far: '#224634', near: '#08110C', tree: '#10291C', ground: '#08110C', kerb: '#C9A43E',
-    door: '#1E3D2D', lit: '#E9C456',
+    far: '#24493A', mid: '#142D21', near: '#08110C', treeFar: '#1F4033', treeMid: '#10291C', tree: '#173527', ground: '#08110C', kerb: '#C9A43E',
+    door: '#E9C456', lit: '#E9C456',
     sun: [[0, '#EBCB68'], [0.45, '#BFA04A'], [0.78, '#6E6A35'], [1, '#6E6A35', 0]],
     glow: '#A8913C', glowOp: 0.3,
     route: '#EDE9DF', routeOp: 0.45,
@@ -36,15 +36,8 @@ const THEMES = {
 };
 
 // One focal disc per stop, in the part of that window no card covers: [x, y, r]
-const SUNS = [[390, 440, 188], [2590, 410, 92], [3800, 700, 128], [5284, 452, 118]];
-const ROUTE = [[-60, 640], [390, 440], [900, 640], [1250, 700], [1900, 706], [2300, 640], [2590, 410], [2900, 690], [3400, 718], [3800, 700], [4200, 690], [4750, 700], [5284, 452], [5480, 400]];
-
-const CARDS = [[789, 1269, 594], [1978, 2498, 666], [2706, 3580, 695], [4608, 5128, 657]];
-function fit(x, w, h) {
-  let max = Infinity;
-  for (const [l, r, bottom] of CARDS) if (x + w > l - 8 && x < r + 8) max = Math.min(max, BASE - bottom - 6);
-  return Math.min(1, max / h);
-}
+const SUNS = [[390, 440, 188], [2590, 410, 92], [3800, 500, 128], [5284, 452, 118]];
+const ROUTE = [[-60, 640], [390, 440], [900, 640], [1250, 700], [1900, 706], [2300, 640], [2590, 410], [2900, 690], [3400, 718], [3800, 500], [4200, 690], [4750, 700], [5284, 452], [5480, 400]];
 
 // Evenly spaced square dots along a Catmull-Rom route, growing toward the next disc.
 function route() {
@@ -68,71 +61,32 @@ function route() {
   return out.join('');
 }
 
-function house(x, w, h) {
-  const top = BASE - h, cx = x + w / 2, rise = w * 0.31, leg = w * 0.25;
-  const inTop = top + leg * 1.15, inEave = inTop + (cx - x - leg) * 0.62;
-  const door = `M${f(x + leg)} ${BASE}V${f(inEave)}L${f(cx)} ${f(inTop)}L${f(x + w - leg)} ${f(inEave)}V${BASE}Z`;
-  const shell = `M${f(x)} ${BASE}V${f(top + rise)}L${f(cx)} ${f(top)}L${f(x + w)} ${f(top + rise)}V${BASE}H${f(x + w - leg)}V${f(inEave)}L${f(cx)} ${f(inTop)}L${f(x + leg)} ${f(inEave)}V${BASE}Z`;
-  return { shell, door };
-}
-const gable = (x, w, h) => `M${x} ${BASE}V${f(BASE - h + w * 0.31)}L${f(x + w / 2)} ${f(BASE - h)}L${f(x + w)} ${f(BASE - h + w * 0.31)}V${BASE}Z`;
-
-const FAR = [
-  ['h', -20, 112, 112], ['c', 104, 54, 138], ['h', 236, 96, 92], ['c', 372, 66, 112], ['h', 560, 128, 138],
-  ['c', 708, 58, 164], ['h', 806, 104, 98], ['h', 980, 90, 84], ['c', 1096, 62, 120], ['h', 1232, 120, 116],
-  ['c', 1420, 56, 104], ['h', 1580, 104, 92], ['h', 1810, 118, 108], ['c', 1970, 60, 118], ['h', 2140, 96, 88],
-  ['h', 2330, 108, 104], ['c', 2486, 64, 152], ['h', 2566, 116, 124], ['c', 2790, 56, 96], ['h', 2930, 104, 88],
-  ['h', 3150, 92, 96], ['c', 3290, 60, 108], ['h', 3440, 112, 100], ['c', 3598, 62, 142], ['h', 3690, 108, 100],
-  ['h', 3900, 120, 130], ['c', 4048, 56, 106], ['h', 4170, 96, 72], ['h', 4430, 104, 90], ['c', 4560, 62, 128],
-  ['h', 4700, 116, 108], ['h', 4900, 98, 94], ['c', 5040, 58, 122], ['h', 5130, 120, 150], ['c', 5340, 66, 190],
-];
-const NEAR = [
-  ['h', 40, 92, 82], ['a', 152, 70, 34], ['h', 262, 116, 104], ['c', 402, 40, 82], ['h', 462, 84, 74],
-  ['b', 596, 96, 52], ['h', 704, 132, 128, 1], ['a', 862, 62, 30], ['h', 950, 88, 78], ['h', 1052, 72, 64],
-  ['c', 1160, 44, 96], ['h', 1296, 100, 86], ['b', 1446, 58, 28], ['h', 1620, 90, 76], ['a', 1752, 74, 36],
-  ['h', 1884, 112, 94, 1], ['c', 2048, 40, 80], ['h', 2224, 86, 74], ['b', 2392, 68, 34], ['h', 2476, 80, 70],
-  ['h', 2604, 126, 118, 1], ['a', 2752, 66, 30], ['h', 2870, 90, 74], ['c', 3040, 42, 76], ['h', 3206, 102, 84, 1],
-  ['b', 3368, 70, 30], ['h', 3520, 94, 82], ['a', 3636, 92, 48], ['h', 3752, 128, 122, 1], ['b', 3904, 66, 40],
-  ['h', 3990, 92, 82, 1], ['c', 4128, 40, 74], ['h', 4218, 76, 62, 1], ['h', 4374, 84, 68, 1], ['a', 4486, 80, 42],
-  ['h', 4596, 108, 94, 1], ['b', 4790, 70, 34], ['h', 4930, 96, 82, 1], ['a', 5076, 74, 38], ['h', 5180, 176, 196, 1],
-  ['c', 5376, 46, 110],
-];
-
-export function svg(theme) {
+// `front` leaves out the sky and the discs: the page draws those itself, so a sun can set behind the
+// houses (StageScene.tsx and styles/stage-sky.css, which repeat the sky and sun colours below).
+export function svg(theme, front = false) {
   const t = THEMES[theme], id = (n) => `ns-${theme}-${n}`;
   const stops = (list) => list.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a === undefined ? '' : ` stop-opacity="${a}"`}/>`).join('');
 
-  const far = FAR.map(([k, x, w0, h0]) => {
-    const z = fit(x, w0, h0), w = f(w0 * z), h = f(h0 * z);
-    return k === 'h' ? `<path d="${gable(x, w, h)}"/>` : `<rect x="${x}" y="${BASE - h}" width="${w}" height="${h + w}" rx="${w / 2}"/>`;
-  }).join('');
-
-  const near = NEAR.map(([k, x, a0, b0, lit]) => {
-    const z = k === 'h' || k === 'c' ? fit(x, a0, b0) : fit(x, a0, a0 + b0), a = f(a0 * z), b = f(b0 * z);
-    if (k === 'h') {
-      const { shell, door } = house(x, a, b);
-      return `<path d="${door}" fill="${lit ? t.lit : t.door}"/><path d="${shell}" fill="${t.near}"/>`;
-    }
-    if (k === 'c') return `<rect x="${x}" y="${BASE - b}" width="${a}" height="${b + a}" rx="${a / 2}" fill="${t.tree}"/>`;
-    const top = BASE - b - a;
-    return `<path d="M${f(x + a / 2 - 4)} ${f(top + a / 2)}h8V${BASE}h-8Z" fill="${t.near}"/><path transform="translate(${x} ${top}) scale(${(a / 532).toFixed(4)})" d="${k === 'a' ? LOBE_A : LOBE_B}" fill="${t.tree}"/>`;
-  }).join('');
+  // The shared street (lib/scene/street.ts), drawn at STREET_SCALE times its own size.
+  const rows = [['far', t.far, t.treeFar], ['mid', t.mid, t.treeMid], ['near', t.near, t.tree]];
+  const css = rows.map(([r, body, tree]) => `.s-row--${r} .s-body{fill:${body}}.s-row--${r} .s-tree{fill:${tree}}`).join('')
+    + `.s-glass{fill:${t.door}}.s-lit{fill:${t.lit}}`;
+  const street = streetMarkup(-20, W / STREET_SCALE + 20, BASE / STREET_SCALE);
 
   const suns = SUNS.map(([x, y, r]) =>
     `<circle cx="${x}" cy="${y}" r="${f(r * 2.3)}" fill="url(#${id('glow')})"/><circle class="sun" cx="${x}" cy="${y}" r="${r}" fill="url(#${id('sun')})"/>`).join('');
 
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="xMinYMax slice">
-<defs>
+${front ? '' : `<defs>
 <linearGradient id="${id('sky')}" x1="0" y1="0" x2="0" y2="${BASE}" gradientUnits="userSpaceOnUse">${stops(t.sky)}</linearGradient>
 <linearGradient id="${id('sun')}" x1="0" y1="0" x2="0" y2="1">${stops(t.sun)}</linearGradient>
 <radialGradient id="${id('glow')}">${stops([[0, t.glow, t.glowOp], [0.45, t.glow, t.glowOp * 0.55], [1, t.glow, 0]])}</radialGradient>
-</defs>
-<rect width="${W}" height="${H}" fill="url(#${id('sky')})"/>
-${suns}
+</defs>`}
+${front ? '' : `<rect width="${W}" height="${H}" fill="url(#${id('sky')})"/>\n${suns}`}
 <g fill="${t.route}" opacity="${t.routeOp}">${route()}</g>
-<g fill="${t.far}">${far}</g>
-${near}
+<style>${css}</style>
+<g transform="scale(${STREET_SCALE})">${street}</g>
 <rect y="${BASE}" width="${W}" height="${H - BASE}" fill="${t.ground}"/>
 <rect y="${BASE}" width="${W}" height="4" fill="${t.kerb}"/>
 </svg>
@@ -168,9 +122,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = path.join(HERE, '../../../public/images/landing');
   for (const theme of Object.keys(THEMES)) {
     // A background image needs its own size, not the 100% the preview inlines.
-    const art = svg(theme).replace('width="100%" height="100%" preserveAspectRatio="xMinYMax slice"', `width="${W}" height="${H}"`);
-    fs.writeFileSync(path.join(out, `horizon-${theme}.svg`), art);
+    const art = svg(theme, true).replace('width="100%" height="100%" preserveAspectRatio="xMinYMax slice"', `width="${W}" height="${H}"`);
+    fs.writeFileSync(path.join(out, `horizon-front-${theme}.svg`), art);
   }
   fs.writeFileSync(path.join(out, 'grain.png'), grain());
-  console.log('wrote horizon-light.svg, horizon-dark.svg, grain.png to public/images/landing');
+  console.log('wrote horizon-front-light.svg, horizon-front-dark.svg, grain.png to public/images/landing');
 }

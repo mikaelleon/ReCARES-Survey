@@ -136,16 +136,11 @@ export function FieldCodeHint({
 /** Plain-language copy for bare survey codes shown on the Dashboard. */
 export const FIELD_CODE_HELP = {
   s1s3:
-    'Average of: “The HOA office hours make it hard for me to do my transactions,” “I have to visit the HOA office in person even for simple matters,” and “I receive a response to my concerns within a reasonable time.”',
+    'Average of three questions about HOA service: how easy the office hours make transactions, how often an office visit is needed, and how fast concerns get a response. Scored so higher means better, including older versions that asked these as agreement statements.',
   f1f6:
-    'Likelihood scores for six proposed website features (visitor pre-registration, street/event permits, tenant/owner forms, ID photo registration, request tracking, and accessibility options). “99” / not-shown answers are excluded from the average.',
-  c1: '“In the past 12 months, which describes you?” — requested a street/event closure, was affected by one, both, or neither.',
-  c2c3:
-    'C2: “The process of getting a street or event closure permit is clear.” C3: “Notices about street closures and rerouting reach me in time.” Asked only when C1 is Requested, Affected, or Both.',
-  r1: '“I am comfortable uploading a photo of my valid ID.”',
-  r2: '“I trust that only authorized HOA personnel would see my ID.”',
+    'Average score, 1 to 5, for each proposed website feature. The current survey asks how important each one is; earlier versions asked how likely you are to use it. Unanswered and “I do not understand” are left out.',
   iv1: '“Would you be open to being contacted for a possible follow-up interview?”',
-  a4: 'Screening question: “Do you or another member of your household have a disability or mobility limitation?” This count is Yes answers only — not the same as the Accessibility Needs path.',
-  p4: 'Optional: “Typical wait at the gate”, picked from time ranges. The average is estimated from the middle of each range.',
-  ac1: 'Accessibility needs checklist shown only after A4 = Yes (disability or mobility limitation in the household).',
+  a4: 'Current wording: “Right now, does anyone in your household, including you, have a disability or a condition that limits movement?” Earlier versions worded it a little differently. Only Yes answers are counted.',
+  p4: 'How long a typical wait at the gate takes, picked from time ranges. The average is estimated from the middle of each range.',
+  ac1: 'Checklist of accessibility needs, asked when the household reports a disability or limitation. Version 1 also asked residents aged 55 or older.',
 } as const;

@@ -27,15 +27,20 @@ export interface PageHelp {
 
 export const PAGE_HELP: Record<string, PageHelp> = {
   'admin-analytics-title': {
-    title: 'Data Analytics',
+    title: 'Data analytics',
     tip: 'Charts that compare, rank, and track survey answers over time and across groups.',
     purpose:
-      'Data Analytics goes deeper than the Dashboard. It shows how answers change over time, how strongly residents want each feature, and where problems cluster, so you can spot patterns to follow up on.',
+      'Data analytics goes deeper than the Dashboard. It shows how answers change over time, how strongly residents want each feature, and where problems cluster, so you can spot patterns to follow up on.',
     items: [
       {
         name: 'Filters',
         what: 'Narrow every chart by date range, phase, or resident type.',
         why: 'Lets you compare groups, for example whether tenants want different features than homeowners.',
+      },
+      {
+        name: 'Section tabs',
+        what: 'Switch between Overview, All questions, Interpretation, Features, Access and readiness, Problems, and Respondents.',
+        why: 'Each section answers one kind of question, so you only see what you need.',
       },
       {
         name: 'Rating bars',
@@ -124,9 +129,14 @@ export const PAGE_HELP: Record<string, PageHelp> = {
         why: 'Lets you read a full story, check an odd answer, or confirm a response looks right.',
       },
       {
-        name: 'Search & filters',
-        what: 'Opens search, phase, branch (tenant or homeowner) and sort. A badge shows how many filters are on, and Clear removes them.',
+        name: 'Search and filters',
+        what: 'The bar above the results holds search, phase, resident type, sort and date range. Clear filters resets them.',
         why: 'Narrows everything on the page to the group you care about, for example only Phase 3 tenants.',
+      },
+      {
+        name: 'List tab',
+        what: 'Lists every matching response. Tick several to act on them together.',
+        why: 'Quickest way to scan submissions or tidy up test entries.',
       },
       {
         name: 'Date range',
@@ -140,7 +150,7 @@ export const PAGE_HELP: Record<string, PageHelp> = {
       },
       {
         name: 'Deleting a response',
-        what: 'Available from the menu on the Individual tab. It always asks you to confirm first.',
+        what: 'Available from the menu on the Individual tab, or for several at once on the List tab. It always asks you to confirm first.',
         why: 'For removing a mistaken or test response. It cannot be undone once the live data is changed.',
       },
     ],
@@ -159,12 +169,12 @@ export const PAGE_HELP: Record<string, PageHelp> = {
     items: [
       {
         name: 'The three columns',
-        what: 'Not Yet Contacted, Pending Confirmation, and Confirmed. Each resident is a card that moves along as you make progress.',
+        what: 'Not contacted, Pending, and Confirmed. Each resident moves along as you make progress.',
         why: 'You can see at a glance who still needs a message, who has not replied, and who is booked.',
       },
       {
-        name: 'Mark Contacted',
-        what: 'Moves a card forward after you have reached out to that resident.',
+        name: 'Mark contacted and Mark confirmed',
+        what: 'Moves a resident forward after you have reached out, then once they agree on a time.',
         why: 'Keeps the board honest so teammates do not contact the same person twice.',
       },
       {
@@ -190,10 +200,10 @@ export const PAGE_HELP: Record<string, PageHelp> = {
   },
 
   'finding-notes-title': {
-    title: 'Findings Log',
+    title: 'Findings log',
     tip: 'Analysis notes linked to Responses questions. Advisers can read; only authors (and superadmins) can edit.',
     purpose:
-      'The Findings Log is the team’s shared notebook for what the data shows. Each note is tied to a survey question, so your observations stay connected to the evidence behind them.',
+      'The Findings log is the team’s shared notebook for what the data shows. Each note is tied to a survey question, so your observations stay connected to the evidence behind them.',
     items: [
       {
         name: 'Writing a note',
@@ -219,7 +229,7 @@ export const PAGE_HELP: Record<string, PageHelp> = {
     goodToKnow: [
       'Proponents and Superadmins can create and edit their own notes.',
       'Advisers can read notes but cannot change them.',
-      'If you cannot open this page, a Superadmin needs to turn on the Findings Log for your account.',
+      'If you cannot open this page, a Superadmin needs to turn on the Findings log for your account.',
     ],
   },
 
@@ -251,7 +261,7 @@ export const PAGE_HELP: Record<string, PageHelp> = {
       },
       {
         name: 'Inbox filters',
-        what: 'Narrow the list by status, such as open, addressed, or resolved.',
+        what: 'Narrow the list by status or severity, or turn on Mine to see only your own threads.',
         why: 'Lets you focus on what is waiting for you.',
       },
     ],
@@ -284,7 +294,7 @@ export const PAGE_HELP: Record<string, PageHelp> = {
       },
       {
         name: 'Search, filter and layout',
-        what: 'Search by name or message, filter by status, and switch between card, compact and list layouts.',
+        what: 'Search by name or message, filter by status, sort, and switch between table, comfortable, compact and list layouts.',
         why: 'Helps you handle a long inbox in the way that suits you.',
       },
     ],
@@ -317,7 +327,7 @@ export const PAGE_HELP: Record<string, PageHelp> = {
       },
       {
         name: 'Page permissions',
-        what: 'Switches decide which pages a person can use, such as Findings Log or Interview Invites.',
+        what: 'Switches decide which pages a person can use, such as Findings log or Interview Invites.',
         why: 'Lets you share only what each person needs.',
       },
       {
@@ -328,95 +338,52 @@ export const PAGE_HELP: Record<string, PageHelp> = {
     ],
     goodToKnow: [
       'Only Proponents and Superadmins can open this page. Approving, changing roles and removing people is for Superadmins.',
-      'The board groups people by stage: invited, pending, active, and removed.',
+      'The counts at the top group people by stage: active, invited, pending approval, and removed.',
     ],
   },
 
   'survey-control-title': {
     title: 'Survey control',
-    tip: 'Decide when residents can take the survey, and what they see when they can’t. Changes apply as soon as you save.',
+    tip: 'Open, pause or close the survey, and set what residents see when they can’t take it.',
     purpose:
       'Survey control is the on and off switch for the resident survey. You decide whether people can answer right now, for how long, and what message they see otherwise.',
     items: [
       {
-        name: 'Survey window',
-        what: 'Choose Open, Paused, or Closed.',
+        name: 'Open, pause and close',
+        what: 'The buttons on the status card change the survey at once. Pausing and closing ask you to confirm first.',
         why: 'Open lets residents answer. Pause is a temporary stop, for example to fix a question. Close ends data collection.',
       },
       {
         name: 'Schedule (optional)',
-        what: 'Pick a date and time for the survey to open and close by itself.',
+        what: 'Pick a date and time for the survey to open and close by itself, then press Save changes.',
         why: 'Lets you plan collection ahead without having to be online at the right moment.',
       },
       {
-        name: 'Survey version',
-        what: 'Chooses which published set of questions residents see.',
-        why: 'Lets you switch to an updated question set while keeping earlier responses tied to the version they answered.',
-      },
-      {
         name: 'Message to residents',
-        what: 'Write what people see when the survey is not open. Ready-made templates are available.',
+        what: 'Write what people see when the survey is not open, or insert a template, then press Save changes.',
         why: 'A clear, friendly message avoids confusion and tells residents what to do next.',
       },
       {
-        name: 'Progress cards and history',
-        what: 'Show time left in the window, total responses toward the target, and a list of recent changes.',
-        why: 'Helps you track collection and see who changed what.',
+        name: 'Question set',
+        what: 'Chooses which published set of questions residents answer. It applies when you press Save changes.',
+        why: 'Lets you switch to an updated set while earlier responses stay labelled with the set they answered.',
       },
       {
-        name: 'Reset',
-        what: 'Returns the survey to open with the default version, after you confirm.',
+        name: 'Preview, responses and history',
+        what: 'Shows what residents will see, how many responses have come in, and a list of recent changes.',
+        why: 'Helps you check a change before and after you make it, and see who changed what.',
+      },
+      {
+        name: 'Reset all settings',
+        what: 'Returns the survey to open with the built-in questions and no schedule, after you confirm.',
         why: 'A quick way back to a known, working setup.',
       },
     ],
     goodToKnow: [
       'Only Superadmins can change these settings.',
-      'Changes apply as soon as you save, and residents notice them straight away.',
-      'Use the preview link to see exactly what residents see.',
+      'Open, pause and close apply at once. Schedule, message and question set wait for Save changes.',
+      'View live survey shows exactly what residents see now.',
     ],
   },
 
-  'survey-builder-heading': {
-    title: 'Survey builder',
-    tip: 'Edit the survey questions and who sees which question, without touching code.',
-    purpose:
-      'The Survey builder is where you shape the survey: its questions, their order, and the rules that decide who sees what. You work on a safe copy called a draft, then publish it when you are happy.',
-    items: [
-      {
-        name: 'Versions',
-        what: 'Pick which version you are looking at. Published versions are frozen. Choose Edit as draft to make a copy you can change.',
-        why: 'Answers stay tied to the exact questions residents saw, so your data is never muddled by later edits.',
-      },
-      {
-        name: 'Questions and steps',
-        what: 'Questions are grouped into steps, like pages of the survey. You can add, edit, reorder and delete them, and switch between Comfortable, Compact, List and Table layouts.',
-        why: 'Gives you full control of what residents are asked and in what order.',
-      },
-      {
-        name: 'Branching rules',
-        what: 'In the side panel, set when a question is shown, for example only if an earlier answer was “Tenant”. Rules can combine with “all of these” or “any of these”.',
-        why: 'Residents only see questions that apply to them, which keeps the survey short and relevant.',
-      },
-      {
-        name: 'Problems and warnings',
-        what: 'A checker lists mistakes, such as a rule pointing at a missing question. Selecting one jumps to it.',
-        why: 'Catches errors before residents ever see them.',
-      },
-      {
-        name: 'Preview',
-        what: 'Opens the survey as a resident would see it.',
-        why: 'Lets you test the questions and branching safely.',
-      },
-      {
-        name: 'Save and Publish',
-        what: 'Save keeps your draft. Publish makes it the live survey and archives the old one.',
-        why: 'You can work slowly on a draft, and residents only see changes when you decide.',
-      },
-    ],
-    goodToKnow: [
-      'Only Proponents and Superadmins can use the builder. Publishing is blocked while problems remain.',
-      'Some core questions have locked codes, because the Dashboard reads them.',
-      'Deleting a question or a draft asks you to confirm first.',
-    ],
-  },
 };

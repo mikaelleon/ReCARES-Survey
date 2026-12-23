@@ -2,14 +2,17 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { collection, onSnapshot, type Timestamp } from 'firebase/firestore';
 import { UserMinus, UserPlus, UserRoundPen, UserRoundSearch } from 'lucide-react';
 import {
   buildAdminActivityFeed,
   type AdminActivityItem,
   type AdminActivityKind,
 } from '@/lib/admin/recentActivity';
-import { listAdminsByStatus } from '@/lib/firebase/adminManage';
+import type { AdminProfile } from '@/lib/admin/access';
+import { getFirestoreDb } from '@/lib/firebase/config';
 import { useAuth } from '@/lib/auth/AuthProvider';
+import { Button, DelayedLoading } from '@/components/admin/ui';
 import { TableSkeleton } from '@/components/ui/Skeleton';
 
 function formatRelative(ms: number, now = Date.now()): string {
@@ -41,43 +44,57 @@ function ActivityIcon({ kind }: { kind: AdminActivityKind }) {
   return <UserPlus {...props} />;
 }
 
+/** Admin docs as the feed reads them, skipping bootstrap docs replaced by a signed-in one. */
+function toMembers(docs: { id: string; data: () => Record<string, unknown> }[]) {
+  const text = (value: unknown) => (typeof value === 'string' ? value : '');
+  const time = (value: unknown) => (value as Timestamp | null | undefined) ?? null;
+  const superseded = new Set(docs.map((d) => text(d.data().linkedFromDocumentId)).filter(Boolean));
+  return docs
+    .filter((d) => !superseded.has(d.id))
+    .map((d) => {
+      const data = d.data();
+      return {
+        uid: d.id,
+        email: text(data.email),
+        fullName: text(data.fullName),
+        status: data.status as AdminProfile['status'],
+        createdAt: time(data.createdAt),
+        approvedAt: time(data.approvedAt),
+        updatedAt: time(data.updatedAt),
+        removedAt: time(data.removedAt),
+      } as AdminProfile & { uid: string };
+    })
+    .filter((row) => ['pending', 'active', 'removed'].includes(row.status));
+}
+
 /**
  * Superadmin rail card — account lifecycle events from admins collection.
  */
 export function RecentActivityCard({ limit = 5 }: { limit?: number }) {
   const { isSuperadmin } = useAuth();
-  const [items, setItems] = useState<AdminActivityItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  // null until the first answer; the saved copy arrives at once, server changes follow.
+  const [items, setItems] = useState<AdminActivityItem[] | null>(null);
   const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    if (!isSuperadmin) {
-      setLoading(false);
+    if (!isSuperadmin) return;
+    const db = getFirestoreDb();
+    if (!db) {
+      setError(true);
       return;
     }
-    let cancelled = false;
-    setLoading(true);
     setError(false);
-    void Promise.all([
-      listAdminsByStatus('pending'),
-      listAdminsByStatus('active'),
-      listAdminsByStatus('removed'),
-    ])
-      .then(([pending, active, removed]) => {
-        if (cancelled) return;
-        setItems(buildAdminActivityFeed([...pending, ...active, ...removed], limit));
-        setLoading(false);
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setError(true);
-        setItems([]);
-        setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [isSuperadmin, limit]);
+    return onSnapshot(
+      collection(db, 'admins'),
+      { includeMetadataChanges: true },
+      (snap) => {
+        if (snap.empty && snap.metadata.fromCache) return;
+        setItems(buildAdminActivityFeed(toMembers(snap.docs), limit));
+      },
+      () => setError(true),
+    );
+  }, [isSuperadmin, limit, attempt]);
 
   if (!isSuperadmin) return null;
 
@@ -85,17 +102,26 @@ export function RecentActivityCard({ limit = 5 }: { limit?: number }) {
     <article className="dash-activity" aria-labelledby="dash-activity-title">
       <header className="dash-activity__head">
         <h2 id="dash-activity-title" className="dash-activity__title">
-          Recent Activity
+          Recent activity
         </h2>
         <Link href="/admin/members/" className="dash-activity__link">
-          Members →
+          View members →
         </Link>
       </header>
 
-      {loading ? (
-        <TableSkeleton rows={4} />
-      ) : error ? (
-        <p className="dash-activity__empty">Could not load account activity.</p>
+      {error ? (
+        <div className="dash-activity__empty" role="alert">
+          <p>Could not load account activity.</p>
+          <Button variant="secondary" size="sm" onClick={() => setAttempt((n) => n + 1)}>
+            Try again
+          </Button>
+        </div>
+      ) : items === null ? (
+        <DelayedLoading
+          loading
+          skeleton={<TableSkeleton rows={4} />}
+          onRetry={() => setAttempt((n) => n + 1)}
+        />
       ) : items.length === 0 ? (
         <p className="dash-activity__empty">No account activity yet.</p>
       ) : (

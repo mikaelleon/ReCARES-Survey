@@ -8,6 +8,7 @@ import {
   featureByResidentGroup,
   interviewShare,
   phaseBuckets,
+  problemBase,
   problemRanking,
   problemsByPhase,
   residentBuckets,
@@ -83,7 +84,7 @@ export function buildInterpretation(records: SampleRecord[], periodLabel: string
   const problems = problemRanking(records).filter((p) => p.count > 0);
   const residents = residentBuckets(records);
   const phases = phaseBuckets(records);
-  const ages = ageBuckets(records).filter((a) => a.label !== 'No answer');
+  const ages = ageBuckets(records).filter((a) => a.label !== 'Prefer not to say');
   const compare = featureByResidentGroup(records);
   const interview = interviewShare(records);
 
@@ -111,7 +112,7 @@ export function buildInterpretation(records: SampleRecord[], periodLabel: string
   }
   if (topProblem) {
     summary.push(
-      `${topProblem.label} is the problem residents report most often (${topProblem.pct}% of respondents), followed by ${problems.slice(1, 3).map((p) => `${lowerFirst(p.label)} (${p.pct}%)`).join(' and ') || 'no other group in particular'}.`,
+      `${topProblem.label} is the problem residents report most often (${topProblem.pct}% of those asked), followed by ${problems.slice(1, 3).map((p) => `${lowerFirst(p.label)} (${p.pct}%)`).join(' and ') || 'no other group in particular'}.`,
     );
   }
   const readyHigh = digital.pct >= 70;
@@ -251,7 +252,7 @@ export function buildInterpretation(records: SampleRecord[], periodLabel: string
       );
     }
     const anyProblem = records.filter((r) => ((r.answers?.O1 as string[] | undefined) ?? []).some((id) => id !== 'none_of_these' && id !== 'other')).length;
-    prob.push(`${pct(anyProblem, n)}% of respondents reported at least one problem in the open problem discovery question.`);
+    prob.push(`${pct(anyProblem, problemBase(records).length)}% of those asked reported at least one problem in the open problem discovery question.`);
   } else {
     prob.push('No problem areas have been reported in this view yet.');
   }

@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { Copy, X } from 'lucide-react';
+import { Button, IconButton } from '@/components/admin/ui';
 import { useState, type ReactNode } from 'react';
 import { AccessibilityNeedsRows } from '@/components/admin/charts/AccessibilityNeedsRows';
 import { HorizontalBars } from '@/components/admin/charts/HorizontalBars';
@@ -71,26 +71,23 @@ export function ExtendedWidgetCard({
           {body.hint ? <p className="gf-card__meta">{body.hint}</p> : null}
         </div>
         <div className="gf-card__head-actions">
-          <button
-            type="button"
+          <Button
+            variant="quiet"
+            size="sm"
             className="gf-card__copy"
+            icon={<Copy size={16} aria-hidden="true" />}
             onClick={() => void handleCopy()}
             aria-label={`Copy chart for ${title}`}
-            title={copied ? 'Copied' : 'Copy chart'}
           >
-            <Copy size={16} strokeWidth={2.2} aria-hidden="true" />
-            <span className="gf-card__copy-label">{copied ? 'Copied' : 'Copy chart'}</span>
-          </button>
+            {copied ? 'Copied' : 'Copy chart'}
+          </Button>
           {onRemove ? (
-            <button
-              type="button"
+            <IconButton
               className="gf-card__remove"
+              label={`Remove ${title} from Summary`}
+              icon={<X size={16} aria-hidden="true" />}
               onClick={onRemove}
-              aria-label={`Remove ${title} from Summary`}
-              title="Remove from Summary"
-            >
-              <X size={16} strokeWidth={2.2} aria-hidden="true" />
-            </button>
+            />
           ) : null}
         </div>
       </header>
@@ -289,9 +286,9 @@ function renderBody(
             <div className="ext-stat__value">{iv.yes}</div>
             <p className="ext-stat__label">Respondents opted into a follow-up interview</p>
             <p className="ext-stat__note">IV1 = Yes · {iv.total} in current filter</p>
-            <Link href="/admin/interviews/" className="ext-stat__link">
-              View Interview Invites
-            </Link>
+            <Button variant="secondary" size="sm" href="/admin/interviews/">
+              View interview invites
+            </Button>
           </div>
         ),
       };
@@ -304,7 +301,6 @@ function renderBody(
             ? [`Completion: ${h.completionPct}%`]
             : []),
           ...h.deviceBuckets.map((b) => `Device ${b.label}: ${b.count} (${b.pct}%)`),
-          ...h.languageBuckets.map((b) => `Language ${b.label}: ${b.count} (${b.pct}%)`),
         ].join('\n'),
         node: (
           <div className="ext-health">
@@ -316,8 +312,6 @@ function renderBody(
             ) : null}
             <h4 className="ext-health__sub">Device class</h4>
             <HorizontalBars buckets={h.deviceBuckets} wrapLabels />
-            <h4 className="ext-health__sub">Language</h4>
-            <HorizontalBars buckets={h.languageBuckets} wrapLabels />
           </div>
         ),
       };

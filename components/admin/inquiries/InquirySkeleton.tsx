@@ -6,11 +6,9 @@ export function InquirySkeleton({ mode }: { mode: InquiryViewMode }) {
   const cardLike = mode === 'comfortable' || mode === 'compact';
   const count = cardLike ? 6 : 5;
   return (
-    <div aria-busy="true" role="status">
-      <span className="visually-hidden">Loading inquiries…</span>
+    <div aria-hidden="true">
       <div
         className={cardLike ? `inq-cards inq-cards--${mode}` : 'inq-list inq-list--skel'}
-        aria-hidden="true"
       >
         {Array.from({ length: count }, (_, i) =>
           cardLike ? (

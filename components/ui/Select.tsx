@@ -1,13 +1,18 @@
 'use client';
 
-import { useId, type ChangeEventHandler, type CSSProperties } from 'react';
+import { useId, type ChangeEventHandler } from 'react';
+
+export type SelectOption = string | { value: string; label: string; disabled?: boolean };
 
 export interface SelectProps {
   label?: string;
-  options?: string[];
+  /** Keep the label for screen readers only (toolbars). */
+  hideLabel?: boolean;
+  options?: SelectOption[];
   value?: string;
   onChange?: ChangeEventHandler<HTMLSelectElement>;
-  placeholder?: string;
+  /** Pass null when there is always a value. */
+  placeholder?: string | null;
   required?: boolean;
   error?: string | null;
   helperText?: string | null;
@@ -17,6 +22,7 @@ export interface SelectProps {
 
 export function Select({
   label,
+  hideLabel = false,
   options = [],
   value,
   onChange,
@@ -31,81 +37,52 @@ export function Select({
   const selectId = id ?? autoId;
   const errorId = `${selectId}-error`;
   const helperId = `${selectId}-helper`;
-
-  const wrapperStyle: CSSProperties = {
-    fontFamily: 'var(--font-sans)',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 6,
-    width: '100%',
-  };
-
-  const labelStyle: CSSProperties = {
-    fontSize: 'var(--text-label-size)',
-    fontWeight: 'var(--text-label-weight)',
-    color: 'var(--text-body)',
-    display: 'flex',
-    gap: 4,
-  };
-
-  const selectStyle: CSSProperties = {
-    fontFamily: 'var(--font-sans)',
-    fontSize: 'var(--text-body-size)',
-    color: 'var(--field-text)',
-    background: 'var(--field-bg)',
-    caretColor: 'var(--field-caret)',
-    border: error ? '1px solid var(--error-red)' : '1px solid var(--field-border)',
-    borderRadius: 'var(--radius-sm)',
-    height: 40,
-    padding: '0 12px',
-    outline: 'none',
-    boxSizing: 'border-box',
-    width: '100%',
-    appearance: 'none',
-    cursor: 'pointer',
-  };
-
   const describedBy = [helperText ? helperId : null, error ? errorId : null]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <div style={wrapperStyle}>
-      {label && (
-        <label htmlFor={selectId} style={labelStyle}>
+    <div className="field">
+      {label ? (
+        <label htmlFor={selectId} className={hideLabel ? 'visually-hidden' : 'field__label'}>
           {label}
-          {required && (
-            <span style={{ color: 'var(--status-error)' }} aria-label="required">
+          {required ? (
+            <span className="field__req" aria-label="required">
               *
             </span>
-          )}
+          ) : null}
         </label>
-      )}
+      ) : null}
       {helperText ? (
-        <span id={helperId} style={{ fontSize: 14, lineHeight: 1.5, color: 'var(--text-caption)' }}>
+        <span id={helperId} className="field__help">
           {helperText}
         </span>
       ) : null}
       <select
         id={selectId}
+        className="adm-select"
         value={value}
         onChange={onChange}
         disabled={disabled}
-        style={{ ...selectStyle, opacity: disabled ? 0.65 : 1, cursor: disabled ? 'not-allowed' : 'pointer' }}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
       >
-        <option value="" disabled hidden>
-          {placeholder}
-        </option>
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
+        {placeholder !== null ? (
+          <option value="" disabled hidden>
+            {placeholder}
           </option>
-        ))}
+        ) : null}
+        {options.map((option) => {
+          const o = typeof option === 'string' ? { value: option, label: option } : option;
+          return (
+            <option key={o.value} value={o.value} disabled={'disabled' in o ? o.disabled : undefined}>
+              {o.label}
+            </option>
+          );
+        })}
       </select>
       {error ? (
-        <span id={errorId} role="alert" style={{ fontSize: 14, color: 'var(--status-error)' }}>
+        <span id={errorId} role="alert" className="field__error">
           {error}
         </span>
       ) : null}

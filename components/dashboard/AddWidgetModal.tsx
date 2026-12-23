@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useState } from 'react';
 import { Activity, BarChart3, Gauge, PieChart, X } from 'lucide-react';
 import { AdminOverlayPortal } from '@/components/admin/AdminOverlayPortal';
-import { Button } from '@/components/ui/Button';
+import { Button, IconButton } from '@/components/admin/ui';
+import { useDrawerFocus } from '@/components/admin/useDrawerFocus';
 import {
   SUMMARY_WIDGET_CATALOG,
   type SummaryWidgetMeta,
@@ -31,23 +32,9 @@ export function AddWidgetModal({
   onClose: () => void;
   onToggle: (id: string) => void;
 }) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
-
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [open]);
+  // Focus moves in and stays in, Escape closes, focus returns to the opener.
+  const [panel, setPanel] = useState<HTMLDivElement | null>(null);
+  useDrawerFocus(open, panel, onClose);
 
   if (!open) return null;
 
@@ -56,8 +43,9 @@ export function AddWidgetModal({
   return (
     <AdminOverlayPortal>
       <div className="widget-modal-root" role="presentation">
-        <button type="button" className="widget-modal__backdrop" aria-label="Close" onClick={onClose} />
+        <div className="widget-modal__backdrop" aria-hidden="true" onClick={onClose} />
         <div
+          ref={setPanel}
           className="widget-modal"
           role="dialog"
           aria-modal="true"
@@ -66,15 +54,17 @@ export function AddWidgetModal({
           <header className="widget-modal__head">
             <div>
               <h2 id="widget-modal-title" className="widget-modal__title">
-                Add widget
+                Add widgets
               </h2>
               <p className="widget-modal__lead">
                 Pin charts to your Summary view. Choices save to your admin profile only.
               </p>
             </div>
-            <button type="button" className="widget-modal__close" onClick={onClose} aria-label="Close">
-              <X size={20} strokeWidth={2.2} aria-hidden="true" />
-            </button>
+            <IconButton
+              label="Close"
+              icon={<X size={20} strokeWidth={2.2} aria-hidden="true" />}
+              onClick={onClose}
+            />
           </header>
           <ul className="widget-modal__grid">
             {SUMMARY_WIDGET_CATALOG.map((item) => (
@@ -110,10 +100,15 @@ function WidgetPickCard({
       <div className="widget-pick__body">
         <h3 className="widget-pick__title">{item.title}</h3>
         <p className="widget-pick__desc">{item.description}</p>
-        <span className="widget-pick__tag">#{item.tag}</span>
+        <span className="widget-pick__tag">{item.tag}</span>
       </div>
-      <Button variant={selected ? 'secondary' : 'primary'} size="sm" onClick={onToggle}>
-        {selected ? 'Remove' : 'Select'}
+      <Button
+        variant={selected ? 'secondary' : 'primary'}
+        size="sm"
+        onClick={onToggle}
+        aria-label={`${selected ? 'Remove' : 'Add'} ${item.title}`}
+      >
+        {selected ? 'Remove' : 'Add'}
       </Button>
     </li>
   );

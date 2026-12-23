@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Copy, X } from 'lucide-react';
+import { Button, IconButton } from '@/components/admin/ui';
 import { HorizontalBars } from '@/components/admin/charts/HorizontalBars';
 import { PieChart } from '@/components/admin/charts/PieChart';
 import type { CountBucket } from '@/lib/admin/analytics';
@@ -68,26 +69,23 @@ export function QuestionChartCard({
           <h3 className="gf-card__title">{title}</h3>
         </div>
         <div className="gf-card__head-actions">
-          <button
-            type="button"
+          <Button
+            variant="quiet"
+            size="sm"
             className="gf-card__copy"
+            icon={<Copy size={16} aria-hidden="true" />}
             onClick={() => void handleCopy()}
             aria-label={`Copy chart for ${title}`}
-            title={copied ? 'Copied' : 'Copy chart'}
           >
-            <Copy size={16} strokeWidth={2.2} aria-hidden="true" />
-            <span className="gf-card__copy-label">{copied ? 'Copied' : 'Copy chart'}</span>
-          </button>
+            {copied ? 'Copied' : 'Copy chart'}
+          </Button>
           {onRemove ? (
-            <button
-              type="button"
+            <IconButton
               className="gf-card__remove"
+              label={`Remove ${title} from Summary`}
+              icon={<X size={16} aria-hidden="true" />}
               onClick={onRemove}
-              aria-label={`Remove ${title} from Summary`}
-              title="Remove from Summary"
-            >
-              <X size={16} strokeWidth={2.2} aria-hidden="true" />
-            </button>
+            />
           ) : null}
         </div>
       </header>

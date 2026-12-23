@@ -17,8 +17,9 @@
     textarea,
     input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color'])
   ) {
-  border-radius: 8px;
-  font-size: 14px;
+  border-radius: var(--adm-radius-field, 10px);
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 /* Phones get 16px so focusing a field never zooms the page */
@@ -33,35 +34,27 @@
 }
 
 /* ── Segmented controls: 8px outside, 6px inside, 36px buttons ───────────────────────── */
-.admin-app.admin-app :is(.ws-seg, .members-view, .view-switcher, .dash-view-toggle, .an-seg) {
+.admin-app.admin-app :is(.ws-seg, .members-view, .view-switcher) {
   border-radius: 8px;
 }
 
 .admin-app.admin-app .admin-app__main :is(
     .view-switcher__btn,
-    .dash-view-toggle__btn,
     .members-view__btn,
-    .ws-seg button,
-    .an-seg button
-  ) {
+    .ws-seg button) {
   border-radius: 6px;
   min-height: 36px;
 }
 
 /* ── Small utility buttons: one 36px size, never 32 or 34 ────────────────────────────── */
-.admin-app.admin-app .admin-app__main :is(.date-range__preset, .gf-card__copy, .gf-card__remove) {
+.admin-app.admin-app .admin-app__main :is( .gf-card__copy, .gf-card__remove) {
   min-height: 36px;
   border-radius: 8px;
 }
 
 /* ── Buttons that were drawn as pills ────────────────────────────────────────────────── */
-.admin-app.admin-app .admin-app__main :is(.rt-toggle, .gf-panel__menu-btn, .admin-empty__btn) {
+.admin-app.admin-app .admin-app__main :is(.rt-toggle, .admin-empty__btn) {
   border-radius: 8px;
-}
-
-.admin-app.admin-app .admin-app__main .gf-panel__menu-btn {
-  min-width: var(--ws-hit);
-  min-height: var(--ws-hit);
 }
 
 /* ── The little "i" buttons next to labels: small to look at, 36px to hit ───────────── */
@@ -72,17 +65,16 @@
 .field-code-hint__btn::after {
   content: '';
   position: absolute;
-  inset: -9px;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
 }
 
 /* ── Analytics: the title stays on the first line when the tools wrap to a second ────── */
 .admin-app.admin-app .an-page .dash-page__header {
   align-items: flex-start;
-}
-
-.admin-app.admin-app .admin-app__main .an-download {
-  min-height: var(--ws-hit);
-  height: auto;
 }
 
 /* ==========================================================================
@@ -94,17 +86,13 @@
    ========================================================================== */
 
 /* Flat: containers that were boxed only because they held things */
-.admin-app.admin-app :is(.finding-notes-toolbar, .responses-toolbar, .members-toolbar, .members-table-wrap),
+.admin-app.admin-app :is( .responses-toolbar, .members-toolbar, .members-table-wrap),
 .admin-app.admin-app .resp-page .admin-panel.gf-panel {
   background: transparent;
   border-color: transparent;
   border-radius: 0;
   box-shadow: none;
   padding-inline: 0;
-}
-
-.admin-app.admin-app .finding-notes-toolbar {
-  padding-block: 0;
 }
 
 /* Cards: border and fill do the work */
@@ -239,7 +227,7 @@
 
 /* The shared Select sets its type size inline; every select in the admin reads at the field size */
 .admin-app.admin-app .admin-app__main select {
-  font-size: 14px !important;
+  font-size: 15px !important;
 }
 
 @media (pointer: coarse) {
@@ -249,11 +237,11 @@
 }
 
 /* The shared Button shouts in capitals through inline styles; admin buttons are sentence case */
-.admin-app.admin-app .admin-app__main :is(button, a)[style*='uppercase'] {
+body:has(.admin-app) :is(button, a)[style*='uppercase'] {
   text-transform: none !important;
   letter-spacing: 0 !important;
   font-size: 14px !important;
-  border-radius: 8px !important;
+  border-radius: 999px !important;
 }
 
 
@@ -316,10 +304,6 @@
 }
 
 /* The date range is a filter like the others: same row, no entrance, no extra margin */
-.admin-app .inq-toolbar .dash-page__filter-open {
-  margin: 0;
-  animation: none;
-}
 
 @media (max-width: 640px) {
   .admin-app .inq-toolbar__end {
@@ -355,11 +339,6 @@
   pointer-events: none;
 }
 
-.admin-app.admin-app .an-seg[data-thumb]::before {
-  border-radius: 999px;
-  background: var(--dark-emerald);
-}
-
 .admin-app.admin-app [data-thumb='live']::before {
   transition:
     transform 260ms cubic-bezier(0.32, 0.72, 0, 1),
@@ -375,8 +354,7 @@
   transition: color 200ms ease;
 }
 
-.admin-app.admin-app .view-switcher[data-thumb] button.is-active,
-.admin-app.admin-app .dash-view-toggle[data-thumb] button.is-active {
+.admin-app.admin-app .view-switcher[data-thumb] button.is-active {
   color: var(--ws-on-fill);
 }
 
@@ -394,7 +372,7 @@
    that inset: concentric at every size. Switches (24px track, 18px knob, 3px inset) already
    follow the same rule.
    ========================================================================== */
-.admin-app.admin-app :is(.ws-seg, .members-view, .view-switcher, .dash-view-toggle, .an-seg, .branch-guide__mode) {
+.admin-app.admin-app :is(.ws-seg, .members-view, .view-switcher, .branch-guide__mode) {
   --seg-inset: 3px;
   --seg-r: 999px;
   padding: 2px;
@@ -403,19 +381,16 @@
 
 .admin-app.admin-app .admin-app__main :is(
     .view-switcher__btn,
-    .dash-view-toggle__btn,
     .members-view__btn,
     .ws-seg__btn,
     .ws-seg button,
-    .an-seg button,
     .branch-guide__mode-btn
   ),
-.admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn, .dash-view-toggle__btn, .branch-guide__mode-btn) {
+.admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn, .branch-guide__mode-btn) {
   border-radius: var(--seg-r);
 }
 
-.admin-app.admin-app [data-thumb]::before,
-.admin-app.admin-app .an-seg[data-thumb]::before {
+.admin-app.admin-app [data-thumb]::before {
   border-radius: var(--seg-r);
 }
 
@@ -489,11 +464,8 @@
 /* ── Controls: 44px tall on phones (the 36px rule above is for mice) ─────────────────── */
 @media (max-width: 768px) {
   .admin-app.admin-app .admin-app__main :is(
-      .date-range__preset,
       .gf-card__copy,
       .gf-card__remove,
-      .dash-view-toggle__btn,
-      .an-seg button,
       .rt-toggle,
       .rt-dir,
       .rt-clear,
@@ -530,16 +502,10 @@
   }
 
   /* The "i" buttons keep their 18px look; the hit area grows to 44px around them */
-  .field-code-hint__btn::after {
-    inset: -13px;
-  }
-
   /* Focus rings stay visible on every control we just grew */
   .admin-app.admin-app .admin-app__main :is(
-      .date-range__preset,
       .gf-card__copy,
       .gf-card__remove,
-      .dash-view-toggle__btn,
       .rt-toggle,
       .rt-dir,
       .rt-clear,
@@ -571,72 +537,15 @@
     gap: 8px;
   }
 
-  .admin-app.admin-app .dash-page__filter-open {
-    flex: 1 1 100%;
-    width: 100%;
-    height: auto;
-    min-height: 44px;
-    max-height: none;
-    overflow: visible;
-    padding: 6px;
-  }
-
-  .admin-app.admin-app :is(.dash-page__filter-open, .rt-trailing) .date-range {
+  .admin-app.admin-app :is( .rt-trailing) .date-range {
     flex-wrap: wrap;
     width: 100%;
     max-width: 100%;
     justify-content: flex-start;
   }
-
-  .admin-app.admin-app .date-range__presets,
-  .admin-app.admin-app .dash-page__filter-open .date-range__presets {
-    flex-wrap: wrap;
-    width: 100%;
-    justify-content: flex-start;
-    gap: 8px;
-  }
-
-  .admin-app.admin-app .date-range__preset,
-  .admin-app.admin-app .dash-page__filter-open .date-range__preset {
-    flex: 1 1 auto;
-    justify-content: center;
-    white-space: nowrap;
-  }
-
-  .admin-app.admin-app .date-range__custom-fields {
-    flex-wrap: wrap;
-    width: 100%;
-  }
-
-  .admin-app.admin-app .date-range__custom label {
-    flex: 1 1 140px;
-    min-width: 0;
-    font-size: 12px;
-  }
-
-  .admin-app.admin-app .date-range__custom input {
-    width: 100%;
-    min-height: 44px;
-    min-width: 0;
-  }
-
-  .admin-app.admin-app .dash-view-toggle {
-    flex: 1 1 100%;
-  }
-
-  .admin-app.admin-app .dash-view-toggle__btn {
-    flex: 1 1 0;
-  }
 }
 
 /* Four presets as a tidy 2 x 2 on the narrowest phones */
-@media (max-width: 480px) {
-  .admin-app.admin-app .date-range__presets,
-  .admin-app.admin-app .dash-page__filter-open .date-range__presets {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 
 /* ── Text floor: nothing people read sits under 12px ─────────────────────────────────── */
 @media (max-width: 768px) {
@@ -749,33 +658,11 @@
     margin-bottom: 16px;
   }
 
-  .admin-app.admin-app .gf-panel__bar .gf-tabs {
-    grid-column: 1;
-    width: 100%;
-    overflow: visible;
-    justify-content: stretch;
-  }
-
-  .admin-app.admin-app .gf-panel__bar .gf-tabs__tab {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 44px;
-    padding: 0 8px;
-    font-size: 14px;
-    text-align: center;
-    white-space: nowrap;
-  }
-
   .admin-app.admin-app .gf-panel__bar .gf-panel__actions {
     grid-column: 1;
     justify-self: stretch;
     justify-content: flex-end;
     padding-bottom: 8px;
-  }
-
-  .admin-app.admin-app .gf-panel__bar .gf-panel__menu-btn {
-    width: 44px;
-    height: 44px;
   }
 }
 
@@ -784,19 +671,6 @@
   .admin-app.admin-app .finding-notes-page .dash-page__tools > button {
     min-height: 44px;
     flex: 1 1 100%;
-  }
-
-  .admin-app.admin-app .finding-notes-toolbar :is(input:not([type='checkbox']):not([type='radio']), select) {
-    min-height: 44px;
-    max-width: 100%;
-    font-size: 16px !important;
-  }
-
-  .admin-app.admin-app .finding-notes-toolbar label:has(input[type='checkbox']) {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
   }
 
   .admin-app.admin-app .finding-notes-empty .admin-empty__btn {
@@ -810,20 +684,10 @@
 }
 
 /* ── Tabs, pills and icon buttons: neutral focus, press feedback, hover only with a mouse ─ */
-.admin-app.admin-app .gf-tabs__tab:focus-visible,
-.admin-app.admin-app .gf-panel__menu-btn:focus-visible,
 .admin-app.admin-app .gf-panel__menu button:focus-visible {
   outline: 2px solid var(--border-focus, currentColor);
   outline-offset: -2px;
   border-radius: 8px;
-}
-
-.admin-app.admin-app .gf-tabs__tab:active {
-  transform: scale(0.97);
-}
-
-.admin-app.admin-app .gf-tabs__tab {
-  transition: color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
 /* Counts, percentages and chart readouts keep their digit width so neighbours never jiggle */
@@ -852,10 +716,5 @@
   .admin-sidebar__backdrop {
     transition: none;
     animation: none;
-  }
-
-  .admin-app.admin-app .gf-tabs__tab:active,
-  .admin-app.admin-app .gf-panel__menu-btn:active {
-    transform: none;
   }
 }

@@ -6,10 +6,13 @@ import {
   deleteDoc,
   doc,
   getDocs,
+  onSnapshot,
   query,
   serverTimestamp,
   updateDoc,
   where,
+  type SnapshotOptions,
+  type Unsubscribe,
 } from 'firebase/firestore';
 import {
   isAssignableRole,
@@ -33,19 +36,22 @@ function requireDb() {
   return db;
 }
 
-export async function listAdminsByStatus(
-  status: 'pending' | 'active' | 'removed',
-): Promise<AdminMemberRow[]> {
-  const db = requireDb();
-  const snap = await getDocs(query(collection(db, 'admins'), where('status', '==', status)));
-  const rows = snap.docs.map((item) => ({
-    uid: item.id,
-    ...mapAdminDoc(item.data() as Record<string, unknown>),
-    linkedFromDocumentId:
-      typeof (item.data() as Record<string, unknown>).linkedFromDocumentId === 'string'
-        ? String((item.data() as Record<string, unknown>).linkedFromDocumentId)
-        : undefined,
-  }));
+type MemberStatus = 'pending' | 'active' | 'removed';
+type Docs = ReadonlyArray<{ id: string; data: (options?: SnapshotOptions) => unknown }>;
+
+// Local writes show at once, with the device clock standing in for server timestamps.
+const ESTIMATE: SnapshotOptions = { serverTimestamps: 'estimate' };
+
+function toMemberRows(docs: Docs): AdminMemberRow[] {
+  const rows = docs.map((item) => {
+    const data = item.data(ESTIMATE) as Record<string, unknown>;
+    return {
+      uid: item.id,
+      ...mapAdminDoc(data),
+      linkedFromDocumentId:
+        typeof data.linkedFromDocumentId === 'string' ? data.linkedFromDocumentId : undefined,
+    };
+  });
 
   // Prefer the Auth-UID doc when a superseded bootstrap doc still shows as active.
   const superseded = new Set(
@@ -67,11 +73,9 @@ export async function listAdminsByStatus(
   );
 }
 
-export async function listInvites(): Promise<InviteRow[]> {
-  const db = requireDb();
-  const snap = await getDocs(collection(db, 'invites'));
-  return snap.docs.map((item) => {
-    const data = item.data() as Record<string, unknown>;
+function toInviteRows(docs: Docs): InviteRow[] {
+  return docs.map((item) => {
+    const data = item.data(ESTIMATE) as Record<string, unknown>;
     return {
       id: item.id,
       email: typeof data.email === 'string' ? data.email : '',
@@ -83,6 +87,52 @@ export async function listInvites(): Promise<InviteRow[]> {
       usedAt: (data.usedAt as AdminInvite['usedAt']) ?? null,
     };
   });
+}
+
+function membersQuery(status: MemberStatus) {
+  return query(collection(requireDb(), 'admins'), where('status', '==', status));
+}
+
+export async function listAdminsByStatus(status: MemberStatus): Promise<AdminMemberRow[]> {
+  const snap = await getDocs(membersQuery(status));
+  return toMemberRows(snap.docs);
+}
+
+export async function listInvites(): Promise<InviteRow[]> {
+  const snap = await getDocs(collection(requireDb(), 'invites'));
+  return toInviteRows(snap.docs);
+}
+
+/** Live query, saved copy first. An empty saved copy is not yet an answer, so it is skipped. */
+export function subscribeAdminsByStatus(
+  status: MemberStatus,
+  onRows: (rows: AdminMemberRow[]) => void,
+  onError: (error: Error) => void,
+): Unsubscribe {
+  return onSnapshot(
+    membersQuery(status),
+    { includeMetadataChanges: true },
+    (snap) => {
+      if (snap.empty && snap.metadata.fromCache) return;
+      onRows(toMemberRows(snap.docs));
+    },
+    onError,
+  );
+}
+
+export function subscribeInvites(
+  onRows: (rows: InviteRow[]) => void,
+  onError: (error: Error) => void,
+): Unsubscribe {
+  return onSnapshot(
+    collection(requireDb(), 'invites'),
+    { includeMetadataChanges: true },
+    (snap) => {
+      if (snap.empty && snap.metadata.fromCache) return;
+      onRows(toInviteRows(snap.docs));
+    },
+    onError,
+  );
 }
 
 export async function approvePendingAdmin(params: {

@@ -35,6 +35,7 @@ export function DeleteConfirmModal({
           ? `Permanently deletes response ${record.id} from Firestore. Dashboard charts and exports will update. This cannot be undone.`
           : `Removes ${record.id} from the local demo dataset only. You can undo for a few seconds after confirm.`
       }
+      confirmLabel="Delete response"
       busy={busy}
       error={error}
       onCancel={onCancel}

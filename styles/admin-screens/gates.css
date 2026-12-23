@@ -1,0 +1,48 @@
+/* gates: the pending and removed screens and the sign-in pages' corner tools.
+   Tokens come from ../admin-theme.css. !important appears only where globals.css already
+   forces the same property. Buttons are the shared ones in ../admin-controls.css. */
+
+body:has(.admin-shell) .auth-card.auth-card--status {
+  border-radius: 16px;
+}
+
+/* Corner tools: session pill, log out and theme toggle. */
+body:has(.admin-shell) .auth-page .auth-page__tools:not(.auth-page__tools--bare) {
+  background: var(--adm-card);
+  border: 1px solid var(--adm-line);
+  box-shadow: var(--adm-shadow);
+  backdrop-filter: none;
+}
+
+body:has(.admin-shell) .auth-page__tools .auth-page__session {
+  color: var(--adm-ink-soft);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+body:has(.admin-shell) .auth-page__tools > button[aria-label] {
+  border-radius: 999px !important;
+  color: var(--adm-emerald) !important;
+  border-color: color-mix(in srgb, var(--adm-ink) 50%, transparent) !important;
+}
+
+body:has(.admin-shell) .auth-page__tools > button[aria-label]:hover {
+  background: var(--adm-tint) !important;
+  border-color: var(--adm-emerald) !important;
+}
+
+/* With no pill around it, the toggle carries its own paper disc over the sky. */
+body:has(.admin-shell) .auth-page__tools--bare > button[aria-label] {
+  background: var(--adm-card) !important;
+}
+
+body:has(.admin-shell) .auth-page__tools > button[aria-label]:focus-visible {
+  outline: 2px solid var(--adm-emerald);
+  outline-offset: 2px;
+}
+
+/* Keep the centred brand card clear of the corner pill on narrow or short screens. */
+body:has(.admin-shell) .auth-page:has(.auth-card--status) {
+  box-sizing: border-box; /* or the padding adds to 100vh and the page scrolls */
+  padding-block: 84px 32px;
+}

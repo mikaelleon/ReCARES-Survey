@@ -1,35 +1,26 @@
 'use client';
 
+import { useMemo } from 'react';
 import { AdminNavLink } from '@/components/admin/AdminNavLink';
-import type { DashboardSimpleSnapshot } from '@/lib/admin/dashboardView';
+import type { DashboardKpis } from '@/lib/admin/analytics';
+import { buildDashboardSimpleSnapshot } from '@/lib/admin/dashboardView';
 import type { SampleRecord } from '@/lib/admin/sampleResponses';
 import { RecentSubmissionsTable } from '@/components/admin/RecentSubmissionsTable';
-import { ChartSkeleton } from '@/components/ui/Skeleton';
 
 /**
  * Optional plain-language Dashboard — takeaways for the system plan.
  * Detailed charts stay on the other toggle / Responses screen.
  */
 export function DashboardSimpleView({
-  snapshot,
+  kpis,
   records,
-  loading = false,
   empty = false,
 }: {
-  snapshot: DashboardSimpleSnapshot;
+  kpis: DashboardKpis;
   records: SampleRecord[];
-  loading?: boolean;
   empty?: boolean;
 }) {
-  if (loading) {
-    return (
-      <div className="dash-simple skel-region" aria-busy="true">
-        <span className="visually-hidden">Loading dashboard</span>
-        <ChartSkeleton height={120} />
-        <ChartSkeleton height={180} />
-      </div>
-    );
-  }
+  const snapshot = useMemo(() => buildDashboardSimpleSnapshot(records, kpis), [records, kpis]);
 
   return (
     <div className="dash-simple">
@@ -56,7 +47,7 @@ export function DashboardSimpleView({
         </div>
         <p className="ledger__trend">
           {empty
-            ? 'No responses in this date range yet. Widen the range or wait for submissions.'
+            ? 'None in this date range'
             : `Homeowners ${snapshot.homeownerPct}% · Tenants ${snapshot.tenantPct}% · Accessibility screening ${snapshot.pwdPct}%`}
         </p>
       </section>
@@ -73,7 +64,7 @@ export function DashboardSimpleView({
                   <p className="dash-simple__plan-title">{item.title}</p>
                   <p className="dash-simple__plan-value">{item.value}</p>
                   <p className="dash-simple__plan-text">
-                    {item.meaning} <strong>{item.forPlan}</strong>
+                    {item.meaning} <span className="dash-simple__plan-next">{item.forPlan}</span>
                   </p>
                 </li>
               ))}
@@ -90,7 +81,7 @@ export function DashboardSimpleView({
             <RankList
               id="dash-simple-problems"
               title="Problems residents report"
-              empty="No open-problem answers yet."
+              empty="No answers here. Only older survey versions asked this."
               rows={snapshot.topProblems.map((p) => ({
                 label: p.label,
                 score: `${p.count} (${p.pct}%)`,
@@ -101,9 +92,9 @@ export function DashboardSimpleView({
       )}
 
       <div className="dash-simple__footer">
-        <RecentSubmissionsTable records={records} limit={3} loading={loading} variant="panel" />
+        <RecentSubmissionsTable records={records} limit={3} />
         <AdminNavLink href="/admin/responses/" className="dash-insight__link">
-          Charts and filters in Responses →
+          View charts in responses →
         </AdminNavLink>
       </div>
     </div>

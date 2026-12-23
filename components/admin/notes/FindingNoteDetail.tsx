@@ -1,11 +1,13 @@
 'use client';
 
+import { X } from 'lucide-react';
+import { QuestionWording } from '@/components/admin/notes/QuestionWording';
 import { NoteFeedbackSection } from '@/components/admin/reviews/NoteFeedbackSection';
-import { Button } from '@/components/ui/Button';
-import { getQuestionById } from '@/lib/admin/responseQuestions';
+import { Button, IconButton } from '@/components/admin/ui';
 import {
   FINDING_STATUS_LABELS,
   FINDING_TAG_LABELS,
+  questionTitle,
   type FindingNoteRow,
 } from '@/lib/firebase/findingNotes';
 
@@ -29,18 +31,19 @@ function formatWhen(iso: string): string {
  */
 export function FindingNoteDetail({
   note,
-  canWrite,
+  canEdit,
+  canDelete,
   onEdit,
   onDelete,
   onClose,
 }: {
   note: FindingNoteRow;
-  canWrite: boolean;
+  canEdit: boolean;
+  canDelete: boolean;
   onEdit: () => void;
   onDelete: () => void;
   onClose: () => void;
 }) {
-  const question = getQuestionById(note.questionId);
   const locked = note.status === 'final';
 
   return (
@@ -53,17 +56,19 @@ export function FindingNoteDetail({
           <p className="finding-note-detail__meta">
             {FINDING_TAG_LABELS[note.tag]} · {FINDING_STATUS_LABELS[note.status]} ·{' '}
             {note.authorName}
+            {note.pending ? ' · Not synced yet' : ''}
           </p>
         </div>
-        <button type="button" className="admin-drawer__close finding-note-detail__close" onClick={onClose}>
-          Close
-        </button>
+        <IconButton onDark label="Close" icon={<X size={18} />} onClick={onClose} />
       </header>
 
       <dl className="finding-note-detail__dl">
-        <div>
+        <div className="finding-note-detail__question">
           <dt>Question</dt>
-          <dd>{question?.title || note.questionId}</dd>
+          <dd>
+            {questionTitle(note.questionId)}
+            <QuestionWording questionId={note.questionId} />
+          </dd>
         </div>
         <div>
           <dt>Updated</dt>
@@ -85,14 +90,24 @@ export function FindingNoteDetail({
         <NoteFeedbackSection noteId={note.id} noteTitle={note.title} />
       </div>
 
-      {canWrite ? (
+      {canEdit || canDelete ? (
         <div className="finding-note-detail__actions">
-          <Button variant="secondary" onClick={onEdit}>
-            {locked ? 'Revert / edit' : 'Edit'}
-          </Button>
-          <Button variant="secondary" onClick={onDelete} disabled={locked}>
-            Delete
-          </Button>
+          {canDelete ? (
+            <Button
+              variant="danger"
+              className="finding-delete"
+              onClick={onDelete}
+              disabled={locked}
+              title={locked ? 'Revert to draft before deleting' : undefined}
+            >
+              Delete
+            </Button>
+          ) : null}
+          {canEdit ? (
+            <Button variant="secondary" onClick={onEdit}>
+              {locked ? 'Revert to draft' : 'Edit'}
+            </Button>
+          ) : null}
         </div>
       ) : null}
     </article>

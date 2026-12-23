@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { pathForAccessState, type AdminAccessState } from '@/lib/admin/access';
 import { useAuth, type AdminUser } from '@/lib/auth/AuthProvider';
@@ -13,8 +14,8 @@ export type AdminGateMode = AdminAccessState | 'signed-in-no-profile';
 
 /**
  * Client-side admin route guard for static export.
- * Uses hard navigation (location.assign) so Firebase Hosting always loads the
- * correct prerendered HTML entry.
+ * Redirects client-side (router.replace): a static export with trailingSlash serves each route's
+ * payload, and the signed-in state and shell stay mounted.
  */
 export function useAdminRouteGate(allowed: AdminGateMode): {
   ready: boolean;
@@ -23,38 +24,39 @@ export function useAdminRouteGate(allowed: AdminGateMode): {
   firestoreError: string | null;
 } {
   const { user, ready, firestoreError } = useAuth();
+  const router = useRouter();
 
   useEffect(() => {
     if (!ready) return;
 
     if (!user) {
-      window.location.assign(withTrailingSlash('/admin/login'));
+      router.replace(withTrailingSlash('/admin/login'));
       return;
     }
 
     if (allowed === 'signed-in-no-profile') {
       if (user.accessState === 'active') {
-        window.location.assign(withTrailingSlash('/admin/dashboard'));
+        router.replace(withTrailingSlash('/admin/dashboard'));
         return;
       }
       if (user.accessState === 'pending') {
-        window.location.assign(withTrailingSlash('/admin/pending'));
+        router.replace(withTrailingSlash('/admin/pending'));
         return;
       }
       if (user.accessState === 'removed') {
-        window.location.assign(withTrailingSlash('/admin/removed'));
+        router.replace(withTrailingSlash('/admin/removed'));
       }
       return;
     }
 
     if (user.accessState !== allowed) {
       if (user.accessState === 'unauthenticated') {
-        window.location.assign(withTrailingSlash('/admin/complete'));
+        router.replace(withTrailingSlash('/admin/complete'));
         return;
       }
-      window.location.assign(withTrailingSlash(pathForAccessState(user.accessState)));
+      router.replace(withTrailingSlash(pathForAccessState(user.accessState)));
     }
-  }, [allowed, ready, user]);
+  }, [allowed, ready, user, router]);
 
   if (!ready || !user) {
     return { ready, user, allowRender: false, firestoreError };

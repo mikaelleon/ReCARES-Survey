@@ -11,13 +11,7 @@ const A1_LABELS: Record<number, string> = {
   6: 'Family or household member of a tenant or lessee',
 };
 
-function asLikert(value: unknown, fallback: LikertValue = 3): LikertValue {
-  const n = typeof value === 'number' ? value : Number(value);
-  if (n === 1 || n === 2 || n === 3 || n === 4 || n === 5) return n;
-  return fallback;
-}
-
-/** Like asLikert, but a missing or invalid answer stays null instead of becoming a neutral 3. */
+/** 1 to 5, or null: a missing or invalid answer never becomes a neutral 3. */
 function asLikertOrNull(value: unknown): LikertValue | null {
   const n = typeof value === 'number' ? value : Number(value);
   return n === 1 || n === 2 || n === 3 || n === 4 || n === 5 ? n : null;
@@ -87,13 +81,16 @@ export function sanitizeAnswers(raw: unknown): Partial<SurveyAnswers> {
   return out as Partial<SurveyAnswers>;
 }
 
+const MAX_ROWS = 500;
+
 /**
  * Map raw collection docs to dashboard rows, newest first. The row id is always the real
  * document id (a `responseId` inside the document can point at someone else's), and every
  * field is type-checked before use.
  */
 export function mapResponseDocs(docs: { id: string; data: () => unknown }[]): SampleRecord[] {
-  return docs
+  const olderHidden = Math.max(0, docs.length - MAX_ROWS);
+  const rows = docs
     .map((item) => {
       const raw = item.data();
       const data: Record<string, unknown> = isPlainObject(raw) ? raw : {};
@@ -108,27 +105,33 @@ export function mapResponseDocs(docs: { id: string; data: () => unknown }[]): Sa
           typeof data.instrumentVersion === 'string' ? data.instrumentVersion : undefined,
       } as SurveyResponseDocument);
     })
-    .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))
-    .slice(0, 500);
+    // Same tie-break as the submission numbering, so the cut falls between two numbers.
+    .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt) || b.id.localeCompare(a.id))
+    .slice(0, MAX_ROWS);
+  return olderHidden ? rows.map((row) => ({ ...row, olderHidden })) : rows;
 }
 
 /**
  * Map a Firestore needsAssessmentResponses doc into dashboard SampleRecord shape.
  */
-export function mapSurveyDocToSample(
-  doc: SurveyResponseDocument,
-  language: 'EN' | 'FIL' = 'EN',
-): SampleRecord {
+export function mapSurveyDocToSample(doc: SurveyResponseDocument): SampleRecord {
   const a = sanitizeAnswers(doc.answers);
   const section2: SampleSection2 = {
-    s2_adequacy: asLikert(a.F1),
+    s2_adequacy: asLikertOrNull(a.F1),
     s2_frequency: asLikertOrNull(a.F2),
     s2_satisfaction: asLikertOrNull(a.F3),
-    s2_effectiveness: asLikert(a.F4),
-    s2_agreement: asLikert(a.F7 ?? a.F5),
+    s2_effectiveness: asLikertOrNull(a.F4),
+    s2_agreement: asLikertOrNull(a.F7),
   };
 
-  const pwd = a.A4 === 'yes' ? 'Yes' : 'No';
+  const pwd =
+    a.A4 === 'yes'
+      ? 'Yes'
+      : a.A4 === 'no'
+        ? 'No'
+        : a.A4 === 'prefer_not_to_say'
+          ? 'Prefer not to say'
+          : 'Not answered';
   const resident =
     typeof a.A1 === 'number' && A1_LABELS[a.A1]
       ? A1_LABELS[a.A1]
@@ -146,7 +149,6 @@ export function mapSurveyDocToSample(
     accessibility: showAC1(a),
     permitsExtended: showP2P3(a),
     deviceDependent: showDeviceDependentItems(a),
-    language,
     section2,
     answers: a,
     deviceClass: doc.deviceClass === 'computer' ? 'computer' : 'phone',

@@ -3,64 +3,94 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   addInterviewNote,
+  confirmWrite,
   deleteInterviewInvite,
-  listInterviewInvites,
   updateInterviewContactStatus,
+  watchInterviewInvites,
   type InterviewInviteRow,
 } from '@/lib/firebase/interviewManage';
-import type { InterviewContactStatus } from '@/survey/schema';
+import { messageForFirestoreWriteError } from '@/lib/firebase/writeErrors';
+
+const NOTE_MS = 6000;
+const QUEUED =
+  'Not confirmed by the server yet. The change is waiting on this device and will send when the connection returns.';
+
+function failure(err: unknown): string {
+  return messageForFirestoreWriteError(err, 'That action failed. Check your connection and permissions.', {
+    resourceHint: 'interviewInterest',
+  });
+}
 
 /**
- * Shared interviewInterest loader + mutations for KPIs, calendar, and Kanban.
+ * Live interviewInterest rows + mutations for the KPIs, calendar and board.
  */
 export function useInterviewInvites() {
   const [rows, setRows] = useState<InterviewInviteRow[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [ready, setReady] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
-  const [busyId, setBusyId] = useState<string | null>(null);
-
-  const refresh = useCallback(async () => {
-    const next = await listInterviewInvites();
-    setRows(next);
-  }, []);
+  const [busyIds, setBusyIds] = useState<ReadonlySet<string>>(new Set());
 
   useEffect(() => {
-    setLoading(true);
-    void refresh()
-      .catch(() => setError('Could not load interview invites from Firestore.'))
-      .finally(() => setLoading(false));
-  }, [refresh]);
+    setLoadError(null);
+    const fail = () => setLoadError('Could not load interview invites from Firestore.');
+    try {
+      return watchInterviewInvites((next) => {
+        setRows(next);
+        setReady(true);
+      }, fail);
+    } catch {
+      fail();
+      return undefined;
+    }
+  }, [attempt]);
 
+  /** Restarts the listener. Rows already on screen stay there. */
+  const reload = useCallback(() => setAttempt((n) => n + 1), []);
+
+  // Success messages clear themselves; a queued warning stays until the next action.
+  useEffect(() => {
+    if (!note || note === QUEUED) return;
+    const timer = window.setTimeout(() => setNote(null), NOTE_MS);
+    return () => window.clearTimeout(timer);
+  }, [note]);
+
+  const setBusy = useCallback((id: string, on: boolean) => {
+    setBusyIds((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }, []);
+
+  /** False only when nothing was written; a queued write counts as accepted. */
   const run = useCallback(
     async (id: string, action: () => Promise<void>, success: string): Promise<boolean> => {
-      setBusyId(id);
+      setBusy(id, true);
       setError(null);
       setNote(null);
       try {
-        await action();
-        await refresh();
-        setNote(success);
+        const outcome = await confirmWrite(action, (late) => setError(failure(late)));
+        setNote(outcome === 'saved' ? success : QUEUED);
         return true;
       } catch (err) {
-        setError(
-          err instanceof Error && err.message
-            ? err.message
-            : 'That action failed. Check your connection and permissions.',
-        );
+        setError(failure(err));
         return false;
       } finally {
-        setBusyId(null);
+        setBusy(id, false);
       }
     },
-    [refresh],
+    [setBusy],
   );
 
   const markContacted = useCallback(
     (id: string, email: string) =>
       run(
         id,
-        () => updateInterviewContactStatus(id, 'pending_confirmation' as InterviewContactStatus),
+        () => updateInterviewContactStatus(id, 'pending_confirmation'),
         `Marked ${email} as contacted.`,
       ),
     [run],
@@ -74,11 +104,7 @@ export function useInterviewInvites() {
 
   const remove = useCallback(
     (id: string, email: string) =>
-      run(
-        id,
-        () => deleteInterviewInvite(id),
-        `Permanently deleted interview invite for ${email}.`,
-      ),
+      run(id, () => deleteInterviewInvite(id), `Permanently deleted interview invite for ${email}.`),
     [run],
   );
 
@@ -86,60 +112,47 @@ export function useInterviewInvites() {
    * Delete many invites at once. Each delete is independent, so one failure never stops the
    * rest. Resolves with the ids that could not be deleted.
    */
-  const removeMany = useCallback(
-    async (ids: string[]): Promise<string[]> => {
-      setBusyId('__bulk__');
-      setError(null);
-      setNote(null);
-      const results = await Promise.allSettled(ids.map((id) => deleteInterviewInvite(id)));
-      const failedIds = ids.filter((_, i) => results[i]?.status === 'rejected');
-      const done = ids.length - failedIds.length;
-      try {
-        await refresh();
-      } catch {
-        setError('Could not reload invites after deleting.');
-      }
-      if (failedIds.length > 0) {
-        setError(
-          `${failedIds.length} of ${ids.length} could not be deleted. Check your connection and permissions, then try again.`,
-        );
-      }
-      if (done > 0) {
-        setNote(`Permanently deleted ${done} interview ${done === 1 ? 'invite' : 'invites'}.`);
-      }
-      setBusyId(null);
-      return failedIds;
-    },
-    [refresh],
-  );
+  const removeMany = useCallback(async (ids: string[]): Promise<string[]> => {
+    setError(null);
+    setNote(null);
+    const results = await Promise.allSettled(
+      ids.map((id) => confirmWrite(() => deleteInterviewInvite(id), (late) => setError(failure(late)))),
+    );
+    const failedIds: string[] = [];
+    let done = 0;
+    let queued = 0;
+    let reason: unknown = null;
+    results.forEach((result, i) => {
+      if (result.status === 'rejected') {
+        failedIds.push(ids[i]!);
+        reason = result.reason;
+      } else if (result.value === 'queued') queued += 1;
+      else done += 1;
+    });
+    if (failedIds.length > 0) {
+      setError(`${failedIds.length} of ${ids.length} could not be deleted. ${failure(reason)}`);
+    }
+    if (queued > 0) setNote(QUEUED);
+    else if (done > 0) {
+      setNote(`Permanently deleted ${done} interview ${done === 1 ? 'invite' : 'invites'}.`);
+    }
+    return failedIds;
+  }, []);
 
   const addNote = useCallback(
-    (
-      id: string,
-      existing: InterviewInviteRow['notes'],
-      text: string,
-      byUid: string,
-      byName: string,
-    ) =>
-      run(
-        id,
-        () =>
-          addInterviewNote(id, existing ?? [], {
-            text,
-            byUid,
-            byName,
-          }),
-        'Note saved.',
-      ),
+    (id: string, text: string, byUid: string, byName: string) =>
+      run(id, () => addInterviewNote(id, { text, byUid, byName }), 'Note saved.'),
     [run],
   );
 
   return {
     rows,
-    loading,
+    ready,
+    loadError,
+    reload,
     error,
     note,
-    busyId,
+    busyIds,
     markContacted,
     confirm,
     remove,

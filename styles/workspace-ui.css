@@ -60,12 +60,10 @@
     .members-table-wrap,
     .admin-kanban-col,
     .finding-note-card,
-    .finding-notes-toolbar,
     .responses-toolbar,
     .gf-card,
     .gf-individual__card,
     .admin-panel,
-    .survey-control-card,
     .survey-history,
     .survey-status-card
   ) {
@@ -147,8 +145,6 @@
 .admin-app.admin-app :is(
     .ws-btn,
     .admin-kanban-icon-btn,
-    .survey-control__tool,
-    .survey-preview__btn,
     .rt-toggle,
     .rt-dir,
     .rt-clear,
@@ -186,8 +182,6 @@
 .admin-app.admin-app :is(
     .ws-btn,
     .admin-kanban-icon-btn,
-    .survey-control__tool,
-    .survey-preview__btn,
     .rt-toggle,
     .rt-dir,
     .rt-clear,
@@ -204,8 +198,6 @@
   .admin-app.admin-app :is(
       .ws-btn,
       .admin-kanban-icon-btn,
-      .survey-control__tool,
-      .survey-preview__btn,
       .rt-toggle,
       .rt-dir,
       .rt-clear,
@@ -220,11 +212,11 @@
   }
 }
 
-.admin-app.admin-app :is(.ws-btn, .admin-kanban-icon-btn, .survey-control__tool, .rt-toggle, .rt-dir, .dash-quick__btn):active:not(:disabled) {
+.admin-app.admin-app :is(.ws-btn, .admin-kanban-icon-btn, .rt-toggle, .rt-dir, .dash-quick__btn):active:not(:disabled) {
   transform: scale(0.97);
 }
 
-.admin-app.admin-app :is(.ws-btn, .admin-kanban-icon-btn, .survey-control__tool, .survey-preview__btn, .rt-toggle, .rt-dir, .rt-clear, .admin-toolbar__dir, .admin-empty__btn, .dash-quick__btn):disabled {
+.admin-app.admin-app :is(.ws-btn, .admin-kanban-icon-btn, .rt-toggle, .rt-dir, .rt-clear, .admin-toolbar__dir, .admin-empty__btn, .dash-quick__btn):disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -233,8 +225,6 @@
 .admin-app.admin-app :is(
     .ws-btn--primary,
     .admin-kanban-icon-btn--primary,
-    .survey-control__tool--primary,
-    .survey-preview__btn:not(.survey-preview__btn--ghost),
     .admin-toolbar__dir,
     .dash-quick__btn--primary
   ) {
@@ -246,8 +236,6 @@
 .admin-app.admin-app :is(
     .ws-btn--primary,
     .admin-kanban-icon-btn--primary,
-    .survey-control__tool--primary,
-    .survey-preview__btn:not(.survey-preview__btn--ghost),
     .admin-toolbar__dir,
     .dash-quick__btn--primary
   ):focus-visible:not(:disabled) {
@@ -260,8 +248,6 @@
   .admin-app.admin-app :is(
       .ws-btn--primary,
       .admin-kanban-icon-btn--primary,
-      .survey-control__tool--primary,
-      .survey-preview__btn:not(.survey-preview__btn--ghost),
       .admin-toolbar__dir,
       .dash-quick__btn--primary
     ):hover:not(:disabled) {
@@ -272,7 +258,7 @@
   }
 }
 
-[data-theme='dark'] .admin-app.admin-app :is(.ws-btn--primary, .admin-kanban-icon-btn--primary, .survey-control__tool--primary, .dash-quick__btn--primary) {
+[data-theme='dark'] .admin-app.admin-app :is(.ws-btn--primary, .admin-kanban-icon-btn--primary, .dash-quick__btn--primary) {
   border-color: var(--emerald-400);
 }
 
@@ -390,9 +376,7 @@
     [class*='finding-tag'],
     .survey-window-chip,
     .rr-pill,
-    .perm-tag,
-    .admin-permission-chip
-  ) {
+    .perm-tag) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -419,9 +403,7 @@
     [class*='finding-tag'],
     .survey-window-chip,
     .rr-pill,
-    .perm-tag,
-    .admin-permission-chip
-  ) {
+    .perm-tag) {
   color: color-mix(in srgb, var(--tone) 45%, white);
 }
 
@@ -561,7 +543,7 @@
 
 /* ── Segmented control: 8px outside, 6px inside, so it sits in the same radius family
    as every field and button ─────────────────────────────────────────────────── */
-.admin-app.admin-app :is(.ws-seg, .members-view, .view-switcher, .dash-view-toggle) {
+.admin-app.admin-app :is(.ws-seg, .members-view, .view-switcher) {
   display: inline-flex;
   gap: 2px;
   padding: 2px;
@@ -570,7 +552,7 @@
   background: var(--surface-1);
 }
 
-.admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn, .dash-view-toggle__btn) {
+.admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -590,18 +572,18 @@
   touch-action: manipulation;
 }
 
-.admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn, .dash-view-toggle__btn):focus-visible {
+.admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn):focus-visible {
   outline: 2px solid var(--border-focus, currentColor);
   outline-offset: 1px;
 }
 
 @media (hover: hover) {
-  .admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn, .dash-view-toggle__btn):hover:not(.is-active) {
+  .admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn):hover:not(.is-active) {
     background: color-mix(in srgb, var(--text-caption) 12%, transparent);
   }
 }
 
-.admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn, .dash-view-toggle__btn).is-active {
+.admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn).is-active {
   background: var(--ws-fill);
   box-shadow: none;
   color: var(--ws-on-fill);
@@ -612,7 +594,7 @@
 }
 
 @media (pointer: coarse) {
-  .admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn, .dash-view-toggle__btn) {
+  .admin-app.admin-app :is(.ws-seg__btn, .members-view__btn, .view-switcher__btn) {
     min-height: var(--touch-target-min);
   }
 }
@@ -630,7 +612,7 @@
 }
 
 /* ── Toolbar fields share the 8px family (inline component styles need !important) ─ */
-.admin-app.admin-app :is(.members-toolbar, .finding-notes-toolbar, .responses-toolbar) :is(input:not([type='checkbox']):not([type='radio']), select) {
+.admin-app.admin-app :is(.members-toolbar, .responses-toolbar) :is(input:not([type='checkbox']):not([type='radio']), select) {
   border-radius: 8px !important;
   padding-inline: 12px !important;
   font-size: 14px !important;
@@ -638,7 +620,7 @@
 
 /* ── Motion ─────────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .admin-app.admin-app :is(.ws-btn, .admin-kanban-icon-btn, .survey-control__tool, .rt-toggle, .rt-dir, .dash-quick__btn, .admin-kanban-card, .finding-note-card):is(:hover, :active) {
+  .admin-app.admin-app :is(.ws-btn, .admin-kanban-icon-btn, .rt-toggle, .rt-dir, .dash-quick__btn, .admin-kanban-card, .finding-note-card):is(:hover, :active) {
     transform: none;
   }
 

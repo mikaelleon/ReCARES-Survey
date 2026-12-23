@@ -46,7 +46,7 @@ export function senderLabel(row: InquiryRow): string {
 
 /** Handlers and busy state shared by every view mode. */
 export interface InquiryHandlers {
-  busyId: string | null;
+  busyIds: ReadonlySet<string>;
   /** True while a delete is in flight; locks every row action. */
   locked: boolean;
   onStatus: (row: InquiryRow, status: InquiryStatus) => void;

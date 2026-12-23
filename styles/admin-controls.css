@@ -1,0 +1,497 @@
+/* One set of admin controls. Tokens: admin-theme.css. Everything is scoped to the admin
+   (body:has(.admin-shell)) so portals are covered and the resident site never changes.
+   Loaded after styles/admin-screens/ (app/layout.tsx). Classes are doubled to out-rank
+   older per-screen rules without !important. */
+
+body:has(.admin-shell) {
+  --adm-radius: 999px; /* buttons, segmented controls, search */
+  --adm-radius-field: 10px; /* text fields, selects, menus */
+  --adm-h: 44px;
+  --adm-h-sm: 36px;
+  --adm-focus: 2px solid var(--adm-emerald);
+}
+
+/* ── Button ── */
+body:has(.admin-shell) .adm-btn.adm-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: auto;
+  min-height: var(--adm-h);
+  min-width: var(--adm-h);
+  padding: 11px 22px;
+  border: 1px solid transparent;
+  border-radius: var(--adm-radius);
+  font: 700 14px/1.4 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+body:has(.admin-shell) .adm-btn.adm-btn--sm {
+  min-height: var(--adm-h-sm);
+  min-width: var(--adm-h-sm);
+  padding: 8px 16px;
+  font-size: 13px;
+}
+body:has(.admin-shell) .adm-btn.adm-btn:has(> svg:first-child) { padding-left: 20px; }
+body:has(.admin-shell) .adm-btn.adm-btn--sm:has(> svg:first-child) { padding-left: 14px; }
+/* Small buttons keep a 44px hit area without taking 44px of layout. */
+body:has(.admin-shell) .adm-btn--sm::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+body:has(.admin-shell) .adm-btn.adm-btn--block { width: 100%; }
+body:has(.admin-shell) .adm-btn.adm-btn--primary { background: var(--adm-amber); color: var(--adm-on-amber); }
+body:has(.admin-shell) .adm-btn.adm-btn--primary:hover:not(:disabled) { background: var(--adm-amber-hover); color: var(--adm-on-amber); }
+body:has(.admin-shell) .adm-btn.adm-btn--secondary { background: transparent; border-color: var(--adm-line-strong); color: var(--adm-ink); }
+body:has(.admin-shell) .adm-btn.adm-btn--quiet { background: transparent; color: var(--adm-emerald); }
+body:has(.admin-shell) .adm-btn:is(.adm-btn--secondary, .adm-btn--quiet):hover:not(:disabled) { background: var(--adm-tint); }
+body:has(.admin-shell) .adm-btn.adm-btn--danger { background: var(--adm-danger); color: #fff; }
+body:has(.admin-shell) .adm-btn.adm-btn--danger:hover:not(:disabled) { background: var(--adm-danger-hover); color: #fff; }
+body:has(.admin-shell) .adm-btn.adm-btn:disabled,
+body:has(.admin-shell) .adm-btn.adm-btn[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+body:has(.admin-shell) .adm-btn.adm-btn:active:not(:disabled) { transform: scale(0.98); }
+body:has(.admin-shell) .admin-sidebar .adm-btn.adm-btn.is-on-dark:is(.adm-btn--secondary, .adm-btn--quiet),
+body:has(.admin-shell) .admin-drawer__head .adm-btn.adm-btn.is-on-dark:is(.adm-btn--secondary, .adm-btn--quiet) {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* ── Icon button (and the shell's and tables' icon controls) ── */
+body:has(.admin-shell) .adm-icon-btn.adm-icon-btn,
+body:has(.admin-shell) .row-menu__trigger.row-menu__trigger {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--adm-h);
+  height: var(--adm-h);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--adm-ink);
+  cursor: pointer;
+}
+body:has(.admin-shell) .adm-icon-btn__icon { display: inline-flex; }
+body:has(.admin-shell) .adm-icon-btn.adm-icon-btn--secondary { border-color: var(--adm-line-strong); }
+body:has(.admin-shell) .adm-icon-btn.adm-icon-btn--danger { color: var(--status-error, #b3261e); }
+body:has(.admin-shell) .adm-icon-btn.adm-icon-btn:hover:not(:disabled),
+body:has(.admin-shell) .row-menu__trigger.row-menu__trigger:is(:hover, [aria-expanded='true']):not(:disabled) { background: var(--adm-tint); }
+body:has(.admin-shell) .adm-icon-btn.adm-icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+body:has(.admin-shell) .adm-icon-btn.adm-icon-btn.is-on-dark { color: #fff; }
+body:has(.admin-shell) .adm-icon-btn.adm-icon-btn.is-on-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+
+/* ── Switch ── */
+body:has(.admin-shell) .adm-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--adm-h);
+  min-width: var(--adm-h);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--adm-ink);
+  font: 400 14px/20px var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+body:has(.admin-shell) .adm-switch__track {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 2px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: 999px;
+  background: var(--adm-card-2);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+body:has(.admin-shell) .adm-switch__thumb {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--adm-ink-soft);
+  transition: transform 180ms cubic-bezier(0.32, 0.72, 0, 1), background-color 150ms ease;
+}
+body:has(.admin-shell) .adm-switch[aria-checked='true'] .adm-switch__track { background: var(--adm-emerald); border-color: var(--adm-emerald); }
+body:has(.admin-shell) .adm-switch[aria-checked='true'] .adm-switch__thumb { background: var(--adm-on-emerald); transform: translateX(20px); }
+body:has(.admin-shell) .adm-switch__text { display: flex; flex-direction: column; }
+body:has(.admin-shell) .adm-switch__desc { font-size: 13px; line-height: 20px; color: var(--adm-ink-soft); }
+body:has(.admin-shell) .adm-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Segmented control / tabs ── */
+body:has(.admin-shell) .adm-seg.adm-seg {
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius);
+  background: var(--adm-card);
+  scrollbar-width: none;
+}
+body:has(.admin-shell) .adm-seg.adm-seg--block { display: flex; }
+body:has(.admin-shell) .adm-seg--block > .adm-seg__btn { flex: 1 1 0; }
+body:has(.admin-shell) .adm-seg.adm-seg .adm-seg__btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  min-width: var(--adm-h);
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--adm-radius);
+  background: transparent;
+  color: var(--adm-ink-soft);
+  font: 700 13px/1.4 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  body:has(.admin-shell) .adm-seg.adm-seg .adm-seg__btn { min-height: var(--adm-h); }
+}
+body:has(.admin-shell) .adm-seg__icon { display: inline-flex; }
+body:has(.admin-shell) .adm-seg.adm-seg .adm-seg__btn:hover:not(:disabled):not(.is-active) { color: var(--adm-ink); background: var(--adm-tint); }
+body:has(.admin-shell) .adm-seg.adm-seg .adm-seg__btn.is-active { background: var(--adm-emerald); color: var(--adm-on-emerald); }
+body:has(.admin-shell) .adm-seg.adm-seg[data-thumb] .adm-seg__btn.is-active { background: transparent; }
+body:has(.admin-shell) .adm-seg.adm-seg[data-thumb] { position: relative; isolation: isolate; }
+body:has(.admin-shell) .adm-seg.adm-seg[data-thumb]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: var(--thumb-y, 0);
+  left: 0;
+  width: var(--thumb-w, 0);
+  height: var(--thumb-h, 0);
+  border-radius: var(--adm-radius);
+  background: var(--adm-emerald);
+  transform: translateX(var(--thumb-x, 0));
+  pointer-events: none;
+}
+body:has(.admin-shell) .adm-seg.adm-seg[data-thumb='live']::before {
+  transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1), width 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+body:has(.admin-shell) .adm-seg.adm-seg .adm-seg__btn:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (max-width: 640px) {
+  body:has(.admin-shell) .adm-seg--icons .adm-seg__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ── Slider ── */
+body:has(.admin-shell) .adm-slider { display: flex; flex-direction: column; gap: 4px; min-width: 160px; color: var(--adm-ink); font: 700 13px/1.4 var(--font-sans); }
+body:has(.admin-shell) .adm-slider__head { display: flex; justify-content: space-between; gap: 12px; }
+body:has(.admin-shell) .adm-slider output { font-variant-numeric: tabular-nums; color: var(--adm-ink-soft); }
+body:has(.admin-shell) input[type='range'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: var(--adm-h);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+body:has(.admin-shell) input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--adm-emerald) var(--adm-pct, 50%), var(--adm-card-2) var(--adm-pct, 50%));
+}
+body:has(.admin-shell) input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border: 3px solid var(--adm-emerald);
+  border-radius: 50%;
+  background: var(--adm-card);
+}
+body:has(.admin-shell) input[type='range']::-moz-range-track { height: 6px; border-radius: 999px; background: var(--adm-card-2); }
+body:has(.admin-shell) input[type='range']::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--adm-emerald); }
+body:has(.admin-shell) input[type='range']::-moz-range-thumb { width: 14px; height: 14px; border: 3px solid var(--adm-emerald); border-radius: 50%; background: var(--adm-card); }
+body:has(.admin-shell) input[type='range']:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Checkbox and radio ── */
+body:has(.admin-shell) input:is([type='checkbox'], [type='radio']) { accent-color: var(--adm-emerald); }
+body:has(.admin-shell) .adm-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--adm-h);
+  min-width: var(--adm-h);
+  color: var(--adm-ink);
+  font: 400 14px/1.4 var(--font-sans);
+  cursor: pointer;
+}
+body:has(.admin-shell) .adm-check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; cursor: pointer; }
+body:has(.admin-shell) .adm-check:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Text fields and selects ── */
+body:has(.admin-shell) .field .field__input {
+  min-height: var(--adm-h);
+  padding: 10px 20px;
+  border-radius: var(--adm-radius-field);
+  font-size: 15px;
+  line-height: 1.4;
+}
+body:has(.admin-shell) .field .field__control--password .field__input { padding-right: 48px; }
+body:has(.admin-shell) .field .field__textarea { min-height: 120px; }
+@media (pointer: coarse) {
+  body:has(.admin-shell) .field .field__input { font-size: 16px; }
+}
+body:has(.admin-shell) select.adm-select.adm-select,
+body:has(.admin-shell) .admin-app.admin-app .admin-app__main select {
+  min-height: var(--adm-h);
+  border: 1px solid var(--field-border);
+  border-radius: var(--adm-radius-field);
+}
+body:has(.admin-shell) select.adm-select.adm-select {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 40px 0 20px;
+  background: var(--field-bg) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%2346574d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6.5l4 4 4-4'/></svg>") no-repeat right 16px center / 16px;
+  color: var(--field-text);
+  font: 400 15px/1.4 var(--font-sans);
+  cursor: pointer;
+}
+[data-theme='dark'] body:has(.admin-shell) select.adm-select.adm-select {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23a9b8ae' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6.5l4 4 4-4'/></svg>");
+}
+body:has(.admin-shell) select.adm-select.adm-select:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ── Search ── */
+body:has(.admin-shell) .adm-search.adm-search {
+  flex: 1 1 240px;
+  max-width: 360px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: var(--adm-h);
+  padding: 0 4px 0 14px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--adm-radius);
+  background: var(--field-bg);
+  color: var(--adm-ink-soft);
+}
+body:has(.admin-shell) .adm-search.adm-search:focus-within { outline: var(--adm-focus); outline-offset: 1px; }
+body:has(.admin-shell) .adm-search.adm-search input[type='search'][type='search'] {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--field-text);
+  font: 400 15px/1.4 var(--font-sans);
+}
+body:has(.admin-shell) .adm-search input::-webkit-search-cancel-button { display: none; }
+body:has(.admin-shell) .adm-search.adm-search button {
+  display: inline-flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--adm-ink-soft);
+  cursor: pointer;
+}
+
+/* ── Menus ── */
+body:has(.admin-shell) .row-menu { border-color: var(--adm-line); border-radius: var(--adm-radius-field); background: var(--adm-card); box-shadow: var(--adm-shadow-pop); }
+body:has(.admin-shell) .row-menu__item { padding: 10px 20px; border-radius: 8px; font-weight: 400; line-height: 1.4; }
+/* A destructive entry stands apart from the ones that edit or save */
+body:has(.admin-shell) .row-menu__item:not(.is-danger) + .row-menu__item.is-danger { position: relative; margin-top: 9px; }
+body:has(.admin-shell) .row-menu__item:not(.is-danger) + .row-menu__item.is-danger::before {
+  content: '';
+  position: absolute;
+  inset: -7px 0 auto;
+  border-top: 1px solid var(--adm-line);
+}
+
+/* ── Dialogs, drawers, topbar: heading line heights and layered shadows ── */
+body:has(.admin-shell) .ui-modal__panel h2 { line-height: 1.25; }
+body:has(.admin-shell) .admin-drawer__title { line-height: 1.25; }
+body:has(.admin-shell) .admin-drawer.admin-drawer { box-shadow: var(--adm-shadow-pop); }
+body:has(.admin-shell) .admin-topbar { box-shadow: none; }
+
+/* ── Shell: sidebar, top bar, drawer header ── */
+body:has(.admin-shell) .admin-sidebar :is(.admin-sidebar__collapse, .admin-sidebar__close, .admin-sidebar__icon-btn) {
+  border-radius: 50%;
+  min-width: var(--adm-h);
+  min-height: var(--adm-h);
+}
+body:has(.admin-shell) .admin-sidebar.is-collapsed .admin-sidebar__collapse { min-width: 36px; }
+body:has(.admin-shell) .admin-sidebar :is(.admin-sidebar__logout, .admin-sidebar__resident, .admin-sidebar__link) {
+  min-height: var(--adm-h);
+  border-radius: var(--adm-radius);
+}
+body:has(.admin-shell) .admin-sidebar__popover-action { padding: 6px 12px; border-radius: var(--adm-radius); }
+body:has(.admin-shell) .admin-sidebar:not(.is-collapsed) .admin-sidebar__link { padding: 10px 16px; line-height: 1.4; }
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__popover { box-shadow: var(--adm-shadow-pop); }
+/* Stacked pairs share one line height; muted text on the emerald is a light green, not faded gray */
+body:has(.admin-shell) .admin-sidebar :is(.admin-sidebar__logo-name, .admin-sidebar__logo-sub, .admin-sidebar__user-name, .admin-sidebar__user-meta) { line-height: 20px; }
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__logo-text,
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__user-text { gap: 0; }
+body:has(.admin-shell) .admin-sidebar :is(.admin-sidebar__group-label, .admin-sidebar__logo-sub, .admin-sidebar__user-meta, .admin-sidebar__logout, .admin-sidebar__resident, .admin-sidebar__popover-empty, .admin-sidebar__popover-action) { color: #d3e8dc; }
+body:has(.admin-shell) .admin-sidebar :is(.admin-sidebar__notify-time, .admin-sidebar__notify-row .admin-sidebar__notify-detail) { color: #b5cec1; }
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__popover-title { line-height: 1.4; }
+body:has(.admin-shell) .admin-sidebar__empty { display: grid; justify-items: start; gap: 4px; padding: 4px 8px 8px; }
+body:has(.admin-shell) .admin-sidebar__empty p { margin: 0; color: #d3e8dc; font-size: 13px; line-height: 1.4; }
+body:has(.admin-shell) .admin-sidebar__empty p:first-child { color: #fff; font-weight: 700; }
+body:has(.admin-shell) .admin-drawer__head .admin-drawer__close {
+  padding: 10px 20px;
+  line-height: 1.4;
+  min-height: var(--adm-h);
+  min-width: var(--adm-h);
+  border-radius: var(--adm-radius);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ── Focus: one ring; amber on the emerald chrome ── */
+body:has(.admin-shell) :is(.adm-btn, .adm-icon-btn, .adm-switch, .adm-seg__btn, .adm-check input, .adm-search button, select, input[type='range'], .row-menu__trigger, .row-menu__item):focus-visible {
+  outline: var(--adm-focus);
+  outline-offset: 2px;
+}
+body:has(.admin-shell) .adm-seg.adm-seg .adm-seg__btn:focus-visible { outline-offset: -2px; outline-color: var(--adm-amber); }
+body:has(.admin-shell) :is(.admin-sidebar, .admin-topbar, .admin-drawer__head) :is(a, button):focus-visible {
+  outline: 2px solid #ffcb0a;
+  outline-offset: -2px;
+}
+
+/* ── Delayed loading, offline ── */
+.adm-delayed, .adm-page-skel { display: flex; flex-direction: column; gap: 16px; }
+.adm-connection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--adm-line);
+  border-radius: 12px;
+  background: var(--adm-card);
+  color: var(--adm-ink);
+  font: 400 14px/1.4 var(--font-sans);
+}
+.adm-connection p { flex: 1 1 220px; margin: 0; }
+.adm-offline-bar { margin: 0 0 16px; }
+.adm-shell-skel { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100dvh; }
+.adm-shell-skel__rail { background: var(--adm-nav); }
+.adm-shell-skel__main { padding: 32px; }
+@media (max-width: 900px) {
+  .adm-shell-skel { grid-template-columns: 1fr; }
+  .adm-shell-skel__rail { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.admin-shell) :is(.adm-btn, .adm-switch__track, .adm-switch__thumb, .adm-seg__btn) { transition: none; }
+  body:has(.admin-shell) .adm-seg.adm-seg[data-thumb]::before { transition: none; }
+  body:has(.admin-shell) .adm-btn.adm-btn:active { transform: none; }
+}
+
+/* ── Empty layout: a still outline of the screen, shown once data has loaded and there is none ── */
+body:has(.admin-shell) .empty-layout { display: flex; flex-direction: column; gap: 16px; flex: 1 1 auto; min-width: 0; min-height: 0; }
+body:has(.admin-shell) .empty-layout__notice {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+  background: var(--adm-card);
+  box-shadow: var(--adm-shadow);
+}
+body:has(.admin-shell) .empty-layout__title { margin: 0; font: 700 16px/1.3 var(--font-sans); color: var(--adm-ink); }
+body:has(.admin-shell) .empty-layout__reason { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--adm-ink-soft); }
+body:has(.admin-shell) .ghost { pointer-events: none; user-select: none; }
+body:has(.admin-shell) .ghost-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px dashed var(--adm-line);
+  border-radius: 16px;
+}
+body:has(.admin-shell) .ghost-card__title { margin: 0; font: 700 13px/1.4 var(--font-sans); color: var(--adm-ink-soft); }
+body:has(.admin-shell) .ghost-row { display: flex; flex-direction: column; gap: 8px; }
+body:has(.admin-shell) .ghost-bar { display: block; width: 100%; height: 10px; border-radius: 4px; background: var(--adm-line); opacity: 0.7; }
+body:has(.admin-shell) .ghost-bar--title { width: 40%; height: 12px; }
+body:has(.admin-shell) .ghost-bar--short { width: 60%; }
+
+/* Page titles are sentence case on every admin screen. */
+body .admin-shell .dash-page .dash-page__title {
+  text-transform: none;
+}
+
+/* Analytics filters sit on one line on wide screens. */
+@media (min-width: 641px) {
+  .an-page .an-filters > .field {
+    flex: 0 1 260px;
+    width: auto;
+  }
+}
+
+/* Chart cards: actions sit above the title so narrow cards never squeeze it. */
+.admin-app .resp-page .gf-bento__pies .gf-card__head {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.admin-app .resp-page .gf-bento__pies .gf-card__titles {
+  flex: 1 1 100%;
+}
+
+.admin-app .resp-page .gf-bento__pies .gf-card__head-actions {
+  order: -1;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+/* Headline numbers: the label stays on one line and the note wraps under the value. */
+@media (min-width: 1001px) {
+  .admin-app .dash-page .ledger__row dt {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .admin-app .dash-page .ledger__row dd {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    white-space: normal;
+    text-align: right;
+  }
+}
+
+.admin-app .ledger__value {
+  white-space: nowrap;
+}

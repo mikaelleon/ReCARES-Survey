@@ -1,0 +1,49 @@
+/* login: rules for this screen only. Tokens come from ../admin-theme.css. */
+
+/* [data-auth] in globals.css forces white fields, so the theme's field tokens are set again here. */
+body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status) {
+  border-radius: 16px;
+  --field-bg: #fdfdf8;
+  --field-text: var(--adm-ink);
+  --field-placeholder: rgba(20, 35, 27, 0.66);
+  --field-border: rgba(20, 35, 27, 0.5);
+  --field-caret: var(--adm-ink);
+  --border-focus: var(--adm-emerald);
+}
+
+[data-theme='dark'] body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status) {
+  --field-bg: #101c15;
+  --field-placeholder: rgba(233, 240, 234, 0.6);
+  --field-border: rgba(233, 240, 234, 0.42);
+}
+
+body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status) .field .field__control .field__input.is-invalid {
+  border-color: var(--status-error);
+}
+
+/* A browser's autofill would otherwise paint a pale blue field on night green. */
+body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status) .field__input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px var(--field-bg) inset;
+  -webkit-text-fill-color: var(--field-text);
+}
+
+body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status) .field__reveal {
+  color: var(--adm-ink-soft);
+}
+
+body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status) .field__reveal:is(:hover, :focus-visible) {
+  color: var(--adm-emerald);
+}
+
+body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status) .auth-card__link:hover {
+  color: var(--adm-ink);
+}
+
+body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status) .auth-card__alert[role='alert'] {
+  border-left-color: var(--status-error);
+}
+
+/* Notices get twice the padding at the sides that they have above and below. */
+body:has(.admin-shell) .auth-card .auth-card__alert {
+  padding: 10px 20px;
+}

@@ -17,28 +17,9 @@
   --am-ease-in: cubic-bezier(0.55, 0, 1, 0.45); /* leaving */
   --am-ease-move: cubic-bezier(0.77, 0, 0.175, 1); /* moving or resizing on screen */
   --am-press: 150ms;
-  --am-page: 240ms;
   --am-overlay-in: 260ms;
   --am-overlay-out: 200ms;
   --am-toast: 220ms;
-}
-
-/* ── Route change: one slide-up, 8px, on the shared curve ───────────────────────────── */
-@keyframes amPageEnter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-.admin-page-transition {
-  animation: amPageEnter var(--am-page) var(--am-ease-out) both;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 200ms;
-  animation-timing-function: var(--am-ease-out);
 }
 
 /* ── Rows, cards and tiles that re-render with the data: no entrance ────────────────── */
@@ -106,7 +87,7 @@
 }
 
 /* ── Press: one feel for every admin button ──────────────────────────────────────────── */
-.admin-app.admin-app :is(.admin-action, .iv-act, .rr-btn, .an-download, .ws-btn, .page-title__btn) {
+.admin-app.admin-app :is(.admin-action, .iv-act, .rr-btn, .ws-btn, .page-title__btn) {
   transition:
     background-color 150ms ease,
     border-color 150ms ease,
@@ -116,12 +97,12 @@
     transform var(--am-press) var(--am-ease-out);
 }
 
-.admin-app.admin-app :is(.admin-action, .iv-act, .rr-btn, .an-download, .ws-btn, .page-title__btn):active:not(:disabled) {
+.admin-app.admin-app :is(.admin-action, .iv-act, .rr-btn, .ws-btn, .page-title__btn):active:not(:disabled) {
   transform: scale(0.96);
 }
 
 /* Dense chrome (toolbars, tab strips, segmented controls) stays still; colour confirms it */
-.admin-app.admin-app :is(.sb-toolbar, .view-switcher, .ws-seg, .an-seg, .rt-toolbar) :is(button, a):active {
+.admin-app.admin-app :is(.sb-toolbar, .view-switcher, .ws-seg, .rt-toolbar) :is(button, a):active {
   transform: none;
 }
 
@@ -181,7 +162,6 @@
     animation-iteration-count: 1 !important;
   }
 
-  .admin-page-transition,
   .admin-drawer,
   .admin-drawer__backdrop,
   .admin-undo,
@@ -206,16 +186,12 @@
     animation-duration: 1ms !important;
   }
 
-  .admin-app.admin-app :is(.admin-action, .iv-act, .rr-btn, .an-download, .ws-btn, .page-title__btn):active:not(:disabled) {
+  .admin-app.admin-app :is(.admin-action, .iv-act, .rr-btn, .ws-btn, .page-title__btn):active:not(:disabled) {
     transform: none;
   }
 }
 
-/* ==========================================================================
-   Loading screen. Answers within 400ms: the shell silhouette paints at once (it matches the
-   real sidebar, so the page never goes blank), and the mark, spinner and label wait 300ms
-   before they fade in. A load that finishes sooner never flashes a spinner.
-   ========================================================================== */
+/* Full-page loader on the sign-in gates: waits before it fades in, so a fast load never flashes */
 @keyframes amLoaderIn {
   from {
     opacity: 0;
@@ -223,11 +199,7 @@
 }
 
 .page-loader__inner {
-  animation: amLoaderIn 150ms var(--am-ease-out) 300ms backwards;
-}
-
-.page-loader__spinner {
-  will-change: transform;
+  animation: amLoaderIn 150ms var(--am-ease-out) 400ms backwards;
 }
 
 /* ==========================================================================

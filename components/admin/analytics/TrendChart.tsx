@@ -1,6 +1,6 @@
 'use client';
 
-import { useSlidingThumb } from '@/lib/ui/useSlidingThumb';
+import { SegmentedControl } from '@/components/admin/ui';
 import { useId, useMemo, useState } from 'react';
 import { useChartWidth } from '@/components/admin/analytics/useChartWidth';
 import type { DayPoint } from '@/lib/admin/dataAnalytics';
@@ -22,7 +22,6 @@ function niceMax(value: number): number {
  */
 export function TrendChart({ points, readOnly = false }: { points: DayPoint[]; readOnly?: boolean }) {
   const [mode, setMode] = useState<Mode>('daily');
-  const segRef = useSlidingThumb<HTMLDivElement>(mode);
   const [active, setActive] = useState<number | null>(null);
   const gradientId = useId();
   const [wrapRef, W] = useChartWidth(640);
@@ -55,14 +54,15 @@ export function TrendChart({ points, readOnly = false }: { points: DayPoint[]; r
     <div className="an-trend" ref={wrapRef}>
       {readOnly ? null : (
       <div className="an-trend__bar">
-        <div ref={segRef} className="an-seg" role="group" aria-label="Chart type">
-          <button type="button" aria-pressed={mode === 'daily'} onClick={() => setMode('daily')}>
-            Per day
-          </button>
-          <button type="button" aria-pressed={mode === 'total'} onClick={() => setMode('total')}>
-            Running total
-          </button>
-        </div>
+        <SegmentedControl
+            label="Chart type"
+            value={mode}
+            options={[
+              { value: 'daily', label: 'Per day' },
+              { value: 'total', label: 'Running total' },
+            ]}
+            onChange={setMode}
+          />
         <p className="an-trend__read" aria-live="polite">
           {shown ? (
             <>

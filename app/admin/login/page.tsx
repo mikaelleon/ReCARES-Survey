@@ -2,10 +2,9 @@
 
 import Link from 'next/link';
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { AuthPageShell } from '@/components/admin/AuthPageShell';
-import { Button } from '@/components/ui/Button';
+import { AuthCardLoading, AuthPageShell } from '@/components/admin/AuthPageShell';
+import { Button } from '@/components/admin/ui';
 import { Input } from '@/components/ui/Input';
-import { PageLoader } from '@/components/ui/PageLoader';
 import { getAdminAccessState } from '@/lib/admin/access';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import {
@@ -231,7 +230,11 @@ export default function AdminLoginPage() {
   };
 
   if (!ready || user) {
-    return <PageLoader label={user ? 'Opening your workspace…' : 'Checking your session…'} />;
+    return (
+      <AuthPageShell>
+        <AuthCardLoading label={user ? 'Opening your workspace' : 'Checking your session'} />
+      </AuthPageShell>
+    );
   }
 
   return (
@@ -320,7 +323,6 @@ export default function AdminLoginPage() {
         <div className="auth-card__actions">
           <Button
             variant="primary"
-            onDark
             type="submit"
             fullWidth
             loading={busy && method === 'email'}
@@ -333,7 +335,6 @@ export default function AdminLoginPage() {
           </div>
           <Button
             variant="secondary"
-            onDark
             type="button"
             fullWidth
             icon={<GoogleMark />}

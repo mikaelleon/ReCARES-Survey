@@ -1,0 +1,167 @@
+/* Sunset on the wide landing page (700px and up). The layers of components/home/StageScene.tsx.
+   Sky and sun colours repeat THEMES in graphics/backgrounds/v6-neoswiss/gen.mjs, which draws the
+   houses and route. Only transform and opacity move. */
+
+@media (min-width: 700px) {
+  .stage__scene {
+    container-type: size;
+    overflow: hidden;
+  }
+
+  /* The 5414 x 844 drawing, covering the scene from its bottom left corner. */
+  .stage__art {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: max(100cqw, 100cqh * 5414 / 844);
+    aspect-ratio: 5414 / 844;
+  }
+
+  .stage__sky,
+  .stage__dusk,
+  .stage__front {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The stops are offsets down to the ground line, 758 of 844. */
+  .stage__sky--day {
+    background: linear-gradient(#e9e5d8, #dee0cc 30.5%, #a9cbb0 59.3%, #3f9871 89.8%);
+  }
+
+  .stage__sky.stage__night {
+    background: linear-gradient(#0d1410, #122019 35.9%, #1b3a2c 64.7%, #2e6247 89.8%);
+  }
+
+  /* Only seen while the sun is on the move. */
+  .stage__dusk {
+    opacity: 0;
+    background: linear-gradient(#1d3a2e, #4f6b4c 45%, #c9a94f 74%, #f3d77a 90%);
+  }
+
+  .stage__front {
+    background: 0 0 / 100% 100% no-repeat;
+  }
+
+  /* Each drawing is fetched when its theme shows, or once StageScene marks the scene warm. */
+  html:not([data-theme='dark']) .stage__front--day,
+  .stage__scene[data-warm] .stage__front--day {
+    background-image: url('/images/landing/horizon-front-light.svg');
+  }
+
+  [data-theme='dark'] .stage__front.stage__night,
+  .stage__scene[data-warm] .stage__front.stage__night {
+    background-image: url('/images/landing/horizon-front-dark.svg');
+  }
+
+  .stage__night {
+    opacity: 0;
+  }
+
+  [data-theme='dark'] .stage__night {
+    opacity: 1;
+  }
+
+  /* The notices' columns are full height: let clicks through their empty parts to the sky. */
+  .stage__cell {
+    pointer-events: none;
+  }
+
+  .stage__cell > * {
+    pointer-events: auto;
+  }
+
+  .stage__orb {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .stage__orb:focus-visible {
+    outline: 3px solid #14231b;
+    outline-offset: 6px;
+  }
+
+  [data-theme='dark'] .stage__orb:focus-visible {
+    outline-color: #ede9df;
+  }
+
+  .stage__sun,
+  .stage__moon {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    transition: scale 200ms ease;
+  }
+
+  /* Halos. They take no clicks: only the disc does. */
+  .stage__sun::before,
+  .stage__moon::before {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* The halo, then the disc on top of it: the disc fades out at its foot and the halo shows. */
+  .stage__sun::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(#f6b900, #ffd426 48%, #ffe886 80%, rgba(255, 232, 134, 0));
+  }
+
+  .stage__sun::before {
+    inset: -65%;
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 225, 107, 0.55),
+      rgba(255, 225, 107, 0.3) 45%,
+      rgba(255, 225, 107, 0)
+    );
+  }
+
+  .stage__moon {
+    opacity: 0;
+    background:
+      radial-gradient(circle at 34% 34%, #cdc7ae 0 9%, transparent 9.5%),
+      radial-gradient(circle at 64% 58%, #cdc7ae 0 13%, transparent 13.5%),
+      radial-gradient(circle at 42% 72%, #cdc7ae 0 6%, transparent 6.5%),
+      #ede9d6;
+  }
+
+  .stage__moon::before {
+    inset: -30%;
+    background: radial-gradient(
+      closest-side,
+      transparent 76.5%,
+      rgba(237, 233, 214, 0.1) 77% 88%,
+      rgba(237, 233, 214, 0.05) 88.5% 99.5%,
+      transparent
+    );
+  }
+
+  [data-theme='dark'] .stage__moon {
+    opacity: 1;
+  }
+
+  [data-theme='dark'] .stage__sun {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 700px) and (hover: hover) {
+  .stage__orb:hover > span {
+    scale: 1.06;
+  }
+}
+
+@media (min-width: 700px) {
+  .stage__orb:active > span {
+    scale: 0.97;
+  }
+}

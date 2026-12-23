@@ -1,0 +1,290 @@
+
+
+/* ── Board: one card per stage ─────────────────────────────────────────── */
+.admin-app .iv-page .iv-stages {
+  gap: 16px;
+}
+
+.admin-app .iv-page .iv-stage {
+  box-sizing: border-box;
+  padding: 16px 16px 6px;
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+  background: var(--adm-card);
+  box-shadow: var(--adm-shadow);
+}
+
+.admin-app .iv-page .iv-stage__title {
+  color: var(--adm-emerald);
+  border-bottom-color: var(--adm-line);
+}
+
+.admin-app .iv-page .iv-stage__empty {
+  color: var(--adm-ink-soft);
+}
+
+.admin-app .iv-page .iv-row {
+  padding-bottom: 10px;
+  border-bottom-color: var(--adm-line);
+}
+
+.admin-app .iv-page .iv-row:last-child {
+  border-bottom: 0;
+}
+
+.admin-app .iv-page .iv-row.is-selected {
+  border-radius: 12px;
+  background: var(--adm-tint);
+}
+
+.admin-app .iv-page :is(.iv-row__email, .iv-avail__slot) {
+  color: var(--adm-ink);
+}
+
+.admin-app .iv-page :is(.iv-row__meta, .iv-avail__note) {
+  color: var(--adm-ink-soft);
+}
+
+.admin-app .iv-page .iv-row__actions {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* Delete sits alone on the right edge */
+.admin-app .iv-page .iv-row__delete {
+  margin-left: auto;
+}
+
+.admin-app .iv-page .iv-cal__day:focus-visible {
+  outline: 2px solid var(--adm-emerald);
+  outline-offset: 2px;
+}
+
+/* ── Bulk bar ──────────────────────────────────────────────────────────── */
+.admin-app .iv-page .iv-bulk {
+  border-bottom-color: var(--adm-line);
+}
+
+.admin-app .iv-page .iv-bulk__count {
+  color: var(--adm-ink-soft);
+}
+
+/* ── Availability calendar ─────────────────────────────────────────────── */
+.admin-app.admin-app .iv-page .iv-cal {
+  border-color: var(--adm-line);
+  border-radius: 16px;
+  background: var(--adm-card);
+  box-shadow: var(--adm-shadow);
+}
+
+@media (hover: hover) {
+  .admin-app .iv-page .iv-cal__day:hover:not(:disabled):not(.is-selected):not(.is-peak) {
+    background: var(--adm-tint);
+  }
+}
+
+.admin-app .iv-page :is(.iv-cal__dow, .iv-cal__detail-meta, .iv-cal__empty, .iv-cal__when) {
+  color: var(--adm-ink-soft);
+}
+
+.admin-app .iv-page .iv-cal__day {
+  border-radius: 12px;
+  color: var(--adm-ink);
+}
+
+/* Past days are quieter by colour, not by fading below readable contrast */
+.admin-app .iv-page .iv-cal__day.is-past {
+  opacity: 1;
+  color: var(--adm-ink-soft);
+}
+
+.admin-app .iv-page .iv-cal__day.is-outside {
+  opacity: 0.4;
+  color: var(--adm-ink-soft);
+}
+
+.admin-app .iv-page .iv-cal__day.is-low {
+  background: color-mix(in srgb, var(--adm-emerald) 14%, transparent);
+}
+
+.admin-app .iv-page .iv-cal__day.is-mid {
+  background: color-mix(in srgb, var(--adm-emerald) 26%, transparent);
+  color: var(--adm-ink);
+}
+
+.admin-app .iv-page .iv-cal__day.is-peak {
+  background: var(--dark-emerald);
+  color: #ffffff;
+}
+
+.admin-app .iv-page .iv-cal__day.is-selected {
+  border-color: var(--adm-emerald);
+  background: var(--adm-emerald);
+  color: var(--adm-on-emerald);
+}
+
+.admin-app .iv-page .iv-cal__detail {
+  border-top-color: var(--adm-line);
+}
+
+.admin-app .iv-page .iv-cal__item {
+  border-bottom-color: var(--adm-line);
+}
+
+.admin-app .iv-page .iv-cal__email {
+  color: var(--adm-ink);
+}
+
+/* ── Notes drawer (portalled to body) ──────────────────────────────────── */
+body:has(.admin-shell) .admin-drawer[aria-labelledby='interview-notes-title'] {
+  background: var(--adm-card);
+  color: var(--adm-ink);
+  border-color: var(--adm-line);
+}
+
+body:has(.admin-shell) .admin-drawer[aria-labelledby='interview-notes-title'] .admin-drawer__head {
+  --border-focus: var(--adm-emerald);
+  background: var(--adm-card);
+  border-bottom: 1px solid var(--adm-line);
+}
+
+body:has(.admin-shell) .admin-drawer[aria-labelledby='interview-notes-title'] .admin-drawer__title {
+  color: var(--adm-emerald);
+}
+
+body:has(.admin-shell) .admin-drawer[aria-labelledby='interview-notes-title']
+  :is(.admin-drawer__sub, .admin-drawer__hint, .interview-notes-list__meta) {
+  color: var(--adm-ink-soft);
+}
+
+body:has(.admin-shell) .admin-drawer[aria-labelledby='interview-notes-title'] .interview-notes-list__text {
+  color: var(--adm-ink);
+}
+
+/* ── Type and spacing ──────────────────────────────────────────────────── */
+.admin-app.admin-app .iv-page .inq-toolbar__sort label {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+}
+
+.admin-app .iv-page .inq-toolbar {
+  align-items: flex-end;
+}
+
+.admin-app .iv-page .iv-bulk__delete {
+  margin-left: auto;
+}
+
+/* Twice the space above a heading as below it */
+.admin-app .iv-page .iv-stage {
+  padding-top: 20px;
+}
+
+.admin-app .iv-page .iv-stage__title {
+  padding-bottom: 6px;
+  line-height: 1.3;
+}
+
+.admin-app .iv-page .iv-row {
+  padding-top: 8px;
+}
+
+.admin-app .iv-page .iv-cal__detail {
+  padding-top: 16px;
+}
+
+.admin-app .iv-page .iv-cal__detail-title {
+  line-height: 1.3;
+}
+
+/* Stacked lines of one size read as one block */
+.admin-app .iv-page :is(.iv-row__when, .iv-row__meta) {
+  margin-top: 0;
+  line-height: 20px;
+}
+
+.admin-app .iv-page .iv-avail__slot {
+  margin: 13px 0;
+}
+
+body:has(.admin-shell) .admin-drawer[aria-labelledby='interview-notes-title'] .admin-drawer__title {
+  line-height: 1.2;
+}
+
+body:has(.admin-shell) .admin-drawer[aria-labelledby='interview-notes-title'] .admin-drawer__sub {
+  margin-top: 0;
+  line-height: 20px;
+}
+
+body:has(.admin-shell) .admin-drawer[aria-labelledby='interview-notes-title'] .admin-drawer__title + .admin-drawer__sub {
+  margin-top: 13px;
+}
+
+body:has(.admin-shell) .admin-drawer[aria-labelledby='interview-notes-title'] .interview-notes-list__meta {
+  font-weight: 400;
+}
+
+/* ── Design tips pass ──────────────────────────────────────────────────── */
+/* Delete sits by the name, away from the outreach buttons. */
+.admin-app .iv-page .iv-row__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.admin-app .iv-page .iv-row__email {
+  min-width: 0;
+  margin: 0;
+}
+
+.admin-app .iv-page .iv-row__head .iv-row__delete {
+  flex: none;
+  margin: 0 -10px 0 0;
+}
+
+/* Counts share one right edge: the words after them take a fixed column. */
+.admin-app .iv-page .ledger__note {
+  min-width: 128px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The line under the big figure sits its own height below it. */
+.admin-app .iv-page .ledger__trend {
+  margin-top: 13px;
+}
+
+/* Labels 1.4, small headings 1.3. */
+.admin-app .iv-page :is(.ledger__row dt, .ledger__row dd, .ledger__value, .ledger__note, .iv-cal__email, .iv-cal__when, .iv-cal__dow, .iv-avail__eyebrow, .field__label) {
+  line-height: 1.4;
+}
+
+.admin-app .iv-page :is(.ledger__eyebrow, .iv-cal__title, .iv-cal__month) {
+  line-height: 1.3;
+}
+
+/* Room above the availability section, whether or not there are invites. */
+.admin-app .iv-page .iv-avail {
+  margin-top: 48px;
+}
+
+/* The delete button keeps its 44px target without pushing the lines apart. */
+.admin-app .iv-page .iv-row__head .iv-row__delete {
+  margin-block: -12px;
+}
+
+/* A text-only first action lines up with the text above it. */
+.admin-app .iv-page .iv-row__actions > .adm-btn--quiet:first-child {
+  margin-left: -16px;
+}
+
+/* With no toolbar above it, the empty notice still needs air below the summary. */
+.admin-app .iv-page .empty-layout {
+  margin-top: 24px;
+}

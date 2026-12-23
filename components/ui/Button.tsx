@@ -1,17 +1,17 @@
-'use client';
-
 import Link from 'next/link';
-import { useState, type CSSProperties, type MouseEventHandler, type ReactNode } from 'react';
+import type { ButtonHTMLAttributes, MouseEventHandler, ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost';
-type ButtonSize = 'sm' | 'md';
+/** `ghost` is the old name for `quiet`. */
+export type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger' | 'ghost';
+export type ButtonSize = 'sm' | 'md';
 
-interface ButtonBaseProps {
+interface ButtonBaseProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick' | 'type' | 'children'> {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  disabled?: boolean;
   loading?: boolean;
   icon?: ReactNode;
+  /** For controls sitting on the emerald sidebar or a drawer header. */
   onDark?: boolean;
   children?: ReactNode;
   fullWidth?: boolean;
@@ -31,6 +31,7 @@ interface ButtonAsLinkProps extends ButtonBaseProps {
 
 export type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps;
 
+/** The one admin button. Styled by styles/admin-controls.css (`.adm-btn`). */
 export function Button({
   variant = 'primary',
   size = 'md',
@@ -43,111 +44,57 @@ export function Button({
   type = 'button',
   href,
   fullWidth = false,
+  className,
+  ...rest
 }: ButtonProps) {
-  const [hover, setHover] = useState(false);
-
-  const isPrimary = variant === 'primary';
-  const isSecondary = variant === 'secondary';
-  const height = size === 'sm' ? 40 : 44;
   const isDisabled = disabled || loading;
-
-  const base: CSSProperties = {
-    fontFamily: 'var(--font-sans)',
-    fontSize: 'var(--text-button-size)',
-    fontWeight: 'var(--text-button-weight)',
-    letterSpacing: 'var(--text-button-tracking)',
-    textTransform: 'uppercase',
-    height,
-    minWidth: height,
-    width: fullWidth ? '100%' : undefined,
-    padding: '0 20px',
-    borderRadius: 'var(--radius-sm)',
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    cursor: isDisabled ? 'not-allowed' : 'pointer',
-    border: 'none',
-    transition:
-      'background var(--motion-duration) var(--motion-ease), opacity var(--motion-duration) var(--motion-ease)',
-    opacity: isDisabled ? 0.5 : 1,
-    whiteSpace: 'nowrap',
-    textDecoration: 'none',
-    boxSizing: 'border-box',
-  };
-
-  const onDarkText = onDark ? 'var(--white)' : 'var(--text-body)';
-  const onDarkBorder = onDark ? 'rgba(255,255,255,.7)' : 'var(--border-default)';
-
-  const primaryFill = isDisabled
-    ? 'var(--surface-2)'
-    : onDark
-      ? hover
-        ? 'var(--accent-hover)'
-        : 'var(--accent-selected)'
-      : hover
-        ? 'var(--accent-hover)'
-        : 'var(--harvest-orange)';
-
-  const primaryText = isDisabled
-    ? 'var(--text-caption)'
-    : 'var(--text-on-accent)';
-
-  const style: CSSProperties = isPrimary
-    ? {
-        ...base,
-        background: primaryFill,
-        color: primaryText,
-        opacity: isDisabled ? 1 : base.opacity,
-        cursor: isDisabled ? 'not-allowed' : 'pointer',
-      }
-    : isSecondary
-      ? {
-          ...base,
-          background: 'transparent',
-          color: onDarkText,
-          border: `1px solid ${onDarkBorder}`,
-        }
-      : {
-          ...base,
-          background: 'transparent',
-          color: 'var(--bright-amber)',
-          border: 'none',
-          padding: '0 8px',
-        };
-
-  const hoverHandlers = {
-    onMouseEnter: () => setHover(true),
-    onMouseLeave: () => setHover(false),
-  };
+  const classes = [
+    'adm-btn',
+    `adm-btn--${variant === 'ghost' ? 'quiet' : variant}`,
+    size === 'sm' ? 'adm-btn--sm' : '',
+    fullWidth ? 'adm-btn--block' : '',
+    onDark ? 'is-on-dark' : '',
+    className ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const content = (
+    <>
+      {loading ? <span className="btn-spinner" aria-hidden="true" /> : icon}
+      {children}
+    </>
+  );
 
   if (href) {
-    return (
-      <Link
-        href={href}
-        style={style}
-        onClick={onClick as MouseEventHandler<HTMLAnchorElement>}
-        aria-disabled={isDisabled || undefined}
-        aria-busy={loading || undefined}
-        {...hoverHandlers}
-      >
-        {loading ? <span className="btn-spinner" aria-hidden="true" /> : icon}
-        {children}
+    const linkProps = {
+      ...(rest as Record<string, unknown>),
+      className: classes,
+      onClick: onClick as MouseEventHandler<HTMLAnchorElement>,
+      'aria-disabled': isDisabled || undefined,
+      'aria-busy': loading || undefined,
+    };
+    // Leaving the admin is a full page load, so the admin's on-device cache stays with the admin.
+    return href.startsWith('/admin') ? (
+      <Link href={href} {...linkProps}>
+        {content}
       </Link>
+    ) : (
+      <a href={href} {...linkProps}>
+        {content}
+      </a>
     );
   }
 
   return (
     <button
+      {...rest}
       type={type}
-      style={style}
+      className={classes}
       onClick={onClick as MouseEventHandler<HTMLButtonElement>}
       disabled={isDisabled}
       aria-busy={loading || undefined}
-      {...hoverHandlers}
     >
-      {loading ? <span className="btn-spinner" aria-hidden="true" /> : icon}
-      {children}
+      {content}
     </button>
   );
 }

@@ -1,8 +1,6 @@
 'use client';
 
-import { SearchField } from '@/components/admin/SearchField';
-import { Select } from '@/components/ui/Select';
-import { RESPONSE_QUESTION_OPTIONS } from '@/lib/admin/responseQuestions';
+import { SearchField, Select, Switch, type SelectOption } from '@/components/admin/ui';
 import {
   FINDING_STATUS_LABELS,
   FINDING_STATUSES,
@@ -21,12 +19,17 @@ export const FINDING_SORT_OPTIONS = [
 
 export type FindingSortOption = (typeof FINDING_SORT_OPTIONS)[number];
 
-const TAG_FILTER = ['All tags', ...FINDING_TAGS.map((t) => FINDING_TAG_LABELS[t])];
-const STATUS_FILTER = ['All statuses', ...FINDING_STATUSES.map((s) => FINDING_STATUS_LABELS[s])];
-const QUESTION_FILTER = ['All questions', ...RESPONSE_QUESTION_OPTIONS.map((q) => q.title)];
+const TAG_FILTER: SelectOption[] = [
+  { value: 'all', label: 'All tags' },
+  ...FINDING_TAGS.map((t) => ({ value: t, label: FINDING_TAG_LABELS[t] })),
+];
+const STATUS_FILTER: SelectOption[] = [
+  { value: 'all', label: 'All statuses' },
+  ...FINDING_STATUSES.map((s) => ({ value: s, label: FINDING_STATUS_LABELS[s] })),
+];
 
 /**
- * Search, filter, and sort controls — Members-toolbar / Dashboard card surface.
+ * Search, filter, and sort controls.
  */
 export function FindingNotesToolbar({
   search,
@@ -35,6 +38,7 @@ export function FindingNotesToolbar({
   onTagFilterChange,
   statusFilter,
   onStatusFilterChange,
+  questionOptions,
   questionFilter,
   onQuestionFilterChange,
   sortBy,
@@ -49,6 +53,7 @@ export function FindingNotesToolbar({
   onTagFilterChange: (value: string) => void;
   statusFilter: string;
   onStatusFilterChange: (value: string) => void;
+  questionOptions: SelectOption[];
   questionFilter: string;
   onQuestionFilterChange: (value: string) => void;
   sortBy: FindingSortOption;
@@ -57,36 +62,39 @@ export function FindingNotesToolbar({
   onMineOnlyChange: (value: boolean) => void;
   resultCount?: number;
 }) {
+  const select = (
+    label: string,
+    options: SelectOption[],
+    value: string,
+    onChange: (value: string) => void,
+  ) => (
+    <div className="inq-toolbar__sort">
+      <Select
+        label={label}
+        hideLabel
+        placeholder={null}
+        options={options}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      />
+    </div>
+  );
   return (
     <div className="inq-toolbar" role="search">
       <SearchField
         id="finding-search"
         value={search}
         onChange={onSearchChange}
-        placeholder="Search"
+        placeholder="Search notes…"
         ariaLabel="Search title or body"
       />
-      <div className="inq-toolbar__sort">
-        <Select label="Tag" options={TAG_FILTER} value={tagFilter} onChange={(e) => onTagFilterChange(e.target.value)} />
-      </div>
-      <div className="inq-toolbar__sort">
-        <Select label="Status" options={STATUS_FILTER} value={statusFilter} onChange={(e) => onStatusFilterChange(e.target.value)} />
-      </div>
-      <div className="inq-toolbar__sort">
-        <Select label="Question" options={QUESTION_FILTER} value={questionFilter} onChange={(e) => onQuestionFilterChange(e.target.value)} />
-      </div>
-      <div className="inq-toolbar__sort">
-        <Select
-          label="Sort"
-          options={[...FINDING_SORT_OPTIONS]}
-          value={sortBy}
-          onChange={(e) => onSortByChange(e.target.value as FindingSortOption)}
-        />
-      </div>
-      <label className="ws-toggle">
-        <input type="checkbox" checked={mineOnly} onChange={(e) => onMineOnlyChange(e.target.checked)} />
-        My notes
-      </label>
+      {select('Tag', TAG_FILTER, tagFilter, onTagFilterChange)}
+      {select('Status', STATUS_FILTER, statusFilter, onStatusFilterChange)}
+      {select('Question', questionOptions, questionFilter, onQuestionFilterChange)}
+      {select('Sort', [...FINDING_SORT_OPTIONS], sortBy, (v) =>
+        onSortByChange(v as FindingSortOption),
+      )}
+      <Switch label="My notes" checked={mineOnly} onChange={onMineOnlyChange} />
       <p className="visually-hidden" aria-live="polite">
         {typeof resultCount === 'number' ? `${resultCount} note${resultCount === 1 ? '' : 's'}` : ''}
       </p>

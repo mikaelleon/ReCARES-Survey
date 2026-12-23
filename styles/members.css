@@ -1,7 +1,7 @@
 /* ==========================================================================
    Members & invites — one ruled line per person, flat switch rows in the drawers.
-   Tokens (--ws-*) come from workspace-ui.css; the toolbar, notes and empty state
-   reuse the .inq-* pieces from inquiries.css. Loaded after both (app/layout.tsx).
+   Tokens (--ws-*) come from workspace-ui.css. Controls are the shared ones in
+   admin-controls.css; only layout lives here.
    ========================================================================== */
 
 .mem-list {
@@ -62,7 +62,6 @@
 
 /* Waiting on you reads darker than waiting on them */
 .mem-row--pending .mem-row__role .mem-row__sub {
-  font-weight: 700;
   color: var(--ws-ink);
 }
 
@@ -74,72 +73,15 @@
 .mem-row__actions {
   display: flex;
   align-items: center;
-  min-height: var(--ws-hit);
+  min-height: 44px;
   justify-content: flex-end;
-  gap: 0 16px;
+  gap: 8px;
   white-space: nowrap;
 }
 
-/* The destructive one sits last and apart: never two feet from the next step */
-.mem-row__actions .mem-act--danger {
-  margin-left: 8px;
-}
-
-.mem-act {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--ws-hit);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ws-muted);
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: color 150ms ease-in-out;
-  position: relative;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Wider hit area than the word itself, without moving the word */
-.mem-act::after {
-  content: '';
-  position: absolute;
-  inset: 0 -6px;
-}
-
-.mem-act--primary {
-  color: var(--text-headline);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.mem-act:not(:disabled):active {
-  transform: scale(0.96);
-}
-
-.mem-act:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-@media (hover: hover) {
-  .mem-act:hover:not(:disabled) {
-    color: var(--ws-fill);
-  }
-
-  .mem-act--danger:hover:not(:disabled) {
-    color: var(--status-error);
-  }
-}
-
-.mem-act:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
-  border-radius: 4px;
+/* The destructive one sits at the far end, away from the main action */
+.mem-row__actions .mem-row__danger {
+  margin-right: auto;
 }
 
 /* ── Loading: a bar where each line of text goes, in the real row's grid ──── */
@@ -155,18 +97,6 @@
   height: 10px;
 }
 
-/* The first rows settle in over the skeleton instead of popping */
-.mem-list.is-arriving .mem-row {
-  animation: memArrive 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
-}
-
-@keyframes memArrive {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
-
 /* Narrow: person on top, then role and access side by side, actions last */
 @container (max-width: 759px) {
   .mem-row {
@@ -179,110 +109,70 @@
     grid-column: 1 / -1;
   }
 
-  .mem-row__actions {
-    justify-content: flex-start;
-  }
-
-  .mem-row__actions .mem-act--danger {
-    margin-left: auto;
-  }
 }
 
-/* ── Drawer switch rows: words left, switch right, hairline between ────────
-   The drawer is portaled outside .admin-app, so it gets its own copy of the tokens. */
-.members-drawer {
-  --ws-ink: #10281c;
-  --ws-muted: rgba(16, 40, 28, 0.62);
-  --ws-card-border: rgba(19, 105, 63, 0.14);
-  --mem-switch-off: rgba(16, 40, 28, 0.32);
-  --mem-switch-on: #1f8a55;
+/* ── Toolbar, notes, empty state ── */
+.mem-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 16px 0;
 }
 
-[data-theme='dark'] .members-drawer {
-  --ws-ink: #f2f7f4;
-  --ws-muted: rgba(229, 235, 232, 0.62);
-  --ws-card-border: rgba(142, 228, 181, 0.16);
-  --mem-switch-off: rgba(229, 235, 232, 0.3);
+.mem-toolbar .field {
+  flex: 0 1 180px;
+  margin: 0;
 }
 
-.members-drawer .admin-permission-toggles {
-  gap: 0;
-  border-top: 1px solid var(--ws-card-border);
+.mem-note {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
-.members-drawer .admin-permission-toggle {
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px;
-  padding: 12px 0;
-  border: 0;
-  border-bottom: 1px solid var(--ws-card-border);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  transition: none;
+.mem-note--error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: var(--status-error);
 }
 
-.members-drawer .admin-permission-toggle:hover,
-.members-drawer .admin-permission-toggle.is-on {
-  border-color: var(--ws-card-border);
-  background: transparent;
-  box-shadow: none;
+.mem-note--error p {
+  margin: 0;
 }
 
-.members-drawer .admin-permission-toggle__label {
-  color: var(--ws-ink);
+.members-page .members-page__readonly-hint {
+  font-weight: 400;
 }
 
-.members-drawer .admin-permission-toggle__hint {
-  font-size: 13px;
-  color: var(--ws-muted);
+/* ── Drawer ── */
+.members-drawer .admin-drawer__title {
+  line-height: 1.25;
 }
 
-.members-drawer .admin-permission-toggle__switch {
-  background: var(--mem-switch-off);
-  transition: background-color 150ms ease-in-out;
+.mem-switches {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
-
-.members-drawer .admin-permission-toggle.is-on .admin-permission-toggle__switch {
-  background: var(--mem-switch-on);
-}
-
-.members-drawer .admin-permission-toggle__knob {
-  box-shadow: none;
-  transition: transform 150ms ease-in-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mem-list.is-arriving .mem-row {
-    animation: none;
-  }
-
-  .mem-act:not(:disabled):active {
-    transform: none;
-  }
-
-  .members-drawer .admin-permission-toggle__knob {
-    transition: none;
-  }
-}
-
-/* ==========================================================================
-   Mobile improvements: sign-in pages, drawer footers.
-   ========================================================================== */
 
 /* A footer with Save / Cancel stays clear of the home indicator and the on-screen keyboard */
 .members-drawer__foot {
   padding-bottom: max(18px, env(safe-area-inset-bottom));
 }
 
-@media (max-width: 768px) {
-  /* Sign-in, sign-up and waiting pages: small corner controls become real targets */
-  .auth-page__logout {
-    min-height: 44px;
-    padding: 0 14px;
-    font-size: 13px;
+@media (max-width: 640px) {
+  .mem-toolbar .field {
+    flex: 1 1 140px;
   }
+}
 
+/* Sign-in pages on phones */
+@media (max-width: 768px) {
   .auth-page__tools {
     padding-block: 2px;
   }
@@ -291,49 +181,9 @@
     max-width: 38vw;
   }
 
-  .admin-authbar__logout {
-    min-height: 44px;
-  }
-
-  .admin-authbar__email {
-    max-width: 50vw;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .admin-authbar__logo {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
   /* 16px on every field stops iOS zooming in on focus */
   .auth-page :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
     font-size: 16px;
-  }
-
-  .members-drawer__foot button {
-    min-height: 44px;
-  }
-
-  /* Row actions: every one is at least 44 wide and tall; the word stays centred */
-  .mem-act {
-    justify-content: center;
-    min-width: 44px;
-    padding: 0 8px;
-  }
-
-  .mem-act::after {
-    inset: 0;
-  }
-
-  .mem-row__actions {
-    gap: 0 4px;
-  }
-
-  .mem-row__actions .mem-act--danger {
-    margin-left: 4px;
   }
 }
 

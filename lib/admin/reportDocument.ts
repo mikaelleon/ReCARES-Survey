@@ -7,6 +7,7 @@ import {
   dailySeries,
   deviceBuckets,
   phaseBuckets,
+  problemBase,
   problemRanking,
   problemsByPhase,
   residentBuckets,
@@ -96,7 +97,6 @@ export const SCREENSHOTS: Array<{ side: 'resident' | 'admin'; file: string; titl
   { side: 'admin', file: 'admin-01-dashboard.png', title: 'Superadmin Dashboard', note: 'Note. Summary of responses received, by phase and resident type.' },
   { side: 'admin', file: 'admin-02-responses.png', title: 'Responses Page', note: 'Note. Submitted responses with filters. Responses carry no names or addresses.' },
   { side: 'admin', file: 'admin-03-data-analytics.png', title: 'Data Analytics Page', note: 'Note. Charts and tables used in the Results section of this report.' },
-  { side: 'admin', file: 'admin-04-survey-builder.png', title: 'Survey Builder', note: 'Note. Questions, steps, and branching rules are edited here, and a version is published to residents.' },
   { side: 'admin', file: 'admin-05-interview-invites.png', title: 'Interview Invites Page', note: 'Note. Interview invitations with preferred date, time, and format, and a contact status.' },
   { side: 'admin', file: 'admin-06-survey-control.png', title: 'Survey Control Page', note: 'Note. Opens or closes the survey, sets the schedule, and chooses the live version.' },
 ];
@@ -223,6 +223,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
     ((r.answers?.O1 as string[] | undefined) ?? []).some((id) => id !== 'none_of_these' && id !== 'other'),
   ).length;
   const heat = problemsByPhase(records, 99);
+  const askedProblems = problemBase(records).length;
   const series = dailySeries(records, 60);
   const byGroup = residentSeries(records, 60);
   const peakDay = [...series].sort((a, b) => b.count - a.count)[0];
@@ -261,7 +262,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
           'The proponents of ReCARES analyzed how residents of Camella Homes Lipa reach the services of the Homeowners Association (HOA) and which online features they would use.',
           `The analysis draws on the Resident Needs Assessment Survey, which collected anonymous responses from ${n} residents between ${first} and ${last}.`,
           `Respondents came from ${coveredPhases.length} of ${phases.length} phases, and ${phoneShare}% of them answered on a phone.`,
-          'The survey asked about access to HOA services, readiness to use online services, interest in six proposed features, and problems experienced in the community.',
+          'The survey asked about access to HOA services, readiness to use online services, interest in the proposed features, and problems experienced in the community.',
           'Results were summarized with frequencies, percentages, weighted means, standard deviations, and Welch t tests.',
           `Because respondents volunteered, the findings describe the ${n} residents who answered and do not measure all households.`,
         ),
@@ -340,7 +341,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
           ['AQ1', 'Who responded to the survey?', 'Frequency and percentage by phase, resident type, age range, and device', '3'],
           ['AQ2', 'How burdensome is reaching the HOA today?', 'Weighted mean, standard deviation, and percent agreement for items S1, S2, S3, and F7', '1, 2'],
           ['AQ3', 'Are residents ready to use online services?', 'Percent with a device and internet; weighted mean for items B7, B9, R1, and R2', '1, 2'],
-          ['AQ4', 'Which proposed features are residents most likely to use, and do homeowners and tenants differ?', 'Weighted mean for items F1 to F6; Welch t test and Cohen d by resident group', '2'],
+          ['AQ4', 'Which proposed features are residents most likely to use, and do homeowners and tenants differ?', 'Weighted mean for items F1 to F6 (FN items in version 4); Welch t test and Cohen d by resident group', '2'],
           ['AQ5', 'Which problems do residents report, and where?', 'Frequency and percentage by problem group; percentage within phase', '2'],
           ['AQ6', 'How many households need accessible services?', 'Percentage of households with a member with a disability or mobility limitation; percentage aged 55 or older', '1, 3'],
         ],
@@ -395,7 +396,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
           ['Device and internet access', 'B1, B3', 'Nominal', 'Device types and connection types'],
           ['Readiness to use online services', 'B7, B9, R1, R2', 'Ordinal', 'Five-point agreement scale'],
           ['Access to the HOA today', 'S1, S2, S3, F7', 'Ordinal', 'Five-point agreement scale'],
-          ['Interest in proposed features', 'F1 to F6', 'Ordinal', 'Five-point likelihood scale'],
+          ['Interest in proposed features', 'F1 to F6, or FN items', 'Ordinal', 'Five-point likelihood (versions 1 to 3) or importance (version 4) scale'],
           ['Problem groups', 'O1', 'Nominal', 'Thirteen groups, more than one allowed'],
           ['Interview interest', 'IV1', 'Nominal', 'Yes or no'],
           ['Written answers', 'O2, O3', 'Text', 'Counted only'],
@@ -457,9 +458,9 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
       {
         kind: 'p',
         text: sentences(
-          'Welch t tests compared the mean interest of homeowners and tenants for each of the six features, because the test does not assume equal group sizes or equal variances.',
+          'Welch t tests compared the mean interest of homeowners and tenants for each feature, because the test does not assume equal group sizes or equal variances.',
           'Cohen d was reported with each test to show the practical size of a difference, since statistical significance alone does not say whether a difference matters.',
-          'The significance level was set at .05, and the six tests were treated as exploratory, so the stricter threshold of .008 that a Bonferroni adjustment would give is also noted in the results.',
+          'The significance level was set at .05, and the tests were treated as exploratory, so the stricter threshold that a Bonferroni adjustment would give is also noted in the results.',
           'Pearson correlation was not used, because the study questions concern group differences and not the relationship between two continuous variables.',
         ),
       },
@@ -658,7 +659,8 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
 
   // ---- 6.4 features ----
   results.push({ kind: 'h3', text: 'Interest in Proposed Features' });
-  const featureTests = FEATURE_ITEMS.map((item) => {
+  // Only features somebody in this view was asked about are tested.
+  const featureTests = FEATURE_ITEMS.filter((item) => rankedFeatures.some((r) => r.code === item.code)).map((item) => {
     const a = owners.map((r) => itemScore(r, item)).filter((v): v is number => v != null);
     const b = tenants.map((r) => itemScore(r, item)).filter((v): v is number => v != null);
     return { item, test: welch(a, b), nA: a.length, nB: b.length, mA: a.length ? mean(a) : null, mB: b.length ? mean(b) : null };
@@ -666,9 +668,9 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
   results.push({
     kind: 'p',
     text: sentences(
-      'Table 7 ranks the six proposed features by weighted mean likelihood of use, and Figure 6 shows how answers were distributed.',
+      'Table 7 ranks the proposed features by weighted mean likelihood of use, and Figure 6 shows how answers were distributed.',
       'Table 8 compares homeowners and tenants on each feature with a Welch t test, and Figure 7 plots the two group means side by side.',
-      'The feature items describe the six services in the initial proposal and ask how likely a resident would be to use each one.',
+      'The feature items describe the proposed services and ask how likely a resident would be to use each one (versions 1 to 3) or how important it is (version 4).',
       'Group differences are tested because the proposal expects homeowners and tenants to need different forms.',
       'These results answer the fourth analysis question.',
     ),
@@ -683,6 +685,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
     note: 'Note. % likely is the share of scored answers at 4 or 5 (Likely or Very Likely in survey versions 2 and 3; Very important or Essential in version 4).',
   });
   results.push({ kind: 'figure', label: 'Figure 6', title: 'Distribution of Answers on Likelihood of Using Each Feature', id: 'features', note: 'Note. Segments show the share of scored answers at each point.' });
+  const bonferroni = (0.05 / Math.max(featureTests.length, 1)).toFixed(3).replace(/^0/, '');
   results.push({
     kind: 'table',
     label: 'Table 8',
@@ -698,12 +701,12 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
       test ? fmt(test.d) : NA,
       test ? effectLabel(test.d) : NA,
     ]),
-    note: 'Note. d = Cohen d with a pooled standard deviation; a positive d means that homeowners scored higher than tenants. Two-sided tests at the .05 level; a Bonferroni threshold for six tests is .008. n/a means a test could not be computed.',
+    note: `Note. d = Cohen d with a pooled standard deviation; a positive d means that homeowners scored higher than tenants. Two-sided tests at the .05 level; a Bonferroni threshold for ${featureTests.length} tests is ${bonferroni}. n/a means a test could not be computed.`,
   });
   results.push({ kind: 'figure', label: 'Figure 7', title: 'Average Likelihood of Using Each Feature by Resident Group', id: 'compare', note: 'Note. Bars show the mean on the five-point scale for homeowners and tenants.' });
   results.push({ kind: 'h3', text: 'Interpretation' });
   const sig = featureTests.filter((f) => f.test && f.test.p < 0.05);
-  const strict = featureTests.filter((f) => f.test && f.test.p < 0.008);
+  const strict = featureTests.filter((f) => f.test && f.test.p < 0.05 / featureTests.length);
   const widest = [...featureTests].filter((f) => f.test).sort((a, b) => Math.abs(b.test!.d) - Math.abs(a.test!.d))[0];
   const divided = rankedFeatures.filter((r) => r.n > 0 && (r.counts[0] + r.counts[1]) / r.n >= 0.25 && (r.counts[3] + r.counts[4]) / r.n >= 0.25);
   results.push({
@@ -725,7 +728,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
     kind: 'p',
     text: sentences(
       sig.length
-        ? `Table 8 shows that homeowners and tenants differed significantly on ${joinAnd(sig.map((f) => ph(f.item.label)))} at the .05 level${strict.length ? `, and ${strict.length === sig.length ? 'all of these' : joinAnd(strict.map((f) => ph(f.item.label)))} also passed the stricter .008 threshold` : ', but none passed the stricter .008 threshold'}.`
+        ? `Table 8 shows that homeowners and tenants differed significantly on ${joinAnd(sig.map((f) => ph(f.item.label)))} at the .05 level${strict.length ? `, and ${strict.length === sig.length ? 'all of these' : joinAnd(strict.map((f) => ph(f.item.label)))} also passed the stricter ${bonferroni} threshold` : `, but none passed the stricter ${bonferroni} threshold`}.`
         : 'Table 8 shows no statistically significant difference between homeowners and tenants on any feature at the .05 level.',
       widest?.test
         ? `The largest difference in practical terms was for ${ph(widest.item.label)}, where d = ${fmt(widest.test.d)} indicates a ${effectLabel(widest.test.d)} effect.`
@@ -733,7 +736,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
       'Statistical significance only indicates that a difference of this size is unlikely to arise by chance, while Cohen d shows how large the difference is, so the two should be read together.',
       owners.length < 5 || tenants.length < 5
         ? 'One group has fewer than five respondents, so these tests are unreliable and are reported only as a hint.'
-        : 'With group sizes of this order, a significant result may still be unstable, and the six tests increase the chance of a false positive.',
+        : 'With group sizes of this order, a significant result may still be unstable, and running several tests increases the chance of a false positive.',
       'If the differences hold in a larger sample, ReCARES should give homeowners and tenants separate forms and wording, since the proposal expects tenants to need an owner\'s signature or documents.',
       'Differences could also arise because tenants answered about features they use less often, which is an alternative explanation the survey cannot rule out.',
     ),
@@ -763,7 +766,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
     head: ['Problem group', 'f', '% of respondents', 'Phase with highest share'],
     align: ['l', 'r', 'r', 'l'],
     rows: problems.map((p) => [p.label, String(p.count), `${p.pct}%`, p.count ? topPhaseFor(p.id) : NA]),
-    note: `Note. N = ${n}. Respondents could select more than one group. Phase shares are shown only where at least two residents in the phase selected the group.`,
+    note: `Note. N = ${askedProblems}, the residents asked this question (survey versions 1 to 3). Respondents could select more than one group. Phase shares are shown only where at least two residents in the phase selected the group.`,
   });
   results.push({ kind: 'figure', label: 'Figure 8', title: 'Most Reported Problem Groups', id: 'problems', note: 'Note. Bars show the percentage of all respondents.' });
   results.push({ kind: 'figure', label: 'Figure 9', title: 'Share of Residents in Each Phase Reporting the Top Problem Groups', id: 'heat', note: 'Note. Cell values are percentages of the respondents in that phase.' });
@@ -772,7 +775,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
     kind: 'p',
     text: sentences(
       reported.length >= 3
-        ? `Table 9 shows that ${anyProblem === n ? 'every' : `${pc(anyProblem, n)}% of`} respondent${anyProblem === n ? '' : 's'} reported at least one problem, and the most common groups were ${joinAnd(reported.slice(0, 3).map((p) => `${lower(p.label)} (${p.pct}%)`))}.`
+        ? `Table 9 shows that ${anyProblem === askedProblems ? 'every' : `${pc(anyProblem, askedProblems)}% of`} respondent${anyProblem === askedProblems ? '' : 's'} asked reported at least one problem, and the most common groups were ${joinAnd(reported.slice(0, 3).map((p) => `${lower(p.label)} (${p.pct}%)`))}.`
         : 'Table 9 shows that few problem groups were selected.',
       'Many of these problems concern services that the HOA does not run itself, such as water or power, so residents appear to bring them to the HOA because it is the body closest to them.',
       'The proposal reports that sensitive and routine messages share one private inbox with no categories and no status, which means a recurring problem is hard to see and hard to follow up.',
@@ -949,7 +952,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
         kind: 'p',
         text: sentences(
           'AQ5 (Objective 2) asked which problems residents report and where.',
-          `Overall, ${pc(anyProblem, n)}% of respondents reported at least one problem.`,
+          `Overall, ${pc(anyProblem, askedProblems)}% of the respondents asked reported at least one problem.`,
           topProblem ? `The most frequent group was ${lower(topProblem.label)} (${topProblem.pct}%).` : '',
           clusters.length ? `Some problems clustered by phase, for example ${lower(clusters[0]!.label)} in ${clusters[0]!.phase}.` : 'No problem clustered strongly in one phase.',
           `In addition, ${wroteHoa + wroteCommunity} written answers were given.`,
@@ -1130,7 +1133,7 @@ export function buildReportDocument(records: SampleRecord[], meta: ReportMeta): 
           `The total number of households was not available, so coverage could not be calculated ${need('the total number of households in Camella Homes Lipa, so that coverage can be reported')}.`,
           'All answers are self-reported perceptions, and none was checked against HOA records such as visit logs or request counts.',
           'Ratings were summarized with means, which treat ordinal answers as equally spaced, so the means should be read with the percent agreement and the answer distributions.',
-          'The Welch tests were exploratory, used small groups, and were run six times without a formal correction, so the p values should be read with caution.',
+          'The Welch tests were exploratory, used small groups, and were run once per feature without a formal correction, so the p values should be read with caution.',
           'The survey did not ask about violence and did not record a location below the phase, so it holds no evidence on women and children affected by violence or on residents near the perimeter wall.',
           'The household disability item does not identify the type of disability or the member concerned.',
           'HOA staff and security personnel were not surveyed, so benefits to staff are expectations and not findings.',

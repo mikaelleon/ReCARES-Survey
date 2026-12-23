@@ -1,9 +1,7 @@
 'use client';
 
-import Link from 'next/link';
-import { AuthPageShell } from '@/components/admin/AuthPageShell';
-import { Button } from '@/components/ui/Button';
-import { PageLoader } from '@/components/ui/PageLoader';
+import { AuthCardLoading, AuthPageShell } from '@/components/admin/AuthPageShell';
+import { Button } from '@/components/admin/ui';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { useAdminRouteGate } from '@/lib/auth/useAdminRouteGate';
 import { goToAdminLogin } from '@/lib/firebase/auth';
@@ -13,7 +11,11 @@ export default function AdminRemovedPage() {
   const { ready, user, allowRender } = useAdminRouteGate('removed');
 
   if (!ready || !allowRender || !user) {
-    return <PageLoader label="Checking your access…" />;
+    return (
+      <AuthPageShell>
+        <AuthCardLoading label="Checking your access" />
+      </AuthPageShell>
+    );
   }
 
   const handleLogout = () => {
@@ -31,17 +33,14 @@ export default function AdminRemovedPage() {
           </p>
         </div>
         <div className="auth-card__actions">
-          <Button variant="secondary" onDark fullWidth onClick={handleLogout}>
+          <Button variant="secondary" fullWidth onClick={handleLogout}>
             Log out
           </Button>
-          <Button variant="primary" onDark fullWidth href="/">
-            Back to the resident site
+          <Button variant="primary" fullWidth href="/">
+            Go to the resident site
           </Button>
         </div>
       </div>
-      <p className="auth-page__back">
-        <Link href="/">Home</Link>
-      </p>
     </AuthPageShell>
   );
 }

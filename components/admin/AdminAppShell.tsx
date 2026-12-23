@@ -1,11 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { AdminPageTransition } from '@/components/admin/AdminPageTransition';
 import { AdminTopBar } from '@/components/dashboard/AdminTopBar';
 import { SidebarNav } from '@/components/dashboard/SidebarNav';
-import { AdminWorkspaceLoader } from '@/components/admin/AdminWorkspaceLoader';
 import { FirestoreBlockedNotice } from '@/components/admin/FirestoreBlockedNotice';
+import { DelayedLoading, PageSkeleton } from '@/components/admin/ui/DelayedLoading';
+import { useOnline } from '@/lib/ui/useDelayedLoading';
 import { AdminNotificationsProvider } from '@/lib/admin/useAdminNotifications';
 import { SurveyResponsesProvider } from '@/lib/admin/useSurveyResponses';
 import { useAuth } from '@/lib/auth/AuthProvider';
@@ -15,7 +15,7 @@ const COLLAPSE_KEY = 'recares-admin-sidebar-collapsed';
 
 /**
  * Active-admin chrome: left sidebar (with account footer) + main column.
- * Top bar is mobile-only (drawer trigger).
+ * Top bar is mobile-only (drawer trigger). Mounted once by app/admin/layout.tsx.
  * `fitViewport` locks the shell to 100dvh with no page scroll (Dashboard).
  */
 export function AdminAppShell({
@@ -37,6 +37,7 @@ export function AdminAppShell({
     }
   });
   const mainRef = useRef<HTMLDivElement | null>(null);
+  const online = useOnline();
   const onOpenChange = useCallback((open: boolean) => setNavOpen(open), []);
 
   useEffect(() => {
@@ -65,7 +66,20 @@ export function AdminAppShell({
   }, []);
 
   if (!ready || !allowRender || !user) {
-    return <AdminWorkspaceLoader />;
+    return (
+      <DelayedLoading
+        loading
+        label="Opening the admin workspace"
+        skeleton={
+          <div className="adm-shell-skel" aria-hidden="true">
+            <div className="adm-shell-skel__rail" />
+            <div className="adm-shell-skel__main">
+              <PageSkeleton />
+            </div>
+          </div>
+        }
+      />
+    );
   }
 
   return (
@@ -87,8 +101,13 @@ export function AdminAppShell({
               <FirestoreBlockedNotice message={firestoreError} />
             </div>
           ) : null}
+          {!online ? (
+            <p className="adm-connection adm-offline-bar" role="status">
+              You’re offline. Showing what was saved on this device.
+            </p>
+          ) : null}
           <SurveyResponsesProvider>
-            <AdminPageTransition>{children}</AdminPageTransition>
+            <div className="admin-app__page">{children}</div>
           </SurveyResponsesProvider>
         </div>
       </div>

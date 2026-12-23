@@ -8,13 +8,14 @@ import type { SurveyAnswers } from '@/survey/schema';
 export type LikertValue = 1 | 2 | 3 | 4 | 5;
 
 export interface SampleSection2 {
-  s2_adequacy: LikertValue;
+  /** Null when not asked (v4) or not answered. Same for every key below. */
+  s2_adequacy: LikertValue | null;
   /** Null for responses that did not ask F2 (draft v2 and later). */
   s2_frequency: LikertValue | null;
   /** Null for residents who were not asked F3 (homeowners only). */
   s2_satisfaction: LikertValue | null;
-  s2_effectiveness: LikertValue;
-  s2_agreement: LikertValue;
+  s2_effectiveness: LikertValue | null;
+  s2_agreement: LikertValue | null;
 }
 
 export interface SampleRecord {
@@ -24,13 +25,16 @@ export interface SampleRecord {
    * Assigned when the response set is loaded or locally mutated.
    */
   submissionNumber?: number;
+  /** Older responses left off the list by the row cap; numbering counts past them. */
+  olderHidden?: number;
   /** ISO timestamp for sorting / “last 7 days” */
   submittedAt: string;
   /** Display string */
   ts: string;
   phase: string;
   resident: string;
-  pwd: 'Yes' | 'No';
+  /** A4: a disability or mobility limitation anywhere in the household. */
+  pwd: 'Yes' | 'No' | 'Prefer not to say' | 'Not answered';
   /** Homeowner branch (H) shown */
   homeowner: boolean;
   /** Tenant/lessee branch (T) shown */
@@ -41,7 +45,6 @@ export interface SampleRecord {
   permitsExtended: boolean;
   /** Device-dependent digital items shown (B8/B9) */
   deviceDependent: boolean;
-  language: 'EN' | 'FIL';
   section2: SampleSection2;
   /** Screening / gate notes for detail drawer */
   screeningNotes: string[];
@@ -67,7 +70,6 @@ export const SAMPLE_RESPONSES: SampleRecord[] = [
     accessibility: false,
     permitsExtended: true,
     deviceDependent: true,
-    language: 'EN',
     section2: {
       s2_adequacy: 4,
       s2_frequency: 3,
@@ -93,7 +95,6 @@ export const SAMPLE_RESPONSES: SampleRecord[] = [
     accessibility: false,
     permitsExtended: false,
     deviceDependent: true,
-    language: 'EN',
     section2: {
       s2_adequacy: 3,
       s2_frequency: 2,
@@ -115,7 +116,6 @@ export const SAMPLE_RESPONSES: SampleRecord[] = [
     accessibility: true,
     permitsExtended: true,
     deviceDependent: true,
-    language: 'FIL',
     section2: {
       s2_adequacy: 5,
       s2_frequency: 4,
@@ -141,7 +141,6 @@ export const SAMPLE_RESPONSES: SampleRecord[] = [
     accessibility: true,
     permitsExtended: false,
     deviceDependent: false,
-    language: 'EN',
     section2: {
       s2_adequacy: 3,
       s2_frequency: 3,
@@ -167,7 +166,6 @@ export const SAMPLE_RESPONSES: SampleRecord[] = [
     accessibility: false,
     permitsExtended: false,
     deviceDependent: true,
-    language: 'EN',
     section2: {
       s2_adequacy: 2,
       s2_frequency: 2,
@@ -189,7 +187,6 @@ export const SAMPLE_RESPONSES: SampleRecord[] = [
     accessibility: false,
     permitsExtended: true,
     deviceDependent: true,
-    language: 'EN',
     section2: {
       s2_adequacy: 4,
       s2_frequency: 4,
@@ -211,7 +208,6 @@ export const SAMPLE_RESPONSES: SampleRecord[] = [
     accessibility: true,
     permitsExtended: false,
     deviceDependent: true,
-    language: 'FIL',
     section2: {
       s2_adequacy: 3,
       s2_frequency: 3,
@@ -233,7 +229,6 @@ export const SAMPLE_RESPONSES: SampleRecord[] = [
     accessibility: false,
     permitsExtended: true,
     deviceDependent: true,
-    language: 'EN',
     section2: {
       s2_adequacy: 5,
       s2_frequency: 4,
@@ -267,9 +262,9 @@ export const RESIDENT_OPTIONS = [
 ] as const;
 
 export const LIKERT_LABELS: { key: keyof SampleSection2; label: string }[] = [
-  { key: 's2_adequacy', label: 'Adequacy' },
-  { key: 's2_frequency', label: 'Frequency' },
-  { key: 's2_satisfaction', label: 'Satisfaction' },
-  { key: 's2_effectiveness', label: 'Effectiveness' },
-  { key: 's2_agreement', label: 'Agreement' },
+  { key: 's2_adequacy', label: 'Visitor pre-registration (F1)' },
+  { key: 's2_frequency', label: 'Online closure permits (F2)' },
+  { key: 's2_satisfaction', label: 'Online tenant forms (F3)' },
+  { key: 's2_effectiveness', label: 'Online registration with ID (F4)' },
+  { key: 's2_agreement', label: 'Website would solve my problems (F7)' },
 ];

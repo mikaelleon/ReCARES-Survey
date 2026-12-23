@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { AdminNavLink } from '@/components/admin/AdminNavLink';
 import { FIELD_CODE_HELP, FieldCodeHint } from '@/components/admin/FieldCodeHint';
 import type { DashboardKpis } from '@/lib/admin/analytics';
@@ -56,30 +56,23 @@ function Row({
 export function DashboardLedger({
   kpis,
   records,
-  loading = false,
   empty = false,
   periodTrend = null,
 }: {
   kpis: DashboardKpis;
   records: SampleRecord[];
-  loading?: boolean;
   empty?: boolean;
   periodTrend?: string | null;
 }) {
-  if (loading) {
-    return (
-      <div className="ledger skel-region" aria-busy="true">
-        <span className="visually-hidden">Loading metrics</span>
-        <div className="ledger__count skel-stat" style={{ minHeight: 150 }} />
-        <div className="ledger__rows skel-stat" style={{ minHeight: 150 }} />
-      </div>
-    );
-  }
-
-  const digital = digitalFeasibility(records);
-  const service = serviceQualityGauge(records);
-  const wait = waitTimeStat(records);
-  const interview = interviewOptIn(records);
+  const { digital, service, wait, interview } = useMemo(
+    () => ({
+      digital: digitalFeasibility(records),
+      service: serviceQualityGauge(records),
+      wait: waitTimeStat(records),
+      interview: interviewOptIn(records),
+    }),
+    [records],
+  );
   const dash = <span className="ledger__none">—</span>;
   const counted = Math.min(kpis.total, RESPONDENT_TARGET);
   const progress = Math.round((counted / RESPONDENT_TARGET) * 100);

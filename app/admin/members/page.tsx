@@ -1,8 +1,8 @@
 'use client';
 
 import { PageHeading } from '@/components/admin/PageHeading';
-import { AdminAppShell } from '@/components/admin/AdminAppShell';
 import { MemberManagement } from '@/components/admin/MemberManagement';
+import { Button } from '@/components/admin/ui';
 import { useAuth } from '@/lib/auth/AuthProvider';
 
 /**
@@ -12,21 +12,22 @@ import { useAuth } from '@/lib/auth/AuthProvider';
 export default function AdminMembersPage() {
   const { canTeamOps } = useAuth();
 
+  if (canTeamOps) return <MemberManagement />;
+
   return (
-    <AdminAppShell>
-      {canTeamOps ? (
-        <MemberManagement />
-      ) : (
-        <section className="dash-page" aria-labelledby="admin-members-title">
-          <div className="dash-page__header">
-            <PageHeading id="admin-members-title" title="Members" sub={"Who can use this workspace. Invite teammates, approve access requests, and change roles and page permissions."} />
-          </div>
-          <p className="na-error" role="alert">
-            Advisers cannot view Members &amp; Invites. Ask a proponent or superadmin if you need
-            help with access requests.
-          </p>
-        </section>
-      )}
-    </AdminAppShell>
+    <section className="dash-page" aria-labelledby="admin-members-title">
+      <div className="dash-page__header">
+        <PageHeading id="admin-members-title" title="Members" sub={"Who can use this workspace. Invite teammates, approve access requests, and change roles and page permissions."} />
+      </div>
+      <p className="na-error" role="alert">
+        Advisers can’t view members and invites. Ask a proponent or superadmin if you need help with
+        access requests.
+      </p>
+      <div>
+        <Button variant="secondary" href="/admin/dashboard">
+          Go to dashboard
+        </Button>
+      </div>
+    </section>
   );
 }

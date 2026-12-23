@@ -1,0 +1,43 @@
+/* signup: Create account and Finish access (.auth-card--signup). Tokens come from ../admin-theme.css. */
+
+/* globals.css pins [data-auth] fields to white; bring them onto the theme. */
+body:has(.admin-shell) .auth-card.auth-card--signup[data-auth] {
+  --field-bg: #fdfdf8;
+  --field-text: var(--adm-ink);
+  --field-placeholder: var(--adm-ink-soft);
+  --field-border: color-mix(in srgb, var(--adm-ink) 50%, transparent); /* 3:1 control edge */
+  --field-caret: var(--adm-ink);
+  --border-focus: var(--adm-emerald); /* yellow is too faint on paper */
+}
+
+[data-theme='dark'] body:has(.admin-shell) .auth-card.auth-card--signup[data-auth] {
+  --field-bg: #101c15;
+  color-scheme: dark;
+}
+
+/* The global input rule outranks .is-invalid, so state the error edge again. */
+body:has(.admin-shell) .auth-card.auth-card--signup[data-auth] .field .field__input.is-invalid[aria-invalid='true'] {
+  border-color: var(--status-error);
+}
+
+body:has(.admin-shell) .auth-card.auth-card--signup .field__reveal {
+  color: var(--adm-ink-soft);
+}
+
+body:has(.admin-shell) .auth-card.auth-card--signup .field__reveal:is(:hover, :focus-visible) {
+  color: var(--adm-emerald);
+}
+
+body:has(.admin-shell) .auth-card.auth-card--signup .auth-card__alert {
+  border-left-color: var(--status-error);
+}
+
+/* Finish access: only the two fields pair up; everything else takes the full row. */
+body:has(.admin-shell) .auth-card.auth-card--signup > :is(.auth-card__meta, button) {
+  grid-column: 1 / -1;
+}
+
+body:has(.admin-shell) .auth-card.auth-card--signup > button.auth-card__link--button {
+  justify-self: start;
+  margin: 0;
+}
