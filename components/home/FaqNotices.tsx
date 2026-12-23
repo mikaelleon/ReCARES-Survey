@@ -18,6 +18,8 @@ const isPhone = () => window.matchMedia('(max-width: 699px)').matches;
 export function FaqNotice() {
   const [open, setOpen] = useState<number | null>(null);
   const shown = open ?? 0;
+  /* The answer fades in for a click. From the keyboard it shows on the next frame. */
+  const [fade, setFade] = useState(false);
   const questionRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const backRef = useRef<HTMLButtonElement>(null);
   const lastOpen = useRef<number | null>(null);
@@ -60,7 +62,7 @@ export function FaqNotice() {
       <h2 id="faq-heading" className="notice__title">
         About this survey
       </h2>
-      <div className="faq" data-view={open === null ? 'list' : 'detail'}>
+      <div className="faq" data-view={open === null ? 'list' : 'detail'} data-fade={fade || undefined}>
         <ul className="faq__list">
           {FAQ.map((item, index) => (
             <li key={item.question}>
@@ -76,7 +78,10 @@ export function FaqNotice() {
                 aria-current={shown === index}
                 aria-controls="faq-detail"
                 aria-expanded={open === index}
-                onClick={() => setOpen(open === index && isPhone() ? null : index)}
+                onClick={(e) => {
+                  setFade(e.detail > 0); // Enter and Space click with a detail of 0
+                  setOpen(open === index && isPhone() ? null : index);
+                }}
                 onKeyDown={(e) => onKeyDown(e, index)}
               >
                 <span>{item.question}</span>

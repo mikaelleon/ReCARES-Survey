@@ -13,7 +13,7 @@ The homepage has five jobs, in order:
 1. **Welcome (hero)** — photo of the community, the ReCARES name, and two actions: **Start the survey** and **Learn more**.
 2. **What is this survey for?** — research context with the Camella Homes mark.
 3. **About us** — who the student team is, and that collaboration with the HOA is still exploratory.
-4. **Goals of this study** — safer private reporting, accessible services, faster security response.
+4. **Goals of this study** — services without a trip to the office, knowing where a request stands, clearer notices and simpler forms.
 5. **FAQ** — common questions, plus a side card with time estimate, voluntary note, and confidentiality.
 6. **Contact** — inquiry form for the team. Messages go to the team's admin inbox.
 

@@ -17,6 +17,9 @@ html:has(.stage) body {
 }
 
 .stage {
+  --ease-ui: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 150ms;
+  --dur-fade: 160ms;
   --nav-h: 56px;
   --peek: clamp(24px, 8vw, 120px); /* how much of the next notice shows at the edge */
   --gutter: clamp(12px, 4vw, 56px);
@@ -291,9 +294,9 @@ html:has(.stage) body {
     0 1px 1px rgba(4, 18, 10, 0.4),
     4px 6px 14px rgba(4, 18, 10, 0.4);
   transition:
-    background-color 150ms ease,
-    transform 120ms ease-out,
-    opacity 150ms ease;
+    background-color var(--dur-press) ease,
+    transform var(--dur-press) var(--ease-ui),
+    opacity var(--dur-press) ease;
 }
 
 .stage__btn--icon {
@@ -307,7 +310,7 @@ html:has(.stage) body {
 }
 
 .stage__btn:active:not(:disabled) {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .stage__btn:focus-visible {
@@ -379,6 +382,29 @@ html:has(.stage) body {
 }
 
 /* --- What is printed on the notices below the hero ---------------------------------------- */
+.goal {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.goal__stamp {
+  flex: none;
+  width: 88px;
+  height: auto;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18)) drop-shadow(0 3px 6px rgb(0 0 0 / 0.14));
+}
+
+@media (max-width: 480px) {
+  .goal {
+    gap: 12px;
+  }
+
+  .goal__stamp {
+    width: 72px;
+  }
+}
+
 .goal__title {
   margin: 0 0 4px;
   font-family: var(--font-title);
@@ -457,8 +483,8 @@ html:has(.stage) body {
 }
 
 /* The answer arrives rather than appearing from nothing: one short ease-out, not a slide. */
-.faq__detail > div {
-  animation: faqIn 160ms cubic-bezier(0.32, 0.72, 0, 1) both;
+.faq[data-fade] .faq__detail > div {
+  animation: faqIn var(--dur-fade) var(--ease-ui) both;
 }
 
 @keyframes faqIn {
@@ -624,10 +650,6 @@ html:has(.stage) body {
     transition: none;
   }
 
-  .faq__detail > div {
-    animation: none;
-  }
-
   .stage__photo {
     transform: none !important;
   }
@@ -687,6 +709,7 @@ html:has(.stage) body {
     min-width: 0;
     aspect-ratio: auto;
     transform: none !important;
+    will-change: auto; /* it never drifts here */
   }
 
   .stage::after {
@@ -921,8 +944,99 @@ html:has(.stage) body {
 }
 
 
+/* Dark theme: the brand colours on this page calm down (about a quarter less chroma), and the
+   frame (nav, rail, posts) drops to a deep green that sits with the boards instead of glowing. */
+[data-theme='dark'] body:has(.stage) {
+  --dark-emerald: oklch(0.31 0.048 156); /* nav bar and drawer */
+  --emerald-600: oklch(0.39 0.062 156); /* rail and posts */
+  --emerald-900: oklch(0.24 0.04 156);
+  --bright-amber: oklch(0.85 0.135 89);
+  --accent-selected: var(--bright-amber);
+  --accent-hover: oklch(0.72 0.13 52);
+}
+
+[data-theme='dark'] .goal__stamp {
+  filter: saturate(0.8) brightness(0.92) drop-shadow(0 1px 1px rgb(0 0 0 / 0.18)) drop-shadow(0 3px 6px rgb(0 0 0 / 0.14));
+}
+
+/* Landing page colour corrections, both themes. Text on amber is a dark shade of the amber
+   itself, hover keeps the same hue, and near-blacks are tinted toward the brand green. */
+body:has(.stage) {
+  --black: #0c120e;
+  --text-on-accent: oklch(0.27 0.055 85);
+}
+
+.stage .notice__stub:not([data-survey='paused'], [data-survey='closed']) {
+  color: var(--text-on-accent);
+}
+
+.stage .notice__stub::before {
+  border-top-color: color-mix(in srgb, var(--text-on-accent) 52%, transparent);
+}
+
+.stage .notice__stub:not([data-survey='paused'], [data-survey='closed']):focus-visible {
+  outline-color: var(--text-on-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stage .notice__stub:not([data-survey='paused'], [data-survey='closed']):hover:not(:disabled) {
+    background-color: color-mix(in oklab, var(--accent-selected) 88%, var(--text-on-accent));
+    color: var(--text-on-accent);
+  }
+}
+
+.stage .notice__tie {
+  background: linear-gradient(90deg, #0a100c, #212a24 52%, #0a100c);
+}
+
+.stage .notice__tie::before {
+  background: linear-gradient(90deg, #0a100c, #27312b 50%, #0a100c);
+}
+
+[data-theme='dark'] .stage .notice__tie,
+[data-theme='dark'] .stage .notice__tie::before {
+  background: linear-gradient(90deg, #2c312e, #4a514d 52%, #2c312e);
+}
+
+[data-theme='dark'] body:has(.stage) .scroll-top {
+  background: #1d2c23;
+}
+
+/* Wider than a phone, a drawn neighbourhood replaces the photo. It is one strip across all the
+   stops and scrolls with the notices, so each stop has its own sun. Made by
+   graphics/backgrounds/v3b-horizon/gen.mjs. Phones keep the photo. */
+.stage__scene {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .stage__scene {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url('/images/landing/horizon-light.svg') left bottom / cover no-repeat;
+  }
+
+  [data-theme='dark'] .stage__scene {
+    background-image: url('/images/landing/horizon-dark.svg');
+  }
+
+  .stage__photo,
+  .stage::after {
+    display: none;
+  }
+}
+
+/* Each goal stamp has a paper version for the dark board and a swapped-colour one for light paper. */
+[data-theme='dark'] .goal__stamp--light,
+html:not([data-theme='dark']) .goal__stamp--dark {
+  display: none;
+}
+
 /* Dark theme: ticks on the photo. */
-[data-theme='dark'] .stage__ticks i {
+[data-theme='dark'] .stage__ticks i:not([data-on='true']) {
   background: rgba(255, 255, 255, 0.45);
 }
 
@@ -956,6 +1070,28 @@ html:has(.stage[data-motion='off']) {
 
 .stage[data-motion='off'] .stage__photo {
   will-change: auto;
+}
+
+/* Still on with motion off: a press easing back, and a new FAQ answer fading in. Both only
+   confirm what the resident just did. */
+.stage[data-motion='off'] .stage__btn {
+  transition:
+    background-color var(--dur-press) ease,
+    transform var(--dur-press) var(--ease-ui) !important;
+}
+
+.stage[data-motion='off'] .faq[data-fade] .faq__detail > div {
+  animation: faqIn var(--dur-fade) var(--ease-ui) both !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-motion='off'] .stage__btn {
+    transition: none !important;
+  }
+
+  .stage__btn:active:not(:disabled) {
+    transform: none;
+  }
 }
 
 /* Two blurred shadow layers per notice become one ordinary shadow. */

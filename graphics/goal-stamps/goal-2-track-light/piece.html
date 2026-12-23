@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-fonts="archivo jetbrains-mono" data-seed="8">
+<head><meta charset="utf-8"><title>ReCARES goal stamp: TRACK</title>
+<link rel="stylesheet" href="/kit/lib/print.css"><script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="swiss.css"><script src="swiss.js"></script>
+<style>
+  :root { --ink: oklch(0.19 0.01 150); --paper: #E9E5D8; }
+  #stamp { left: 240px; top: 225px; }
+  .art { position: absolute; left: 34px; top: 34px; width: 532px; height: 532px; }
+  .lobe { left: 0; top: 0; width: 532px; height: 532px; clip-path: path('M532 0V266C532 413 413 532 266 532H0V266C0 119 119 0 266 0Z'); }
+  .art svg { position: absolute; left: 0; top: 0; }
+  .word { position: absolute; margin: 0; left: 34px; top: 622px; font-size: 200px; line-height: 0.75; font-family: var(--grot); font-weight: 900; font-stretch: 75%; color: #FFFDF6; }
+  .foot { position: absolute; left: 34px; bottom: 34px; margin: 0; font-size: 22px; line-height: 1.4; letter-spacing: 0.04em; font-weight: 700; text-transform: uppercase; color: #FFFDF6; }
+  .loc { position: absolute; right: 34px; bottom: 34px; }
+  .word, .foot, .loc { mix-blend-mode: normal !important; z-index: 2; }
+</style></head>
+<body>
+<print-canvas w="1080" h="1350" ground="#0b0b0c">
+  <print-stamp id="stamp" w="600" h="900" perf="34" hole="0.58" paper="#9C3B00" shadow="none" data-layer="stamp">
+    <print-gradient class="card" stops="0:#C45200, 1:#9C3B00" angle="60" warp="0.06" grain="0.09" coarse="1.6" style="position:absolute;left:0;top:0;width:600px;height:900px"></print-gradient>
+    <div class="art" data-step="1">
+      <print-gradient class="field lobe" stops="0:#FFFDF6, 1:#E9E5D8" angle="60" warp="0.06" grain="0.09" coarse="1.6" style="position:absolute"></print-gradient>
+      <svg width="532" height="532" viewBox="0 0 532 532" fill="#C25000"><path d="M174 160H190V372H174Z"/><circle cx="182" cy="160" r="36"/><circle cx="182" cy="266" r="36"/><path fill-rule="evenodd" d="M182 336A36 36 0 1 1 182 408A36 36 0 1 1 182 336ZM182 356A16 16 0 1 0 182 388A16 16 0 1 0 182 356Z"/><path d="M248 142H404V178H248ZM248 248H376V284H248ZM248 354H340V390H248Z"/></svg>
+    </div>
+    <h1 class="word giant ink-solid" data-text="TRACK" data-fit="532" data-step="3"></h1>
+    <p class="foot mono ink" data-step="4">ReCARES study<br>Goal 2 of 3</p>
+    <svg class="loc ink-clean" width="72" height="72" viewBox="0 0 72 72" data-step="5"><path transform="translate(0 0) scale(0.06390977443609022)" d="M0 0H266C413 0 532 119 532 266V532H266C119 532 0 413 0 266Z" fill="none" stroke="#FFFDF6" stroke-width="26"/><path transform="translate(38 0) scale(0.06390977443609022)" d="M532 0V266C532 413 413 532 266 532H0V266C0 119 119 0 266 0Z" fill="#FFFDF6" stroke="#FFFDF6" stroke-width="0"/><path transform="translate(0 38) scale(0.06390977443609022)" d="M532 0V266C532 413 413 532 266 532H0V266C0 119 119 0 266 0Z" fill="none" stroke="#FFFDF6" stroke-width="26"/><path transform="translate(38 38) scale(0.06390977443609022)" d="M0 0H266C413 0 532 119 532 266V532H266C119 532 0 413 0 266Z" fill="none" stroke="#FFFDF6" stroke-width="26"/></svg>
+    <print-grain amount="0.08" size="1.2" data-step="6"></print-grain>
+  </print-stamp>
+</print-canvas>
+</body></html>

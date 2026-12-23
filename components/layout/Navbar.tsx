@@ -127,7 +127,7 @@ export function Navbar() {
     acceptsResponses ? 'Start the survey' : config.status === 'paused' ? 'Survey paused' : 'Survey closed';
   /* The one filled button in the bar, so residents see it first. */
   const ctaColors = acceptsResponses
-    ? { border: '1.5px solid var(--bright-amber)', background: 'var(--bright-amber)', color: 'var(--black)' }
+    ? { border: '1.5px solid var(--bright-amber)', background: 'var(--bright-amber)', color: 'var(--text-on-accent)' }
     : { border: '1.5px solid rgba(255,255,255,.7)', color: 'var(--white)' };
   const [active, setActive] = useState<SectionKey>('home');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -367,7 +367,7 @@ export function Navbar() {
               title="Proponent access"
               className="nav-link"
               style={{
-                width: 32,
+                width: 40,
                 height: 40,
                 display: 'inline-flex',
                 alignItems: 'center',

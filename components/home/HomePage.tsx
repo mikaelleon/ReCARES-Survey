@@ -10,19 +10,25 @@ import '@/styles/stage.css';
 import '@/styles/hero.css';
 
 const PHOTO_SIZES = '(min-width: 1280px) 140vw, 800px';
+// Wider than a phone the drawn scene replaces the photos (see stage.css), so give those screens
+// an empty pixel and they never download them.
+const NO_PHOTO = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 const goals = [
   {
-    title: 'Private reporting',
-    body: 'Residents can raise concerns without public posts or waiting for the office to open.',
-  },
-  {
     title: 'Services without a trip to the office',
-    body: 'Residents with disabilities or mobility challenges can request documents, raise concerns and get help without going in person.',
+    stamp: 'home',
+    body: 'Residents, including those with disabilities or limited mobility, could request documents and get help online without going in person.',
   },
   {
-    title: 'Faster response',
-    body: 'HOA staff get the details and location you share, so they can respond to your concern sooner.',
+    title: 'Know where your request stands',
+    stamp: 'track',
+    body: 'You could see the steps for each request, the usual waiting time, and where yours is now, without asking at the office.',
+  },
+  {
+    title: 'Clearer notices and simpler forms',
+    stamp: 'clear',
+    body: 'Announcements, closures, and forms would be easier to find, understand, and complete, for owners and tenants alike.',
   },
 ];
 
@@ -37,6 +43,7 @@ export function HomePage() {
       photo={
         <>
           <picture className="stage__shot stage__shot--day" data-shot="day">
+            <source media="(min-width: 700px)" srcSet={NO_PHOTO} />
             <source type="image/avif" srcSet="/images/hero/day-640.avif 640w, /images/hero/day-1024.avif 1024w, /images/hero/day-1536.avif 1536w, /images/hero/day-2048.avif 2048w" sizes={PHOTO_SIZES} />
             <source type="image/webp" srcSet="/images/hero/day-640.webp 640w, /images/hero/day-1024.webp 1024w, /images/hero/day-1536.webp 1536w, /images/hero/day-2048.webp 2048w" sizes={PHOTO_SIZES} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -50,6 +57,7 @@ export function HomePage() {
             />
           </picture>
           <picture className="stage__shot stage__shot--dusk" data-shot="dusk">
+            <source media="(min-width: 700px)" srcSet={NO_PHOTO} />
             <source type="image/avif" srcSet="/images/hero/dusk-640.avif 640w, /images/hero/dusk-1024.avif 1024w, /images/hero/dusk-1536.avif 1536w, /images/hero/dusk-2048.avif 2048w" sizes={PHOTO_SIZES} />
             <source type="image/webp" srcSet="/images/hero/dusk-640.webp 640w, /images/hero/dusk-1024.webp 1024w, /images/hero/dusk-1536.webp 1536w, /images/hero/dusk-2048.webp 2048w" sizes={PHOTO_SIZES} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -63,6 +71,7 @@ export function HomePage() {
             />
           </picture>
           <picture className="stage__shot stage__shot--dawn" data-shot="dawn">
+            <source media="(min-width: 700px)" srcSet={NO_PHOTO} />
             <source type="image/avif" srcSet="/images/hero/dawn-640.avif 640w, /images/hero/dawn-1024.avif 1024w, /images/hero/dawn-1536.avif 1536w, /images/hero/dawn-2048.avif 2048w" sizes={PHOTO_SIZES} />
             <source type="image/webp" srcSet="/images/hero/dawn-640.webp 640w, /images/hero/dawn-1024.webp 1024w, /images/hero/dawn-1536.webp 1536w, /images/hero/dawn-2048.webp 2048w" sizes={PHOTO_SIZES} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -76,6 +85,7 @@ export function HomePage() {
             />
           </picture>
           <picture className="stage__shot stage__shot--night" data-shot="night">
+            <source media="(min-width: 700px)" srcSet={NO_PHOTO} />
             <source type="image/avif" srcSet="/images/hero/night-640.avif 640w, /images/hero/night-1024.avif 1024w, /images/hero/night-1536.avif 1536w, /images/hero/night-2048.avif 2048w" sizes={PHOTO_SIZES} />
             <source type="image/webp" srcSet="/images/hero/night-640.webp 640w, /images/hero/night-1024.webp 1024w, /images/hero/night-1536.webp 1536w, /images/hero/night-2048.webp 2048w" sizes={PHOTO_SIZES} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -124,9 +134,16 @@ export function HomePage() {
             </h2>
             <ol className="notice__rows">
               {goals.map((g) => (
-                <li key={g.title} className="notice__row">
-                  <h3 className="goal__title">{g.title}</h3>
-                  <p className="goal__body">{g.body}</p>
+                <li key={g.title} className="notice__row goal">
+                  {/* Decorative: the title and body beside it say the same. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="goal__stamp goal__stamp--dark" src={`/images/stamps/${g.stamp}.webp`} alt="" width={360} height={540} loading="lazy" decoding="async" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="goal__stamp goal__stamp--light" src={`/images/stamps/${g.stamp}-light.webp`} alt="" width={360} height={540} loading="lazy" decoding="async" />
+                  <div>
+                    <h3 className="goal__title">{g.title}</h3>
+                    <p className="goal__body">{g.body}</p>
+                  </div>
                 </li>
               ))}
             </ol>

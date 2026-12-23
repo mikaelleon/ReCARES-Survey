@@ -284,19 +284,6 @@ ${qrblock(QX,QY,QS)}<p class="t m" style="left:${QX}px;top:579px;width:${QS}px;f
 </print-paper>`);}
 
 // ---- three simple variations: header, headline, subhead, facts, QR bare on the ground, caption, link, ONE small element ----
-// white: one orange rule with its label
-V['simple-2-white']=head+cv(0,`${grad('0:#E9E7E0, 1:#D8D5CA')}
-<p class="t m" style="left:48px;top:560px;font-size:15px;letter-spacing:.04em;color:var(--ink)" data-step="4">13 steps · about 12 minutes</p>${blk(48,590,732,8,'#F77F21')}
-${hdr('logo-light.svg','var(--ink)')}${hline('var(--ink)','#E5660F','var(--ink)','var(--ink)')}${right2('var(--ink)','#E5660F')}`);
-// variations of simple-2-white: same layout, new colourways. v(ground stops, text, accent, logo file)
-const simp=(g,ink,acc,logo)=>head+cv(0,`${grad(g)}
-<p class="t m" style="left:48px;top:560px;font-size:15px;letter-spacing:.04em;color:${ink}" data-step="4">13 steps · about 12 minutes</p>${blk(48,590,732,8,acc)}
-${hdr(logo,ink)}${hline(ink,acc,ink,ink)}${right2(ink,acc)}`);
-V['simple-2a-stone']=simp('0:#EAE4D6, 1:#D4CAB2','#10241A','#0F5A35','logo-light.svg');
-V['simple-2b-charcoal']=simp('0:#1C201E, 1:#0E1110','#EDE9DF','#FECA09','logo-dark.svg');
-V['simple-2c-sky']=simp('0:#E3EDF2, 1:#C8D9E2','#0D1F2A','#E5502A','logo-light.svg');
-V['simple-2d-green']=simp('0:#1F8A55, 1:#0C4A2C','#EDE9DF','#FECA09','logo-dark.svg');
-
 for(const [n,h] of Object.entries(V)){fs.rmSync(n,{recursive:true,force:true});fs.mkdirSync(n+'/pic',{recursive:true});
 fs.copyFileSync(S+'/swiss.css',n+'/swiss.css');fs.copyFileSync(S+'/swiss.js',n+'/swiss.js');
 fs.copyFileSync('../public/images/ReCARES-LOGO_SVG/recares-icon-darkmode.svg',n+'/pic/logo-dark.svg');

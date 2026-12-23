@@ -12,7 +12,8 @@ import {
   type ReactNode,
 } from 'react';
 import { THEME_SHIFT } from '@/lib/theme/ThemeProvider';
-import { LANDING_MOTION, skipLandingMotion } from '@/lib/ui/useTear';
+import { LANDING_MOTION, prefersReducedMotion, skipLandingMotion } from '@/lib/ui/useTear';
+import { glide, GLIDE_MS } from '@/lib/ui/glide';
 import {
   isStageSection,
   STAGE_GO,
@@ -30,7 +31,8 @@ import {
  * the movement, so touch momentum, trackpads and assistive tech all work.
  *
  * Storyboard of a move (all derived from the real scroll position):
- *   - the rail and notices travel 1:1 with the scroll
+ *   - a click glides to the next stop (lib/ui/glide.ts); keys jump
+ *   - the rail, notices and drawn background travel 1:1 with the scroll
  *   - the photo behind travels at drift/scrollRange of that speed (depth)
  *   - each hanging notice lags the rail and swings back (follow-through)
  */
@@ -131,6 +133,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
   const indexRef = useRef(0);
   const driftRef = useRef(0);
   const kickSway = useRef<() => void>(() => {});
+  const stopGlide = useRef<(() => void) | null>(null);
 
   const [index, setIndex] = useState(0);
   const [stops, setStops] = useState<{ section: StageSection; label: string }[]>(FALLBACK_STOPS);
@@ -194,6 +197,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       const p = max > 0 ? clamp(x / max, 0, 1) : 0;
       photoEl.style.transform = `translate3d(${(-p * driftRef.current).toFixed(2)}px,0,0)`;
     }
+    if (stopGlide.current) return; // the destination is already marked; don't flash the stops passed
     let best = 0;
     let bestDistance = Infinity;
     stopsRef.current.forEach((s, i) => {
@@ -211,7 +215,8 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
 
   const goTo = useCallback((i: number, instant = false) => {
     const track = trackRef.current;
-    const stop = stopsRef.current[clamp(i, 0, stopsRef.current.length - 1)];
+    const target = clamp(i, 0, stopsRef.current.length - 1);
+    const stop = stopsRef.current[target];
     if (!track || !stop) return;
     if (isVertical()) {
       const top = stop.el.getBoundingClientRect().top + window.scrollY - NAV_H;
@@ -222,9 +227,18 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       return;
     }
     const max = Math.max(0, track.scrollWidth - track.clientWidth);
-    track.scrollTo({
-      left: Math.min(stop.left, max),
-      behavior: instant || skipLandingMotion() ? 'auto' : 'smooth',
+    const left = Math.min(stop.left, max);
+    const redirected = stopGlide.current !== null;
+    stopGlide.current?.();
+    if (instant || GLIDE_MS === 0 || prefersReducedMotion()) {
+      track.scrollTo({ left, behavior: 'auto' });
+      return;
+    }
+    /* The ticks, the nav and the Next button answer now, not when the fence arrives. */
+    indexRef.current = target;
+    setIndex(target);
+    stopGlide.current = glide(track, left, redirected, () => {
+      stopGlide.current = null;
     });
   }, []);
 
@@ -435,6 +449,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     let lastT = 0;
     let sway = 0;
     let swayVelocity = 0;
+    let hangs: HTMLElement[] = [];
     const tick = (now: number) => {
       /* Time-based, so a 120Hz screen and a slow phone swing the same way. The constants
          are tuned for 60Hz: k is "how many 60Hz frames this frame is worth". */
@@ -451,8 +466,10 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       const rest =
         Math.abs(sway) < 0.03 && Math.abs(swayVelocity) < 0.02 && Math.abs(pxPerMs) < 0.012;
       const value = rest ? '' : `rotate(${sway.toFixed(3)}deg)`;
-      wrap.querySelectorAll<HTMLElement>('.stage__hang').forEach((h) => {
+      hangs.forEach((h) => {
         h.style.transform = value;
+        /* A layer of its own only while swinging, so the type is crisp at rest. */
+        h.style.willChange = rest ? '' : 'transform';
       });
       if (rest) {
         running = false;
@@ -461,8 +478,10 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       swayRaf = requestAnimationFrame(tick);
     };
     kickSway.current = () => {
-      if (!LANDING_MOTION || running) return;
+      /* A phone holds its notices still (stage.css), so there is nothing to swing. */
+      if (running || skipLandingMotion() || isVertical()) return;
       running = true;
+      hangs = Array.from(wrap.querySelectorAll<HTMLElement>('.stage__hang'));
       lastX = track.scrollLeft;
       lastT = performance.now();
       swayRaf = requestAnimationFrame(tick);
@@ -490,7 +509,11 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       return false;
     };
     const onWheel = (e: WheelEvent) => {
-      if (isVertical() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (isVertical() || e.ctrlKey) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        stopGlide.current?.(); // a sideways swipe takes over
+        return;
+      }
       if (canScrollInside(e.target, e.deltaY)) return;
       e.preventDefault();
       const now = performance.now();
@@ -513,8 +536,10 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
     let drag: { x: number; left: number; moved: boolean; from: number } | null = null;
     let suppressClick = false;
     const onDown = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') stopGlide.current?.(); // a finger takes over
       if (isVertical() || e.pointerType !== 'mouse' || e.button !== 0) return;
       if ((e.target as HTMLElement).closest('.notice, a, button, input, textarea, select, label')) return;
+      stopGlide.current?.();
       drag = { x: e.clientX, left: track.scrollLeft, moved: false, from: indexRef.current };
       track.style.scrollSnapType = 'none';
       track.style.cursor = 'grabbing';
@@ -569,6 +594,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
       track.removeEventListener('click', onClick);
       cancelAnimationFrame(frame);
       cancelAnimationFrame(swayRaf);
+      stopGlide.current?.();
       kickSway.current = () => {};
     };
   }, [measure, goNext, goPrev, goTo]);
@@ -593,6 +619,7 @@ export function FenceStage({ photo, children }: { photo: ReactNode; children: Re
 
       <div ref={trackRef} className="stage__track">
         <div ref={wrapRef} className="stage__wrap">
+          <div className="stage__scene" aria-hidden="true" />
           <div className="stage__rail" aria-hidden="true" />
           <i className="stage__post stage__post--start" aria-hidden="true" />
           <i className="stage__post stage__post--end" aria-hidden="true" />

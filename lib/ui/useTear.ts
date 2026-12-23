@@ -23,9 +23,9 @@ export function prefersReducedMotion(): boolean {
 
 /**
  * Landing page animations (gust, sway, photo drift, smooth scroll, theme crossfade, tear).
- * Off by default so scrolling and buttons respond at once. Set to true to bring them back.
+ * Set to false to switch them all off.
  */
-export const LANDING_MOTION: boolean = false;
+export const LANDING_MOTION: boolean = true;
 
 /** True when the landing page should move nothing. */
 export function skipLandingMotion(): boolean {
