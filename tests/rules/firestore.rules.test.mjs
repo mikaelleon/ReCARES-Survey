@@ -164,10 +164,10 @@ describe('needsAssessmentResponses', () => {
     await assertFails(put(response()));
     await assertFails(deleteDoc(doc(anon(), 'needsAssessmentResponses/r1')));
   });
-  it('keeps admin read, update and delete', async () => {
+  it('keeps proponent read and delete, and refuses edits', async () => {
     await seed('needsAssessmentResponses/r1', response({ demoSeed: true }));
-    await assertSucceeds(getDocs(collection(as('adv'), 'needsAssessmentResponses')));
-    await assertSucceeds(updateDoc(doc(as('adv'), 'needsAssessmentResponses/r1'), { status: 'partial' }));
+    await assertSucceeds(getDocs(collection(as('prop'), 'needsAssessmentResponses')));
+    await assertFails(updateDoc(doc(as('prop'), 'needsAssessmentResponses/r1'), { status: 'partial' }));
     await assertFails(deleteDoc(doc(as('adv'), 'needsAssessmentResponses/r1')));
     await assertSucceeds(deleteDoc(doc(as('prop'), 'needsAssessmentResponses/r1')));
   });
@@ -236,6 +236,10 @@ describe('interviewInterest', () => {
     await assertFails(getDoc(doc(anon(), 'interviewInterest/i1')));
     await assertFails(getDocs(collection(anon(), 'interviewInterest')));
     await assertFails(updateDoc(doc(anon(), 'interviewInterest/i1'), { contactStatus: 'withdrawn' }));
+    await seed('admins/prop', {
+      email: 'prop@x.com', role: 'admin', status: 'active',
+      permissions: { responsesDashboard: true, interviewInvites: true },
+    });
     const ref = doc(as('prop'), 'interviewInterest/i1');
     await assertSucceeds(getDoc(ref));
     await assertSucceeds(updateDoc(ref, { contactStatus: 'confirmed', confirmedDateTime: new Date().toISOString() }));
@@ -250,14 +254,15 @@ for (const col of ['responses', 'interview_contacts']) {
       await assertFails(addDoc(collection(anon(), col), { a: 1 }));
       await assertFails(addDoc(collection(as('super'), col), { a: 1 }));
     });
-    it('blocks anonymous access, keeps admin read/update/delete', async () => {
+    it('blocks anonymous access and edits, keeps superadmin read and delete', async () => {
       await seed(`${col}/d1`, { a: 1 });
       await assertFails(getDoc(doc(anon(), col, 'd1')));
       await assertFails(updateDoc(doc(anon(), col, 'd1'), { a: 2 }));
       await assertFails(deleteDoc(doc(anon(), col, 'd1')));
-      await assertSucceeds(getDoc(doc(as('adv'), col, 'd1')));
-      await assertSucceeds(updateDoc(doc(as('adv'), col, 'd1'), { a: 2 }));
-      await assertSucceeds(deleteDoc(doc(as('adv'), col, 'd1')));
+      await assertFails(getDoc(doc(as('adv'), col, 'd1')));
+      await assertFails(updateDoc(doc(as('super'), col, 'd1'), { a: 2 }));
+      await assertSucceeds(getDoc(doc(as('super'), col, 'd1')));
+      await assertSucceeds(deleteDoc(doc(as('super'), col, 'd1')));
     });
   });
 }
@@ -631,6 +636,44 @@ describe('needsAssessmentResponses: default instrument (English or Filipino, sam
       await assertSucceeds(setDoc(doc(anon(), 'needsAssessmentResponses', id), response({
         responseId: id, answers: JSON.parse(JSON.stringify(answers)), instrumentVersion: 'v1', lastStepReached: v1.steps.length,
       })));
+    }
+  });
+});
+
+// ---------------------------------------------------------------- page permissions and research data
+
+describe('page permissions are enforced by the rules', () => {
+  const member = (uid, role, permissions) =>
+    seed(`admins/${uid}`, { email: `${uid}@x.com`, role, status: 'active', ...(permissions ? { permissions } : {}) });
+
+  beforeEach(async () => {
+    await seed('needsAssessmentResponses/r1', { responseId: 'r1', answers: {} });
+    await seed('interviewInterest/i1', { email: 'a@x.com', contactStatus: 'not_contacted' });
+  });
+
+  it('follows the role defaults when there is no permissions map', async () => {
+    await member('bare', 'adviser');
+    await assertSucceeds(getDoc(doc(as('prop'), 'needsAssessmentResponses/r1')));
+    await assertFails(getDoc(doc(as('prop'), 'interviewInterest/i1')));
+    await assertFails(getDoc(doc(as('adv'), 'needsAssessmentResponses/r1')));
+    await assertFails(getDoc(doc(as('bare'), 'needsAssessmentResponses/r1')));
+    await assertFails(getDocs(collection(as('adv'), 'interviewInterest')));
+  });
+
+  it('follows the switches a superadmin set', async () => {
+    await member('on', 'adviser', { responsesDashboard: true, interviewInvites: true });
+    await member('off', 'admin', { responsesDashboard: false, interviewInvites: false, findingNotes: true });
+    await assertSucceeds(getDocs(collection(as('on'), 'needsAssessmentResponses')));
+    await assertSucceeds(updateDoc(doc(as('on'), 'interviewInterest/i1'), { contactStatus: 'confirmed' }));
+    await assertFails(getDocs(collection(as('off'), 'needsAssessmentResponses')));
+    await assertFails(getDoc(doc(as('off'), 'interviewInterest/i1')));
+    await assertFails(updateDoc(doc(as('off'), 'interviewInterest/i1'), { contactStatus: 'confirmed' }));
+    await assertFails(deleteDoc(doc(as('off'), 'needsAssessmentResponses/r1')));
+  });
+
+  it('lets nobody rewrite submitted answers', async () => {
+    for (const uid of ['super', 'prop', 'adv']) {
+      await assertFails(updateDoc(doc(as(uid), 'needsAssessmentResponses/r1'), { answers: { A1: 1 } }));
     }
   });
 });

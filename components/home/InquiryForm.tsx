@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 import { FormEvent, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Notice } from '@/components/ui/Notice';
 import { Input } from '@/components/ui/Input';
@@ -162,7 +163,10 @@ export function InquiryForm() {
           />
         </div>
         <p className="notice__body" style={{ marginTop: 14, fontSize: 14 }}>
-          Your name is optional. Your name (if given), email and message are used only to reply to you and are deleted no later than the end of the capstone project.
+          Your name is optional. Your name (if given), email and message are used only to reply to you and are deleted no later than the end of the capstone project.{' '}
+          <Link href="/privacy/" style={{ textDecoration: 'underline' }}>
+            Privacy notice
+          </Link>
         </p>
         {sent ? (
           <p ref={sentRef} className="slip-sent" role="status">

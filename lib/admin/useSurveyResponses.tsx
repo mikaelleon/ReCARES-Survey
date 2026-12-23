@@ -13,6 +13,7 @@ import {
 } from 'react';
 import { collection, onSnapshot } from 'firebase/firestore';
 import { usePathname } from 'next/navigation';
+import { useAuth } from '@/lib/auth/AuthProvider';
 import { mapResponseDocs } from '@/lib/admin/mapSurveyResponse';
 import { SAMPLE_RESPONSES, type SampleRecord } from '@/lib/admin/sampleResponses';
 import { withSubmissionNumbers } from '@/lib/admin/submissionLabel';
@@ -68,11 +69,19 @@ export function SurveyResponsesProvider({ children }: { children: ReactNode }) {
   }, [pathname, attempt]);
 
   // A live listener: the saved copy paints first, then the server's changes arrive quietly.
+  const { can } = useAuth();
+  const allowed = can('responsesDashboard');
   useEffect(() => {
     if (demo === null) return;
     setUsingDemoSample(demo);
     if (demo) {
       setRecords(SAMPLE_RESPONSES);
+      setSource('unavailable');
+      setStatus('ready');
+      return;
+    }
+    if (!allowed) {
+      setRecords([]);
       setSource('unavailable');
       setStatus('ready');
       return;
@@ -101,7 +110,7 @@ export function SurveyResponsesProvider({ children }: { children: ReactNode }) {
         setStatus('error');
       },
     );
-  }, [demo, attempt, setRecords]);
+  }, [demo, attempt, allowed, setRecords]);
 
   /** Restarts the listener. Data already on screen stays there. */
   const reload = useCallback(async () => {

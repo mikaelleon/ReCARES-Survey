@@ -39,6 +39,17 @@ service cloud.firestore {
           || adminDoc(request.auth.uid).get('permissions', {}).get(key, true) == true);
     }
 
+    // Page permissions, the same as the app shows them (mapAdminDoc in lib/firebase/auth.ts).
+    // A profile with no permissions map gets its role's defaults: proponents see responses,
+    // advisers see neither responses nor interview invites.
+    function pageOk(key) {
+      return adminDoc(request.auth.uid).role == 'superadmin'
+        || adminDoc(request.auth.uid).get('permissions', {}).get(key, false) == true
+        || (adminDoc(request.auth.uid).get('permissions', {}) == {}
+          && key == 'responsesDashboard'
+          && !(adminDoc(request.auth.uid).role in ['adviser', 'advisor']));
+    }
+
     function isActiveProponentOrSuperadmin() {
       return isActiveAdmin()
         && (adminDoc(request.auth.uid).role == 'admin'
@@ -428,9 +439,12 @@ service cloud.firestore {
       // superadmins may also write documents directly (demo seed scripts).
       allow create: if isActiveProponentOrSuperadmin()
         || (surveyAcceptsResponses() && needsAssessmentShapeOk(responseId));
-      allow read, update: if isActiveAdmin();
+      allow read: if isActiveAdmin() && pageOk('responsesDashboard');
+      // Submitted answers are research data: nobody rewrites them.
+      allow update: if false;
       // Hard-deleting research data is not an adviser action.
-      allow delete: if isActiveProponentOrSuperadmin() && actionOk('responsesDelete');
+      allow delete: if isActiveProponentOrSuperadmin()
+        && pageOk('responsesDashboard') && actionOk('responsesDelete');
     }
 
     // Exactly the fields the follow-up interview form writes. Outreach fields (notes,
@@ -474,19 +488,20 @@ service cloud.firestore {
 
     match /interviewInterest/{invitationId} {
       allow create: if isActiveProponentOrSuperadmin() || interviewInterestShapeOk();
-      allow read: if isActiveAdmin();
-      allow update: if isActiveAdmin() && actionOk('interviewsEdit');
-      allow delete: if isActiveProponentOrSuperadmin() && actionOk('interviewsDelete');
+      allow read: if isActiveAdmin() && pageOk('interviewInvites');
+      allow update: if isActiveAdmin() && pageOk('interviewInvites') && actionOk('interviewsEdit');
+      allow delete: if isActiveProponentOrSuperadmin()
+        && pageOk('interviewInvites') && actionOk('interviewsDelete');
     }
 
     match /responses/{responseId} {
-      allow create: if false; // Unused by the app.
-      allow read, update, delete: if isActiveAdmin();
+      allow create, update: if false; // Unused by the app.
+      allow read, delete: if isActiveAdmin() && pageOk('responsesDashboard');
     }
 
     match /interview_contacts/{contactId} {
-      allow create: if false; // Unused by the app.
-      allow read, update, delete: if isActiveAdmin();
+      allow create, update: if false; // Unused by the app.
+      allow read, delete: if isActiveAdmin() && pageOk('interviewInvites');
     }
 
     match /inquiries/{inquiryId} {
