@@ -9,7 +9,8 @@ import type { StageSection } from '@/lib/ui/stage';
 /**
  * The drawn neighbourhood behind the notices (stage.css) and its stop numerals, 01 to 04.
  * Each numeral goes in the biggest clear spot of its section's screen: never on a notice and
- * never cut by the edge of a neighbouring stop. Phones hide the whole scene.
+ * never cut by the edge of a neighbouring stop. All four share one size, the largest that fits the
+ * most crowded screen. Phones hide the whole scene.
  *
  * Layers, back to front: sky, dusk, suns or moons (also light/dark switches), houses and route,
  * numerals. On a theme switch the discs on screen set and rise (lib/ui/skyShift.ts).
@@ -76,7 +77,7 @@ function place(scene: HTMLElement, items: (HTMLElement | null)[]): (Spot | null)
     return [x * scale - reach, artY(y) - reach, x * scale + reach, artY(y) + reach];
   });
 
-  const spotFor = (section: StageSection, item: HTMLElement | null, compact: boolean): Spot | null => {
+  const spotFor = (section: StageSection, item: HTMLElement | null, compact: boolean, max: number): Spot | null => {
     item?.toggleAttribute('data-compact', compact);
     const digits = item?.querySelector('b');
     if (!item || !digits) return null;
@@ -85,7 +86,7 @@ function place(scene: HTMLElement, items: (HTMLElement | null)[]): (Spot | null)
     const label = item.querySelector<HTMLElement>('span');
 
     const find = (obstacles: Box[], floor: number): Spot | null => {
-      for (let size = MAX_SIZE; size >= MIN_SIZE; size -= 4) {
+      for (let size = max; size >= MIN_SIZE; size -= 4) {
         const w = Math.ceil(Math.max(perPx * size, label?.offsetWidth ?? 0));
         const h = Math.ceil(0.74 * size + (label ? label.offsetHeight + 22 : 0));
         for (let i = 0; i < stops.length; i++) {
@@ -112,11 +113,15 @@ function place(scene: HTMLElement, items: (HTMLElement | null)[]): (Spot | null)
   };
 
   /* A narrow margin gets the label on short lines rather than no numeral at all. */
-  return SECTIONS.map((section, n) => {
-    const spot = spotFor(section, items[n], false) ?? spotFor(section, items[n], true);
-    items[n]?.toggleAttribute('data-compact', spot?.compact ?? false);
-    return spot;
-  });
+  const fit = (max: number) =>
+    SECTIONS.map((section, n) => spotFor(section, items[n], false, max) ?? spotFor(section, items[n], true, max));
+
+  /* One size for all four, so walking the fence never makes the number grow or shrink. */
+  const roomiest = fit(MAX_SIZE);
+  const common = Math.min(...roomiest.flatMap((spot) => (spot ? [spot.size] : [])));
+  const spots = Number.isFinite(common) ? fit(common) : roomiest;
+  spots.forEach((spot, n) => items[n]?.toggleAttribute('data-compact', spot?.compact ?? false));
+  return spots;
 }
 
 export function StageScene() {
@@ -207,10 +212,18 @@ export function StageScene() {
     if (!scene || !wrap || !track) return;
 
     let frame = 0;
+    let placed = false;
+    /* A swinging notice covers a tilted, wider box: keep the last placement until it lands. */
+    const swinging = () =>
+      wrap
+        .getAnimations({ subtree: true })
+        .some((a) => a instanceof CSSAnimation && a.animationName === 'noticeGust' && a.playState === 'running');
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        if (placed && swinging()) return; // animationend measures again
         const next = place(scene, itemRefs.current);
+        placed = next.some(Boolean);
         setSpots((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
       });
     };
@@ -221,6 +234,7 @@ export function StageScene() {
     document.fonts.addEventListener('loadingdone', update);
     /* A notice still arriving or swinging is measured again once it has landed. */
     wrap.addEventListener('animationend', update);
+    wrap.addEventListener('animationcancel', update);
     wrap.addEventListener('transitionend', update);
     document.fonts.load(`900 100px ${grot.style.fontFamily}`).then(update, update);
     update();
@@ -230,6 +244,7 @@ export function StageScene() {
       observer.disconnect();
       document.fonts.removeEventListener('loadingdone', update);
       wrap.removeEventListener('animationend', update);
+      wrap.removeEventListener('animationcancel', update);
       wrap.removeEventListener('transitionend', update);
     };
   }, []);

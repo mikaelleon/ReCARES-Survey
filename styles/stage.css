@@ -874,7 +874,7 @@ body:has(.stage) {
 }
 
 [data-theme='dark'] body:has(.stage) {
-  --stage-frame: color-mix(in srgb, var(--pal-accent) 28%, var(--pal-bg));
+  --stage-frame: var(--pal-bg); /* the same black as the bar above */
   --nav-active: var(--pal-accent);
 }
 
@@ -885,10 +885,6 @@ body:has(.stage) nav {
 /* By night the bar and drawer are the page's near-black, as the survey's top bar is. */
 [data-theme='dark'] body:has(.stage) :is(nav, .nav-backdrop) {
   --dark-emerald: var(--pal-bg);
-}
-
-[data-theme='dark'] body:has(.stage) nav {
-  box-shadow: 0 1px 0 var(--pal-line);
 }
 
 .stage .notice__tie {
