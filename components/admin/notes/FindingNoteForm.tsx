@@ -175,7 +175,7 @@ export function FindingNoteForm({
           {formError}
         </p>
       ) : null}
-      <div className="finding-note-form__actions">
+      <div className="finding-note-form__actions adm-actions">
         <Button variant="secondary" onClick={onCancel} disabled={busy}>
           Cancel
         </Button>

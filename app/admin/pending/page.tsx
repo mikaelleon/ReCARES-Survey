@@ -36,11 +36,11 @@ export default function AdminPendingPage() {
           <p className="auth-card__meta">Requested role: {user.requestedRole}</p>
         ) : null}
         <div className="auth-card__actions">
-          <Button variant="secondary" fullWidth onClick={handleLogout}>
-            Log out
-          </Button>
           <Button variant="primary" fullWidth href="/">
             Go to the resident site
+          </Button>
+          <Button variant="secondary" fullWidth onClick={handleLogout}>
+            Log out
           </Button>
         </div>
       </div>

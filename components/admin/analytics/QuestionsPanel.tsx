@@ -1,7 +1,8 @@
 'use client';
 
+import { Layers, History } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { DelayedLoading, Button, SearchField, Select } from '@/components/admin/ui';
+import { DelayedLoading, Button, EmptyState, SearchField, Select } from '@/components/admin/ui';
 import {
   buildQuestionResults,
   recordVersion,
@@ -168,30 +169,36 @@ export function QuestionsPanel({ records }: { records: SampleRecord[] }) {
   return (
     <div className="an-span-12 an-questions">
       <DelayedLoading loading={!loaded} label="Loading survey questions">
-        <div className="an-questions__bar">
-          <SearchField
-            ariaLabel="Search questions"
-            placeholder="Search all questions…"
-            value={query}
-            onChange={setQuery}
-          />
-          <Select
-            label="Section"
-            placeholder={null}
-            options={sections}
-            value={current}
-            disabled={Boolean(needle)}
-            onChange={(e) => setSection(e.target.value)}
-          />
-          {versions.length > 1 ? (
-            <Select
-              label="Survey version"
-              placeholder={null}
-              options={[{ value: 'all', label: 'All versions' }, ...versions.map((v) => ({ value: v, label: v }))]}
-              value={version}
-              onChange={(e) => setVersion(e.target.value)}
+        <div className="adm-bar">
+          <div className="an-questions__bar adm-onerow">
+            <SearchField
+              ariaLabel="Search questions"
+              placeholder="Search all questions…"
+              value={query}
+              onChange={setQuery}
             />
-          ) : null}
+            <Select
+              label="Section"
+              hideLabel
+              icon={Layers}
+              placeholder={null}
+              options={sections}
+              value={current}
+              disabled={Boolean(needle)}
+              onChange={(e) => setSection(e.target.value)}
+            />
+            {versions.length > 1 ? (
+              <Select
+                label="Survey version"
+                hideLabel
+                icon={History}
+                placeholder={null}
+                options={[{ value: 'all', label: 'All versions' }, ...versions.map((v) => ({ value: v, label: v }))]}
+                value={version}
+                onChange={(e) => setVersion(e.target.value)}
+              />
+            ) : null}
+          </div>
         </div>
         {loaded?.approximate.length ? (
           <p className="na-error" role="status">
@@ -208,12 +215,15 @@ export function QuestionsPanel({ records }: { records: SampleRecord[] }) {
             ))}
           </div>
         ) : (
-          <div className="an-empty">
-            <p>No question matches “{query.trim()}”. Try a question code or a word from its wording.</p>
-            <Button variant="secondary" onClick={() => setQuery('')}>
-              Clear search
-            </Button>
-          </div>
+          <EmptyState
+            title={`No question matches “${query.trim()}”`}
+            reason="Try a question code or a word from its wording."
+            action={
+              <Button variant="secondary" onClick={() => setQuery('')}>
+                Clear search
+              </Button>
+            }
+          />
         )}
         {next ? (
           <Button

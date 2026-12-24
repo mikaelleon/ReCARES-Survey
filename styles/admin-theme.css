@@ -1,29 +1,29 @@
-/* One theme for every admin screen, taken from the landing page (notice.css, stage.css):
-   warm paper and deep green ink in light, night green in dark, yellow for the main action.
+/* One theme for every admin screen, taken from the survey screens (survey-palette.css):
+   pale green-gray page and white cards in light, near-black in dark, yellow for the main action.
    Loaded after the other admin sheets (app/layout.tsx). Per-screen rules live in
    styles/admin-screens/ and use these tokens, never raw colours. */
 
 body:has(.admin-shell) {
-  --adm-canvas: #ecede2;
-  --adm-card: #f8f8f0;
-  --adm-card-2: #e8ebde;
-  --adm-line: rgba(20, 35, 27, 0.14);
-  --adm-line-strong: rgba(20, 35, 27, 0.34);
-  --adm-ink: #14231b;
-  --adm-ink-soft: #46574d;
-  --adm-emerald: #13693f; /* text, links, chart series, selected state */
-  --adm-on-emerald: #ffffff;
-  --adm-tint: rgba(19, 105, 63, 0.1);
-  --adm-amber: #ffcb0a; /* main action and one highlight */
-  --adm-amber-hover: #e9b800;
-  --adm-on-amber: #2c2203;
+  --adm-canvas: var(--pal-bg);
+  --adm-card: var(--pal-card);
+  --adm-card-2: var(--pal-card-2);
+  --adm-line: var(--pal-line);
+  --adm-line-strong: var(--pal-line-strong);
+  --adm-ink: var(--pal-ink);
+  --adm-ink-soft: var(--pal-ink-soft);
+  --adm-emerald: var(--pal-accent);
+  --adm-on-emerald: var(--pal-on-accent);
+  --adm-tint: var(--pal-tint);
+  --adm-amber: var(--pal-primary);
+  --adm-amber-hover: var(--pal-primary-hover);
+  --adm-on-amber: var(--pal-on-primary);
   --adm-nav: #13693f;
   /* Three layers: edge ring, contact, lift. The ink is the admin's own green-black. */
   --adm-shadow: 0 0 0 1px rgba(20, 35, 27, 0.05), 0 2px 4px rgba(20, 35, 27, 0.06), 0 10px 24px -6px rgba(20, 35, 27, 0.12);
   --adm-shadow-pop: 0 0 0 1px rgba(8, 17, 12, 0.08), 0 2px 4px rgba(8, 17, 12, 0.08), 0 12px 28px -6px rgba(8, 17, 12, 0.16);
   --shadow-card: var(--adm-shadow);
   --shadow-modal: var(--adm-shadow-pop);
-  --adm-danger: #b3261e;
+  --adm-danger: var(--pal-error);
   --adm-danger-hover: #8f1d17;
   --adm-warn-ink: #765a00; /* warning text on card and paper */
 
@@ -33,9 +33,9 @@ body:has(.admin-shell) {
   --surface-3: var(--adm-card);
   --surface-3-border: var(--adm-line);
   --card-fill-neutral: var(--adm-card);
-  --field-bg: #fdfdf8;
+  --field-bg: var(--pal-field-bg);
   --field-text: var(--adm-ink);
-  --field-placeholder: rgba(20, 35, 27, 0.52);
+  --field-placeholder: color-mix(in srgb, var(--pal-ink) 56%, transparent);
   --field-border: var(--adm-line-strong);
   --field-caret: var(--adm-ink);
   --text-headline: var(--adm-emerald);
@@ -46,35 +46,20 @@ body:has(.admin-shell) {
   --text-on-accent: var(--adm-on-amber);
   --border-default: var(--adm-line-strong);
   --border-subtle: var(--adm-line);
-  --bright-amber: var(--adm-amber);
-  --accent-selected: var(--adm-amber);
-  --harvest-orange: var(--adm-amber); /* the admin has no orange accent */
+  --bright-amber: var(--pal-amber);
+  --accent-selected: var(--pal-amber);
+  --harvest-orange: var(--pal-primary);
   --dim-grey: #82938a; /* green-tinted, for the spare chart series */
 }
 
 [data-theme='dark'] body:has(.admin-shell) {
-  --adm-canvas: #0d1410;
-  --adm-card: #15231b;
-  --adm-card-2: #1d2e24;
-  --adm-line: rgba(233, 240, 234, 0.13);
-  --adm-line-strong: rgba(233, 240, 234, 0.32);
-  --adm-ink: #e9f0ea;
-  --adm-ink-soft: #a9b8ae;
-  --adm-emerald: #99d2ad; /* 75% of the light chroma */
-  --adm-on-emerald: #08110c;
-  --adm-tint: rgba(153, 210, 173, 0.13);
-  --adm-amber: #ebcb68;
-  --adm-amber-hover: #d9b850;
-  --adm-on-amber: #2c2203;
-  --adm-nav: #16301f;
+  --adm-nav: var(--pal-card);
   --adm-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.16), 0 12px 28px -6px rgba(0, 0, 0, 0.16);
   --adm-shadow-pop: var(--adm-shadow);
   --adm-danger: #a33c31;
   --adm-danger-hover: #87322a;
-  --adm-warn-ink: #ebcb68;
+  --adm-warn-ink: var(--pal-amber);
 
-  --field-bg: #101c15;
-  --field-placeholder: rgba(233, 240, 234, 0.55);
   --dark-emerald: #437959; /* a calmer fill that still reads on night green; white text passes */
   --emerald-700: #548a69;
 }
@@ -120,11 +105,7 @@ body:has(.admin-shell) .auth-card {
   --surface-2: var(--adm-card-2);
   --text-caption: var(--adm-ink-soft);
   --error-red: var(--status-error);
-  --status-error: #b3261e;
-}
-
-[data-theme='dark'] body:has(.admin-shell) .auth-card {
-  --status-error: #ff9a90;
+  --status-error: var(--pal-error);
 }
 
 body:has(.admin-shell) .auth-card :is(.auth-card__title) {
@@ -152,16 +133,11 @@ body:has(.admin-shell) .auth-card .auth-card__alert {
 
 /* Sign-in and inquiry forms force white fields in globals.css; follow the theme instead. */
 body:has(.admin-shell) :is([data-auth], [data-inq]) {
-  --field-bg: #fdfdf8;
+  --field-bg: var(--pal-field-bg);
   --field-text: var(--adm-ink);
-  --field-placeholder: rgba(20, 35, 27, 0.52);
+  --field-placeholder: color-mix(in srgb, var(--pal-ink) 56%, transparent);
   --field-border: var(--adm-line-strong);
   --field-caret: var(--adm-ink);
-}
-
-[data-theme='dark'] body:has(.admin-shell) :is([data-auth], [data-inq]) {
-  --field-bg: #101c15;
-  --field-placeholder: rgba(233, 240, 234, 0.55);
 }
 
 /* The paper grain greys the night green, so dark surfaces go without it. */
@@ -177,4 +153,45 @@ body:has(.admin-shell) :is([data-auth], [data-inq]) {
 body:has(.admin-shell) .overflow-menu__list {
   background: var(--adm-card);
   border-color: var(--adm-line);
+}
+
+/* The CTA yellow is a fill. Where the shared sheets used it (or the old orange) for text,
+   icons or thin borders on a light surface, use the accent or the warning ink. */
+body:has(.admin-shell),
+body:has(.admin-shell) .dash-page {
+  --dash-accent: var(--adm-emerald);
+  --dash-accent-soft: var(--adm-tint);
+}
+
+body:has(.admin-shell) :is(.admin-app, .auth-card) {
+  --accent-hover: var(--adm-emerald);
+}
+
+body:has(.admin-shell) .admin-sidebar {
+  --accent-hover: var(--pal-amber);
+}
+
+body:has(.admin-shell) :is(.dash-recent-panel__link, .dash-stat__link, .dash-stat__inline-link, .dash-insight__link):hover,
+body:has(.admin-shell) :is(.dash-gate-tiles__pct, .dash-tile__cta-pct) {
+  color: var(--adm-emerald);
+}
+
+body:has(.admin-shell) .an-page .an-highlights h2 {
+  color: var(--adm-warn-ink);
+}
+
+body:has(.admin-shell) :is(.members-toolbar__chip:is(.is-active, :hover), .survey-chip:hover, .perm-presets__btn:hover, .perm-group.is-on) {
+  border-color: var(--adm-emerald);
+}
+
+body:has(.admin-shell) .admin-chip--sensitive {
+  border-color: var(--adm-warn-ink);
+}
+
+body:has(.admin-shell) :is(.survey-callout, .an-ev__closing) {
+  border-left-color: var(--adm-warn-ink);
+}
+
+body:has(.admin-shell) .view-switcher__btn.is-active {
+  box-shadow: inset 0 -3px 0 var(--adm-emerald);
 }

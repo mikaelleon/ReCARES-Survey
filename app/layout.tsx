@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/lib/theme/ThemeProvider';
 import '@fontsource/open-sauce-one/400.css';
 import '@fontsource/open-sauce-one/700.css';
 import '@/styles/globals.css';
+import '@/styles/survey-palette.css';
 import '@/styles/inquiries.css';
 import '@/styles/workspace-ui.css';
 import '@/styles/members.css';

@@ -1,5 +1,6 @@
 'use client';
 
+import { ArrowUpDown, CircleDot, Target, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CountLedger } from '@/components/admin/CountLedger';
 import { CommentForm, type ReviewNoteOption } from '@/components/admin/reviews/CommentForm';
@@ -7,7 +8,7 @@ import styles from '@/components/admin/reviews/styles';
 import { ThreadList } from '@/components/admin/reviews/ThreadList';
 import { ThreadPanel } from '@/components/admin/reviews/ThreadPanel';
 import { ConfirmDeleteModal } from '@/components/admin/ConfirmDeleteModal';
-import { Button, DelayedLoading, Select, Switch } from '@/components/admin/ui';
+import { Button, DelayedLoading, EmptyState, Select, Switch } from '@/components/admin/ui';
 import { SkelLine, TableSkeleton } from '@/components/ui/Skeleton';
 import { canCreateRootFeedback, type AdminRole } from '@/lib/admin/access';
 import { useSurveyWindow } from '@/lib/admin/useSurveyWindow';
@@ -336,6 +337,11 @@ export function ReviewInbox({
     targetFilter !== 'All targets' ||
     mineOnly;
 
+  /** The form on screen owns the yellow button; a reply box beside it steps down. */
+  const composerShown = canStart && (composerOpen || compact);
+  const loadFailed = Boolean(error) && !haveData;
+  const retry = () => setReloadKey((k) => k + 1);
+
   const shellClass = [styles.shell, compact ? styles.compact : null].filter(Boolean).join(' ');
   const kpis = useMemo(() => {
     const open = allRoots.filter((r) => r.status === 'open').length;
@@ -360,11 +366,13 @@ export function ReviewInbox({
     options: string[],
     value: string,
     onChange: (next: string) => void,
+    icon: LucideIcon,
   ) => (
     <div className="inq-toolbar__sort">
       <Select
         label={label}
         hideLabel
+        icon={icon}
         placeholder={null}
         options={options}
         value={value}
@@ -377,32 +385,35 @@ export function ReviewInbox({
     <div className={shellClass}>
       {approved ? <p className={styles.approved}>Approved</p> : null}
 
-      <div className="inq-toolbar" role="search">
-        {compact
-          ? filterSelect('Status', ['All statuses', 'Open', 'Addressed', 'Resolved'], statusFilter, setStatusFilter)
-          : null}
-        {filterSelect('Severity', SEVERITY_FILTERS, severityFilter, setSeverityFilter)}
-        {fixedTarget ? null : filterSelect('Target', TARGET_FILTERS, targetFilter, setTargetFilter)}
-        {filterSelect('Sort', SORTS, sortBy, setSortBy)}
-        <div className={styles.toolbarEnd}>
-          <Switch label="Mine" checked={mineOnly} onChange={setMineOnly} />
-          {canStart && !compact ? (
-            <Button
-              variant={composerOpen ? 'secondary' : 'primary'}
-              size="sm"
-              aria-expanded={composerOpen}
-              onClick={() => setComposerOpen((open) => !open)}
-            >
-              {composerOpen ? 'Hide form' : 'New review'}
-            </Button>
-          ) : null}
+      {emptyDataset || loadFailed ? null : (
+      <div className={compact ? undefined : 'adm-bar adm-bar--reviews'}>
+        <div className={compact ? 'inq-toolbar adm-toolbar' : 'inq-toolbar adm-toolbar adm-onerow'} role="search">
+          {compact
+            ? filterSelect('Status', ['All statuses', 'Open', 'Addressed', 'Resolved'], statusFilter, setStatusFilter, CircleDot)
+            : null}
+          {filterSelect('Severity', SEVERITY_FILTERS, severityFilter, setSeverityFilter, TriangleAlert)}
+          {fixedTarget ? null : filterSelect('Target', TARGET_FILTERS, targetFilter, setTargetFilter, Target)}
+          {filterSelect('Sort', SORTS, sortBy, setSortBy, ArrowUpDown)}
+          <div className={styles.toolbarEnd}>
+            <Switch label="Mine" checked={mineOnly} onChange={setMineOnly} />
+            {canStart && !compact ? (
+              <Button
+                variant={composerOpen || selected ? 'secondary' : 'primary'}
+                aria-expanded={composerOpen}
+                onClick={() => setComposerOpen((open) => !open)}
+              >
+                {composerOpen ? 'Hide form' : 'New review'}
+              </Button>
+            ) : null}
+          </div>
+          <p className="visually-hidden" aria-live="polite">
+            {haveData ? `${roots.length} thread${roots.length === 1 ? '' : 's'}` : ''}
+          </p>
         </div>
-        <p className="visually-hidden" aria-live="polite">
-          {haveData ? `${roots.length} thread${roots.length === 1 ? '' : 's'}` : ''}
-        </p>
       </div>
+      )}
 
-      {canStart && (composerOpen || compact) ? (
+      {composerShown ? (
         <div className={styles.composer}>
           <div className={styles.composerHead}>
             <h2 className={styles.heading}>{fixedTarget ? 'Add a review' : 'New review'}</h2>
@@ -440,11 +451,16 @@ export function ReviewInbox({
         </p>
       ) : null}
 
-      {error ? (
-        <div className={styles.state} role="alert">
-          <h2 className={styles.heading}>Could not load reviews</h2>
-          <p className={styles.empty}>{error}</p>
-          <Button variant="secondary" size="sm" onClick={() => setReloadKey((k) => k + 1)}>
+      {loadFailed ? (
+        <EmptyState
+          title="Reviews did not load"
+          reason={error ?? ''}
+          action={<Button onClick={retry}>Try again</Button>}
+        />
+      ) : error ? (
+        <div className="adm-actions" role="alert">
+          <p className="na-error">{error}</p>
+          <Button variant="secondary" size="sm" onClick={retry}>
             Try again
           </Button>
         </div>
@@ -463,18 +479,17 @@ export function ReviewInbox({
       <DelayedLoading
         loading={!haveData && !error}
         label="Loading reviews"
-        onRetry={() => setReloadKey((k) => k + 1)}
+        onRetry={retry}
         skeleton={compact ? <SkelLine size="md" /> : <TableSkeleton rows={4} />}
       >
       {!haveData ? null : (
       <>
-      {!compact ? (
+      {!compact && !emptyDataset ? (
         <CountLedger
           ariaLabel="Reviews by status"
           label="Threads"
           total={kpis.total}
           totalNote="review comments"
-          empty={emptyDataset}
           rows={[
             {
               label: 'Open',
@@ -501,40 +516,53 @@ export function ReviewInbox({
         />
       ) : null}
       {emptyDataset ? (
-        <div className={styles.state} role="status">
-          <h2 className={styles.heading}>
-            {fixedTarget ? 'No comments on this note yet' : 'No review threads yet'}
-          </h2>
-          <p className={styles.empty}>
-            {fixedTarget
-              ? 'Adviser feedback will appear here when a review is started.'
-              : 'Advisers can start a thread on a note, question, or instrument version.'}
-          </p>
-          {fixedTarget ? null : canStart ? (
-            composerOpen ? null : (
-              <Button variant="secondary" size="sm" onClick={() => setComposerOpen(true)}>
-                Start a review
+        <EmptyState
+          title={fixedTarget ? 'No comments on this note yet' : 'No review threads yet'}
+          reason={
+            fixedTarget
+              ? 'Adviser feedback appears here once a review is started.'
+              : 'Advisers start threads on a note, question or instrument version.'
+          }
+          action={
+            fixedTarget ? undefined : canStart ? (
+              <Button
+                variant={composerOpen ? 'secondary' : 'primary'}
+                aria-expanded={composerOpen}
+                onClick={() => setComposerOpen((open) => !open)}
+              >
+                {composerOpen ? 'Hide form' : 'Start a review'}
               </Button>
+            ) : (
+              <Button href="/admin/notes/">Open Findings log</Button>
             )
-          ) : (
-            <Button variant="secondary" size="sm" href="/admin/notes/">
-              Open Findings log
-            </Button>
-          )}
-        </div>
+          }
+        />
       ) : roots.length === 0 && !selected ? (
-        <div className={styles.state} role="status">
-          <h2 className={styles.heading}>No threads match</h2>
-          <p className={styles.empty}>Nothing matches these filters.</p>
-          {filtersActive ? (
-            <Button variant="secondary" size="sm" onClick={clearFilters}>
-              Reset filters
-            </Button>
-          ) : null}
-        </div>
+        <EmptyState
+          title="No threads match"
+          reason="Nothing fits the current filters."
+          action={
+            filtersActive ? (
+              <Button variant="secondary" onClick={clearFilters}>
+                Reset filters
+              </Button>
+            ) : undefined
+          }
+        />
       ) : (
         <div className={styles.layout}>
           <div className={styles.index}>
+            {roots.length === 0 ? (
+              <EmptyState
+                title="No threads match"
+                reason="The open thread is outside the current filters."
+                action={
+                  <Button variant="secondary" onClick={clearFilters}>
+                    Reset filters
+                  </Button>
+                }
+              />
+            ) : (
             <ThreadList
               roots={roots}
               selectedId={selectedId}
@@ -548,6 +576,7 @@ export function ReviewInbox({
                 setSelectedId(id);
               }}
             />
+            )}
           </div>
           <div className={styles.panel} ref={panelRef}>
             {selected ? (
@@ -559,6 +588,7 @@ export function ReviewInbox({
                 currentUid={user?.uid || ''}
                 isSuperadmin={isSuperadmin}
                 busy={busy || deleteBusy}
+                quietReply={composerShown}
                 targetLabel={targetLabelFor(selected)}
                 noteHref={
                   !fixedTarget && selected.targetType === 'note'

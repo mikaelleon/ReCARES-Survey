@@ -1,8 +1,16 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import { AdminTopBar } from '@/components/dashboard/AdminTopBar';
 import { SidebarNav } from '@/components/dashboard/SidebarNav';
+import { readSidebarWidth, saveSidebarWidth } from '@/components/dashboard/SidebarResizer';
 import { FirestoreBlockedNotice } from '@/components/admin/FirestoreBlockedNotice';
 import { DelayedLoading, PageSkeleton } from '@/components/admin/ui/DelayedLoading';
 import { useOnline } from '@/lib/ui/useDelayedLoading';
@@ -36,6 +44,7 @@ export function AdminAppShell({
       return false;
     }
   });
+  const [sidebarWidth, setSidebarWidth] = useState(readSidebarWidth);
   const mainRef = useRef<HTMLDivElement | null>(null);
   const online = useOnline();
   const onOpenChange = useCallback((open: boolean) => setNavOpen(open), []);
@@ -65,6 +74,11 @@ export function AdminAppShell({
     }
   }, []);
 
+  const onWidthChange = useCallback((next: number) => {
+    setSidebarWidth(next);
+    saveSidebarWidth(next);
+  }, []);
+
   if (!ready || !allowRender || !user) {
     return (
       <DelayedLoading
@@ -86,12 +100,15 @@ export function AdminAppShell({
     <AdminNotificationsProvider>
     <div
       className={`admin-app${collapsed ? ' is-sidebar-collapsed' : ''}${fitViewport ? ' is-fit-viewport' : ''}`}
+      style={{ '--admin-sidebar-user-width': `${sidebarWidth}px` } as CSSProperties}
     >
       <SidebarNav
         open={navOpen}
         onOpenChange={onOpenChange}
         collapsed={collapsed}
         onCollapsedChange={onCollapsedChange}
+        width={sidebarWidth}
+        onWidthChange={onWidthChange}
       />
       <div className="admin-app__main" ref={mainRef}>
         <AdminTopBar onOpenNav={() => setNavOpen(true)} navOpen={navOpen} />

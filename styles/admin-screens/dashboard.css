@@ -56,6 +56,41 @@
     color: var(--adm-ink);
   }
 
+  /* recent submissions sit on a plain card, so their text follows the theme */
+  .dash-recent-panel,
+  .dash-recent-panel__item {
+    color: var(--adm-ink);
+  }
+
+  .dash-recent-panel__title {
+    color: var(--adm-emerald);
+  }
+
+  :is(.dash-recent-panel__sub, .dash-recent-panel__empty) {
+    color: var(--adm-ink-soft);
+  }
+
+  .dash-recent-panel__item {
+    background: var(--adm-card-2);
+  }
+
+  .dash-recent-panel__item:hover {
+    background: var(--adm-tint);
+  }
+
+  .dash-recent-panel__dot {
+    background: var(--adm-emerald);
+  }
+
+  .dash-recent-panel__item:hover .dash-recent-panel__dot {
+    box-shadow: 0 0 0 3px var(--adm-tint);
+  }
+
+  .dash-simple__rank-num {
+    background: var(--adm-tint);
+    color: var(--adm-emerald);
+  }
+
   /* lesser-ranked rows stay readable */
   .gf-hbar__row.is-muted,
   .gf-hbar__row.is-muted :is(.gf-hbar__label, .gf-hbar__value) {
@@ -145,33 +180,19 @@
     margin: 0 0 8px;
   }
 
-  /* one message above the panels when there is nothing to show */
-  .dash-notice {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    margin-bottom: 16px;
-    padding: 16px 24px;
-    background: var(--adm-card);
-    border: 1px solid var(--adm-line);
-    border-radius: 16px;
-    color: var(--adm-ink);
-    font-size: 14px;
-  }
+}
 
-  .dash-notice p {
-    margin: 0;
-  }
+/* Loaded with nothing to show: the message, then the account activity, at their own heights. */
+.admin-app.admin-app section.dash-page[aria-labelledby='admin-overview-title'] .dash-blank {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  overflow-y: auto;
+}
 
-  .dash-notice .dash-notice__title {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.25;
-  }
-
-  .dash-notice .adm-btn {
-    margin-top: 12px;
-  }
+.admin-app.admin-app section.dash-page[aria-labelledby='admin-overview-title'] .dash-blank > * {
+  flex: 0 0 auto;
 }
 
 /* ── Date range (also used on Responses and Analytics) ── */

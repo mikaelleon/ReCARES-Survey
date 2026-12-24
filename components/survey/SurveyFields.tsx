@@ -190,8 +190,9 @@ export const ChoiceRow = memo(function ChoiceRow({
 }) {
   const t = useT();
   const noteId = useId();
+  const nameId = useId();
   const cls = `sv-opt${checked ? ' is-checked' : ''}${exclusive ? ' sv-opt--exclusive' : ''}${disabled ? ' is-disabled' : ''}`;
-  const row = (
+  return (
     <label className={cls}>
       <input
         type={type}
@@ -199,29 +200,25 @@ export const ChoiceRow = memo(function ChoiceRow({
         value={value}
         checked={checked}
         disabled={disabled}
+        // With a note inside the card, the name stays the option alone; the note is its description.
+        aria-labelledby={note ? nameId : undefined}
         aria-describedby={note && checked ? noteId : undefined}
         onChange={() => onPick(value)}
       />
       <span className="sv-opt__copy">
         <span className="sv-opt__label">
           {Icon ? <Icon className="sv-opt__icon" size={18} strokeWidth={2} aria-hidden="true" /> : null}
-          <span>{t(label)}</span>
+          <span id={nameId}>{t(label)}</span>
         </span>
         {hint ? <span className="sv-opt__hint">{t(hint)}</span> : null}
+        {/* What a ticked choice covers, shown inside its card. */}
+        {note && checked ? (
+          <span id={noteId} className="sv-opt__note">
+            {t(note)}
+          </span>
+        ) : null}
       </span>
     </label>
-  );
-  // A sentence under a choice, shown only while it is ticked: what that choice covers.
-  if (!note) return row;
-  return (
-    <div className="sv-opt-wrap">
-      {row}
-      <Reveal open={checked}>
-        <p id={noteId} className="sv-opt__note">
-          {t(note)}
-        </p>
-      </Reveal>
-    </div>
   );
 });
 

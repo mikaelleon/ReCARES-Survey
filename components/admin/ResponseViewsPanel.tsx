@@ -19,7 +19,7 @@ import { QuestionChartCard } from '@/components/admin/charts/QuestionChartCard';
 import { IndividualAnswers } from '@/components/admin/IndividualAnswers';
 import { ResponseEmptyState } from '@/components/admin/ResponseEmptyState';
 import { RowMenu } from '@/components/admin/RowMenu';
-import { DelayedLoading, IconButton, SegmentedControl } from '@/components/admin/ui';
+import { DelayedLoading, EmptyState, IconButton, SegmentedControl } from '@/components/admin/ui';
 import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Select } from '@/components/ui/Select';
@@ -134,12 +134,14 @@ function SurveyAnswersView({
   version,
   onVersionChange,
   canAddFindingNote,
+  onOpenList,
 }: {
   mode: 'summary' | 'question';
   records: SampleRecord[];
   version: string | null;
   onVersionChange: (next: string) => void;
   canAddFindingNote: boolean;
+  onOpenList: () => void;
 }) {
   const versions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -205,14 +207,25 @@ function SurveyAnswersView({
       ) : null}
 
       {status === 'unavailable' ? (
-        <div className="gf-individual__empty" role="alert">
-          <p>The questions for survey version {current} could not be read.</p>
-          <Button variant="secondary" size="sm" onClick={retry}>
-            Try again
-          </Button>
-        </div>
+        <EmptyState
+          title="Could not load the questions"
+          reason={`The questions for survey version ${current} could not be read.`}
+          action={<Button onClick={retry}>Try again</Button>}
+        />
       ) : (
         <DelayedLoading loading={status === 'loading'} onRetry={retry}>
+          {respondents.length === 0 || questions.length === 0 ? (
+            <EmptyState
+              title="No answers to chart"
+              reason={
+                questions.length === 0
+                  ? `Survey version ${current} has no questions.`
+                  : `The responses on version ${current} were saved without question-by-question answers.`
+              }
+              action={<Button onClick={onOpenList}>View response list</Button>}
+            />
+          ) : (
+            <>
           {!exact ? (
             <p className="gf-answers__note" role="status">
               No questions are saved for version {current}, so the built-in v1 wording is used.
@@ -301,6 +314,8 @@ function SurveyAnswersView({
               ) : null}
             </div>
           )}
+            </>
+          )}
         </DelayedLoading>
       )}
     </div>
@@ -364,6 +379,7 @@ export function ResponseViewsPanel({
   bulkClearSignal = 0,
   canDelete = false,
   onResetFilters,
+  status,
   emptyDataset,
   summaryWidgets,
   onOpenWidgetPicker,
@@ -385,6 +401,8 @@ export function ResponseViewsPanel({
   bulkClearSignal?: number;
   canDelete?: boolean;
   onResetFilters: () => void;
+  /** "Showing 3 of 9", left of the view tabs. */
+  status?: string;
   emptyDataset: boolean;
   summaryWidgets: string[];
   onOpenWidgetPicker: () => void;
@@ -507,19 +525,17 @@ export function ResponseViewsPanel({
 
   if (emptyDataset) {
     return (
-      <div className="admin-panel">
-        <ResponseEmptyState
-          kind={rangeEmpty ? 'range' : 'empty'}
-          onReset={rangeEmpty ? onResetDateRange : undefined}
-        />
-      </div>
+      <ResponseEmptyState
+        kind={rangeEmpty ? 'range' : 'empty'}
+        onReset={rangeEmpty ? onResetDateRange : undefined}
+      />
     );
   }
 
   return (
     <div className="admin-panel gf-panel">
       <div className="gf-panel__bar">
-        <span className="gf-panel__bar-spacer" aria-hidden="true" />
+        <p className="gf-panel__bar-spacer gf-panel__count" aria-live="polite">{status}</p>
         <SegmentedControl
           label="Response views"
           mode="tabs"
@@ -528,12 +544,9 @@ export function ResponseViewsPanel({
           options={TABS}
           onChange={setTab}
         />
-        <div className="gf-panel__actions">
-          {tab === 'summary' ? (
-            <Button variant="secondary" size="sm" onClick={onOpenWidgetPicker}>
-              <Plus size={16} strokeWidth={2.2} aria-hidden="true" />
-              Add widget
-            </Button>
+        <div className="gf-panel__actions adm-actions">
+          {tab === 'summary' && summaryWidgets.length > 0 && filtered.length > 0 ? (
+            <IconButton variant="secondary" label="Add widget" onClick={onOpenWidgetPicker} icon={<Plus size={16} strokeWidth={2.2} />} />
           ) : null}
           <RowMenu
             label="More response actions"
@@ -570,13 +583,11 @@ export function ResponseViewsPanel({
             ) : (
               <>
                 {summaryWidgets.length === 0 ? (
-                  <div className="gf-summary__empty-widgets">
-                    <h3 className="gf-card__title">No overview charts pinned</h3>
-                    <p>Pinned charts show here, above the answers to each question.</p>
-                    <Button variant="primary" onClick={onOpenWidgetPicker}>
-                      Add widget
-                    </Button>
-                  </div>
+                  <EmptyState
+                    title="No overview charts pinned"
+                    reason="Pinned charts show here, above the answers to each question."
+                    action={<Button onClick={onOpenWidgetPicker}>Add widget</Button>}
+                  />
                 ) : (
               <div className="gf-bento">
                 {pieWidgets.length > 0 ? (
@@ -656,6 +667,7 @@ export function ResponseViewsPanel({
                   version={version}
                   onVersionChange={setVersion}
                   canAddFindingNote={canAddFindingNote}
+                  onOpenList={() => setTab('list')}
                 />
               </>
             )}
@@ -673,6 +685,7 @@ export function ResponseViewsPanel({
                 version={version}
                 onVersionChange={setVersion}
                 canAddFindingNote={canAddFindingNote}
+                onOpenList={() => setTab('list')}
               />
             )}
           </div>
@@ -685,7 +698,7 @@ export function ResponseViewsPanel({
             ) : (
               <>
                 {selected.size > 0 ? (
-                  <div className="members-bulk" role="region" aria-label="Bulk actions">
+                  <div className="members-bulk adm-actions" role="region" aria-label="Bulk actions">
                     <span className="members-bulk__count">{selected.size} selected</span>
                     <Button variant="quiet" size="sm" onClick={() => setSelected(new Set())}>
                       Clear selection
@@ -926,6 +939,9 @@ export function ResponseViewsPanel({
                       {hasStoredAnswers ? null : (
                       <section className="gf-individual__block" aria-labelledby="gf-ind-comm">
                         <h4 id="gf-ind-comm" className="gf-individual__sub">Feature ratings</h4>
+                        {LIKERT_LABELS.every(({ key }) => individualDetail.section2[key] == null) ? (
+                          <p className="gf-individual__empty">No features were rated.</p>
+                        ) : null}
                         <ul className="gf-individual__likert">
                           {LIKERT_LABELS.filter(({ key }) => individualDetail.section2[key] != null).map(({ key, label }) => (
                             <li key={key}>
@@ -946,6 +962,9 @@ export function ResponseViewsPanel({
 
                       <section className="gf-individual__block" aria-labelledby="gf-ind-notes">
                         <h4 id="gf-ind-notes" className="gf-individual__sub">Screening notes</h4>
+                        {individualDetail.screeningNotes.length === 0 ? (
+                          <p className="gf-individual__empty">No screening notes for this response.</p>
+                        ) : null}
                         <ul className="gf-individual__notes">
                           {individualDetail.screeningNotes.map((n) => (
                             <li key={n}>{n}</li>

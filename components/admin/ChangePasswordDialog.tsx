@@ -65,7 +65,7 @@ export function ChangePasswordDialog({ onClose }: { onClose: () => void }) {
             ? 'You can now sign in with your email and this password, or with Google.'
             : 'Use the new password the next time you sign in.'}
         </p>
-        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <div className="adm-actions adm-actions--end">
           <Button variant="primary" onClick={onClose}>
             Done
           </Button>
@@ -136,7 +136,7 @@ export function ChangePasswordDialog({ onClose }: { onClose: () => void }) {
           </p>
         ) : null}
 
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+        <div className="adm-actions adm-actions--end">
           <Button variant="secondary" type="button" onClick={onClose} disabled={busy}>
             Cancel
           </Button>

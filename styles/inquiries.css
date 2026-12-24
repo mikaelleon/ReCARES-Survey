@@ -127,18 +127,6 @@
   color: color-mix(in srgb, var(--error-red) 40%, var(--white));
 }
 
-.inq-state {
-  padding: 24px 0;
-}
-
-.inq-state .admin-empty__title {
-  color: var(--ws-ink);
-}
-
-.inq-state .admin-empty__body {
-  color: var(--ws-muted);
-}
-
 /* ── Shared pieces ─────────────────────────────────────────────────────── */
 .inq-btn {
   display: inline-flex;

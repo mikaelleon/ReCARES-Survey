@@ -4,8 +4,9 @@ import { PageHeading } from '@/components/admin/PageHeading';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CountLedger } from '@/components/admin/CountLedger';
 import { ConfirmDeleteModal } from '@/components/admin/ConfirmDeleteModal';
-import { Button, Checkbox, DelayedLoading, EmptyLayout, Ghost, GhostCard, Select } from '@/components/admin/ui';
+import { Button, Checkbox, DelayedLoading, EmptyState, Select } from '@/components/admin/ui';
 import { SkelLine } from '@/components/ui/Skeleton';
+import { CalendarClock, WifiOff, ArrowUpDown } from 'lucide-react';
 import { InterviewAvailabilityCalendar } from '@/components/admin/InterviewAvailabilityCalendar';
 import { InterviewBoard } from '@/components/admin/InterviewBoard';
 import { computeInterviewKpis, buildInterviewContactsCsv } from '@/lib/admin/interviewAnalytics';
@@ -114,24 +115,25 @@ function InterviewInvitesContent() {
     <section className="dash-page iv-page" aria-labelledby="admin-interview-title">
       <div className="dash-page__header iv-page__header">
         <PageHeading id="admin-interview-title" title="Interview invites" sub={"Residents who agreed to a follow-up interview. Move each one through outreach, keep notes, and check when people are free."} />
-        <div className="dash-page__tools iv-page__tools">
-          {canExport ? (
-            <Button size="sm" variant="secondary" onClick={handleExport} disabled={rows.length === 0}>
-              Export contacts
-            </Button>
-          ) : null}
-          {canDelete ? (
-            <Button
-              size="sm"
-              variant={selectMode ? 'primary' : 'secondary'}
-              aria-pressed={selectMode}
-              disabled={rows.length === 0}
-              onClick={() => (selectMode ? exitSelectMode() : setSelectMode(true))}
-            >
-              {selectMode ? 'Stop selecting' : 'Select invites'}
-            </Button>
-          ) : null}
-        </div>
+        {rows.length > 0 ? (
+          <div className="dash-page__tools iv-page__tools adm-actions adm-actions--end">
+            {canExport ? (
+              <Button size="sm" variant="secondary" onClick={handleExport}>
+                Export contacts
+              </Button>
+            ) : null}
+            {canDelete ? (
+              <Button
+                size="sm"
+                variant="secondary"
+                aria-pressed={selectMode}
+                onClick={() => (selectMode ? exitSelectMode() : setSelectMode(true))}
+              >
+                {selectMode ? 'Stop selecting' : 'Select invites'}
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
       {loadError && ready ? (
@@ -144,13 +146,12 @@ function InterviewInvitesContent() {
       ) : null}
 
       {loadError && !ready ? (
-        <div className="admin-empty" role="alert">
-          <p className="admin-empty__title">Interview invites did not load</p>
-          <p className="admin-empty__body">{loadError} Check your connection, then try again.</p>
-          <Button variant="secondary" onClick={reload}>
-            Try again
-          </Button>
-        </div>
+        <EmptyState
+          icon={<WifiOff size={24} />}
+          title="Interview invites did not load"
+          reason={`${loadError} Check your connection, then try again.`}
+          action={<Button onClick={reload}>Try again</Button>}
+        />
       ) : (
         <DelayedLoading
           loading={!ready}
@@ -164,34 +165,39 @@ function InterviewInvitesContent() {
             </>
           }
         >
+      {rows.length > 0 ? (
       <CountLedger
         ariaLabel="Interview invites summary"
         label="Invites"
         total={kpis.total}
         totalNote="Residents who agreed to be interviewed"
-        empty={kpis.total === 0}
         rows={[
           { label: 'Not contacted', value: kpis.notContacted, note: 'no outreach yet' },
           { label: 'Pending', value: kpis.pending, note: 'waiting for a reply' },
           { label: 'Confirmed', value: kpis.confirmed, note: 'date agreed' },
         ]}
       />
+      ) : null}
 
       {rows.length > 0 ? (
-      <div className="inq-toolbar">
-        <div className="inq-toolbar__sort">
-          <Select
-            label="Sort"
-            placeholder={null}
-            options={INTERVIEW_SORT}
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-          />
-        </div>
-        <div className="inq-toolbar__end">
-          <p className="inq-toolbar__count" aria-live="polite">
-            {`${rows.length} ${rows.length === 1 ? 'invite' : 'invites'}`}
-          </p>
+      <div className="adm-bar">
+        <div className="inq-toolbar adm-onerow">
+          <div className="inq-toolbar__sort">
+            <Select
+              label="Sort"
+              hideLabel
+              icon={ArrowUpDown}
+              placeholder={null}
+              options={INTERVIEW_SORT}
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+            />
+          </div>
+          <div className="inq-toolbar__end">
+            <p className="inq-toolbar__count" aria-live="polite">
+              {`${rows.length} ${rows.length === 1 ? 'invite' : 'invites'}`}
+            </p>
+          </div>
         </div>
       </div>
       ) : null}
@@ -208,7 +214,7 @@ function InterviewInvitesContent() {
       ) : null}
 
       {selectMode && canDelete ? (
-        <div className="iv-bulk" role="toolbar" aria-label="Bulk actions">
+        <div className="iv-bulk adm-actions" role="toolbar" aria-label="Bulk actions">
           <Checkbox
             label={`Select all (${sortedRows.length})`}
             checked={allSelected}
@@ -237,62 +243,55 @@ function InterviewInvitesContent() {
       ) : null}
 
       {rows.length === 0 ? (
-        <EmptyLayout
+        <EmptyState
+          icon={<CalendarClock size={24} />}
           title="No interview invites yet"
           reason="Residents who agree to a follow-up interview at the end of the survey appear here."
-          action={
-            <Button variant="secondary" href="/admin/survey/">
-              Open survey control
-            </Button>
-          }
-        >
-          <Ghost className="iv-stages">
-            {['Not contacted', 'Pending', 'Confirmed'].map((title) => (
-              <GhostCard key={title} title={title} rows={2} />
-            ))}
-          </Ghost>
-        </EmptyLayout>
-      ) : (
-        <InterviewBoard
-          selection={
-            selectMode && canDelete
-              ? { active: true, selected: selectedIds, onToggle: toggleSelected }
-              : undefined
-          }
-          canDelete={canDelete}
-          canEdit={canEdit}
-          rows={sortedRows}
-          busyIds={busyIds}
-          error={error}
-          status={note}
-          onMarkContacted={(id, email) => void markContacted(id, email)}
-          onConfirm={(id, email) => void confirm(id, email)}
-          onRequestDelete={setDeleteTarget}
-          onAddNote={(id, text) =>
-            addNote(id, text, user?.uid || '', user?.name || user?.email || 'Team')
-          }
+          action={<Button href="/admin/survey/">Open survey control</Button>}
         />
-      )}
+      ) : (
+        <>
+          <InterviewBoard
+            selection={
+              selectMode && canDelete
+                ? { active: true, selected: selectedIds, onToggle: toggleSelected }
+                : undefined
+            }
+            canDelete={canDelete}
+            canEdit={canEdit}
+            rows={sortedRows}
+            busyIds={busyIds}
+            error={error}
+            status={note}
+            onMarkContacted={(id, email) => void markContacted(id, email)}
+            onConfirm={(id, email) => void confirm(id, email)}
+            onRequestDelete={setDeleteTarget}
+            onAddNote={(id, text) =>
+              addNote(id, text, user?.uid || '', user?.name || user?.email || 'Team')
+            }
+          />
 
-      <section className="iv-avail" aria-label="When people are free">
-        <div className="iv-avail__lead">
-          <p className="iv-avail__eyebrow">Most often free</p>
-          {kpis.topDay ? (
-            <p className="iv-avail__slot">
-              {kpis.topDay.label}
-              {kpis.topTime ? `, ${kpis.topTime.label.toLowerCase()}` : ''}
-            </p>
-          ) : (
-            <p className="iv-avail__slot iv-avail__slot--none">—</p>
-          )}
-          <p className="iv-avail__note">
-            {kpis.topDay
-              ? `${kpis.topDay.count} of ${kpis.total} invites prefer ${kpis.topDay.label}`
-              : 'Appears once invites come in'}
-          </p>
-        </div>
-        <InterviewAvailabilityCalendar rows={rows} />
-      </section>
+          <section className="iv-avail" aria-label="When people are free">
+            <div className="iv-avail__lead">
+              <p className="iv-avail__eyebrow">Most often free</p>
+              {kpis.topDay ? (
+                <>
+                  <p className="iv-avail__slot">
+                    {kpis.topDay.label}
+                    {kpis.topTime ? `, ${kpis.topTime.label.toLowerCase()}` : ''}
+                  </p>
+                  <p className="iv-avail__note">
+                    {kpis.topDay.count} of {kpis.total} invites prefer {kpis.topDay.label}
+                  </p>
+                </>
+              ) : (
+                <p className="iv-avail__note">No preferred days given yet.</p>
+              )}
+            </div>
+            <InterviewAvailabilityCalendar rows={rows} />
+          </section>
+        </>
+      )}
         </DelayedLoading>
       )}
 

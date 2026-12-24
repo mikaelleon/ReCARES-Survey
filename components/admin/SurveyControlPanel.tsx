@@ -16,7 +16,7 @@ import {
   toLocalInput,
   when,
 } from '@/components/admin/survey-control/schedule';
-import { Button, DelayedLoading, Select, TextInput, Textarea, useDelayedLoading, useOnline } from '@/components/admin/ui';
+import { Button, DelayedLoading, EmptyState, Select, TextInput, Textarea, useDelayedLoading, useOnline } from '@/components/admin/ui';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { formatRelativeTime } from '@/lib/admin/relativeTime';
 import { useSurveyResponses } from '@/lib/admin/useSurveyResponses';
@@ -89,7 +89,7 @@ export function SurveyControlPanel() {
     list: [],
     confirmed: false,
   });
-  const [history, setHistory] = useState<SurveyHistoryEntry[]>([]);
+  const [history, setHistory] = useState<SurveyHistoryEntry[] | 'failed' | null>(null);
   const [edits, setEdits] = useState<Edits>({});
   const [pending, setPending] = useState<Pending | null>(null);
   const [slow, setSlow] = useState(false);
@@ -107,7 +107,7 @@ export function SurveyControlPanel() {
     const stops = [
       subscribeSurveyConfig(setLive, () => setLoadError(true)),
       subscribeQuestionSets((list, fromCache) => setSets({ list, confirmed: !fromCache })),
-      subscribeSurveyHistory(setHistory),
+      subscribeSurveyHistory(setHistory, 8, () => setHistory('failed')),
     ];
     return () => stops.forEach((stop) => stop());
   }, [isSuperadmin, attempt]);
@@ -341,7 +341,7 @@ export function SurveyControlPanel() {
           title="Survey control"
           sub="Open, pause or close the resident survey. Schedule and message changes apply when you save."
         />
-        <div className="dash-page__tools">
+        <div className="dash-page__tools adm-actions">
           <a
             href="/survey/"
             target="_blank"
@@ -357,12 +357,15 @@ export function SurveyControlPanel() {
       </div>
 
       {loadError && !live ? (
-        <div className="sc-card" role="alert">
-          <p className="sc-hint">Could not load the survey settings.</p>
-          <Button variant="secondary" onClick={() => setAttempt((n) => n + 1)}>
-            Try again
-          </Button>
-        </div>
+        <EmptyState
+          title="Could not load the survey settings"
+          reason="Check your connection, then try again."
+          action={
+            <Button variant="secondary" onClick={() => setAttempt((n) => n + 1)}>
+              Try again
+            </Button>
+          }
+        />
       ) : (
         <DelayedLoading
           loading={!live}
@@ -384,6 +387,7 @@ export function SurveyControlPanel() {
               pending === 'open' || pending === 'paused' || pending === 'closed' ? pending : null
             }
             disabled={locked}
+            secondaryOnly={dirty}
             onSet={setStatus}
           />
 
@@ -494,7 +498,7 @@ export function SurveyControlPanel() {
                   {form.message.length}/{MESSAGE_MAX}. Leave empty to use the standard message: “
                   {defaultResidentMessage(next.status === 'open' ? 'paused' : next.status)}”
                 </p>
-                <div className="sc-row" role="group" aria-label="Message templates">
+                <div className="adm-actions" role="group" aria-label="Message templates">
                   {MESSAGE_TEMPLATES.map((tpl) => (
                     <Button
                       key={tpl.label}
@@ -562,8 +566,13 @@ export function SurveyControlPanel() {
               <CountLedger
                 label="Responses"
                 total={records.length}
-                totalNote={`of ${RESPONDENT_TARGET} target`}
+                totalNote={
+                  responsesStatus === 'error'
+                    ? 'Could not load responses'
+                    : `of ${RESPONDENT_TARGET} target`
+                }
                 ariaLabel="Survey summary"
+                loading={responsesStatus === 'loading'}
                 empty={!ready}
                 rows={[
                   { label: 'Last 7 days', value: stats.lastWeek, note: '' },
@@ -576,6 +585,7 @@ export function SurveyControlPanel() {
               />
               <ChangeHistory
                 entries={history}
+                onRetry={() => setAttempt((n) => n + 1)}
                 now={now}
                 onStart={() => document.getElementById('survey-opens')?.focus()}
               />
@@ -584,6 +594,7 @@ export function SurveyControlPanel() {
                   <Button
                     variant="quiet"
                     size="sm"
+                    className="sc-reset"
                     loading={pending === 'reset'}
                     disabled={locked}
                     onClick={() =>

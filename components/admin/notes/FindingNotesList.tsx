@@ -95,7 +95,7 @@ export function FindingNotesList({
                 </div>
               </dl>
 
-              <footer className="finding-note-card__foot">
+              <footer className="finding-note-card__foot adm-actions">
                 {mayDelete(row) ? (
                   <Button
                     variant="danger"
@@ -114,7 +114,7 @@ export function FindingNotesList({
                   </Button>
                 ) : null}
                 <Button variant="secondary" size="sm" onClick={() => onOpen(row)}>
-                  View
+                  View note
                 </Button>
               </footer>
             </article>

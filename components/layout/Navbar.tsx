@@ -91,7 +91,7 @@ function StageSteps() {
           fontFamily: 'var(--font-sans)',
           fontSize: 14,
           fontWeight: 700,
-          color: 'var(--bright-amber)',
+          color: 'var(--nav-active, var(--bright-amber))',
           whiteSpace: 'nowrap',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
@@ -127,7 +127,7 @@ export function Navbar() {
     acceptsResponses ? 'Start the survey' : config.status === 'paused' ? 'Survey paused' : 'Survey closed';
   /* The one filled button in the bar, so residents see it first. */
   const ctaColors = acceptsResponses
-    ? { border: '1.5px solid var(--bright-amber)', background: 'var(--bright-amber)', color: 'var(--text-on-accent)' }
+    ? { border: '1.5px solid var(--pal-primary)', background: 'var(--pal-primary)', color: 'var(--pal-on-primary)' }
     : { border: '1.5px solid rgba(255,255,255,.7)', color: 'var(--white)' };
   const [active, setActive] = useState<SectionKey>('home');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -242,7 +242,7 @@ export function Navbar() {
     padding: '0 10px',
     fontSize: 15,
     fontWeight: 700,
-    color: isActive ? 'var(--bright-amber)' : 'var(--white)',
+    color: isActive ? 'var(--nav-active, var(--bright-amber))' : 'var(--white)',
     textDecoration: 'none',
     display: 'inline-flex',
     alignItems: 'center',

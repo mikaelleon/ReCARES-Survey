@@ -249,7 +249,7 @@ function question(q) {
 const layoutFile = path.join(root, 'dev-preview', 'layout', 'layout.json');
 const layout = fs.existsSync(layoutFile) && !process.env.NO_LAYOUT ? JSON.parse(fs.readFileSync(layoutFile, 'utf8')) : inst.steps.map((s) => ({ step: s.id }));
 questions.forEach((q) => { q.origStep = q.stepId; });
-const stripRemoved = (arr) => arr.filter((c) => !removedCodes.has(c));
+const stripRemoved = (arr) => arr.filter((c) => !removedCodes.has(c) || questions.some((q) => q.code === c));
 const pageDefs = layout.map((p) => {
   const step = p.step ? inst.steps.find((s) => s.id === p.step) : null;
   return {

@@ -1070,23 +1070,23 @@ function SurveyFlowInner() {
             {t('Send your answers?')}
           </h2>
           <p className="sx-confirm__text">{t('You cannot change them after sending.')}</p>
-          <div className="sx-actions sx-actions--nav">
+          <div className="sx-confirm__actions">
             <button
               type="button"
-              className="sx-btn sx-btn--secondary sx-btn--back"
+              className="sx-btn sx-btn--secondary"
               onClick={() => setConfirmOpen(false)}
             >
               {t('Go back')}
             </button>
             <button
               type="button"
-              className="sx-btn sx-btn--primary sx-btn--next"
+              className="sx-btn sx-btn--primary"
               onClick={() => {
                 setConfirmOpen(false);
                 void submit();
               }}
             >
-              {t('Send now')}
+              {t('Send my answers')}
             </button>
           </div>
         </div>

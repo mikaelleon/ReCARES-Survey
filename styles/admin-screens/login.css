@@ -1,20 +1,9 @@
 /* login: rules for this screen only. Tokens come from ../admin-theme.css. */
 
-/* [data-auth] in globals.css forces white fields, so the theme's field tokens are set again here. */
+/* Field colours come from the [data-auth] rule in ../admin-theme.css. */
 body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status) {
   border-radius: 16px;
-  --field-bg: #fdfdf8;
-  --field-text: var(--adm-ink);
-  --field-placeholder: rgba(20, 35, 27, 0.66);
-  --field-border: rgba(20, 35, 27, 0.5);
-  --field-caret: var(--adm-ink);
   --border-focus: var(--adm-emerald);
-}
-
-[data-theme='dark'] body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status) {
-  --field-bg: #101c15;
-  --field-placeholder: rgba(233, 240, 234, 0.6);
-  --field-border: rgba(233, 240, 234, 0.42);
 }
 
 body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status) .field .field__control .field__input.is-invalid {
@@ -39,8 +28,13 @@ body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status
   color: var(--adm-ink);
 }
 
-body:has(.admin-shell) .auth-card:not(.auth-card--signup):not(.auth-card--status) .auth-card__alert[role='alert'] {
+/* Error and status edges on every auth card: the yellow is too faint as a thin line. */
+body:has(.admin-shell) .auth-card .auth-card__alert[role='alert'] {
   border-left-color: var(--status-error);
+}
+
+body:has(.admin-shell) .auth-card .auth-card__alert[role='status'] {
+  border-left-color: var(--adm-emerald);
 }
 
 /* Notices get twice the padding at the sides that they have above and below. */

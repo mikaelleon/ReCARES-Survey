@@ -114,8 +114,8 @@
 }
 
 .admin-app .iv-page .iv-cal__day.is-peak {
-  background: var(--dark-emerald);
-  color: #ffffff;
+  background: var(--adm-emerald);
+  color: var(--adm-on-emerald);
 }
 
 .admin-app .iv-page .iv-cal__day.is-selected {
@@ -163,18 +163,6 @@ body:has(.admin-shell) .admin-drawer[aria-labelledby='interview-notes-title'] .i
 }
 
 /* ── Type and spacing ──────────────────────────────────────────────────── */
-.admin-app.admin-app .iv-page .inq-toolbar__sort label {
-  position: static;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip: auto;
-}
-
-.admin-app .iv-page .inq-toolbar {
-  align-items: flex-end;
-}
-
 .admin-app .iv-page .iv-bulk__delete {
   margin-left: auto;
 }
@@ -284,7 +272,10 @@ body:has(.admin-shell) .admin-drawer[aria-labelledby='interview-notes-title'] .i
   margin-left: -16px;
 }
 
-/* With no toolbar above it, the empty notice still needs air below the summary. */
-.admin-app .iv-page .empty-layout {
-  margin-top: 24px;
+/* The count centres on the sort field. */
+.admin-app .iv-page .inq-toolbar__count {
+  display: flex;
+  align-items: center;
+  min-height: var(--adm-h);
+  margin: 0;
 }

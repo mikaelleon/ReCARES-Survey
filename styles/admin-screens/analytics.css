@@ -4,9 +4,9 @@
 /* Chart series: emerald, sage, the one yellow, then a teal that stays apart from both greens */
 body:has(.admin-shell) .admin-app .an-page > .an-panel {
   --an-s1: var(--adm-emerald);
-  --an-s2: #6fbf8f;
-  --an-s3: var(--adm-amber);
-  --an-s4: #5a9aa8;
+  --an-s2: #4a9e6e;
+  --an-s3: color-mix(in srgb, var(--adm-amber) 68%, var(--adm-ink)); /* 3:1 on white */
+  --an-s4: #478795;
   --an-lk-1: #c79a00;
   --an-lk-2: #ecd583;
   --an-lk-3: #cdd2c0;
@@ -17,6 +17,7 @@ body:has(.admin-shell) .admin-app .an-page > .an-panel {
 [data-theme='dark'] body:has(.admin-shell) .admin-app .an-page > .an-panel {
   --an-s1: #4fae7d;
   --an-s2: #bfe8cf;
+  --an-s3: var(--adm-amber);
   --an-s4: #7fc0d0;
   --an-lk-1: #ebcb68;
   --an-lk-2: #b3a05c;

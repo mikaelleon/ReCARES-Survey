@@ -35,7 +35,7 @@ html:has(.stage) body {
   height: calc(100vh - var(--nav-h));
   height: calc(100dvh - var(--nav-h));
   overflow: hidden;
-  background: var(--emerald-900); /* holds the space while the photo decodes */
+  background: var(--pal-bg); /* holds the space while the photo decodes */
 }
 
 @media (max-width: 699px) {
@@ -79,7 +79,7 @@ html:has(.stage) body {
   height: 22px;
   z-index: 1;
   pointer-events: none;
-  background: var(--emerald-600);
+  background: var(--stage-frame);
 }
 
 /* A post at each end: the fence starts and stops, so the walk has a beginning and an end. */
@@ -90,7 +90,7 @@ html:has(.stage) body {
   width: 22px;
   z-index: 4;
   pointer-events: none;
-  background: var(--emerald-600);
+  background: var(--stage-frame);
 }
 
 .stage__post--start {
@@ -261,7 +261,7 @@ html:has(.stage) body {
 }
 
 .stage__btn:focus-visible {
-  outline: 2px solid var(--bright-amber);
+  outline: 2px solid var(--pal-focus);
   outline-offset: 3px;
 }
 
@@ -286,7 +286,7 @@ html:has(.stage) body {
 }
 
 .stage__ticks i[data-on='true'] {
-  background: var(--bright-amber);
+  background: var(--pal-primary);
 }
 
 @media (max-width: 699px) {
@@ -333,25 +333,6 @@ html:has(.stage) body {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-}
-
-.goal__icon {
-  --goal-on-from: #ffcb0a;
-  --goal-on-to: #ffe57a;
-  --goal-leaf-from: #1f7a4c;
-  --goal-leaf-to: #0f4a2e;
-  --goal-ink: #14231b;
-  flex: none;
-  width: 88px;
-  height: 88px;
-}
-
-[data-theme='dark'] .goal__icon {
-  --goal-on-from: #ebcb68;
-  --goal-on-to: #b99c45;
-  --goal-leaf-from: #3c9b6b;
-  --goal-leaf-to: #1f6343;
-  --goal-ink: #ede9df;
 }
 
 @media (max-width: 480px) {
@@ -809,7 +790,7 @@ html:has(.stage) body {
   }
 
   .stage .hero-notice .notice__eyebrow {
-    color: rgba(255, 255, 255, 0.88);
+    color: var(--ps-text);
   }
 
   .stage .hero-notice .notice__title {
@@ -817,12 +798,17 @@ html:has(.stage) body {
     font-size: 32px;
     line-height: 1.1;
     letter-spacing: -0.01em;
-    color: #fff;
+    color: var(--ps-text);
   }
 
   .stage .hero-notice .notice__body {
     max-width: 34ch;
-    color: rgba(255, 255, 255, 0.92);
+    color: var(--ps-text);
+  }
+
+  /* This stub's ring is drawn on the ground, so it takes the ground's text colour. */
+  .stage .hero-notice .notice__stub:focus-visible {
+    outline-color: var(--ps-text);
   }
 
   /* --- FAQ: questions open their answer in place ----------------------------------------- */
@@ -878,41 +864,31 @@ html:has(.stage) body {
 }
 
 
-/* Dark theme: the brand colours on this page calm down (about a quarter less chroma), and the
-   frame (nav, rail, posts) drops to a deep green that sits with the boards instead of glowing. */
-[data-theme='dark'] body:has(.stage) {
-  --dark-emerald: oklch(0.31 0.048 156); /* nav bar and drawer */
-  --emerald-600: oklch(0.39 0.062 156); /* rail and posts */
-  --emerald-900: oklch(0.24 0.04 156);
-  --bright-amber: oklch(0.85 0.135 89);
-  --accent-selected: var(--bright-amber);
-  --accent-hover: oklch(0.72 0.13 52);
-}
-
-/* Landing page colour corrections, both themes. Text on amber is a dark shade of the amber
-   itself, hover keeps the same hue, and near-blacks are tinted toward the brand green. */
+/* The survey screens' colours (survey-palette.css): emerald by day, mint on near-black by night.
+   The paper, stub and fields take them in notice.css; this is the frame and the bar. */
 body:has(.stage) {
-  --black: #0c120e;
-  --text-on-accent: oklch(0.27 0.055 85);
+  --stage-frame: var(--pal-accent); /* rail and posts */
+  --accent-primary: var(--pal-accent); /* globals.css makes links and hovers orange */
+  --accent-hover: var(--pal-accent);
+  --nav-active: color-mix(in srgb, var(--pal-amber) 75%, var(--pal-card)); /* on the emerald bar */
 }
 
-.stage .notice__stub:not([data-survey='paused'], [data-survey='closed']) {
-  color: var(--text-on-accent);
+[data-theme='dark'] body:has(.stage) {
+  --stage-frame: color-mix(in srgb, var(--pal-accent) 28%, var(--pal-bg));
+  --nav-active: var(--pal-accent);
 }
 
-.stage .notice__stub::before {
-  border-top-color: color-mix(in srgb, var(--text-on-accent) 52%, transparent);
+body:has(.stage) nav {
+  --border-focus: var(--pal-amber);
 }
 
-.stage .notice__stub:not([data-survey='paused'], [data-survey='closed']):focus-visible {
-  outline-color: var(--text-on-accent);
+/* By night the bar and drawer are the page's near-black, as the survey's top bar is. */
+[data-theme='dark'] body:has(.stage) :is(nav, .nav-backdrop) {
+  --dark-emerald: var(--pal-bg);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .stage .notice__stub:not([data-survey='paused'], [data-survey='closed']):hover:not(:disabled) {
-    background-color: color-mix(in oklab, var(--accent-selected) 88%, var(--text-on-accent));
-    color: var(--text-on-accent);
-  }
+[data-theme='dark'] body:has(.stage) nav {
+  box-shadow: 0 1px 0 var(--pal-line);
 }
 
 .stage .notice__tie {
@@ -929,7 +905,7 @@ body:has(.stage) {
 }
 
 [data-theme='dark'] body:has(.stage) .scroll-top {
-  background: #1d2c23;
+  background: var(--pal-card-2);
 }
 
 /* Wider than a phone, a drawn neighbourhood replaces the photo. It is one strip across all the
@@ -1016,7 +992,7 @@ body:has(.stage) {
   }
 
   [data-theme='dark'] .stage__num {
-    color: #ede9df;
+    color: var(--pal-ink);
   }
 
   [data-theme='dark'] .stage__num span::before {
@@ -1216,9 +1192,11 @@ html:has(.stage[data-motion='off']) {
 }
 
 .stage {
-  --ps-ground: #0f2b1f;
+  --ps-ground: var(--pal-accent);
+  --ps-text: var(--pal-on-accent);
 }
 
 [data-theme='dark'] .stage {
-  --ps-ground: #08110c;
+  --ps-ground: var(--pal-bg);
+  --ps-text: var(--pal-ink);
 }

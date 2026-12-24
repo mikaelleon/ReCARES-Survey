@@ -1,12 +1,6 @@
 /* survey-control: layout and type for this screen only. Controls are styled by
    admin-controls.css, tokens come from ../admin-theme.css. */
 
-.sc-page .dash-page__tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .sc-card,
 .sc-status {
   box-sizing: border-box;
@@ -27,12 +21,7 @@
 }
 
 .admin-app .sc-page :is(.sc-status--closed, .sc-status--ended, .sc-preview--closed) {
-  --sc-state: var(--adm-danger);
-}
-
-/* --adm-danger is a fill in dark mode and too dim for text */
-[data-theme='dark'] .admin-app .sc-page :is(.sc-status--closed, .sc-status--ended, .sc-preview--closed) {
-  --sc-state: #ff9a90;
+  --sc-state: var(--pal-error); /* text red: --adm-danger is a fill, too dim on the night card */
 }
 
 /* ── Current state ─────────────────────────────────────────────────────── */
@@ -68,13 +57,6 @@
   color: var(--adm-ink);
 }
 
-.sc-status__actions,
-.sc-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 /* Closing ends collection: it sits apart from the others */
 .sc-status__actions .sc-status__close {
   margin-left: auto;
@@ -93,17 +75,13 @@
 }
 
 .sc-feedback--error {
-  color: var(--adm-danger);
-}
-
-[data-theme='dark'] .sc-feedback--error {
-  color: #ff9a90;
+  color: var(--pal-error);
 }
 
 .sc-alert {
   margin: 0 0 16px;
   padding: 12px 24px;
-  border: 1px solid var(--adm-amber);
+  border: 1px solid var(--adm-warn-ink);
   border-left-width: 6px;
   border-radius: 12px;
   font-size: 14px;
@@ -200,6 +178,24 @@
 }
 
 /* ── Rail ──────────────────────────────────────────────────────────────── */
+/* The ledger is two columns by default; the 320px rail only fits one */
+.dash-page.sc-page .count-ledger,
+.dash-page.sc-page .count-ledger .ledger__rows {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  grid-auto-flow: row;
+}
+
+/* Already inside a card: the empty state drops its own frame */
+.admin-app .sc-page .sc-card .adm-empty {
+  padding: 16px 0 0;
+  border: 0;
+  background: transparent;
+}
+
+.admin-app.admin-app .sc-page .adm-btn.sc-reset {
+  color: var(--pal-error);
+}
 .sc-preview {
   display: flex;
   flex-direction: column;
@@ -273,4 +269,20 @@
   .sc-status {
     padding: 16px;
   }
+}
+
+/* The dashboard shell's own greens and greys give way to the shared palette. */
+.admin-app .dash-page.sc-page {
+  --dash-ink: var(--adm-ink);
+  --dash-ink-soft: var(--adm-ink-soft);
+  --dash-muted: var(--adm-ink-soft);
+  --dash-card-bg: var(--adm-card);
+  --dash-card-border: var(--adm-line);
+  --dash-card-shadow: var(--adm-shadow);
+  --dash-card-shadow-hover: var(--adm-shadow);
+  --dash-track: var(--adm-tint);
+  --dash-fill: var(--adm-emerald);
+  --dash-accent: var(--adm-emerald);
+  --dash-accent-soft: var(--adm-tint);
+  --dash-icon-bg: var(--adm-tint);
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { Ban, Trash2, UserMinus, X } from 'lucide-react';
+import { Ban, Trash2, UserMinus, X, ShieldCheck, ArrowUpDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ConfirmDeleteModal } from '@/components/admin/ConfirmDeleteModal';
 import { CountLedger } from '@/components/admin/CountLedger';
@@ -31,6 +31,7 @@ import { PageHeading } from '@/components/admin/PageHeading';
 import {
   Button,
   DelayedLoading,
+  EmptyState,
   IconButton,
   SearchField,
   Select,
@@ -313,7 +314,7 @@ export function MemberManagement() {
                 })
               }
             />
-            <Button size="sm" disabled={busy} onClick={() => openMember(account)}>
+            <Button variant="secondary" size="sm" disabled={busy} onClick={() => openMember(account)}>
               Approve
             </Button>
           </>
@@ -423,7 +424,8 @@ export function MemberManagement() {
         isSelf: false,
         actions: canManage ? (
           <Button
-            variant="danger"
+            variant="secondary"
+            className="mem-row__delete"
             size="sm"
             icon={<Trash2 size={16} aria-hidden="true" />}
             disabled={busy}
@@ -451,13 +453,13 @@ export function MemberManagement() {
     <section className="dash-page members-page" aria-labelledby="admin-members-title">
       <div className="dash-page__header">
         <PageHeading id="admin-members-title" title="Members" sub={"Who can use this workspace. Invite teammates, approve access requests, and change roles and page permissions."} />
-        <div className="dash-page__tools">
+        <div className="dash-page__tools adm-actions">
           {canManage ? (
             <>
-              <Button variant="secondary" size="sm" onClick={() => openPanel('code')}>
+              <Button variant="secondary" onClick={() => openPanel('code')}>
                 Manage access code
               </Button>
-              <Button size="sm" onClick={() => openPanel('invite')}>
+              <Button onClick={() => openPanel('invite')}>
                 Add member
               </Button>
             </>
@@ -467,17 +469,24 @@ export function MemberManagement() {
         </div>
       </div>
 
-      {failed ? (
+      {failed && loaded ? (
         <div className="mem-note mem-note--error" role="alert">
-          <p>
-            {loaded
-              ? 'Live updates stopped. This list may be out of date.'
-              : 'Could not load members. Check your connection.'}
-          </p>
+          <p>Live updates stopped. This list may be out of date.</p>
           <Button variant="secondary" size="sm" onClick={reload}>
             Try again
           </Button>
         </div>
+      ) : null}
+      {failed && !loaded ? (
+        <EmptyState
+          title="Could not load members"
+          reason="Check your connection, then try again."
+          action={
+            <Button variant="secondary" size="sm" onClick={reload}>
+              Try again
+            </Button>
+          }
+        />
       ) : null}
 
       <DelayedLoading
@@ -501,22 +510,33 @@ export function MemberManagement() {
               rows={ledgerRows}
             />
 
-            <div className="mem-toolbar" role="search">
-              <SearchField ariaLabel="Search name or email" value={query} onChange={setQuery} />
-              <Select
-                label="Role"
-                placeholder={null}
-                options={ROLE_FILTER_OPTIONS}
-                value={roleFilter}
-                onChange={(e) => setRoleFilter(e.target.value as RoleFilter)}
-              />
-              <Select
-                label="Sort by"
-                placeholder={null}
-                options={SORT_OPTIONS}
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as MemberSort)}
-              />
+            <div className="adm-bar">
+              <div className="mem-toolbar adm-toolbar adm-onerow" role="search">
+                <SearchField
+                  ariaLabel="Search name or email"
+                  placeholder="Search name or email"
+                  value={query}
+                  onChange={setQuery}
+                />
+                <Select
+                  label="Role"
+                  hideLabel
+                  icon={ShieldCheck}
+                  placeholder={null}
+                  options={ROLE_FILTER_OPTIONS}
+                  value={roleFilter}
+                  onChange={(e) => setRoleFilter(e.target.value as RoleFilter)}
+                />
+                <Select
+                  label="Sort by"
+                  hideLabel
+                  icon={ArrowUpDown}
+                  placeholder={null}
+                  options={SORT_OPTIONS}
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as MemberSort)}
+                />
+              </div>
             </div>
 
             {note ? (
@@ -531,25 +551,27 @@ export function MemberManagement() {
             ) : null}
 
             {entries.length === 0 ? (
-              <div className="mem-state">
-                <p className="admin-empty__title">
-                  {search ? `No one matches “${search}”` : filtersOn ? 'No one here' : 'No members yet'}
-                </p>
-                <p className="admin-empty__body">
-                  {filtersOn
+              <EmptyState
+                title={
+                  search ? `No one matches “${search}”` : filtersOn ? 'No one here' : 'No members yet'
+                }
+                reason={
+                  filtersOn
                     ? 'The search, role or status filter is hiding everyone.'
-                    : 'People you invite or approve show up here.'}
-                </p>
-                {filtersOn ? (
-                  <Button variant="secondary" size="sm" onClick={clearFilters}>
-                    Clear filters
-                  </Button>
-                ) : canManage ? (
-                  <Button size="sm" onClick={() => openPanel('invite')}>
-                    Add member
-                  </Button>
-                ) : null}
-              </div>
+                    : 'People you invite or approve show up here.'
+                }
+                action={
+                  filtersOn ? (
+                    <Button variant="secondary" size="sm" onClick={clearFilters}>
+                      Clear filters
+                    </Button>
+                  ) : canManage ? (
+                    <Button variant="secondary" size="sm" onClick={() => openPanel('invite')}>
+                      Add member
+                    </Button>
+                  ) : null
+                }
+              />
             ) : (
               <RosterList entries={entries} />
             )}
@@ -579,11 +601,10 @@ export function MemberManagement() {
             onClose={closePanel}
             footer={
               <>
-                <Button variant="secondary" size="sm" onClick={closePanel}>
+                <Button variant="secondary" onClick={closePanel}>
                   Cancel
                 </Button>
                 <Button
-                  size="sm"
                   loading={busy}
                   disabled={!EMAIL_RE.test(inviteEmail.trim()) || noSignInMethod(invitePerms)}
                   onClick={() => void submitInvite()}
@@ -630,11 +651,10 @@ export function MemberManagement() {
             onClose={closePanel}
             footer={
               <>
-                <Button variant="secondary" size="sm" onClick={closePanel}>
+                <Button variant="secondary" onClick={closePanel}>
                   Cancel
                 </Button>
                 <Button
-                  size="sm"
                   loading={busy}
                   disabled={noSignInMethod(editPerms)}
                   onClick={() => void saveMember()}

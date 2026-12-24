@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import dynamic from 'next/dynamic';
-import { Download, FileText } from 'lucide-react';
-import { Button, DelayedLoading, SegmentedControl, Select } from '@/components/admin/ui';
+import { Download, FileText, MapPin, Users } from 'lucide-react';
+import { Button, DelayedLoading, EmptyState, SegmentedControl, Select } from '@/components/admin/ui';
 import type { AnalyticsDocument } from '@/components/admin/analytics/AnalyticsDocument';
 import { InterpretationPanel, type Fact } from '@/components/admin/analytics/InterpretationPanel';
 import { buildEvidenceSummary } from '@/lib/admin/evidence';
@@ -148,7 +148,9 @@ export function AnalyticsView({
   );
 
   const loading = status === 'loading';
-  const empty = !loading && status !== 'error' && filtered.length === 0;
+  const failed = status === 'error' && !usingDemoSample;
+  const empty = !loading && !failed && filtered.length === 0;
+  const noneAtAll = !loading && records.length === 0;
   const filtering = phase !== 'all' || resident !== 'all';
 
   const kpis = useMemo(() => computeKpis(filtered), [filtered]);
@@ -364,84 +366,84 @@ export function AnalyticsView({
         <div>
           <PageTitle pageId="admin-analytics-title">Data analytics</PageTitle>
         </div>
-        <div className="dash-page__tools" aria-label="Analytics downloads">
-          <Button
-            icon={<Download size={16} aria-hidden="true" />}
-            onClick={() => void downloadPdf()}
-            disabled={loading || filtered.length === 0}
-            title="Opens the print dialog. Choose Save as PDF."
-          >
-            Download PDF
-          </Button>
-          <Button
-            variant="secondary"
-            icon={<FileText size={16} aria-hidden="true" />}
-            onClick={() => void downloadWord()}
-            disabled={loading || filtered.length === 0}
-            loading={wordBusy}
-            title="Downloads an editable Word file (.docx)"
-          >
-            Download Word file
-          </Button>
-          {wordError ? (
-            <p className="na-error" role="alert">
-              {wordError}
-            </p>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="an-filters" role="group" aria-label="Narrow the data">
-        <Select
-          label="Phase"
-          placeholder={null}
-          options={[{ value: 'all', label: 'All phases' }, ...PHASE_OPTIONS.map((p) => ({ value: p, label: p }))]}
-          value={phase}
-          onChange={(e) => setPhase(e.target.value)}
-        />
-        <Select
-          label="Resident type"
-          placeholder={null}
-          options={[{ value: 'all', label: 'All residents' }, ...residentOptions.map((r) => ({ value: r, label: r }))]}
-          value={resident}
-          onChange={(e) => setResident(e.target.value)}
-        />
-        <DateRangePicker
-          value={dateRange}
-          onChange={(next) => {
-            setDateRange(next);
-            storeDateRange(next);
-          }}
-        />
-        <div className="an-filters__end">
-          {filtering ? (
+        {loading || filtered.length > 0 ? (
+          <div className="dash-page__tools adm-actions adm-actions--end" role="group" aria-label="Analytics downloads">
             <Button
-              variant="quiet"
-              size="sm"
-              onClick={() => {
-                setPhase('all');
-                setResident('all');
-              }}
+              icon={<Download size={16} aria-hidden="true" />}
+              onClick={() => void downloadPdf()}
+              disabled={loading || filtered.length === 0}
+              title="Opens the print dialog. Choose Save as PDF."
             >
-              Reset filters
+              Download PDF
             </Button>
-          ) : null}
-          <p className="an-filters__count" aria-live="polite">
-            {loading ? '' : `${filtered.length} ${filtered.length === 1 ? 'response' : 'responses'} in view`}
-          </p>
-        </div>
+            <Button
+              variant="secondary"
+              icon={<FileText size={16} aria-hidden="true" />}
+              onClick={() => void downloadWord()}
+              disabled={loading || filtered.length === 0}
+              loading={wordBusy}
+              title="Downloads an editable Word file (.docx)"
+            >
+              Download Word file
+            </Button>
+            {wordError ? (
+              <p className="na-error" role="alert">
+                {wordError}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
-      {status === 'error' && !usingDemoSample ? (
-        <div className="na-error an-error" role="alert">
-          <p>Could not load responses. Check your connection, then try again.</p>
-          {onRetry ? (
-            <Button variant="secondary" size="sm" onClick={onRetry}>
-              Try again
-            </Button>
-          ) : null}
+      {failed || noneAtAll ? null : (
+        <div className="adm-bar adm-bar--analytics">
+          <div className="an-filters adm-onerow" role="group" aria-label="Narrow the data">
+            <Select
+              label="Phase"
+              hideLabel
+              icon={MapPin}
+              placeholder={null}
+              options={[{ value: 'all', label: 'All phases' }, ...PHASE_OPTIONS.map((p) => ({ value: p, label: p }))]}
+              value={phase}
+              onChange={(e) => setPhase(e.target.value)}
+            />
+            <Select
+              label="Resident type"
+              hideLabel
+              icon={Users}
+              placeholder={null}
+              options={[{ value: 'all', label: 'All residents' }, ...residentOptions.map((r) => ({ value: r, label: r }))]}
+              value={resident}
+              onChange={(e) => setResident(e.target.value)}
+            />
+            <DateRangePicker
+              value={dateRange}
+              onChange={(next) => {
+                setDateRange(next);
+                storeDateRange(next);
+              }}
+            />
+            <div className="an-filters__end">
+              {filtering ? (
+                <Button
+                  variant="quiet"
+                  size="sm"
+                  onClick={() => {
+                    setPhase('all');
+                    setResident('all');
+                  }}
+                >
+                  Reset filters
+                </Button>
+              ) : null}
+              <p className="an-filters__count" aria-live="polite">
+                {loading ? '' : `${filtered.length} ${filtered.length === 1 ? 'response' : 'responses'} in view`}
+              </p>
+            </div>
+          </div>
         </div>
-      ) : null}
+      )}
+
       {usingDemoSample ? (
         <p className="na-error" role="status">
           Demo sample mode (?demo=sample). Not live Firestore data.
@@ -459,21 +461,31 @@ export function AnalyticsView({
           </div>
         }
       >
-        {empty ? (
-          <div className="an-empty">
-            <h2>{records.length === 0 ? 'No responses yet' : 'No responses match these filters'}</h2>
-            <p>
-              {records.length === 0
-                ? 'Charts appear here as soon as residents submit the survey.'
-                : 'Widen the date range or clear the phase and resident type.'}
-            </p>
+        {failed ? (
+          <div className="an-blank">
+            <EmptyState
+              title="Could not load responses"
+              reason="Check your connection. The charts appear once the responses can be read."
+              action={onRetry ? <Button onClick={onRetry}>Try again</Button> : undefined}
+            />
+          </div>
+        ) : empty ? (
+          <div className="an-blank">
             {records.length === 0 ? (
-              <Button href="/admin/survey/">Open survey control</Button>
+              <EmptyState
+                title="No responses yet"
+                reason="Charts appear here as soon as residents submit the survey."
+                action={<Button href="/admin/survey/">Open survey control</Button>}
+              />
             ) : (
-              <Button onClick={resetAll}>Clear filters</Button>
+              <EmptyState
+                title="No responses match these filters"
+                reason="Nothing fits this date range, phase and resident type together."
+                action={<Button onClick={resetAll}>Clear filters</Button>}
+              />
             )}
           </div>
-        ) : status === 'error' && !usingDemoSample ? null : (
+        ) : (
           <>
             <div className="an-top">
               <section className="ledger an-ledger" aria-label="Headline numbers">
@@ -487,12 +499,12 @@ export function AnalyticsView({
                 <dl className="ledger__rows">
                   <LedgerRow
                     label="Digital-ready"
-                    value={digital.total ? `${digital.pct}%` : '—'}
+                    value={digital.total ? `${digital.pct}%` : 'No answers'}
                     note={digital.total ? `${digital.count} of ${digital.total} have a device and internet` : undefined}
                   />
                   <LedgerRow
                     label="Feature interest"
-                    value={interest.n ? `${interest.mean.toFixed(1)} / 5` : '—'}
+                    value={interest.n ? `${interest.mean.toFixed(1)} / 5` : 'No answers'}
                     note="average interest in a proposed feature"
                   />
                   <LedgerRow label="Open to interview" value={`${interview.pct}%`} note={`${interview.yes} said yes`} />
@@ -588,11 +600,16 @@ export function AnalyticsView({
                     </>
                   ) : null}
                   {!asked && !concerns.base ? (
-                    <div className="an-empty an-span-12">
-                      <p>No resident in this view answered a problem or concern question.</p>
-                      <Button variant="secondary" onClick={() => setTab('questions')}>
-                        See all questions
-                      </Button>
+                    <div className="an-span-12">
+                      <EmptyState
+                        title="No problem or concern answers"
+                        reason="No resident in this view answered a problem or concern question."
+                        action={
+                          <Button variant="secondary" onClick={() => setTab('questions')}>
+                            See all questions
+                          </Button>
+                        }
+                      />
                     </div>
                   ) : null}
                 </>

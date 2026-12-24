@@ -1,17 +1,11 @@
 /* signup: Create account and Finish access (.auth-card--signup). Tokens come from ../admin-theme.css. */
 
-/* globals.css pins [data-auth] fields to white; bring them onto the theme. */
+/* Field colours come from the [data-auth] rule in ../admin-theme.css. */
 body:has(.admin-shell) .auth-card.auth-card--signup[data-auth] {
-  --field-bg: #fdfdf8;
-  --field-text: var(--adm-ink);
-  --field-placeholder: var(--adm-ink-soft);
-  --field-border: color-mix(in srgb, var(--adm-ink) 50%, transparent); /* 3:1 control edge */
-  --field-caret: var(--adm-ink);
   --border-focus: var(--adm-emerald); /* yellow is too faint on paper */
 }
 
 [data-theme='dark'] body:has(.admin-shell) .auth-card.auth-card--signup[data-auth] {
-  --field-bg: #101c15;
   color-scheme: dark;
 }
 
@@ -28,8 +22,9 @@ body:has(.admin-shell) .auth-card.auth-card--signup .field__reveal:is(:hover, :f
   color: var(--adm-emerald);
 }
 
-body:has(.admin-shell) .auth-card.auth-card--signup .auth-card__alert {
-  border-left-color: var(--status-error);
+/* The shared select has no error edge of its own. */
+body:has(.admin-shell) .auth-card.auth-card--signup select.adm-select.adm-select[aria-invalid='true'] {
+  border-color: var(--status-error);
 }
 
 /* Finish access: only the two fields pair up; everything else takes the full row. */

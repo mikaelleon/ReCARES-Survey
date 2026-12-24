@@ -178,7 +178,7 @@
     --tree-near: #2b7a54;
     --glass: #bfd6c2;
     --lit: #bfd6c2;
-    --ground: #0f2b1f;
+    --ground: var(--pal-accent);
     --kerb: #ffcb0a;
   }
 
@@ -191,7 +191,7 @@
     --tree-near: #173527;
     --glass: #e9c456;
     --lit: #e9c456;
-    --ground: #08110c;
+    --ground: var(--pal-bg);
     --kerb: #c9a43e;
   }
 

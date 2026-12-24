@@ -228,7 +228,7 @@
   {
    "id": "FEAT",
    "title": "Feature interest",
-   "subtitle": "How much each possible online HOA service would matter to you, and what you would want first.",
+   "subtitle": "How likely you are to use each possible online HOA service, and what you would want first.",
    "review": {
     "code": "F",
     "title": "Feature interest"
@@ -9772,81 +9772,75 @@
    ]
   },
   {
-   "code": "FN1",
    "stepId": "FEAT",
-   "type": "single",
-   "text": "How important is this feature to you or your household? Feature: Registering visitors online before they arrive.",
-   "options": [
-    {
-     "id": "not_important",
-     "label": "Not important at all"
-    },
-    {
-     "id": "slightly",
-     "label": "Slightly important"
-    },
-    {
-     "id": "moderately",
-     "label": "Moderately important"
-    },
-    {
-     "id": "very",
-     "label": "Very important"
-    },
-    {
-     "id": "essential",
-     "label": "Essential"
-    },
-    {
-     "id": "not_understood",
-     "label": "I do not understand this feature"
-    }
-   ],
+   "code": "F1",
+   "type": "likert",
+   "text": "How likely are you to register your visitors or workers online before they arrive?",
+   "scale": "likelihood",
+   "subtitle": "You send their details ahead of time, and the guard checks a temporary pass at the gate. Worker passes are reviewed first.",
    "objective": [
     "O2.3"
    ],
-   "sectionTitle": "How important is each feature?"
+   "sectionTitle": "Visitor and worker pre-registration"
   },
   {
-   "code": "FN2",
    "stepId": "FEAT",
-   "type": "single",
-   "text": "How important is this feature to you or your household? Feature: Online owner and tenant forms.",
-   "options": [
-    {
-     "id": "not_important",
-     "label": "Not important at all"
-    },
-    {
-     "id": "slightly",
-     "label": "Slightly important"
-    },
-    {
-     "id": "moderately",
-     "label": "Moderately important"
-    },
-    {
-     "id": "very",
-     "label": "Very important"
-    },
-    {
-     "id": "essential",
-     "label": "Essential"
-    },
-    {
-     "id": "not_understood",
-     "label": "I do not understand this feature"
-    }
+   "code": "F3_t",
+   "type": "likert",
+   "text": "How likely are you to submit your tenant or lessee forms online?",
+   "scale": "likelihood",
+   "subtitle": "Online versions of HOA tenant forms that you can fill out and send from home.",
+   "showWhen": {
+    "op": "in",
+    "q": "A1",
+    "value": [
+     5,
+     6
+    ]
+   },
+   "objective": [
+    "O2.1"
    ],
+   "sectionTitle": "Owner and tenant forms"
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F3",
+   "type": "likert",
+   "text": "How likely are you to register or authorize your tenant online?",
+   "scale": "likelihood",
+   "subtitle": "An online form that tells the HOA who your tenant is and that you allow them to stay.",
+   "showWhen": {
+    "op": "in",
+    "q": "A1",
+    "value": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
    "objective": [
     "O2.1"
    ]
   },
   {
-   "code": "FN3",
    "stepId": "FEAT",
+   "code": "F4",
+   "type": "likert",
+   "text": "How likely are you to register online by uploading a photo of your ID for the Board to verify?",
+   "scale": "likelihood",
+   "subtitle": "You create a resident account from home, and the HOA Board checks your ID before approving it.",
+   "objective": [
+    "O2.2"
+   ],
+   "sectionTitle": "Registration and automatic check"
+  },
+  {
+   "stepId": "FEAT",
+   "code": "FN10",
    "type": "single",
-   "text": "How important is this feature to you or your household? Feature: Online registration with a photo of your ID.",
+   "text": "How important is an automatic check before a person reviews your submission?",
    "options": [
     {
      "id": "not_important",
@@ -9873,227 +9867,264 @@
      "label": "I do not understand this feature"
     }
    ],
+   "subtitle": "The website points out problems, such as an empty box or an unreadable photo. A person still makes the final decision.",
    "objective": [
     "O2.2"
    ]
   },
   {
-   "code": "FN4",
    "stepId": "FEAT",
-   "type": "single",
-   "text": "How important is this feature to you or your household? Feature: Checking online if your request or form is received, approved, or ready.",
-   "options": [
-    {
-     "id": "not_important",
-     "label": "Not important at all"
-    },
-    {
-     "id": "slightly",
-     "label": "Slightly important"
-    },
-    {
-     "id": "moderately",
-     "label": "Moderately important"
-    },
-    {
-     "id": "very",
-     "label": "Very important"
-    },
-    {
-     "id": "essential",
-     "label": "Essential"
-    },
-    {
-     "id": "not_understood",
-     "label": "I do not understand this feature"
-    }
-   ],
+   "code": "F5",
+   "type": "likert",
+   "text": "How likely are you to send a request to the HOA online and track its status?",
+   "scale": "likelihood",
+   "subtitle": "A page where you send a request and see if it is received, being handled, or done.",
    "objective": [
     "O2.1"
    ],
-   "subtitle": "You send it, then see which step it is on, without going to the office."
+   "sectionTitle": "Requests and complaints"
   },
   {
    "stepId": "FEAT",
-   "code": "FN17",
-   "type": "single",
-   "text": "How important is this feature to you or your household? Feature: Seeing how many days an approval usually takes before you apply.",
-   "options": [
-    {
-     "id": "not_important",
-     "label": "Not important at all"
-    },
-    {
-     "id": "slightly",
-     "label": "Slightly important"
-    },
-    {
-     "id": "moderately",
-     "label": "Moderately important"
-    },
-    {
-     "id": "very",
-     "label": "Very important"
-    },
-    {
-     "id": "essential",
-     "label": "Essential"
-    },
-    {
-     "id": "not_understood",
-     "label": "I do not understand this feature"
-    }
-   ],
-   "subtitle": "The website shows the usual waiting time for each form or request.",
+   "code": "F21",
+   "type": "likert",
+   "text": "How likely are you to use text or email updates about your request?",
+   "scale": "likelihood",
+   "subtitle": "A message that tells you when the status of your request changes.",
    "objective": [
     "O2.1"
    ]
   },
   {
-   "code": "FN6",
    "stepId": "FEAT",
-   "type": "single",
-   "text": "How important is this feature to you or your household? Feature: Amenity reservations and availability calendar.",
-   "options": [
-    {
-     "id": "not_important",
-     "label": "Not important at all"
-    },
-    {
-     "id": "slightly",
-     "label": "Slightly important"
-    },
-    {
-     "id": "moderately",
-     "label": "Moderately important"
-    },
-    {
-     "id": "very",
-     "label": "Very important"
-    },
-    {
-     "id": "essential",
-     "label": "Essential"
-    },
-    {
-     "id": "not_understood",
-     "label": "I do not understand this feature"
-    }
-   ],
+   "code": "F23",
+   "type": "likert",
+   "text": "How likely are you to file a complaint online and follow its progress?",
+   "scale": "likelihood",
+   "subtitle": "A page where you report a complaint and check what has happened to it.",
    "objective": [
     "O2.1"
    ]
   },
   {
-   "code": "FN8",
    "stepId": "FEAT",
-   "type": "single",
-   "text": "How important is this feature to you or your household? Feature: Announcement board, community calendar, and assembly notices.",
-   "options": [
-    {
-     "id": "not_important",
-     "label": "Not important at all"
-    },
-    {
-     "id": "slightly",
-     "label": "Slightly important"
-    },
-    {
-     "id": "moderately",
-     "label": "Moderately important"
-    },
-    {
-     "id": "very",
-     "label": "Very important"
-    },
-    {
-     "id": "essential",
-     "label": "Essential"
-    },
-    {
-     "id": "not_understood",
-     "label": "I do not understand this feature"
-    }
+   "code": "F14",
+   "type": "likert",
+   "text": "How likely are you to apply online for a clearance, renovation permit, or vehicle sticker?",
+   "scale": "likelihood",
+   "subtitle": "Online application forms for these HOA documents.",
+   "objective": [
+    "O2.1"
    ],
+   "sectionTitle": "Permits, clearances, and worker IDs"
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F17",
+   "type": "likert",
+   "text": "How likely are you to submit your construction permit documents online using a checklist?",
+   "scale": "likelihood",
+   "subtitle": "A list of required documents that shows what is still missing before you submit.",
+   "objective": [
+    "O2.1"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F18",
+   "type": "likert",
+   "text": "How likely are you to apply online for worker IDs and work or overtime permits?",
+   "scale": "likelihood",
+   "subtitle": "Online forms for the IDs and permits your workers need inside the subdivision.",
+   "objective": [
+    "O2.1",
+    "O2.3"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F15",
+   "type": "likert",
+   "text": "How likely are you to check open dates and reserve an amenity online?",
+   "scale": "likelihood",
+   "subtitle": "A calendar of open dates where you can send a reservation. Payment stays outside the website.",
+   "objective": [
+    "O2.1"
+   ],
+   "sectionTitle": "Amenity reservations"
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F16",
+   "type": "likert",
+   "text": "How likely are you to download or print your booking confirmation slip?",
+   "scale": "likelihood",
+   "subtitle": "A copy of your confirmed booking that you can show when needed.",
+   "objective": [
+    "O2.1"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F27",
+   "type": "likert",
+   "text": "How likely are you to check online if an amenity is free on a date, without booking it?",
+   "scale": "likelihood",
+   "subtitle": "A view-only calendar of amenity availability.",
+   "objective": [
+    "O2.1"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F2",
+   "type": "likert",
+   "text": "How likely are you to ask online for permission to hold an event that closes a street?",
+   "scale": "likelihood",
+   "subtitle": "An online permit request that the HOA reviews.",
+   "objective": [
+    "O2.4"
+   ],
+   "sectionTitle": "Street closures"
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F19",
+   "type": "likert",
+   "text": "How likely are you to receive street closure notices by website or text message?",
+   "scale": "likelihood",
+   "subtitle": "A notice telling affected residents which street will be closed and when.",
+   "objective": [
+    "O2.4"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F29",
+   "type": "likert",
+   "text": "How likely are you to use a map that shows the detour when your street is closed?",
+   "scale": "likelihood",
+   "subtitle": "A map of another route you can take during the closure.",
+   "objective": [
+    "O2.4"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F12",
+   "type": "likert",
+   "text": "How likely are you to read HOA announcements on a website?",
+   "scale": "likelihood",
+   "subtitle": "A page where the HOA posts its official notices.",
+   "objective": [
+    "O2.5"
+   ],
+   "sectionTitle": "Announcements and calendar"
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F24",
+   "type": "likert",
+   "text": "How likely are you to use one official board where announcements are sorted by topic?",
+   "scale": "likelihood",
+   "subtitle": "One place for all announcements, grouped so they are easier to find.",
    "objective": [
     "O2.5"
    ]
   },
   {
-   "code": "FN9",
    "stepId": "FEAT",
-   "type": "single",
-   "text": "How important is this feature to you or your household? Feature: Printable copies of forms.",
-   "options": [
-    {
-     "id": "not_important",
-     "label": "Not important at all"
-    },
-    {
-     "id": "slightly",
-     "label": "Slightly important"
-    },
-    {
-     "id": "moderately",
-     "label": "Moderately important"
-    },
-    {
-     "id": "very",
-     "label": "Very important"
-    },
-    {
-     "id": "essential",
-     "label": "Essential"
-    },
-    {
-     "id": "not_understood",
-     "label": "I do not understand this feature"
-    }
-   ],
+   "code": "F13",
+   "type": "likert",
+   "text": "How likely are you to use phone reminders about HOA rules and notices?",
+   "scale": "likelihood",
+   "subtitle": "Short reminders sent to your phone.",
+   "objective": [
+    "O2.5"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F28",
+   "type": "likert",
+   "text": "How likely are you to choose the topics you get and how you get them (text, email, website)?",
+   "scale": "likelihood",
+   "subtitle": "Settings that let you pick which HOA notices reach you and where.",
+   "objective": [
+    "O2.5"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F25",
+   "type": "likert",
+   "text": "How likely are you to check a community calendar for assemblies, clubhouse events, and street closures?",
+   "scale": "likelihood",
+   "subtitle": "A shared calendar of HOA and community schedules.",
+   "objective": [
+    "O2.5"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F31",
+   "type": "likert",
+   "text": "How likely are you to add HOA events to your phone calendar?",
+   "scale": "likelihood",
+   "subtitle": "A button that saves an HOA event to your own calendar.",
+   "objective": [
+    "O2.5"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F26",
+   "type": "likert",
+   "text": "How likely are you to reply to an assembly notice online to say you will attend or to name a representative?",
+   "scale": "likelihood",
+   "subtitle": "A meeting notice with the agenda and a way to send your reply.",
+   "showWhen": {
+    "op": "in",
+    "q": "A1",
+    "value": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "objective": [
+    "O2.5"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F30",
+   "type": "likert",
+   "text": "How likely are you to search the website for HOA circulars, rules, and resolutions?",
+   "scale": "likelihood",
+   "subtitle": "A searchable collection of HOA documents.",
+   "objective": [
+    "O2.5"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F20",
+   "type": "likert",
+   "text": "How likely are you to download or print a copy of a form you submitted?",
+   "scale": "likelihood",
+   "subtitle": "A PDF copy of your form for signing or for your records.",
    "objective": [
     "O2.1"
-   ]
-  },
-  {
-   "code": "FN10",
-   "stepId": "FEAT",
-   "type": "single",
-   "text": "How important is this feature to you or your household? Feature: A computer check of your form or ID photo before an HOA person reviews it.",
-   "options": [
-    {
-     "id": "not_important",
-     "label": "Not important at all"
-    },
-    {
-     "id": "slightly",
-     "label": "Slightly important"
-    },
-    {
-     "id": "moderately",
-     "label": "Moderately important"
-    },
-    {
-     "id": "very",
-     "label": "Very important"
-    },
-    {
-     "id": "essential",
-     "label": "Essential"
-    },
-    {
-     "id": "not_understood",
-     "label": "I do not understand this feature"
-    }
    ],
-   "objective": [
-    "O2.2"
-   ]
+   "sectionTitle": "Other features"
   },
   {
+   "stepId": "FEAT",
    "code": "FN11",
-   "stepId": "FEAT",
    "type": "single",
-   "text": "How important is this feature to you or your household? Feature: Letting a representative use the website for you.",
+   "text": "How important is representative access to you or your household?",
    "options": [
     {
      "id": "not_important",
@@ -10120,99 +10151,67 @@
      "label": "I do not understand this feature"
     }
    ],
+   "subtitle": "You allow another person, such as a family member, to handle HOA transactions for you.",
    "objective": [
     "O2.1"
    ]
   },
   {
-   "code": "FN12",
    "stepId": "FEAT",
-   "type": "single",
-   "text": "How important is this feature to you or your household? Feature: Booking a time online for steps done at the office.",
-   "options": [
-    {
-     "id": "not_important",
-     "label": "Not important at all"
-    },
-    {
-     "id": "slightly",
-     "label": "Slightly important"
-    },
-    {
-     "id": "moderately",
-     "label": "Moderately important"
-    },
-    {
-     "id": "very",
-     "label": "Very important"
-    },
-    {
-     "id": "essential",
-     "label": "Essential"
-    },
-    {
-     "id": "not_understood",
-     "label": "I do not understand this feature"
-    }
-   ],
+   "code": "F22",
+   "type": "likert",
+   "text": "How likely are you to book a time online for steps that must be done at the office?",
+   "scale": "likelihood",
+   "subtitle": "You pick a date and time before visiting the HOA office.",
    "objective": [
     "O2.1"
    ]
   },
   {
-   "code": "FN13",
    "stepId": "FEAT",
-   "type": "single",
-   "text": "How important is this feature to you or your household? Feature: Having forms and notices read aloud.",
-   "options": [
-    {
-     "id": "not_important",
-     "label": "Not important at all"
-    },
-    {
-     "id": "slightly",
-     "label": "Slightly important"
-    },
-    {
-     "id": "moderately",
-     "label": "Moderately important"
-    },
-    {
-     "id": "very",
-     "label": "Very important"
-    },
-    {
-     "id": "essential",
-     "label": "Essential"
-    },
-    {
-     "id": "not_understood",
-     "label": "I do not understand this feature"
-    }
-   ],
+   "code": "F6",
+   "type": "likert",
+   "text": "How likely are you to use settings for larger text, higher contrast, or screen reader support?",
+   "scale": "likelihood",
+   "subtitle": "Settings that make the website easier to see, hear, and use.",
    "objective": [
     "O2.1",
     "O-GEN"
    ]
   },
   {
-   "code": "F7",
    "stepId": "FEAT",
+   "code": "FN13",
    "type": "likert",
-   "text": "How much would a website with these features help solve the problems you face as a resident?",
+   "text": "How likely are you to have forms and notices read aloud to you?",
+   "scale": "likelihood",
+   "subtitle": "A button that reads the text on the screen aloud.",
+   "objective": [
+    "O2.1",
+    "O-GEN"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "FN17",
+   "type": "likert",
+   "text": "How likely are you to check how long an approval usually takes before you apply?",
+   "scale": "likelihood",
+   "subtitle": "The website shows the usual number of days for each form or request.",
+   "objective": [
+    "O2.1"
+   ]
+  },
+  {
+   "stepId": "FEAT",
+   "code": "F7",
+   "type": "likert",
+   "text": "The features described in this survey would help with some problems I have as a resident.",
    "scale": "agreement",
    "objective": [
     "O-GEN"
    ],
-   "allowNA": false,
-   "scaleLabels": [
-    "Not at all",
-    "A little",
-    "Somewhat",
-    "Quite a bit",
-    "A great deal"
-   ],
-   "sectionTitle": "Your priorities"
+   "sectionTitle": "Overall fit"
   },
   {
    "code": "F8",
@@ -10271,7 +10270,8 @@
    "objective": [
     "O-GEN",
     "O2.1"
-   ]
+   ],
+   "sectionTitle": "Your priorities"
   },
   {
    "code": "F9",
@@ -10699,31 +10699,35 @@
    "code": "SC1",
    "stepId": "s25",
    "type": "multi",
-   "text": "Which times would you most want for in-person steps such as ID pickup, inspection, or signing? Select up to 2.",
+   "text": "Which times would be best for you for steps you must do in person, such as ID pickup, inspection, or signing? Select up to 2.",
    "options": [
     {
-     "id": "weekday_day",
-     "label": "Weekday daytime"
+     "id": "weekday_morning",
+     "label": "Weekday morning (8 AM to 12 NN)"
+    },
+    {
+     "id": "weekday_afternoon",
+     "label": "Weekday afternoon (1 PM to 5 PM)"
     },
     {
      "id": "weekday_evening",
-     "label": "Weekday after 5 PM"
+     "label": "Weekday evening (5 PM to 7 PM)"
     },
     {
      "id": "sat_morning",
-     "label": "Saturday morning"
+     "label": "Saturday morning (8 AM to 12 NN)"
     },
     {
      "id": "sat_afternoon",
-     "label": "Saturday afternoon"
+     "label": "Saturday afternoon (1 PM to 5 PM)"
     },
     {
      "id": "sunday",
-     "label": "Sunday"
+     "label": "Sunday (any time from 8 AM to 5 PM)"
     },
     {
      "id": "no_preference",
-     "label": "No preference"
+     "label": "No preference, any of these times works"
     }
    ],
    "maxSelect": 2,
@@ -10734,7 +10738,8 @@
    },
    "objective": [
     "O2.1"
-   ]
+   ],
+   "subtitle": "Some steps still need you or HOA staff to be there. Pick the times you could usually go to the office or be at home for an inspection."
   },
   {
    "code": "SC2",

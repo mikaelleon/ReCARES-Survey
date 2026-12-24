@@ -34,7 +34,7 @@ export const COPY = {
   privacyContact: 'Questions about your data? Contact us through the',
   privacyContactLink: 'inquiry form',
 
-  thanksTitle: 'Thank you for taking part.',
+  thanksTitle: 'Thank you for answering.',
   thanksLead:
     'Your response was **submitted and saved**. Thank you for giving your time to this study. Every answer helps us understand what **Camella Homes Lipa residents** need most.',
   thanksInterview:
@@ -55,12 +55,14 @@ export const COPY = {
   shareTitle: 'Help us reach more residents',
   shareBody:
     'Know a neighbor who has not answered yet? **Share the survey link** with them. Each person answers once, for themselves.',
+  linkLabel: 'Survey link',
   copyLink: 'Copy survey link',
   linkCopied: 'Link copied',
   backHome: 'Back to the homepage',
 } as const;
 
 export const COPY_FIL: Record<string, string> = {
+  [COPY.linkLabel]: 'Link ng survey',
   [COPY.welcomeIntro]:
     'Ang survey na ito ay bahagi ng capstone study ng mga **mag-aaral ng BSIT ng University of Batangas, Lipa Campus**. Tinitingnan ng pag-aaral kung paano mapapadali ng mga online na serbisyo ang pang-araw-araw na transaksyon ng mga residente ng Camella Homes Lipa, kasama ang mga residenteng nahihirapang pumunta sa opisina ng HOA. Sinusuri ng grupo ang posibleng pakikipagtulungan sa Homeowners Association. Ito ay **survey ng mga mag-aaral at hindi opisyal na survey ng HOA**.',
   [COPY.welcomeTime]:
@@ -90,7 +92,7 @@ export const COPY_FIL: Record<string, string> = {
   [COPY.privacyContact]: 'Para sa anumang tanong tungkol sa inyong data, maaari kayong makipag-ugnayan sa amin sa pamamagitan ng',
   [COPY.privacyContactLink]: 'inquiry form',
 
-  [COPY.thanksTitle]: 'Salamat sa iyong pakikilahok.',
+  [COPY.thanksTitle]: 'Salamat sa pagsagot.',
   [COPY.thanksLead]:
     'Ang sagot mo ay **naisumite at nai-save na**. Salamat sa oras na inilaan mo sa pag-aaral na ito. Bawat sagot ay tumutulong sa amin na maunawaan kung ano ang pinakakailangan ng mga **residente ng Camella Homes Lipa**.',
   [COPY.thanksInterview]:

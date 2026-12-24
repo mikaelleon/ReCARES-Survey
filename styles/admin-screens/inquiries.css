@@ -2,7 +2,7 @@
    Everything is scoped under .inquiries-page: other screens reuse the .inq-* classes. */
 
 /* ── Cards: summary, results, empty state ─────────────────────────────── */
-.admin-app.admin-app .inquiries-page :is(.inq-state, .inq-table-wrap, .inq-list, .inq-card) {
+.admin-app.admin-app .inquiries-page :is(.inq-table-wrap, .inq-list, .inq-card) {
   box-sizing: border-box;
   border: 1px solid var(--adm-line);
   border-radius: 16px;
@@ -21,14 +21,6 @@
 .inquiries-page .ledger__link--button[aria-pressed='true'] {
   color: var(--adm-emerald);
   font-weight: 700;
-}
-
-.admin-app.admin-app .inquiries-page .inq-state {
-  padding: 32px;
-}
-
-.admin-app .inquiries-page .inq-actions {
-  gap: 8px;
 }
 
 .inquiries-page .inq-email {
@@ -68,14 +60,6 @@
   height: auto;
   overflow: visible;
   clip: auto;
-}
-
-.admin-app .inquiries-page .inq-toolbar {
-  align-items: flex-end;
-}
-
-.admin-app .inquiries-page .inq-state .admin-empty__title {
-  line-height: 1.3;
 }
 
 /* The sender's name is the one bold value in a row */
@@ -128,6 +112,11 @@
 }
 
 /* ── Table view ───────────────────────────────────────────────────────── */
+/* The Actions header sits over its right-aligned buttons. */
+.inquiries-page .inq-table .inq-table__actions-col {
+  text-align: right;
+}
+
 .inquiries-page .inq-table {
   min-width: 1040px;
 }
@@ -174,4 +163,20 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+}
+
+/* The dashboard shell's own greens and greys give way to the shared palette. */
+.admin-app .dash-page[aria-labelledby='inquiries-title'] {
+  --dash-ink: var(--adm-ink);
+  --dash-ink-soft: var(--adm-ink-soft);
+  --dash-muted: var(--adm-ink-soft);
+  --dash-card-bg: var(--adm-card);
+  --dash-card-border: var(--adm-line);
+  --dash-card-shadow: var(--adm-shadow);
+  --dash-card-shadow-hover: var(--adm-shadow);
+  --dash-track: var(--adm-tint);
+  --dash-fill: var(--adm-emerald);
+  --dash-accent: var(--adm-emerald);
+  --dash-accent-soft: var(--adm-tint);
+  --dash-icon-bg: var(--adm-tint);
 }

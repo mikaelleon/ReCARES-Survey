@@ -1,9 +1,11 @@
 import { useId } from 'react';
+import '@/styles/goal-icon.css';
 
 /**
  * A study goal's mark: the logo's four leaves in green, with this goal's own leaf in yellow
  * (goal 1 top left, 2 top right, 3 bottom right) and its icon in the clear centre.
- * Colours come from stage.css, so it follows the theme. Decorative: the text beside it says the same.
+ * The fourth leaf, bottom left, is the survey's thank-you screen: your part is in.
+ * Colours come from goal-icon.css, so it follows the theme. Decorative: the text beside it says the same.
  */
 
 /* One leaf, drawn top left: sharp at the centre (240,240), round outward. */
@@ -29,6 +31,8 @@ const GLYPHS = [
   </g>,
   /* Clear notices: a sheet with a folded corner. */
   <path key="clear" fillRule="evenodd" d="M154 112H320L378 170V420H154ZM190 214H342V246H190ZM190 280H342V312H190ZM190 346H290V378H190Z" />,
+  /* Thank you: a check. */
+  <path key="done" d="M120 280L174 226L232 284L358 158L412 212L232 392Z" />,
 ];
 
 export function GoalIcon({ goal }: { goal: number }) {

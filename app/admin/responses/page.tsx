@@ -34,7 +34,7 @@ import { useAuth } from '@/lib/auth/AuthProvider';
 import { saveSummaryWidgets } from '@/lib/firebase/auth';
 import { deleteNeedsAssessment, deleteNeedsAssessments } from '@/lib/firebase/firestore';
 import { ConfirmDeleteModal } from '@/components/admin/ConfirmDeleteModal';
-import { DelayedLoading } from '@/components/admin/ui';
+import { DelayedLoading, EmptyState, useOnline } from '@/components/admin/ui';
 import { Button } from '@/components/ui/Button';
 import { useQueryParam } from '@/lib/navigation/useQueryParam';
 
@@ -62,6 +62,10 @@ function ResponsesContent() {
       : status === 'loading'
         ? 'loading'
         : 'data';
+
+  // Offline with nothing saved is a failed load, not a wait: say so instead of holding a skeleton.
+  const online = useOnline();
+  const offlineNoData = !online && demoState === 'loading' && records.length === 0;
 
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
@@ -369,9 +373,11 @@ function ResponsesContent() {
               title="Responses"
               sub="Explore every submitted answer as a summary, one question at a time, or one resident at a time. Filter, export, or open a response for detail."
             />
-            <p className="na-error" role="alert">
-              You do not have permission to view responses. Ask a superadmin if you need access.
-            </p>
+            <EmptyState
+              title="No access to responses"
+              reason="Your account cannot view responses. Ask a superadmin if you need access."
+              action={<Button href="/admin/dashboard/">Go to dashboard</Button>}
+            />
           </>
         ) : (
           <>
@@ -384,39 +390,41 @@ function ResponsesContent() {
             </div>
 
             {usingDemoSample ? (
-              <p className="na-error" role="status">
+              <p className="gf-answers__note" role="status">
                 Demo sample mode (?demo=sample). Not live Firestore data.
               </p>
             ) : null}
 
-            <ResponsesToolbar
-              query={query}
-              onQueryChange={setQuery}
-              phase={phase}
-              onPhaseChange={setPhase}
-              branch={branch}
-              onBranchChange={setBranch}
-              sortKey={sortKey}
-              sortDir={sortDir}
-              onSortKeyChange={setSortKey}
-              onToggleSortDir={() => setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))}
-              showing={filtered.length}
-              total={workingRecords.length}
-              onResetFilters={resetFilters}
-              trailing={<DateRangePicker value={dateRange} onChange={handleDateChange} />}
-            />
+            {/* Nothing to search or filter: no toolbar, as on the other screens. */}
+            {demoState !== 'loading' && workingRecords.length === 0 && !rangeEmpty ? null : (
+              <ResponsesToolbar
+                query={query}
+                onQueryChange={setQuery}
+                phase={phase}
+                onPhaseChange={setPhase}
+                branch={branch}
+                onBranchChange={setBranch}
+                sortKey={sortKey}
+                sortDir={sortDir}
+                onSortKeyChange={setSortKey}
+                onToggleSortDir={() => setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))}
+                onResetFilters={resetFilters}
+                trailing={<DateRangePicker value={dateRange} onChange={handleDateChange} />}
+              />
+            )}
 
             <div className="rr-toast-region" role="status" aria-live="polite">
               {copyNote ? <p className="rr-toast">{copyNote}</p> : null}
             </div>
 
             <div className="resp-page__body">
-              {demoState === 'error' || loadFailed ? (
-                <div className="admin-panel">
+              {demoState === 'error' || loadFailed || offlineNoData ? (
                   <ResponseEmptyState
                     kind="error"
                     detail={
-                      demoState === 'error'
+                      offlineNoData
+                        ? 'You are offline. Reconnect, then try again.'
+                        : demoState === 'error'
                         ? undefined
                         : source === 'error'
                           ? 'The live Firestore query failed. Check your connection and permissions, then retry.'
@@ -432,7 +440,6 @@ function ResponsesContent() {
                         : () => void reload()
                     }
                   />
-                </div>
               ) : (
                 <DelayedLoading
                   loading={demoState === 'loading'}
@@ -441,6 +448,7 @@ function ResponsesContent() {
                   label="Loading responses"
                 >
                 <ResponseViewsPanel
+                  status={loadFailed ? '' : `Showing ${filtered.length} of ${workingRecords.length}`}
                   rangeEmpty={rangeEmpty}
                   onResetDateRange={() => handleDateChange(DEFAULT_DATE_RANGE)}
                   records={workingRecords}

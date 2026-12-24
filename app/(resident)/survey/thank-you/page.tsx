@@ -6,6 +6,7 @@ import { Check, Copy } from 'lucide-react';
 import '@/styles/notice.css';
 import { Notice, NoticeRule } from '@/components/ui/Notice';
 import { RichText } from '@/components/survey/RichText';
+import { GoalIcon } from '@/components/home/GoalIcon';
 import {
   SurveyLanguageProvider,
   SurveyLanguageToggle,
@@ -30,23 +31,22 @@ function ThankYou() {
   const interviewSent = interview === 'sent';
   const [copied, setCopied] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const [surveyUrl, setSurveyUrl] = useState('');
 
   useEffect(() => {
     titleRef.current?.focus({ preventScroll: true });
+    setSurveyUrl(`${window.location.origin}/survey/`);
   }, []);
 
+  const linkRef = useRef<HTMLInputElement>(null);
+
   const copyLink = async () => {
-    const url = `${window.location.origin}/survey/`;
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(surveyUrl);
     } catch {
-      // Clipboard can be blocked: fall back to a temporary field.
-      const field = document.createElement('input');
-      field.value = url;
-      document.body.appendChild(field);
-      field.select();
+      // Clipboard can be blocked: select the visible link and copy that.
+      linkRef.current?.select();
       document.execCommand('copy');
-      field.remove();
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2400);
@@ -62,18 +62,19 @@ function ThankYou() {
       <div className="survey-body">
         <Notice tied={false} className="ty-sheet" aria-labelledby="ty-title">
           <NoticeRule />
-          <div className="ty-badge" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="48" height="48" fill="none" focusable="false">
-              <circle cx="24" cy="24" r="21" className="ty-check__ring" />
-              <path d="M14 25l7 7 13-15" className="ty-check__tick" />
-            </svg>
+          <div className="ty-head">
+            <div className="ty-head__text">
+              <h1 id="ty-title" className="ty-title" ref={titleRef} tabIndex={-1}>
+                {t(COPY.thanksTitle)}
+              </h1>
+              <p className="ty-lead">
+                <RichText text={t(COPY.thanksLead)} />
+              </p>
+            </div>
+            <div className="ty-mark">
+              <GoalIcon goal={3} />
+            </div>
           </div>
-          <h1 id="ty-title" className="ty-title" ref={titleRef} tabIndex={-1}>
-            {t(COPY.thanksTitle)}
-          </h1>
-          <p className="ty-lead">
-            <RichText text={t(COPY.thanksLead)} />
-          </p>
           {interviewSent ? (
             <p className="ty-notice" role="status">
               <Check size={18} strokeWidth={2.6} aria-hidden="true" />
@@ -118,10 +119,24 @@ function ThankYou() {
             <p className="ty-body">
               <RichText text={t(COPY.shareBody)} />
             </p>
-            <button type="button" className="ty-copy" data-copied={copied || undefined} onClick={copyLink}>
-              {copied ? <Check size={16} strokeWidth={2.6} aria-hidden="true" /> : <Copy size={16} strokeWidth={2.2} aria-hidden="true" />}
-              <span role="status" aria-live="polite">{copied ? t(COPY.linkCopied) : t(COPY.copyLink)}</span>
-            </button>
+            <label className="ty-link__label" htmlFor="ty-link">
+              {t(COPY.linkLabel)}
+            </label>
+            <div className="ty-link">
+              <input
+                id="ty-link"
+                ref={linkRef}
+                className="ty-link__box"
+                type="text"
+                readOnly
+                value={surveyUrl}
+                onFocus={(event) => event.currentTarget.select()}
+              />
+              <button type="button" className="ty-copy" data-copied={copied || undefined} onClick={copyLink}>
+                {copied ? <Check size={16} strokeWidth={2.6} aria-hidden="true" /> : <Copy size={16} strokeWidth={2.2} aria-hidden="true" />}
+                <span role="status" aria-live="polite">{copied ? t(COPY.linkCopied) : t(COPY.copyLink)}</span>
+              </button>
+            </div>
           </section>
 
           <div className="ty-actions">

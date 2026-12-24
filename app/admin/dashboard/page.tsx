@@ -8,7 +8,7 @@ import { RecentSubmissionsTable } from '@/components/admin/RecentSubmissionsTabl
 import { DashboardHeaderTools } from '@/components/admin/DashboardHeaderTools';
 import { PageTitle } from '@/components/admin/PageTitle';
 import { RecentActivityCard } from '@/components/admin/RecentActivityCard';
-import { Button, DelayedLoading, EmptyLayout, Ghost, GhostCard } from '@/components/admin/ui';
+import { Button, DelayedLoading, EmptyState } from '@/components/admin/ui';
 import { ChartSkeleton, TableSkeleton } from '@/components/ui/Skeleton';
 import { computeKpis } from '@/lib/admin/analytics';
 import {
@@ -59,55 +59,6 @@ function phaseBuckets(records: { phase: string }[]) {
   });
 }
 
-/** Nothing submitted yet: the same layout as the filled screen, drawn as still placeholders. */
-function EmptyDashboard({ simple, superadmin }: { simple: boolean; superadmin: boolean }) {
-  return (
-    <EmptyLayout
-      title="No responses yet"
-      reason="Submitted surveys show up here as soon as residents send them."
-      action={
-        superadmin ? (
-          <Button size="sm" href="/admin/survey/">
-            Check survey status
-          </Button>
-        ) : (
-          <Button size="sm" variant="secondary" href="/admin/responses/">
-            Open responses
-          </Button>
-        )
-      }
-    >
-      {simple ? (
-        <Ghost className="dash-simple">
-          <GhostCard title="Respondents" rows={1} />
-          <GhostCard title="What this means for the system plan" rows={3} />
-          <GhostCard title="Recent submissions" rows={3} />
-        </Ghost>
-      ) : (
-        <div className="dash-bento">
-          <Ghost className="dash-bento__main">
-            <GhostCard title="Respondents" rows={2} />
-            <div className="dash-bento__charts">
-              <GhostCard title="Responses by phase" />
-              <GhostCard title="Most requested features" />
-            </div>
-            <div className="dash-bento__detail">
-              <GhostCard title="Open problems" />
-              <GhostCard title="Accessibility needs" />
-            </div>
-          </Ghost>
-          <aside className="dash-bento__rail">
-            <RecentActivityCard limit={3} />
-            <Ghost>
-              <GhostCard title="Recent submissions" rows={3} />
-            </Ghost>
-          </aside>
-        </div>
-      )}
-    </EmptyLayout>
-  );
-}
-
 function DashboardContent() {
   const { can, isSuperadmin } = useAuth();
   const { records, status, source, usingDemoSample, reload } = useSurveyResponses();
@@ -135,7 +86,7 @@ function DashboardContent() {
   const loading = status === 'loading' || !restored;
   const failed = status === 'error' && !usingDemoSample;
   const empty = !loading && !failed && ranged.length === 0;
-  const allTimeCount = records.length;
+  const nothingYet = empty && records.length === 0;
 
   const periodTrend = useMemo(() => {
     if (source !== 'firestore' || usingDemoSample) return null;
@@ -202,24 +153,6 @@ function DashboardContent() {
             />
           </div>
 
-          {failed ? (
-            <div className="dash-notice" role="alert">
-              <p className="dash-notice__title">Could not load responses</p>
-              <p>The numbers stay empty until the connection works again.</p>
-              <Button variant="secondary" size="sm" onClick={() => void reload()}>
-                Try again
-              </Button>
-            </div>
-          ) : null}
-          {empty && allTimeCount > 0 ? (
-            <div className="dash-notice" role="status">
-              <p className="dash-notice__title">No responses in this date range</p>
-              <p>{allTimeCount} were submitted at other times.</p>
-              <Button size="sm" onClick={() => changeDateRange(DEFAULT_DATE_RANGE)}>
-                Show all time
-              </Button>
-            </div>
-          ) : null}
           {usingDemoSample ? (
             <p className="na-error" role="status">
               Demo sample mode (?demo=sample). Not live Firestore data.
@@ -233,28 +166,45 @@ function DashboardContent() {
               onRetry={() => void reload()}
               label="Loading dashboard"
             >
-              {empty && allTimeCount === 0 ? (
-                <EmptyDashboard simple={viewMode === 'simple'} superadmin={isSuperadmin} />
+              {failed || empty ? (
+                <div className="dash-blank">
+                  {failed ? (
+                    <EmptyState
+                      title="Could not load responses"
+                      reason="Check your connection. The numbers appear once the responses can be read."
+                      action={<Button onClick={() => void reload()}>Try again</Button>}
+                    />
+                  ) : nothingYet ? (
+                    <EmptyState
+                      title="No responses yet"
+                      reason="Submitted surveys show up here as soon as residents send them."
+                      action={
+                        isSuperadmin ? (
+                          <Button href="/admin/survey/">Check survey status</Button>
+                        ) : (
+                          <Button href="/admin/responses/">Open responses</Button>
+                        )
+                      }
+                    />
+                  ) : (
+                    <EmptyState
+                      title="No responses in this date range"
+                      reason={`${records.length} ${records.length === 1 ? 'response was' : 'responses were'} submitted at other times.`}
+                      action={<Button onClick={() => changeDateRange(DEFAULT_DATE_RANGE)}>Show all time</Button>}
+                    />
+                  )}
+                  <RecentActivityCard limit={3} />
+                </div>
               ) : viewMode === 'simple' ? (
-                <DashboardSimpleView kpis={kpis} records={ranged} empty={empty || failed} />
+                <DashboardSimpleView kpis={kpis} records={ranged} />
               ) : (
                 <div className="dash-bento">
                   <div className="dash-bento__main">
                     <div className="dash-bento__kpis">
-                      <DashboardLedger
-                        kpis={kpis}
-                        records={ranged}
-                        empty={empty || failed}
-                        periodTrend={periodTrend}
-                      />
+                      <DashboardLedger kpis={kpis} records={ranged} periodTrend={periodTrend} />
                     </div>
 
-                    <DashboardAnalyticsSections
-                      records={ranged}
-                      phases={phases}
-                      empty={empty || failed}
-                      allTimeCount={allTimeCount}
-                    />
+                    <DashboardAnalyticsSections records={ranged} phases={phases} />
                   </div>
 
                   <aside className="dash-bento__rail">

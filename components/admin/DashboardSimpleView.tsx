@@ -14,11 +14,9 @@ import { RecentSubmissionsTable } from '@/components/admin/RecentSubmissionsTabl
 export function DashboardSimpleView({
   kpis,
   records,
-  empty = false,
 }: {
   kpis: DashboardKpis;
   records: SampleRecord[];
-  empty?: boolean;
 }) {
   const snapshot = useMemo(() => buildDashboardSimpleSnapshot(records, kpis), [records, kpis]);
 
@@ -29,7 +27,7 @@ export function DashboardSimpleView({
           Respondents
         </p>
         <p className="ledger__figure">
-          {empty ? <span className="ledger__none">—</span> : snapshot.total}
+          {snapshot.total}
           <span> of {snapshot.respondentTarget}</span>
         </p>
         <div
@@ -37,23 +35,19 @@ export function DashboardSimpleView({
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={snapshot.respondentTarget}
-          aria-valuenow={empty ? 0 : Math.min(snapshot.total, snapshot.respondentTarget)}
+          aria-valuenow={Math.min(snapshot.total, snapshot.respondentTarget)}
           aria-label="Progress toward respondent target"
         >
           <div
             className="ledger__track-fill"
-            style={{ transform: `scaleX(${empty ? 0 : snapshot.progressPct / 100})` }}
+            style={{ transform: `scaleX(${snapshot.progressPct / 100})` }}
           />
         </div>
         <p className="ledger__trend">
-          {empty
-            ? 'None in this date range'
-            : `Homeowners ${snapshot.homeownerPct}% · Tenants ${snapshot.tenantPct}% · Accessibility screening ${snapshot.pwdPct}%`}
+          {`Homeowners ${snapshot.homeownerPct}% · Tenants ${snapshot.tenantPct}% · Accessibility screening ${snapshot.pwdPct}%`}
         </p>
       </section>
 
-      {empty ? null : (
-        <>
           <section aria-labelledby="dash-simple-plan">
             <h2 id="dash-simple-plan" className="dash-simple__section-title">
               What this means for the system plan
@@ -88,8 +82,6 @@ export function DashboardSimpleView({
               }))}
             />
           </div>
-        </>
-      )}
 
       <div className="dash-simple__footer">
         <RecentSubmissionsTable records={records} limit={3} />

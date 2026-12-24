@@ -41,6 +41,20 @@ body:has(.admin-shell) .rv-delete {
   margin-inline-end: auto;
 }
 
+/* Row delete is quiet red text; the filled red is kept for the confirm dialog. */
+body:has(.admin-shell) .adm-btn.rv-delete {
+  color: color-mix(in oklch, var(--adm-danger) 65%, var(--adm-ink));
+}
+
+/* Toolbar selects keep a visible label, like Inquiries. */
+body:has(.admin-shell) .rv-shell .inq-toolbar__sort label {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+}
+
 /* ── New review: a flat section under the toolbar, not a card ────────────────────────── */
 .rv-composer {
   max-width: 640px;
@@ -84,18 +98,6 @@ body:has(.admin-shell) .rv-delete {
   font-size: 14px;
   line-height: 1.5;
   color: var(--ws-muted, var(--text-caption));
-}
-
-.rv-state {
-  padding: 24px 0;
-}
-
-.rv-state .rv-heading {
-  margin-bottom: 4px;
-}
-
-body:has(.admin-shell) .rv-state .adm-btn {
-  margin-top: 16px;
 }
 
 .rv-approved {
@@ -224,7 +226,7 @@ body:has(.admin-shell) .rv-state .adm-btn {
 
 @media (hover: hover) {
   .rv-link:hover {
-    color: var(--harvest-orange);
+    color: var(--adm-emerald, var(--dark-emerald));
   }
 }
 
@@ -302,7 +304,7 @@ body:has(.admin-shell) .rv-state .adm-btn {
     flex: 1 1 auto;
   }
 
-  .rv-shell > .inq-toolbar .inq-toolbar__sort {
+  .rv-shell .adm-bar > .inq-toolbar .inq-toolbar__sort {
     flex: 1 1 100%;
   }
 }

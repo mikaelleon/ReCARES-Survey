@@ -2,7 +2,7 @@
   --black: #0b0b0b;
   --white: #e5ebe8;
   --dark-emerald: #13693f;
-  --harvest-orange: #f78021;
+  --harvest-orange: var(--pal-primary);
   --bright-amber: #feca09;
   --dim-grey: #7b7170;
   --error-red: #d64545;
@@ -27,11 +27,11 @@
   --text-section-heading: var(--dark-emerald);
   --text-on-card-neutral: var(--dark-emerald);
   --text-on-card-brand: var(--white);
-  /* Dark shade of the accent's own hue (orange/amber), not neutral black. */
+  /* Dark shade of the accent's own hue (yellow), not neutral black. */
   --text-on-accent: #2b1503;
   --text-on-primary: var(--white);
   --accent-primary: var(--dark-emerald);
-  --accent-hover: var(--harvest-orange);
+  --accent-hover: var(--pal-primary-hover);
   --accent-selected: var(--bright-amber);
   --border-structural: var(--dim-grey);
   --border-default: rgba(0, 0, 0, 0.3);
@@ -120,8 +120,8 @@
 
   /* Paper notice: the hero and every panel on the board below it. Same in light
      and dark theme, like the emerald cards. See docs/design/hero-2026-11-17/log.md */
-  --paper: color-mix(in srgb, var(--white) 38%, #fffdf5);
-  --ink: color-mix(in srgb, var(--black) 90%, var(--dark-emerald));
+  --paper: var(--pal-card);
+  --ink: var(--pal-ink);
   --ink-soft: color-mix(in srgb, var(--ink) 74%, var(--paper));
   --ink-hairline: color-mix(in srgb, var(--ink) 18%, transparent);
   --paper-fibre: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .5  0 0 0 0 .44  0 0 0 .2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");

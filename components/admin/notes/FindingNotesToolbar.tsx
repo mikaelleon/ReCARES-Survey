@@ -1,5 +1,6 @@
 'use client';
 
+import { ArrowUpDown, CircleDot, CircleHelp, Tag, type LucideIcon } from 'lucide-react';
 import { SearchField, Select, Switch, type SelectOption } from '@/components/admin/ui';
 import {
   FINDING_STATUS_LABELS,
@@ -67,11 +68,13 @@ export function FindingNotesToolbar({
     options: SelectOption[],
     value: string,
     onChange: (value: string) => void,
+    icon: LucideIcon,
   ) => (
     <div className="inq-toolbar__sort">
       <Select
         label={label}
         hideLabel
+        icon={icon}
         placeholder={null}
         options={options}
         value={value}
@@ -80,24 +83,26 @@ export function FindingNotesToolbar({
     </div>
   );
   return (
-    <div className="inq-toolbar" role="search">
-      <SearchField
-        id="finding-search"
-        value={search}
-        onChange={onSearchChange}
-        placeholder="Search notes…"
-        ariaLabel="Search title or body"
-      />
-      {select('Tag', TAG_FILTER, tagFilter, onTagFilterChange)}
-      {select('Status', STATUS_FILTER, statusFilter, onStatusFilterChange)}
-      {select('Question', questionOptions, questionFilter, onQuestionFilterChange)}
-      {select('Sort', [...FINDING_SORT_OPTIONS], sortBy, (v) =>
-        onSortByChange(v as FindingSortOption),
-      )}
-      <Switch label="My notes" checked={mineOnly} onChange={onMineOnlyChange} />
-      <p className="visually-hidden" aria-live="polite">
-        {typeof resultCount === 'number' ? `${resultCount} note${resultCount === 1 ? '' : 's'}` : ''}
-      </p>
+    <div className="adm-bar adm-bar--findings">
+      <div className="inq-toolbar adm-onerow" role="search">
+        <SearchField
+          id="finding-search"
+          value={search}
+          onChange={onSearchChange}
+          placeholder="Search notes…"
+          ariaLabel="Search title or body"
+        />
+        {select('Tag', TAG_FILTER, tagFilter, onTagFilterChange, Tag)}
+        {select('Status', STATUS_FILTER, statusFilter, onStatusFilterChange, CircleDot)}
+        {select('Question', questionOptions, questionFilter, onQuestionFilterChange, CircleHelp)}
+        {select('Sort', [...FINDING_SORT_OPTIONS], sortBy, (v) =>
+          onSortByChange(v as FindingSortOption),
+        ArrowUpDown)}
+        <Switch label="My notes" checked={mineOnly} onChange={onMineOnlyChange} />
+        <p className="visually-hidden" aria-live="polite">
+          {typeof resultCount === 'number' ? `${resultCount} note${resultCount === 1 ? '' : 's'}` : ''}
+        </p>
+      </div>
     </div>
   );
 }

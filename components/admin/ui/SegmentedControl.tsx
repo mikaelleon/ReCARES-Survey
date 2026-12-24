@@ -1,6 +1,6 @@
 'use client';
 
-import type { KeyboardEvent, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, KeyboardEvent, ReactNode } from 'react';
 import { useSlidingThumb } from '@/lib/ui/useSlidingThumb';
 
 export interface SegmentOption<T extends string> {
@@ -8,6 +8,11 @@ export interface SegmentOption<T extends string> {
   label: string;
   icon?: ReactNode;
   disabled?: boolean;
+  /** Extra naming / popup attributes for this option's button. */
+  buttonProps?: Pick<
+    ButtonHTMLAttributes<HTMLButtonElement>,
+    'aria-label' | 'aria-describedby' | 'aria-haspopup' | 'aria-expanded' | 'aria-controls' | 'title'
+  >;
 }
 
 export interface SegmentedControlProps<T extends string> {
@@ -81,6 +86,7 @@ export function SegmentedControl<T extends string>({
             title={iconOnlyNarrow ? option.label : undefined}
             disabled={option.disabled}
             onClick={() => onChange(option.value)}
+            {...option.buttonProps}
           >
             {option.icon ? (
               <span aria-hidden="true" className="adm-seg__icon">

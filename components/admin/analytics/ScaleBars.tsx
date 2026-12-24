@@ -55,7 +55,7 @@ export function ScaleBars({ rows: allRows, kind }: { rows: ScaleRow[]; kind: Sca
                 {row.n === 0 ? <span className="an-scale__none">No answers</span> : null}
               </div>
               <div className="an-scale__mean" aria-label={`Average ${row.mean} of 5`}>
-                {row.n ? row.mean.toFixed(1) : '—'}
+                {row.n ? row.mean.toFixed(1) : 'n/a'}
               </div>
             </li>
           );

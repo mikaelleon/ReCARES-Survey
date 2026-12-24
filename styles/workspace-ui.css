@@ -259,7 +259,7 @@
 }
 
 [data-theme='dark'] .admin-app.admin-app :is(.ws-btn--primary, .admin-kanban-icon-btn--primary, .dash-quick__btn--primary) {
-  border-color: var(--emerald-400);
+  border-color: var(--ws-fill);
 }
 
 /* Danger: outlined pill, never the most prominent control */
@@ -413,18 +413,15 @@
    warn = needs attention, danger = destructive / closed, neutral = inactive.
    Applied only to small marks (pills, avatars, column dots), never to whole cards. */
 .admin-app {
-  --ws-success: #13693f;
+  --ws-success: var(--pal-accent);
   --ws-info: #2563eb;
-  --ws-warn: #b45309;
+  --ws-warn: var(--adm-warn-ink, var(--pal-on-amber));
   --ws-danger: var(--error-red);
-  --ws-neutral: #6b6362;
+  --ws-neutral: color-mix(in srgb, var(--pal-ink) 55%, var(--pal-card));
 }
 
 [data-theme='dark'] .admin-app {
-  --ws-success: #3db579;
   --ws-info: #5b8def;
-  --ws-warn: #e0a02e;
-  --ws-neutral: #9a9190;
 }
 
 .admin-app.admin-app :is(
@@ -611,13 +608,6 @@
   }
 }
 
-/* ── Toolbar fields share the 8px family (inline component styles need !important) ─ */
-.admin-app.admin-app :is(.members-toolbar, .responses-toolbar) :is(input:not([type='checkbox']):not([type='radio']), select) {
-  border-radius: 8px !important;
-  padding-inline: 12px !important;
-  font-size: 14px !important;
-}
-
 /* ── Motion ─────────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .admin-app.admin-app :is(.ws-btn, .admin-kanban-icon-btn, .rt-toggle, .rt-dir, .dash-quick__btn, .admin-kanban-card, .finding-note-card):is(:hover, :active) {
@@ -634,19 +624,13 @@
    Inline-block so the line box (and so the height) stays the real text's. */
 .ledger-skel,
 .mem-skel {
-  --skel-a: rgba(16, 40, 28, 0.07);
-  --skel-b: rgba(16, 40, 28, 0.14);
+  --skel-a: color-mix(in srgb, var(--pal-ink) 7%, transparent);
+  --skel-b: color-mix(in srgb, var(--pal-ink) 14%, transparent);
   display: inline-block;
   vertical-align: middle;
   max-width: 100%;
   border-radius: 4px;
   background-image: linear-gradient(90deg, var(--skel-a) 0%, var(--skel-b) 45%, var(--skel-a) 100%);
-}
-
-[data-theme='dark'] .ledger-skel,
-[data-theme='dark'] .mem-skel {
-  --skel-a: rgba(229, 235, 232, 0.08);
-  --skel-b: rgba(229, 235, 232, 0.16);
 }
 
 .dash-page .ledger__figure .ledger-skel--figure {

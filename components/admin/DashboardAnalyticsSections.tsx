@@ -48,41 +48,27 @@ function InsightTile({
 export function DashboardAnalyticsSections({
   records,
   phases,
-  empty = false,
-  allTimeCount,
 }: {
   records: SampleRecord[];
   phases: CountBucket[];
-  empty?: boolean;
-  allTimeCount: number;
 }) {
   const features = useMemo(() => rankFeatures(records), [records]);
   const problems = useMemo(() => openProblems(records), [records]);
   const ac = useMemo(() => accessibilityNeeds(records), [records]);
   const responseCount = records.length;
   // A tile with nothing answered says so instead of drawing a chart of zeros.
-  const noFeatures = empty || features.every((f) => f.responseCount === 0);
-  const noProblems = empty || problems.every((p) => p.count === 0);
+  const noFeatures = features.every((f) => f.responseCount === 0);
+  const noProblems = problems.every((p) => p.count === 0);
 
   return (
     <div className="dash-bento__analytics">
       <div className="dash-bento__charts">
         <InsightTile
           title="Responses by phase"
-          info={
-            empty
-              ? allTimeCount === 0
-                ? 'No live submissions in Firestore yet.'
-                : 'No responses in this date range. Try All time or widen the range.'
-              : `${responseCount} response${responseCount === 1 ? '' : 's'} in the selected range. Hover a bar for count and share.`
-          }
+          info={`${responseCount} response${responseCount === 1 ? '' : 's'} in the selected range. Hover a bar for count and share.`}
           responsesFocus="phase"
         >
-          {empty ? (
-            <p className="dash-tile__empty">No phase answers yet.</p>
-          ) : (
-            <PhaseBarChart buckets={phases} />
-          )}
+          <PhaseBarChart buckets={phases} />
         </InsightTile>
 
         <InsightTile
@@ -129,7 +115,7 @@ export function DashboardAnalyticsSections({
           }
           responsesFocus="accessibility-needs"
         >
-          {empty || ac.baseN === 0 ? (
+          {ac.baseN === 0 ? (
             <p className="dash-tile__empty">No accessibility needs reported yet.</p>
           ) : (
             <AccessibilityNeedsRows buckets={ac.buckets} baseN={ac.baseN} />

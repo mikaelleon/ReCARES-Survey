@@ -342,7 +342,7 @@ export default function AdminLoginPage() {
             loading={busy && method === 'google'}
             disabled={busy}
           >
-            {busy && method === 'google' ? 'Continuing…' : 'Continue with Google'}
+            {busy && method === 'google' ? 'Signing in…' : 'Continue with Google'}
           </Button>
         </div>
 

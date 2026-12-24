@@ -50,7 +50,7 @@ export function InquiryActions({
   });
 
   return (
-    <div className="inq-actions">
+    <div className="inq-actions adm-actions">
       {row.email ? (
         <Button
           size="sm"

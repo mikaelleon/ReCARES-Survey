@@ -4,8 +4,8 @@
    older per-screen rules without !important. */
 
 body:has(.admin-shell) {
-  --adm-radius: 999px; /* buttons, segmented controls, search */
-  --adm-radius-field: 10px; /* text fields, selects, menus */
+  --adm-radius: 999px; /* buttons, segmented controls */
+  --adm-radius-field: 10px; /* text fields, search, selects, menus */
   --adm-h: 44px;
   --adm-h-sm: 36px;
   --adm-focus: 2px solid var(--adm-emerald);
@@ -285,12 +285,12 @@ body:has(.admin-shell) .adm-search.adm-search {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   box-sizing: border-box;
   min-height: var(--adm-h);
-  padding: 0 4px 0 14px;
+  padding: 0 1px 0 16px; /* icon inset matches the select chevron */
   border: 1px solid var(--field-border);
-  border-radius: var(--adm-radius);
+  border-radius: var(--adm-radius-field);
   background: var(--field-bg);
   color: var(--adm-ink-soft);
 }
@@ -373,14 +373,14 @@ body:has(.admin-shell) .admin-drawer__head .admin-drawer__close {
   letter-spacing: 0;
 }
 
-/* ── Focus: one ring; amber on the emerald chrome ── */
+/* ── Focus: one ring; yellow on the emerald chrome ── */
 body:has(.admin-shell) :is(.adm-btn, .adm-icon-btn, .adm-switch, .adm-seg__btn, .adm-check input, .adm-search button, select, input[type='range'], .row-menu__trigger, .row-menu__item):focus-visible {
   outline: var(--adm-focus);
   outline-offset: 2px;
 }
-body:has(.admin-shell) .adm-seg.adm-seg .adm-seg__btn:focus-visible { outline-offset: -2px; outline-color: var(--adm-amber); }
+body:has(.admin-shell) .adm-seg.adm-seg .adm-seg__btn:focus-visible { outline-offset: -2px; outline-color: currentColor; }
 body:has(.admin-shell) :is(.admin-sidebar, .admin-topbar, .admin-drawer__head) :is(a, button):focus-visible {
-  outline: 2px solid #ffcb0a;
+  outline: 2px solid var(--pal-amber);
   outline-offset: -2px;
 }
 
@@ -414,66 +414,10 @@ body:has(.admin-shell) :is(.admin-sidebar, .admin-topbar, .admin-drawer__head) :
   body:has(.admin-shell) .adm-btn.adm-btn:active { transform: none; }
 }
 
-/* ── Empty layout: a still outline of the screen, shown once data has loaded and there is none ── */
-body:has(.admin-shell) .empty-layout { display: flex; flex-direction: column; gap: 16px; flex: 1 1 auto; min-width: 0; min-height: 0; }
-body:has(.admin-shell) .empty-layout__notice {
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  padding: 16px 20px;
-  border: 1px solid var(--adm-line);
-  border-radius: 16px;
-  background: var(--adm-card);
-  box-shadow: var(--adm-shadow);
-}
-body:has(.admin-shell) .empty-layout__title { margin: 0; font: 700 16px/1.3 var(--font-sans); color: var(--adm-ink); }
-body:has(.admin-shell) .empty-layout__reason { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--adm-ink-soft); }
-body:has(.admin-shell) .ghost { pointer-events: none; user-select: none; }
-body:has(.admin-shell) .ghost-card {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-  padding: 16px;
-  border: 1px dashed var(--adm-line);
-  border-radius: 16px;
-}
-body:has(.admin-shell) .ghost-card__title { margin: 0; font: 700 13px/1.4 var(--font-sans); color: var(--adm-ink-soft); }
-body:has(.admin-shell) .ghost-row { display: flex; flex-direction: column; gap: 8px; }
-body:has(.admin-shell) .ghost-bar { display: block; width: 100%; height: 10px; border-radius: 4px; background: var(--adm-line); opacity: 0.7; }
-body:has(.admin-shell) .ghost-bar--title { width: 40%; height: 12px; }
-body:has(.admin-shell) .ghost-bar--short { width: 60%; }
 
 /* Page titles are sentence case on every admin screen. */
 body .admin-shell .dash-page .dash-page__title {
   text-transform: none;
-}
-
-/* Analytics filters sit on one line on wide screens. */
-@media (min-width: 641px) {
-  .an-page .an-filters > .field {
-    flex: 0 1 260px;
-    width: auto;
-  }
-}
-
-/* Chart cards: actions sit above the title so narrow cards never squeeze it. */
-.admin-app .resp-page .gf-bento__pies .gf-card__head {
-  flex-wrap: wrap;
-  row-gap: 8px;
-}
-
-.admin-app .resp-page .gf-bento__pies .gf-card__titles {
-  flex: 1 1 100%;
-}
-
-.admin-app .resp-page .gf-bento__pies .gf-card__head-actions {
-  order: -1;
-  width: 100%;
-  justify-content: flex-end;
 }
 
 /* Headline numbers: the label stays on one line and the note wraps under the value. */
@@ -495,3 +439,171 @@ body .admin-shell .dash-page .dash-page__title {
 .admin-app .ledger__value {
   white-space: nowrap;
 }
+
+/* One rule for filled controls, both themes: the main action is yellow (.adm-btn--primary);
+   anything selected or otherwise filled is the survey accent with its on-accent ink. */
+body:has(.admin-shell),
+body:has(.admin-shell) .admin-app {
+  --ws-fill: var(--adm-emerald);
+  --ws-fill-hover: color-mix(in oklch, var(--adm-emerald) 88%, var(--adm-ink));
+  --ws-on-fill: var(--adm-on-emerald);
+}
+
+/* ── Empty state: icon, what is empty, why, next step. No placeholder bars. ── */
+body:has(.admin-shell) .adm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 32px 24px;
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+  background: var(--adm-card);
+  text-align: center;
+}
+body:has(.admin-shell) .adm-empty__icon { display: inline-flex; margin-bottom: 12px; color: var(--adm-emerald); }
+body:has(.admin-shell) .adm-empty__title { margin: 0; font: 700 16px/1.3 var(--font-sans); color: var(--adm-ink); }
+body:has(.admin-shell) .adm-empty__reason { max-width: 48ch; margin: 8px 0 0; font: 400 14px/1.5 var(--font-sans); color: var(--adm-ink-soft); }
+body:has(.admin-shell) .adm-empty__reason + * { margin-top: 16px; }
+
+/* ── Button rows and toolbars: one gap, one height, bottom-aligned with labelled fields. ── */
+body:has(.admin-shell) :is(.adm-actions, .adm-toolbar) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+body:has(.admin-shell) .adm-toolbar { align-items: flex-end; gap: 12px; }
+body:has(.admin-shell) .adm-actions--end { justify-content: flex-end; margin-inline-start: auto; }
+/* A destructive button written first sits alone at the far end from the confirming ones. */
+body:has(.admin-shell) .adm-actions > .adm-btn--danger:first-child:not(:only-child) { margin-inline-end: auto; }
+/* .field is full width by default; in a toolbar it shares the row. */
+body:has(.admin-shell) .adm-toolbar > .field { flex: 1 1 180px; width: auto; max-width: 260px; min-width: 0; margin: 0; }
+
+/* ── Older toolbar controls: the same 44px as buttons, selects and search ── */
+body:has(.admin-shell) .admin-app.admin-app { --ws-hit: var(--adm-h); }
+body:has(.admin-shell) .admin-app .inq-toolbar :is(.inq-toolbar__reset, .inq-btn),
+body:has(.admin-shell) .admin-app .ws-toggle { min-height: var(--adm-h); border-radius: var(--adm-radius); }
+
+/* ── Mobile top bar: the menu button is an icon button like every other ── */
+body:has(.admin-shell) .admin-topbar__menu.admin-topbar__menu {
+  width: var(--adm-h);
+  height: var(--adm-h);
+  border-color: var(--adm-line-strong);
+  border-radius: 50%;
+  color: var(--adm-ink);
+}
+
+/* ── Sidebar: one left edge for every icon and label; active is clearly stronger than hover ── */
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__nav { padding: 0 0 8px; }
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__group-label { padding: 0 16px; line-height: 20px; }
+body:has(.admin-shell) .admin-sidebar:not(.is-collapsed) .admin-sidebar__brand { padding: 2px 0 20px 16px; }
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__link { color: #d3e8dc; }
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__link .admin-sidebar__icon { color: #b5cec1; }
+@media (hover: hover) and (pointer: fine) {
+  body:has(.admin-shell) .admin-sidebar .admin-sidebar__link:not(.is-active):hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+}
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__link.is-active { background: rgba(255, 255, 255, 0.16); color: #fff; font-weight: 700; }
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__link.is-active .admin-sidebar__icon { color: var(--pal-amber); }
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__footer { padding: 12px 0 0; }
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__tools { padding: 0 3px; gap: 8px; }
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__user { padding: 4px 16px; }
+body:has(.admin-shell) .admin-sidebar :is(.admin-sidebar__logout, .admin-sidebar__resident) { gap: 12px; padding-inline: 16px; line-height: 1.4; }
+body:has(.admin-shell) .admin-sidebar :is(.admin-sidebar__logout, .admin-sidebar__resident) svg { flex: 0 0 18px; width: 18px; height: 18px; }
+@media (min-width: 901px) {
+  body:has(.admin-shell) .admin-sidebar.is-collapsed .admin-sidebar__tools { padding: 0; }
+  body:has(.admin-shell) .admin-sidebar.is-collapsed .admin-sidebar__user { padding: 4px 0; }
+  body:has(.admin-shell) .admin-sidebar.is-collapsed :is(.admin-sidebar__logout, .admin-sidebar__resident) { padding-inline: 0; }
+  body:has(.admin-shell) .admin-sidebar.is-collapsed .admin-sidebar__logout { width: var(--adm-h); }
+}
+@media (max-width: 900px) {
+  body:has(.admin-shell) .admin-sidebar.is-collapsed .admin-sidebar__brand { padding-left: 16px; padding-right: 0; }
+}
+/* The dark rail is nearly the page colour, so it needs an edge. */
+[data-theme='dark'] body:has(.admin-shell) .admin-sidebar { border-right: 1px solid var(--adm-line); }
+body:has(.admin-shell) .admin-sidebar .admin-sidebar__notify-title { line-height: 1.4; }
+
+/* ── Filters: an icon inside the field names it, so no label sits above ── */
+body:has(.admin-shell) .adm-filter--bare { display: contents; }
+body:has(.admin-shell) .adm-filter:not(.adm-filter--bare) { position: relative; display: block; min-width: 0; }
+body:has(.admin-shell) .adm-filter > svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--adm-emerald); }
+body:has(.admin-shell) .admin-app .adm-filter:not(.adm-filter--bare) > select.adm-select.adm-select { width: 100%; padding-left: 40px; text-overflow: ellipsis; }
+
+/* ── Search at rest: a square button the height of the fields beside it ── */
+body:has(.admin-shell) .admin-app .adm-search-open.adm-search-open { flex: 0 0 var(--adm-h); width: var(--adm-h); height: var(--adm-h); }
+
+/* ── Filter bars: laid out by the width of the content area, never the viewport ──
+   .adm-bar is the measured box, .adm-onerow the toolbar inside it. The sidebar can be any width.
+   The bar holds only the toolbar, so no dialog or drawer sits inside the container. */
+body:has(.admin-shell) .admin-app .adm-bar { container: adm-bar / inline-size; position: relative; z-index: 5; width: 100%; min-width: 0; }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow > * { flex: 0 1 auto; margin: 0; min-width: 0; }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow > .adm-search { flex: 0 2 240px; min-width: 144px; height: var(--adm-h); }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow > .adm-search-open { flex: 0 0 var(--adm-h); min-width: var(--adm-h); }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow > :is(.field, .inq-toolbar__sort) { flex: 0 1 190px; width: auto; max-width: 260px; }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow > :is(.date-range, .adm-switch, .adm-icon-btn, .view-switcher, button) { flex: 0 0 auto; }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow > :is(.inq-toolbar__end, .an-filters__end, .rv-toolbar-end, .view-switcher) { margin-inline-start: auto; }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow > :is(.inq-toolbar__end, .rv-toolbar-end) { flex: 0 0 auto; }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow > .an-filters__end { flex: 0 1 auto; }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow .an-filters__count { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Long values end in an ellipsis; the icon and chevron sit closer so more of the value shows. */
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow .adm-filter > svg { left: 12px; }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow .adm-filter > select.adm-select.adm-select { padding-left: 36px; padding-right: 32px; background-position: right 10px center; }
+/* One height, one centre line. */
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow :is(select.adm-select.adm-select, .view-switcher, .date-range .adm-seg, .adm-switch) { box-sizing: border-box; height: var(--adm-h); min-height: var(--adm-h); }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow .date-range .adm-seg { align-items: stretch; }
+body:has(.admin-shell) .admin-app .adm-onerow.adm-onerow .date-range .adm-seg__btn { min-height: 0; padding-inline: 12px; white-space: nowrap; }
+
+/* Too narrow for one row: the date range takes its own full line under the other filters. */
+@container adm-bar (max-width: 899px) {
+  body:has(.admin-shell) .admin-app .adm-bar--responses > .adm-onerow.adm-onerow { flex-wrap: wrap; }
+  body:has(.admin-shell) .admin-app .adm-bar--responses > .adm-onerow.adm-onerow > .field { flex: 1 1 120px; max-width: none; }
+  body:has(.admin-shell) .admin-app .adm-bar--responses > .adm-onerow.adm-onerow > .date-range { flex: 1 1 320px; align-items: stretch; }
+}
+@container adm-bar (max-width: 759px) {
+  body:has(.admin-shell) .admin-app :is(.adm-bar--analytics, .adm-bar--findings) > .adm-onerow.adm-onerow { flex-wrap: wrap; }
+  body:has(.admin-shell) .admin-app :is(.adm-bar--analytics, .adm-bar--findings) > .adm-onerow.adm-onerow > :is(.field, .inq-toolbar__sort) { flex: 1 1 160px; max-width: none; }
+}
+@container adm-bar (max-width: 679px) {
+  body:has(.admin-shell) .admin-app .adm-bar--reviews > .adm-onerow.adm-onerow { flex-wrap: wrap; }
+  body:has(.admin-shell) .admin-app .adm-bar--reviews > .adm-onerow.adm-onerow > .inq-toolbar__sort { flex: 1 1 140px; max-width: none; }
+}
+/* Phones: a grid. A closed search shares its line with the first filter; the rest run full width. */
+@container adm-bar (max-width: 519px) {
+  body:has(.admin-shell) .admin-app .adm-bar > .adm-onerow.adm-onerow { display: grid; grid-template-columns: var(--adm-h) minmax(0, 1fr); gap: 8px; }
+  body:has(.admin-shell) .admin-app .adm-bar > .adm-onerow.adm-onerow > * { grid-column: 1 / -1; width: 100%; max-width: none; margin: 0; }
+  body:has(.admin-shell) .admin-app .adm-bar > .adm-onerow.adm-onerow > .adm-search-open { grid-column: 1; width: var(--adm-h); }
+  body:has(.admin-shell) .admin-app .adm-bar > .adm-onerow.adm-onerow > .adm-search-open + * { grid-column: 2; }
+  body:has(.admin-shell) .admin-app .adm-bar > .adm-onerow.adm-onerow > .adm-icon-btn:not(.adm-search-open) { width: var(--adm-h); justify-self: end; }
+  /* Clear filters sits beside the date range rather than alone under it. */
+  body:has(.admin-shell) .admin-app .adm-bar > .adm-onerow.adm-onerow:has(> .date-range + .adm-icon-btn) { grid-auto-flow: row dense; }
+  body:has(.admin-shell) .admin-app .adm-bar > .adm-onerow.adm-onerow > .date-range:has(+ .adm-icon-btn) { grid-column: 2; }
+  body:has(.admin-shell) .admin-app .adm-bar > .adm-onerow.adm-onerow > .date-range + .adm-icon-btn { grid-column: 1; }
+  body:has(.admin-shell) .admin-app .adm-bar > .adm-onerow.adm-onerow > .date-range { align-items: stretch; }
+  body:has(.admin-shell) .admin-app .adm-bar > .adm-onerow.adm-onerow .date-range .adm-seg__btn { flex: 1 1 auto; padding-inline: 4px; }
+}
+
+/* Dashboard header: view tabs and date range on one centre line. */
+body:has(.admin-shell) .admin-app.admin-app section.dash-page[aria-labelledby='admin-overview-title'] .dash-page__tools { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; max-width: 100%; }
+body:has(.admin-shell) .admin-app.admin-app .dash-page__tools :is(.adm-seg) { box-sizing: border-box; height: var(--adm-h); margin: 0; }
+body:has(.admin-shell) .admin-app.admin-app .dash-page__tools .date-range .adm-seg__btn { min-height: 0; white-space: nowrap; }
+
+/* ── Row under the Responses filters: count, view tabs and actions share one centre line ── */
+body:has(.admin-shell) .admin-app .resp-page .gf-panel__bar { align-items: center; }
+body:has(.admin-shell) .admin-app .resp-page .gf-panel__bar > * { align-self: center; margin-block: 0; }
+body:has(.admin-shell) .admin-app .resp-page .gf-panel__bar .gf-panel__actions { flex-wrap: nowrap; align-items: center; padding-block: 0; }
+
+/* ── Chart cards: title left, quiet icon buttons top right on the same line ── */
+body:has(.admin-shell) .admin-app .resp-page .gf-card .gf-card__head { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 12px; }
+body:has(.admin-shell) .admin-app .resp-page .gf-card .gf-card__titles { flex: 1 1 auto; min-width: 0; }
+body:has(.admin-shell) .admin-app .resp-page .gf-card .gf-card__head-actions { flex: 0 0 auto; gap: 8px; margin: -7px -6px 0 0; }
+body:has(.admin-shell) .admin-app .resp-page .gf-card .gf-card__head-actions > :is(.gf-card__copy, .gf-card__remove).adm-icon-btn {
+  position: relative;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+body:has(.admin-shell) .admin-app .resp-page .gf-card .gf-card__head-actions > :is(.gf-card__copy, .gf-card__remove).adm-icon-btn::after { content: ''; position: absolute; inset: -4px; }
+body:has(.admin-shell) .resp-page .gf-panel__count { margin: 0; align-self: center; font-size: 13px; line-height: 1.4; color: var(--adm-ink-soft); }

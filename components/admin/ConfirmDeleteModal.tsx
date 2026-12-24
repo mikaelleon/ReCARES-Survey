@@ -40,7 +40,7 @@ export function ConfirmDeleteModal({
           {error}
         </p>
       ) : null}
-      <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+      <div className="adm-actions adm-actions--end">
         <Button variant="secondary" onClick={onCancel} disabled={busy}>
           Cancel
         </Button>

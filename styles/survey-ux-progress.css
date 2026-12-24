@@ -194,9 +194,31 @@ html[data-sx-contrast='mono'] .sx-track__fill,
   line-height: 1.25;
 }
 .sx-confirm__text {
-  margin: 0 0 20px;
+  margin: 0 0 24px;
   font-size: calc(17px * var(--sx-scale, 1));
   line-height: 1.5;
+}
+/* The dialog has its own button row: the page's sticky .sx-actions bar would spill past the box.
+   The buttons sit side by side and wrap when a label needs the full width. */
+.sx-confirm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sx-confirm__actions .sx-btn {
+  flex: 0 0 auto;
+  min-height: calc(52px * var(--sx-scale, 1));
+  padding: 0 24px;
+  font-size: calc(18px * var(--sx-scale, 1));
+}
+.sx-confirm__actions .sx-btn--primary {
+  flex: 1 0 auto;
+}
+@media (max-width: 480px) {
+  /* Stacked on a phone, so both buttons take the full width. */
+  .sx-confirm__actions .sx-btn {
+    flex: 1 0 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

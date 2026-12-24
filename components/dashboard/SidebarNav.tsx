@@ -38,6 +38,8 @@ import { IconButton } from '@/components/admin/ui/IconButton';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { goToAdminLogin } from '@/lib/firebase/auth';
 import { useTheme } from '@/lib/theme/ThemeProvider';
+import { SIDEBAR_WIDTH, SidebarResizer } from '@/components/dashboard/SidebarResizer';
+import '@/styles/sidebar-resize.css';
 
 type IconType = ComponentType<
   SVGProps<SVGSVGElement> & { size?: number | string; strokeWidth?: number | string }
@@ -78,11 +80,15 @@ export function SidebarNav({
   onOpenChange,
   collapsed = false,
   onCollapsedChange,
+  width = SIDEBAR_WIDTH.fallback,
+  onWidthChange,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
+  width?: number;
+  onWidthChange?: (width: number) => void;
 }) {
   const pathname = usePathname() || '';
   const { user, logout, can, isSuperadmin, canTeamOps } = useAuth();
@@ -542,6 +548,15 @@ export function SidebarNav({
             <span className="admin-sidebar__resident-label">Back to resident site</span>
           </a>
         </div>
+
+        {onCollapsedChange && onWidthChange ? (
+          <SidebarResizer
+            width={width}
+            collapsed={collapsed}
+            onWidthChange={onWidthChange}
+            onCollapsedChange={onCollapsedChange}
+          />
+        ) : null}
       </aside>
 
       {passwordOpen ? <ChangePasswordDialog onClose={() => setPasswordOpen(false)} /> : null}

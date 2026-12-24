@@ -1,6 +1,6 @@
 'use client';
 
-import { LayoutGrid, List, Rows3, Table2 } from 'lucide-react';
+import { LayoutGrid, List, Rows3, Table2, ArrowUpDown } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { CountLedger } from '@/components/admin/CountLedger';
 import { PageHeading } from '@/components/admin/PageHeading';
@@ -19,7 +19,7 @@ import {
   statusFromFilter,
   type InquiryViewMode,
 } from '@/components/admin/inquiries/inquiryMeta';
-import { Button, DelayedLoading, SearchField, Select } from '@/components/admin/ui';
+import { Button, DelayedLoading, EmptyState, SearchField, Select } from '@/components/admin/ui';
 import { ViewSwitcher, type ViewOption } from '@/components/ui/ViewSwitcher';
 import { useViewMode } from '@/lib/admin/useViewMode';
 import { useAuth } from '@/lib/auth/AuthProvider';
@@ -202,31 +202,24 @@ function InquiryInboxContent() {
   const renderResults = () => {
     if (rows.length === 0) {
       return (
-        <div className="admin-empty inq-state" role="status">
-          <p className="admin-empty__title">No inquiries yet</p>
-          <p className="admin-empty__body">
-            When someone submits the contact form on the resident homepage, their message will
-            appear here.
-          </p>
-          <Button variant="secondary" href="/#contact">
-            Open contact form
-          </Button>
-        </div>
+        <EmptyState
+          title="No inquiries yet"
+          reason="Messages sent through the contact form on the resident homepage appear here."
+          action={<Button href="/#contact">Open contact form</Button>}
+        />
       );
     }
     if (shown.length === 0) {
       return (
-        <div className="admin-empty inq-state" role="status">
-          <p className="admin-empty__title">
-            {query.trim() ? `No inquiries match “${query.trim()}”` : `No ${filter.toLowerCase()} inquiries`}
-          </p>
-          <p className="admin-empty__body">
-            Nothing fits the current search or status. Clear them to see all {rows.length} inquiries.
-          </p>
-          <Button variant="secondary" onClick={clearFilters}>
-            Clear search and filter
-          </Button>
-        </div>
+        <EmptyState
+          title={query.trim() ? `No inquiries match “${query.trim()}”` : `No ${filter.toLowerCase()} inquiries`}
+          reason={`Nothing fits the current search or status. There are ${rows.length} inquiries in total.`}
+          action={
+            <Button variant="secondary" onClick={clearFilters}>
+              Clear search and filter
+            </Button>
+          }
+        />
       );
     }
     if (mode === 'table') {
@@ -245,22 +238,20 @@ function InquiryInboxContent() {
       </div>
 
       {loadError && ready ? (
-        <p className="na-error" role="alert">
-          {loadError}{' '}
+        <div className="adm-actions" role="alert">
+          <p className="na-error">{loadError}</p>
           <Button size="sm" variant="secondary" onClick={reload}>
             Try again
           </Button>
-        </p>
+        </div>
       ) : null}
 
       {loadError && !ready ? (
-        <div className="admin-empty" role="alert">
-          <p className="admin-empty__title">Inquiries did not load</p>
-          <p className="admin-empty__body">{loadError} Check your connection, then try again.</p>
-          <Button variant="secondary" onClick={reload}>
-            Try again
-          </Button>
-        </div>
+        <EmptyState
+          title="Inquiries did not load"
+          reason={`${loadError} Check your connection, then try again.`}
+          action={<Button onClick={reload}>Try again</Button>}
+        />
       ) : (
         <DelayedLoading
           loading={!ready}
@@ -273,6 +264,9 @@ function InquiryInboxContent() {
             </>
           }
         >
+      {/* With no messages at all, the empty state stands alone: no dashed summary, nothing to search. */}
+      {rows.length > 0 ? (
+        <>
       <CountLedger
         ariaLabel="Inquiries summary"
         label="Inquiries"
@@ -282,17 +276,25 @@ function InquiryInboxContent() {
             ? 'Messages from the homepage contact form'
             : `Showing ${filter.toLowerCase()} only. Select it again to see all`
         }
-        empty={rows.length === 0}
         rows={ledgerRows}
       />
 
-      <div className="inq-toolbar">
-        <SearchField ariaLabel="Search name, email or message" value={query} onChange={setQuery} />
-        <div className="inq-toolbar__sort">
-          <Select label="Sort" placeholder={null} options={SORT_OPTIONS} value={sortBy} onChange={(e) => setSortBy(e.target.value)} />
+      <div className="adm-bar">
+        <div className="inq-toolbar adm-toolbar adm-onerow" role="search">
+          <SearchField
+            ariaLabel="Search name, email or message"
+            placeholder="Search name, email or message"
+            value={query}
+            onChange={setQuery}
+          />
+          <div className="inq-toolbar__sort">
+            <Select label="Sort" hideLabel icon={ArrowUpDown} placeholder={null} options={SORT_OPTIONS} value={sortBy} onChange={(e) => setSortBy(e.target.value)} />
+          </div>
+          <ViewSwitcher label="Inquiry view" value={mode} options={VIEW_OPTIONS} onChange={setMode} />
         </div>
-        <ViewSwitcher label="Inquiry view" value={mode} options={VIEW_OPTIONS} onChange={setMode} />
       </div>
+        </>
+      ) : null}
 
       <div className="inq-notes">
         {note ? (
@@ -341,10 +343,11 @@ export default function AdminInquiriesPage() {
           <div className="dash-page__header">
             <PageHeading id="inquiries-title" title="Inquiries" sub={"Messages from the homepage contact form. Reply from your own email, then set a status so the team knows where each one stands."} />
           </div>
-          <p className="na-error" role="alert">
-            Advisers cannot view the public inquiry inbox. Ask a proponent or superadmin if you need
-            a message forwarded.
-          </p>
+          <EmptyState
+            title="No access to inquiries"
+            reason="Advisers cannot view the public inbox. Ask a proponent or superadmin to forward a message."
+            action={<Button href="/admin/reviews/">Open reviews</Button>}
+          />
         </section>
       )}
     </>

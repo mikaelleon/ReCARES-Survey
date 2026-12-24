@@ -1,8 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { DelayedLoading } from '@/components/admin/ui';
-import { Button } from '@/components/ui/Button';
+import { Button, DelayedLoading, EmptyState } from '@/components/admin/ui';
 import { buildIndividualAnswers } from '@/lib/admin/individualAnswers';
 import { useResponseInstrument } from '@/lib/admin/useResponseInstrument';
 import type { SampleRecord } from '@/lib/admin/sampleResponses';
@@ -25,12 +24,11 @@ export function IndividualAnswers({ record }: { record: SampleRecord }) {
 
   if (hasAnswers && status === 'unavailable') {
     return (
-      <div className="gf-individual__empty" role="alert">
-        <p>The questions for survey version {record.instrumentVersion || 'v1'} could not be read.</p>
-        <Button variant="secondary" size="sm" onClick={retry}>
-          Try again
-        </Button>
-      </div>
+      <EmptyState
+        title="Could not load the questions"
+        reason={`The questions for survey version ${record.instrumentVersion || 'v1'} could not be read.`}
+        action={<Button onClick={retry}>Try again</Button>}
+      />
     );
   }
 
@@ -38,9 +36,10 @@ export function IndividualAnswers({ record }: { record: SampleRecord }) {
 
   if (!result) {
     return (
-      <p className="gf-individual__empty">
-        No question-by-question answers are stored for this response.
-      </p>
+      <EmptyState
+        title="No answers stored"
+        reason="This response was saved without question-by-question answers."
+      />
     );
   }
 

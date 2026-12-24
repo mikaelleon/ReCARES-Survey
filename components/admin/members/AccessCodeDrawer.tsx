@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ConfirmDeleteModal } from '@/components/admin/ConfirmDeleteModal';
-import { Button, DelayedLoading } from '@/components/admin/ui';
+import { Button, DelayedLoading, EmptyState } from '@/components/admin/ui';
 import { SkelLine } from '@/components/ui/Skeleton';
 import {
   generateSignupAccessCode,
@@ -45,7 +45,6 @@ export function AccessCodeDrawer({
       .catch(() => {
         if (cancelled) return;
         setLoadFailed(true);
-        setError('Could not load the access code.');
         setLoading(false);
       });
     return () => {
@@ -83,6 +82,14 @@ export function AccessCodeDrawer({
     }
   };
 
+  const retry = () => {
+    if (!code) setLoading(true);
+    setAttempt((n) => n + 1);
+  };
+
+  /** Loaded, and there is no code to show. Its button replaces the footer one. */
+  const noCode = !loading && !code;
+
   const copy = async () => {
     if (!code) return;
     setError(null);
@@ -103,12 +110,19 @@ export function AccessCodeDrawer({
         onClose={onClose}
         footer={
           <>
-            <Button variant="secondary" size="sm" onClick={onClose}>
+            <Button variant="secondary" onClick={onClose}>
               Close
             </Button>
-            <Button size="sm" loading={busy} disabled={loading} onClick={() => setConfirming(true)}>
-              Generate new code
-            </Button>
+            {noCode && !loadFailed ? null : (
+              <Button
+                variant={noCode ? 'secondary' : 'primary'}
+                loading={busy}
+                disabled={loading}
+                onClick={() => setConfirming(true)}
+              >
+                Generate new code
+              </Button>
+            )}
           </>
         }
       >
@@ -120,21 +134,42 @@ export function AccessCodeDrawer({
           loading={loading}
           label="Loading access code"
           skeleton={<SkelLine size="lg" style={{ height: 40 }} />}
-          onRetry={() => setAttempt((n) => n + 1)}
+          onRetry={retry}
         >
-          <div className="access-code-box">
-            <code className="access-code-box__value">{code || (loadFailed ? 'Not loaded' : 'No code set yet')}</code>
-            {!code && loadFailed ? (
-              <Button variant="secondary" size="sm" onClick={() => setAttempt((n) => n + 1)}>
-                Try again
-              </Button>
-            ) : (
-              <Button variant="secondary" size="sm" disabled={!code} onClick={() => void copy()}>
+          {code ? (
+            <div className="access-code-box">
+              <code className="access-code-box__value">{code}</code>
+              <Button variant="secondary" size="sm" onClick={() => void copy()}>
                 Copy code
               </Button>
-            )}
-          </div>
+            </div>
+          ) : loadFailed ? (
+            <EmptyState
+              title="Could not load the access code"
+              reason="Check your connection, then try again."
+              action={
+                <Button size="sm" onClick={retry}>
+                  Try again
+                </Button>
+              }
+            />
+          ) : (
+            <EmptyState
+              title="No code set yet"
+              reason="New proponents and advisers need a code to sign up."
+              action={
+                <Button size="sm" loading={busy} onClick={() => setConfirming(true)}>
+                  Generate new code
+                </Button>
+              }
+            />
+          )}
         </DelayedLoading>
+        {code && loadFailed ? (
+          <p className="na-error" role="alert">
+            Could not refresh the access code. It may be out of date.
+          </p>
+        ) : null}
         {error ? (
           <p className="na-error" role="alert">
             {error}

@@ -123,7 +123,7 @@ export default function AdminCompletePage() {
         <p className="auth-card__meta">
           Signed in as <strong>{user.email}</strong>
           <br />
-          Auth UID (admins document ID):
+          Account ID, for a superadmin setting up your access:
           <br />
           <code className="auth-card__code">{user.uid}</code>
         </p>

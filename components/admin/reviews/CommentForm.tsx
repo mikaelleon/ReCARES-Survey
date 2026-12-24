@@ -40,6 +40,7 @@ export function CommentForm({
   instrumentId,
   busy = false,
   submitLabel,
+  quietSubmit = false,
   onSubmit,
 }: {
   mode: 'root' | 'reply';
@@ -51,6 +52,7 @@ export function CommentForm({
   instrumentId?: string;
   busy?: boolean;
   submitLabel?: string;
+  quietSubmit?: boolean;
   onSubmit: (input: RootCommentInput) => Promise<void>;
 }) {
   const [targetType, setTargetType] = useDraft(`${draftKey}:type`, 'note', false) as unknown as [
@@ -192,8 +194,8 @@ export function CommentForm({
           {formError}
         </p>
       ) : null}
-      <div className={styles.actions}>
-        <Button type="submit" loading={saving} disabled={busy}>
+      <div className={`${styles.actions} adm-actions`}>
+        <Button type="submit" variant={quietSubmit ? 'secondary' : 'primary'} loading={saving} disabled={busy}>
           {submitLabel || (mode === 'reply' ? 'Send reply' : 'Add review')}
         </Button>
       </div>

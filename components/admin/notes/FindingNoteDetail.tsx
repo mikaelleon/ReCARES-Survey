@@ -91,7 +91,7 @@ export function FindingNoteDetail({
       </div>
 
       {canEdit || canDelete ? (
-        <div className="finding-note-detail__actions">
+        <div className="finding-note-detail__actions adm-actions">
           {canDelete ? (
             <Button
               variant="danger"

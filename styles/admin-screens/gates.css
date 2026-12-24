@@ -42,7 +42,11 @@ body:has(.admin-shell) .auth-page__tools > button[aria-label]:focus-visible {
 }
 
 /* Keep the centred brand card clear of the corner pill on narrow or short screens. */
-body:has(.admin-shell) .auth-page:has(.auth-card--status) {
-  box-sizing: border-box; /* or the padding adds to 100vh and the page scrolls */
-  padding-block: 84px 32px;
+/* The loading card is aria-hidden and left out, so the page does not jump when the form arrives.
+   Phones keep auth-scene.css's taller strip for the sun. */
+@media (min-width: 700px) {
+  body:has(.admin-shell) .auth-page:has(.auth-card--status:not([aria-hidden])) {
+    box-sizing: border-box; /* or the padding adds to 100vh and the page scrolls */
+    padding-block: 84px 32px;
+  }
 }

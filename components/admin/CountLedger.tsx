@@ -65,7 +65,7 @@ export function CountLedger({
     <section className="ledger count-ledger" aria-label={ariaLabel}>
       <div className="ledger__count">
         <p className="ledger__eyebrow">{label}</p>
-        <p className="ledger__figure">{empty ? <span className="ledger__none">—</span> : total}</p>
+        <p className="ledger__figure">{empty ? <span className="ledger__none">No data</span> : total}</p>
         <p className="ledger__trend">{totalNote}</p>
       </div>
       <dl className="ledger__rows">
@@ -86,8 +86,14 @@ export function CountLedger({
               )}
             </dt>
             <dd>
-              <span className="ledger__value">{empty ? '—' : r.value}</span>
-              <span className="ledger__note">{r.note}</span>
+              {empty ? (
+                <span className="ledger__none">No data</span>
+              ) : (
+                <>
+                  <span className="ledger__value">{r.value}</span>
+                  <span className="ledger__note">{r.note}</span>
+                </>
+              )}
             </dd>
           </div>
         ))}

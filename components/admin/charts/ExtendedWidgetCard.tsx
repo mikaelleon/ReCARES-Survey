@@ -1,6 +1,6 @@
 'use client';
 
-import { Copy, X } from 'lucide-react';
+import { Check, Copy, X } from 'lucide-react';
 import { Button, IconButton } from '@/components/admin/ui';
 import { useState, type ReactNode } from 'react';
 import { AccessibilityNeedsRows } from '@/components/admin/charts/AccessibilityNeedsRows';
@@ -71,16 +71,13 @@ export function ExtendedWidgetCard({
           {body.hint ? <p className="gf-card__meta">{body.hint}</p> : null}
         </div>
         <div className="gf-card__head-actions">
-          <Button
-            variant="quiet"
-            size="sm"
+          <IconButton
             className="gf-card__copy"
-            icon={<Copy size={16} aria-hidden="true" />}
+            label={copied ? 'Chart copied' : `Copy chart for ${title}`}
+            title={copied ? 'Copied' : 'Copy chart'}
+            icon={copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
             onClick={() => void handleCopy()}
-            aria-label={`Copy chart for ${title}`}
-          >
-            {copied ? 'Copied' : 'Copy chart'}
-          </Button>
+          />
           {onRemove ? (
             <IconButton
               className="gf-card__remove"
@@ -125,7 +122,9 @@ function renderBody(
       const d = digitalFeasibility(records);
       return {
         copyText: `Reliable smartphone + internet access: ${d.pct}% (${d.count}/${d.total})`,
-        node: (
+        node: d.total === 0 ? (
+          <p className="gf-chart-empty">No device or internet answers yet.</p>
+        ) : (
           <div className="ext-stat">
             <div className="ext-stat__value">{d.pct}%</div>
             <p className="ext-stat__label">Reliable smartphone + internet access</p>
@@ -142,10 +141,12 @@ function renderBody(
       const g = serviceQualityGauge(records);
       return {
         copyText: `Current service quality: avg ${g.average}/5 → ${g.pctOfScale}% (n=${g.n} item scores)`,
-        node: (
+        node: g.n === 0 ? (
+          <p className="gf-chart-empty">No service quality scores yet.</p>
+        ) : (
           <RadialGauge
             pct={g.pctOfScale}
-            caption={`Mean of S1–S3 = ${g.average || '—'}/5 · n=${g.n} scored items (99/not shown excluded)`}
+            caption={`Mean of S1–S3 = ${g.average}/5 · n=${g.n} scored items (99/not shown excluded)`}
           />
         ),
       };
@@ -157,11 +158,11 @@ function renderBody(
           w.averageMinutes == null
             ? `Average wait time: no P4 answers (0 of ${w.total})`
             : `Average reported wait time: ${w.averageMinutes} minutes (based on ${w.answered} of ${w.total})`,
-        node: (
+        node: w.averageMinutes == null ? (
+          <p className="gf-chart-empty">No wait times reported yet.</p>
+        ) : (
           <div className="ext-stat">
-            <div className="ext-stat__value">
-              {w.averageMinutes == null ? '—' : `${w.averageMinutes} min`}
-            </div>
+            <div className="ext-stat__value">{w.averageMinutes} min</div>
             <p className="ext-stat__label">Average reported wait time (estimated from ranges)</p>
             <p className="ext-stat__note">
               Based on {w.answered} of {w.total} respondents who answered P4 (optional).

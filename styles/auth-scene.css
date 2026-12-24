@@ -219,7 +219,7 @@ body:has(.admin-shell) .auth-page__brand .recares-wordmark {
   align-self: end;
 }
 
-/* The name keeps the logo's own orange; only the admin's controls have no orange. */
+/* The name keeps the logo's own orange; it is artwork, not the CTA color. */
 .auth-page .recares-wordmark__ar {
   color: #e8730f;
 }
@@ -228,6 +228,15 @@ body:has(.admin-shell) .auth-page__eyebrow {
   align-self: start;
   margin: 8px 0 0;
   color: var(--adm-ink);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body:has(.admin-shell) .auth-card .auth-card__split {
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* Phones: the sun or moon gets its own strip above the logo. */

@@ -360,29 +360,93 @@
   {
     "key": "FEAT",
     "title": "Feature interest",
-    "subtitle": "How much each possible online HOA service would matter to you, and what you would want first.",
+    "subtitle": "How likely you are to use each possible online HOA service, and what you would want first.",
     "sections": [
       {
-        "title": "How important is each feature?",
+        "title": "Visitor and worker pre-registration",
         "codes": [
-          "FN1",
-          "FN2",
-          "FN3",
-          "FN4",
-          "FN17",
-          "FN6",
-          "FN8",
-          "FN9",
-          "FN10",
+          "F1"
+        ]
+      },
+      {
+        "title": "Owner and tenant forms",
+        "codes": [
+          "F3_t",
+          "F3"
+        ]
+      },
+      {
+        "title": "Registration and automatic check",
+        "codes": [
+          "F4",
+          "FN10"
+        ]
+      },
+      {
+        "title": "Requests and complaints",
+        "codes": [
+          "F5",
+          "F21",
+          "F23"
+        ]
+      },
+      {
+        "title": "Permits, clearances, and worker IDs",
+        "codes": [
+          "F14",
+          "F17",
+          "F18"
+        ]
+      },
+      {
+        "title": "Amenity reservations",
+        "codes": [
+          "F15",
+          "F16",
+          "F27"
+        ]
+      },
+      {
+        "title": "Street closures",
+        "codes": [
+          "F2",
+          "F19",
+          "F29"
+        ]
+      },
+      {
+        "title": "Announcements and calendar",
+        "codes": [
+          "F12",
+          "F24",
+          "F13",
+          "F28",
+          "F25",
+          "F31",
+          "F26",
+          "F30"
+        ]
+      },
+      {
+        "title": "Other features",
+        "codes": [
+          "F20",
           "FN11",
-          "FN12",
-          "FN13"
+          "F22",
+          "F6",
+          "FN13",
+          "FN17"
+        ]
+      },
+      {
+        "title": "Overall fit",
+        "codes": [
+          "F7"
         ]
       },
       {
         "title": "Your priorities",
         "codes": [
-          "F7",
           "F8",
           "F9",
           "FN14",

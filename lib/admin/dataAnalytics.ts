@@ -121,24 +121,41 @@ export interface ScaleRow {
   notApplicable: number;
 }
 
+// v2/v3 and the current wording ask likelihood (F codes); the v4 importance cards (FN1 to FN12) are still read,
+// so earlier responses keep counting. Both are on 1 to 5.
 export const FEATURE_ITEMS: ScaleDef[] = [
-  // v2/v3 asked likelihood (F1 to F6); v4 asks importance (FN1 to FN13). Both are read on 1 to 5.
   { code: 'F1', label: 'Visitor and worker pre-registration', alt: ['FN1'] },
-  { code: 'F2', label: 'Street and event closure permits', alt: ['FN7'] },
   { code: 'F3', label: 'Tenant registration forms (homeowners)', alt: ['FN2'] },
+  { code: 'F3_t', label: 'Tenant and lessee forms (tenants)' },
   { code: 'F4', label: 'Online registration with ID', alt: ['FN3'] },
-  { code: 'F5', label: 'Request and form status tracking', alt: ['FN4'] },
+  { code: 'FN10', label: 'Automatic check of forms and ID photos' },
+  { code: 'F5', label: 'Request and status tracking', alt: ['FN4'] },
+  { code: 'F21', label: 'Text or email updates on requests' },
+  { code: 'F23', label: 'Filing and following a complaint' },
+  { code: 'F14', label: 'Clearance, renovation permit, vehicle sticker' },
+  { code: 'F17', label: 'Construction permit documents' },
+  { code: 'F18', label: 'Worker IDs and work permits', alt: ['FN5'] },
+  { code: 'F15', label: 'Amenity reservations', alt: ['FN6'] },
+  { code: 'F16', label: 'Booking confirmation slip' },
+  { code: 'F27', label: 'Amenity availability' },
+  { code: 'F2', label: 'Street closure permit request', alt: ['FN7'] },
+  { code: 'F19', label: 'Street closure notices' },
+  { code: 'F29', label: 'Detour map' },
+  { code: 'F12', label: 'HOA announcements', alt: ['FN8'] },
+  { code: 'F24', label: 'Announcements board by topic' },
+  { code: 'F13', label: 'Phone reminders' },
+  { code: 'F28', label: 'Choosing notice topics and channels' },
+  { code: 'F25', label: 'Community calendar' },
+  { code: 'F31', label: 'Adding events to phone calendar' },
+  { code: 'F26', label: 'Replying to assembly notices' },
+  { code: 'F30', label: 'Searching HOA documents' },
+  { code: 'F20', label: 'Copy of submitted forms', alt: ['FN9'] },
+  { code: 'FN11', label: 'Representative access' },
+  { code: 'F22', label: 'Booking an office visit', alt: ['FN12'] },
   // FN13 was "easier to see and use" in v2 and became "read aloud" in v4.
-  { code: 'F6', label: 'Accessible version of the website', legacyAlt: ['FN13'] },
+  { code: 'F6', label: 'Larger text, contrast, screen reader', legacyAlt: ['FN13'] },
   { code: 'FN13', label: 'Forms and notices read aloud', from: 4 },
   { code: 'FN17', label: 'Usual approval waiting time' },
-  { code: 'FN5', label: 'Construction permits and worker IDs' },
-  { code: 'FN6', label: 'Amenity reservations and availability calendar' },
-  { code: 'FN8', label: 'Announcement board and community calendar' },
-  { code: 'FN9', label: 'Printable copies of forms' },
-  { code: 'FN10', label: 'Computer check of forms and ID photos' },
-  { code: 'FN11', label: 'Letting a representative use the website' },
-  { code: 'FN12', label: 'Booking a time online for office steps' },
 ];
 
 export const ACCESS_ITEMS: ScaleDef[] = [

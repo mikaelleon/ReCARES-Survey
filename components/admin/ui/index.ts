@@ -10,6 +10,6 @@ export { IconButton } from './IconButton';
 export { Switch } from './Switch';
 export { SegmentedControl, type SegmentOption } from './SegmentedControl';
 export { Slider } from './Slider';
-export { EmptyLayout, Ghost, GhostCard } from './EmptyLayout';
+export { EmptyState } from './EmptyState';
 export { DelayedLoading, ConnectionNotice, PageSkeleton } from './DelayedLoading';
 export { useDelayedLoading, useOnline, type LoadPhase } from '@/lib/ui/useDelayedLoading';

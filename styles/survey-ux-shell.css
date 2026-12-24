@@ -24,11 +24,11 @@
   --sx-accent-hover: color-mix(in srgb, var(--dark-emerald) 82%, var(--black));
   --sx-accent-tint: color-mix(in srgb, var(--dark-emerald) 11%, var(--sx-card));
   --sx-on-accent: var(--white);
-  --sx-primary: #FF9B51;
-  --sx-primary-hover: color-mix(in oklch, var(--sx-primary) 92%, var(--white));
+  --sx-primary: var(--pal-primary);
+  --sx-primary-hover: var(--pal-primary-hover);
   --sx-primary-line: transparent; /* a filled button carries no outline; mono mode keeps a hard one below */
-  /* dark shade of the orange fill's own hue, not black */
-  --sx-on-primary: color-mix(in srgb, var(--harvest-orange) 14%, var(--black));
+  /* dark shade of the yellow fill's own hue, not black */
+  --sx-on-primary: var(--pal-on-primary);
   --sx-selected-bg: color-mix(in srgb, var(--dark-emerald) 14%, var(--sx-card));
   --sx-selected-text: var(--sx-text);
   --sx-selected-line: var(--dark-emerald);
@@ -75,9 +75,9 @@
   --sx-accent-hover: color-mix(in srgb, var(--text-headline) 80%, var(--white));
   --sx-accent-tint: color-mix(in srgb, var(--text-headline) 12%, var(--sx-card));
   --sx-on-accent: var(--black);
-  /* the original harvest orange, same as light mode */
-  --sx-primary: #FF9B51;
-  --sx-primary-hover: color-mix(in oklch, var(--sx-primary) 92%, var(--white));
+  /* shared yellow, toned down by the palette in dark */
+  --sx-primary: var(--pal-primary);
+  --sx-primary-hover: var(--pal-primary-hover);
   --sx-primary-line: transparent;
   --sx-selected-bg: color-mix(in srgb, var(--text-headline) 16%, var(--sx-card));
   --sx-selected-line: var(--text-headline);
@@ -1288,3 +1288,10 @@ html .sx-flow .ty-sheet .notice__paper {
 @media (min-width: 1280px) {
   .sx-flow { --sx-col: min(920px, calc(100vw - 528px)); }
 }
+
+/* globals.css paints links orange on body: in the survey they take the survey's accent, and link buttons keep their label color. */
+.sx-flow a:where(:not(.sx-btn, .sf-btn)),
+.sx-flow a:where(:not(.sx-btn, .sf-btn)):hover { color: var(--sx-accent); }
+.sx-flow a.sf-btn--primary:hover { color: var(--sx-on-primary); }
+.sx-flow a.sx-btn--secondary:hover { color: var(--sx-text); }
+.sx-flow .ty-list li::before { background: var(--sx-primary); }

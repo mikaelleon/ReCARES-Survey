@@ -9,14 +9,14 @@ import { useDrawerFocus } from '@/components/admin/useDrawerFocus';
 import { FindingNoteDetail } from '@/components/admin/notes/FindingNoteDetail';
 import { FindingNoteForm } from '@/components/admin/notes/FindingNoteForm';
 import { FindingNotesList } from '@/components/admin/notes/FindingNotesList';
-import { X } from 'lucide-react';
+import { NotebookPen, SearchX, WifiOff, X } from 'lucide-react';
 import { subscribeFeedback } from '@/lib/firebase/adviserFeedback';
 import {
   FINDING_SORT_OPTIONS,
   FindingNotesToolbar,
   type FindingSortOption,
 } from '@/components/admin/notes/FindingNotesToolbar';
-import { Button, DelayedLoading, IconButton } from '@/components/admin/ui';
+import { Button, DelayedLoading, EmptyState, IconButton } from '@/components/admin/ui';
 import { CardGridSkeleton } from '@/components/admin/notes/CardGridSkeleton';
 import { canWriteFindingNotes } from '@/lib/admin/access';
 import { RESPONSE_QUESTION_OPTIONS } from '@/lib/admin/questionIndex';
@@ -246,7 +246,6 @@ function FindingNotesContent() {
   const handleCreate = async (input: FindingNoteInput) => {
     if (!user) return;
     setFormBusy(true);
-    setError(null);
     setNote(null);
     try {
       await createNote(input, { uid: user.uid, name: user.name || user.email });
@@ -262,7 +261,6 @@ function FindingNotesContent() {
   const handleUpdate = async (input: FindingNoteInput) => {
     if (!user || !editTarget) return;
     setFormBusy(true);
-    setError(null);
     setNote(null);
     try {
       await updateNote(editTarget.id, input, editTarget, user.uid, isSuperadmin);
@@ -279,7 +277,6 @@ function FindingNotesContent() {
     if (!user || !deleteTarget) return;
     setDeleteBusy(true);
     setDeleteError(null);
-    setError(null);
     setNote(null);
     try {
       await deleteNote(deleteTarget.id, deleteTarget, user.uid, isSuperadmin);
@@ -303,12 +300,10 @@ function FindingNotesContent() {
         <div className="dash-page__header">
           <PageHeading id="finding-notes-title" title="Findings log" sub={"Analysis notes linked to Responses questions. Advisers can read; only authors (and superadmins) can edit."} />
         </div>
-        <div className="dash-empty" role="status">
-          <p className="dash-empty__title">Findings log not enabled</p>
-          <p className="dash-empty__secondary">
-            Ask a superadmin to turn on the Findings log permission for your account.
-          </p>
-        </div>
+        <EmptyState
+          title="Findings log not enabled"
+          reason="Ask a superadmin to turn on the Findings log permission for your account."
+        />
       </section>
     );
   }
@@ -346,8 +341,8 @@ function FindingNotesContent() {
     <section className="dash-page finding-notes-page" aria-labelledby="finding-notes-title">
       <div className="dash-page__header">
         <PageHeading id="finding-notes-title" title="Findings log" sub={"Analysis notes linked to Responses questions. Advisers can read; only authors (and superadmins) can edit."} />
-        <div className="dash-page__tools">
-          {canCreate ? (
+        <div className="dash-page__tools adm-actions adm-actions--end">
+          {canCreate && !emptyDataset ? (
             <Button size="sm" onClick={startCreate}>
               New note
             </Button>
@@ -359,6 +354,7 @@ function FindingNotesContent() {
         </div>
       </div>
 
+      {emptyDataset || (error && !haveData) ? null : (
       <FindingNotesToolbar
         search={search}
         onSearchChange={setSearch}
@@ -375,15 +371,22 @@ function FindingNotesContent() {
         onMineOnlyChange={setMineOnly}
         resultCount={haveData ? shown.length : undefined}
       />
+      )}
 
-      {error ? (
-        <div className="dash-empty finding-notes-empty" role="alert">
-          <p className="dash-empty__title">Could not load finding notes</p>
-          <p className="dash-empty__secondary">{error}</p>
+      {error && !haveData ? (
+        <EmptyState
+          icon={<WifiOff size={24} />}
+          title="Could not load finding notes"
+          reason={error}
+          action={<Button onClick={() => setReloadKey((k) => k + 1)}>Try again</Button>}
+        />
+      ) : error ? (
+        <p className="na-error" role="alert">
+          {error}{' '}
           <Button variant="secondary" size="sm" onClick={() => setReloadKey((k) => k + 1)}>
             Try again
           </Button>
-        </div>
+        </p>
       ) : null}
       {note ? (
         <p role="status" className="admin-kanban-note">
@@ -395,42 +398,60 @@ function FindingNotesContent() {
         loading={!haveData && !error}
         label="Loading finding notes"
         onRetry={() => setReloadKey((k) => k + 1)}
-        skeleton={<CardGridSkeleton />}
+        skeleton={
+          <>
+            <CountLedger ariaLabel="Findings summary" label="Notes" total={0} totalNote="" rows={[]} loading />
+            <CardGridSkeleton />
+          </>
+        }
       >
         {haveData ? (
           <>
-            <CountLedger
-              ariaLabel="Findings summary"
-              label="Notes"
-              total={kpis.total}
-              totalNote="Across the team log"
-              empty={emptyDataset}
-              rows={summary}
-            />
-            {shown.length === 0 ? (
-              <div className="dash-empty finding-notes-empty" role="status">
-                <p className="dash-empty__title">
-                  {rows.length === 0 ? 'No finding notes yet' : 'No notes match'}
-                </p>
-                <p className="dash-empty__secondary">
-                  {rows.length === 0
-                    ? canCreate
-                      ? 'Create a note to capture barriers, themes, anomalies, or recommendations.'
-                      : 'When proponents add analysis notes, they will appear here.'
-                    : search.trim()
-                      ? `Nothing matches “${search.trim()}” with these filters.`
-                      : 'Nothing matches these filters.'}
-                </p>
-                {hasFilters && rows.length > 0 ? (
-                  <Button variant="secondary" size="sm" onClick={resetFilters}>
-                    Reset filters
-                  </Button>
-                ) : canCreate && rows.length === 0 ? (
-                  <Button variant="secondary" size="sm" onClick={startCreate}>
-                    Write the first note
-                  </Button>
-                ) : null}
-              </div>
+            {emptyDataset ? (
+              <EmptyState
+                icon={<NotebookPen size={24} />}
+                title="No finding notes yet"
+                reason={
+                  canCreate
+                    ? 'Notes capture the barriers, themes, anomalies and recommendations you find.'
+                    : 'Analysis notes from the proponents appear here.'
+                }
+                action={
+                  canCreate ? (
+                    <Button onClick={startCreate}>Write the first note</Button>
+                  ) : (
+                    <Button variant="secondary" href="/admin/responses/">
+                      View responses
+                    </Button>
+                  )
+                }
+              />
+            ) : (
+              <CountLedger
+                ariaLabel="Findings summary"
+                label="Notes"
+                total={kpis.total}
+                totalNote="Across the team log"
+                rows={summary}
+              />
+            )}
+            {emptyDataset ? null : shown.length === 0 ? (
+              <EmptyState
+                icon={<SearchX size={24} />}
+                title="No notes match"
+                reason={
+                  search.trim()
+                    ? `Nothing matches “${search.trim()}” with these filters.`
+                    : 'Nothing matches these filters.'
+                }
+                action={
+                  hasFilters ? (
+                    <Button variant="secondary" onClick={resetFilters}>
+                      Clear filters
+                    </Button>
+                  ) : undefined
+                }
+              />
             ) : (
               <FindingNotesList
                 rows={shown}
@@ -519,6 +540,7 @@ function FindingNotesContent() {
         open={Boolean(deleteTarget)}
         title={`Delete “${deleteTarget?.title || 'this note'}”?`}
         body="Permanently removes this finding note from Firestore. This cannot be undone."
+        confirmLabel="Delete note"
         busy={deleteBusy}
         error={deleteError}
         onCancel={() => {

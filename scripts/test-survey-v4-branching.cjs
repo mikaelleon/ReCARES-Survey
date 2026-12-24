@@ -43,18 +43,18 @@ const stats = (a) => {
 
 // ---- Path counts (from the dev preview) ----
 const paths = [
-  ['nothing answered', [], 139, 16],
-  ['A1=1 i_do walk_in', [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in']], 146, 17],
-  ['A1=1 it_varies walk_in', [['A1', 1], ['A10', 'it_varies'], ['A11', 'walk_in']], 146, 17],
-  ['A1=1 i_do no_transaction_yet', [['A1', 1], ['A10', 'i_do'], ['A11', 'no_transaction_yet']], 99, 14],
-  ['A1=1 household_member', [['A1', 1], ['A10', 'household_member']], 98, 14],
-  ['A1=1 caregiver_or_rep', [['A1', 1], ['A10', 'caregiver_or_rep']], 98, 14],
-  ['A1=1 A13=yes i_do walk_in', [['A1', 1], ['A13', 'yes'], ['A10', 'i_do'], ['A11', 'walk_in']], 152, 17],
-  ['A1=1 i_do walk_in A4=yes', [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in'], ['A4', 'yes']], 155, 17],
-  ['A1=5 i_do walk_in', [['A1', 5], ['A10', 'i_do'], ['A11', 'walk_in']], 159, 18],
-  ['A1=5 owner_or_landlord', [['A1', 5], ['A10', 'owner_or_landlord']], 108, 16],
-  ['A1=4 i_do walk_in', [['A1', 4], ['A10', 'i_do'], ['A11', 'walk_in']], 144, 17],
-  ['A1=4 household_member', [['A1', 4], ['A10', 'household_member']], 96, 14],
+  ['nothing answered', [], 155, 16],
+  ['A1=1 i_do walk_in', [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in']], 164, 17],
+  ['A1=1 it_varies walk_in', [['A1', 1], ['A10', 'it_varies'], ['A11', 'walk_in']], 164, 17],
+  ['A1=1 i_do no_transaction_yet', [['A1', 1], ['A10', 'i_do'], ['A11', 'no_transaction_yet']], 117, 14],
+  ['A1=1 household_member', [['A1', 1], ['A10', 'household_member']], 116, 14],
+  ['A1=1 caregiver_or_rep', [['A1', 1], ['A10', 'caregiver_or_rep']], 116, 14],
+  ['A1=1 A13=yes i_do walk_in', [['A1', 1], ['A13', 'yes'], ['A10', 'i_do'], ['A11', 'walk_in']], 170, 17],
+  ['A1=1 i_do walk_in A4=yes', [['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in'], ['A4', 'yes']], 173, 17],
+  ['A1=5 i_do walk_in', [['A1', 5], ['A10', 'i_do'], ['A11', 'walk_in']], 176, 18],
+  ['A1=5 owner_or_landlord', [['A1', 5], ['A10', 'owner_or_landlord']], 125, 16],
+  ['A1=4 i_do walk_in', [['A1', 4], ['A10', 'i_do'], ['A11', 'walk_in']], 162, 17],
+  ['A1=4 household_member', [['A1', 4], ['A10', 'household_member']], 114, 14],
 ];
 for (const [name, pairs, q, pg] of paths) {
   const s = stats(fill(...pairs));
@@ -65,7 +65,7 @@ for (const [name, pairs, q, pg] of paths) {
   const noA4 = stats(fill(['A1', 1], ['A10', 'i_do'], ['A11', 'walk_in']));
   check('AC3 visible when A4=yes', withA4.codes.has('AC3'));
   check('AC3 hidden without A4', !noA4.codes.has('AC3'));
-  check('removed F6, AC13, AC14 stay out', !['F6', 'AC13', 'AC14'].some((c) => inst.questions.some((q) => q.code === c)));
+  check('removed AC13, AC14 stay out', !['AC13', 'AC14'].some((c) => inst.questions.some((q) => q.code === c)));
 }
 
 // ---- A11 hidden for non-handlers ----
@@ -99,7 +99,9 @@ check('A11 shown for A10=i_do', stats(fill(['A1', 1], ['A10', 'i_do'])).codes.ha
 // ---- Removed codes absent ----
 {
   const trim = JSON.parse(fs.readFileSync(path.join(root, 'dev-preview/layout/trim.json'), 'utf8'));
-  const present = trim.remove.filter((c) => inst.questions.some((q) => q.code === c));
+  // A code can be retired and then written again under trim.add.
+  const rewritten = new Set((trim.add || []).map((a) => a.question.code));
+  const present = trim.remove.filter((c) => !rewritten.has(c) && inst.questions.some((q) => q.code === c));
   check(`all ${trim.remove.length} removed codes absent`, present.length === 0, present.join(', '));
 }
 

@@ -21,6 +21,7 @@
 
   /* Everything on paper reads as ink, whatever the page theme is. */
   --text-body: var(--ink);
+  --dark-emerald: var(--pal-accent);
   --text-headline: var(--dark-emerald);
   --text-section-heading: var(--dark-emerald);
   --text-on-card-neutral: var(--ink);
@@ -28,13 +29,15 @@
   --border-default: color-mix(in srgb, var(--ink) 34%, transparent);
   --border-subtle: var(--ink-hairline);
   --surface-2: color-mix(in srgb, var(--ink) 7%, transparent);
-  --field-bg: #fff;
-  --field-text: var(--black);
-  --field-placeholder: rgba(11, 11, 11, 0.52);
-  --field-border: rgba(11, 11, 11, 0.34);
-  --field-caret: var(--black);
-  --error-red: #b3261e;
-  --status-error: #b3261e;
+  --field-bg: var(--pal-field-bg);
+  --field-text: var(--pal-ink);
+  --field-placeholder: color-mix(in srgb, var(--pal-ink) 62%, var(--pal-field-bg));
+  --field-border: var(--pal-line-strong);
+  --field-caret: var(--pal-ink);
+  --error-red: var(--pal-error);
+  --status-error: var(--pal-error);
+  --border-focus: var(--pal-focus);
+  --shadow-focus-ring: 0 0 0 2px var(--pal-focus);
 
   position: relative;
   isolation: isolate;
@@ -194,6 +197,11 @@
   flex: 1;
 }
 
+/* The third stripe is set to orange inline in Notice.tsx. */
+.notice__rule i:nth-child(3) {
+  background: var(--pal-primary-hover) !important;
+}
+
 .notice__eyebrow {
   margin: 0;
   font-family: var(--font-sans);
@@ -237,7 +245,7 @@
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
-  color: var(--dark-emerald);
+  color: var(--pal-accent);
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
@@ -245,15 +253,21 @@
 
 @media (hover: hover) and (pointer: fine) {
   .notice__link:hover {
-    color: var(--emerald-900);
+    color: var(--pal-accent);
     text-decoration-thickness: 2.5px;
   }
 }
 
 .notice__link:focus-visible {
-  outline: 2px solid var(--black);
+  outline: 2px solid var(--pal-focus);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* Links in running text (the privacy link under the form). */
+.notice__body a,
+.notice__body a:hover {
+  color: var(--pal-accent);
 }
 
 /* Ruled rows: printed lines, not boxes. */
@@ -288,10 +302,10 @@
   border: 0;
   border-radius: 0;
   margin: 0;
-  background-color: var(--accent-selected);
+  background-color: var(--pal-primary);
   background-image: var(--paper-fibre);
   background-blend-mode: multiply;
-  color: var(--black);
+  color: var(--pal-on-primary);
   font-family: var(--font-sans);
   font-size: 17px;
   font-weight: 700;
@@ -329,13 +343,18 @@
 
 @media (hover: hover) and (pointer: fine) {
   .notice__stub:hover:not(:disabled) {
-    background-color: var(--accent-hover);
-    color: var(--black); /* the global a:hover would paint the label the same orange */
+    background-color: var(--pal-primary-hover);
+    color: var(--pal-on-primary); /* the global a:hover would paint the label orange */
   }
 
   .notice__stub:hover:not(:disabled) svg {
     transform: translateX(4px);
   }
+}
+
+/* A tap leaves :hover on, so the label keeps its colour outside the hover query too. */
+.notice__stub:not([data-survey='paused'], [data-survey='closed']):hover {
+  color: var(--pal-on-primary);
 }
 
 /* Anticipation: the left end pulls down before it lets go. */
@@ -344,19 +363,26 @@
 }
 
 .notice__stub:focus-visible {
-  outline: 2px solid var(--black);
+  outline: 2px solid var(--pal-on-primary); /* inside the button, so it sits on yellow */
   outline-offset: -7px;
+}
+
+@media (max-width: 699px) {
+  /* On a phone the ring is outside the button, on the page. */
+  .stage .notice__stub:focus-visible {
+    outline-color: var(--pal-focus);
+  }
 }
 
 .notice__stub:disabled {
   cursor: progress;
-  background-color: color-mix(in srgb, var(--accent-selected) 62%, var(--paper));
+  background-color: var(--pal-primary-hover);
 }
 
 /* Survey paused or closed: the stub stays, but is plainly not a go button. */
 .notice__stub[data-survey='paused'],
 .notice__stub[data-survey='closed'] {
-  background-color: color-mix(in srgb, var(--paper) 80%, var(--black));
+  background-color: var(--pal-card-2);
   color: var(--ink);
 }
 
@@ -364,7 +390,7 @@
   .notice__stub[data-survey='paused']:hover,
   .notice__stub[data-survey='closed']:hover {
     color: var(--ink);
-    background-color: color-mix(in srgb, var(--paper) 74%, var(--black));
+    background-color: color-mix(in srgb, var(--ink) 10%, var(--paper));
   }
 }
 
@@ -465,11 +491,11 @@
    ========================================================================== */
 [data-theme='dark'] .stage,
 [data-theme='dark'] .notice {
-  --paper: #15231b;
-  --ink: #e9f0ea;
+  --paper: var(--pal-card);
+  --ink: var(--pal-ink);
   --ink-soft: color-mix(in srgb, var(--ink) 72%, var(--paper));
   --ink-hairline: color-mix(in srgb, var(--ink) 16%, transparent);
-  --dark-emerald: oklch(0.85 0.072 160); /* the brand green, lifted to read on a dark board, softened */
+  --dark-emerald: var(--pal-accent);
 }
 
 [data-theme='dark'] .notice {
@@ -481,13 +507,6 @@
   --border-default: color-mix(in srgb, var(--ink) 34%, transparent);
   --border-subtle: var(--ink-hairline);
   --surface-2: color-mix(in srgb, var(--ink) 9%, transparent);
-  --field-bg: #21352a;
-  --field-text: #f2f5f3;
-  --field-placeholder: rgba(242, 245, 243, 0.6);
-  --field-border: rgba(255, 255, 255, 0.34);
-  --field-caret: #f2f5f3;
-  --error-red: #ff9a90;
-  --status-error: #ff9a90;
 }
 
 /* Light on the board comes from the same upper left, only fainter. */
@@ -507,16 +526,67 @@
   background: linear-gradient(90deg, #2c312e, #4a514d 52%, #2c312e);
 }
 
-[data-theme='dark'] .notice__link:hover {
-  color: #c4f3da;
+/* The palette's focus color on the board, over the black rings set in stage.css. */
+.notice .notice__quiet:focus-visible,
+.notice .faq__q:focus-visible,
+.notice .faq__back:focus-visible {
+  outline-color: var(--pal-focus);
 }
 
-/* Black focus rings vanish on a dark board. */
-[data-theme='dark'] .notice__link:focus-visible,
-[data-theme='dark'] .notice__quiet:focus-visible,
-[data-theme='dark'] .faq__q:focus-visible,
-[data-theme='dark'] .faq__back:focus-visible {
-  outline-color: var(--white);
+/* Thank-you: the four-leaf mark beside the title, and the survey link in a box with its copy button. */
+.ty-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 24px;
+  align-items: start;
 }
-
-/* The stub stays amber with black type in both themes: it is the one accent. */
+.ty-mark .goal__icon {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ty-link__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.ty-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ty-link__box {
+  flex: 1 1 240px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--border-default);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: 400 16px/1.4 var(--font-sans);
+}
+.ty-link__box:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+.ty-link .ty-copy {
+  justify-content: center;
+  flex: 0 0 auto;
+}
+@media (max-width: 560px) {
+  .ty-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ty-mark {
+    order: -1;
+    width: 112px;
+  }
+  .ty-link__box,
+  .ty-link .ty-copy {
+    flex: 1 0 100%;
+  }
+}

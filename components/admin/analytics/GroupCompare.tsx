@@ -54,7 +54,7 @@ export function GroupCompare({
                     style={{ width: group.mean ? `${(group.mean / 5) * 100}%` : '0%' }}
                   />
                 </span>
-                <span className="an-cmp__val">{group.mean ? group.mean.toFixed(1) : '—'}</span>
+                <span className="an-cmp__val">{group.mean ? group.mean.toFixed(1) : 'n/a'}</span>
               </span>
             ))}
           </li>

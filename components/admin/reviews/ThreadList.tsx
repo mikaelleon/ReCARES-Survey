@@ -35,10 +35,6 @@ export function ThreadList({
   showTarget?: boolean;
   onSelect: (id: string) => void;
 }) {
-  if (roots.length === 0) {
-    return <p className={styles.empty}>No review threads match these filters.</p>;
-  }
-
   return (
     <ul className={styles.threadList}>
       {roots.map((row) => {

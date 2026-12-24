@@ -178,6 +178,7 @@ const HISTORY_COLLECTION = 'surveyConfigHistory';
 export function subscribeSurveyHistory(
   onNext: (entries: SurveyHistoryEntry[]) => void,
   max = 8,
+  onError?: () => void,
 ): () => void {
   const db = getFirestoreDb();
   if (!db) return () => undefined;
@@ -196,7 +197,7 @@ export function subscribeSurveyHistory(
         }),
       );
     },
-    () => onNext([]),
+    () => (onError ? onError() : onNext([])),
   );
 }
 

@@ -15,7 +15,7 @@
 
 /* Rhythm: tight within a group, wide between groups */
 .an-page > .dash-page__header { margin-bottom: 0; }
-.an-page > .an-filters { margin: 16px 0 0; }
+.an-page > .adm-bar--analytics { margin-top: 16px; }
 .an-page > .an-top { margin-top: var(--an-section); }
 .an-page > .an-panel { margin-top: var(--an-gap); }
 .an-page > .na-error { margin-top: 16px; }
@@ -336,7 +336,7 @@
 /* ==========================================================================
    Interpretation: one topic at a time. A list of topics beside one reading pane at a
    comfortable measure; no stacked cards, no two-up grid of dense blocks.
-   Same family as the other tabs: 16px cards, 8px controls, orange only for the selected mark.
+   Same family as the other tabs: 16px cards, 8px controls, yellow only for the selected mark.
    ========================================================================== */
 .an-page .an-interp {
   display: grid;
@@ -520,7 +520,7 @@
   --an-section: 64px;
 }
 
-.an-page > .an-filters { margin-top: 24px; }
+.an-page > .adm-bar--analytics { margin-top: 24px; }
 
 .an-page .an-card {
   gap: 32px;
@@ -896,7 +896,7 @@
 
 .an-page > .an-sections { align-self: flex-start; margin-top: 24px; }
 
-.an-page > .an-error { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.an-page > .dash-page__header .na-error { flex: 1 1 100%; margin: 0; text-align: right; }
 
 .an-page .an-skeleton { display: grid; gap: 24px; margin-top: 48px; }
 
@@ -914,15 +914,7 @@
 .an-page .an-interp__sample { margin-top: 8px; }
 .an-page .an-interp__body { margin-top: 24px; }
 
-.an-page .an-empty {
-  display: grid;
-  justify-items: start;
-  gap: 8px;
-  padding: 48px 0;
-}
-
-.an-page .an-empty h2 { margin: 0; font-size: 20px; line-height: 1.2; }
-.an-page .an-empty p { margin: 0 0 8px; max-width: 60ch; line-height: 1.5; }
+.an-page .an-blank { margin-top: 48px; }
 
 .an-page .an-questions { display: grid; min-width: 0; }
 .an-page .an-questions__bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }

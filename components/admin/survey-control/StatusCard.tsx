@@ -36,6 +36,7 @@ export function StatusCard({
   now,
   pending,
   disabled,
+  secondaryOnly = false,
   onSet,
 }: {
   state: SurveyState;
@@ -44,6 +45,8 @@ export function StatusCard({
   /** The status currently being sent to the server. */
   pending: SurveyWindowStatus | null;
   disabled: boolean;
+  /** Unsaved edits: Save is then the screen's one primary button. */
+  secondaryOnly?: boolean;
   onSet: (status: SurveyWindowStatus) => void;
 }) {
   const { title, detail } = describe(state, config, now);
@@ -57,9 +60,11 @@ export function StatusCard({
         </h2>
         <p className="sc-status__detail">{detail}</p>
       </div>
-      <div className="sc-status__actions" role="group" aria-label="Change survey status">
+      <div className="sc-status__actions adm-actions" role="group" aria-label="Change survey status">
         {state !== 'open' ? (
-          <Button loading={pending === 'open'} disabled={disabled} onClick={() => onSet('open')}>
+          <Button
+            variant={secondaryOnly ? 'secondary' : 'primary'}
+            loading={pending === 'open'} disabled={disabled} onClick={() => onSet('open')}>
             {state === 'scheduled' ? 'Open now' : 'Reopen survey'}
           </Button>
         ) : null}

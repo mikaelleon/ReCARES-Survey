@@ -1,8 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { ArrowDown, ArrowUp } from 'lucide-react';
-import { Button, SearchField, Select } from '@/components/admin/ui';
+import { ArrowUpDown, MapPin, Users, X } from 'lucide-react';
+import { IconButton, SearchField, Select } from '@/components/admin/ui';
 import { PHASE_OPTIONS } from '@/lib/admin/sampleResponses';
 
 export type BranchFilter = 'all' | 'tenant' | 'homeowner';
@@ -20,8 +20,6 @@ export interface ResponsesToolbarProps {
   sortDir: SortDir;
   onSortKeyChange: (value: SortKey) => void;
   onToggleSortDir: () => void;
-  showing: number;
-  total: number;
   onResetFilters: () => void;
   /** Rendered at the right of the bar (the date range). */
   trailing?: ReactNode;
@@ -42,46 +40,42 @@ export function ResponsesToolbar({
   sortDir,
   onSortKeyChange,
   onToggleSortDir,
-  showing,
-  total,
   onResetFilters,
   trailing,
 }: ResponsesToolbarProps) {
-  const SortIcon = sortDir === 'asc' ? ArrowUp : ArrowDown;
-
   const active: string[] = [];
   if (query.trim()) active.push(`“${query.trim()}”`);
   if (phase) active.push(phase);
   if (branch !== 'all') active.push(branch === 'tenant' ? 'Tenant / lessee' : 'Homeowner');
-  const direction =
-    sortKey === 'phase'
-      ? sortDir === 'asc'
-        ? 'Phase 1 first'
-        : 'Phase 6 first'
-      : sortDir === 'asc'
-        ? 'Oldest first'
-        : 'Newest first';
+  // One control for what to sort by and which way: "key:direction".
+  const onSortChange = (next: string) => {
+    const [key, dir] = next.split(':') as [SortKey, SortDir];
+    if (key !== sortKey) onSortKeyChange(key);
+    if (dir !== sortDir) onToggleSortDir();
+  };
 
   return (
-    <div className="inq-toolbar responses-toolbar" role="search">
-      <SearchField
-        value={query}
-        onChange={onQueryChange}
-        placeholder="Search…"
-        ariaLabel="Search responses by ID, phase or resident type"
-      />
-      <div className="inq-toolbar__sort">
+    <div className="adm-bar adm-bar--responses">
+      <div className="inq-toolbar adm-toolbar adm-onerow responses-toolbar" role="search">
+        <SearchField
+          value={query}
+          onChange={onQueryChange}
+          placeholder="Search…"
+          ariaLabel="Search responses by ID, phase or resident type"
+        />
         <Select
           label="Phase"
+          hideLabel
+          icon={MapPin}
           placeholder={null}
           options={[{ value: '', label: 'All phases' }, ...PHASE_OPTIONS]}
           value={phase}
           onChange={(e) => onPhaseChange(e.target.value)}
         />
-      </div>
-      <div className="inq-toolbar__sort">
         <Select
           label="Resident type"
+          hideLabel
+          icon={Users}
           placeholder={null}
           options={[
             { value: 'all', label: 'All residents' },
@@ -91,37 +85,24 @@ export function ResponsesToolbar({
           value={branch}
           onChange={(e) => onBranchChange(e.target.value as BranchFilter)}
         />
-      </div>
-      <div className="inq-toolbar__sort">
         <Select
           label="Sort by"
+          hideLabel
+          icon={ArrowUpDown}
           placeholder={null}
           options={[
-            { value: 'submitted', label: 'Date submitted' },
-            { value: 'phase', label: 'Phase' },
+            { value: 'submitted:desc', label: 'Newest first' },
+            { value: 'submitted:asc', label: 'Oldest first' },
+            { value: 'phase:asc', label: 'Phase 1 first' },
+            { value: 'phase:desc', label: 'Phase 6 first' },
           ]}
-          value={sortKey}
-          onChange={(e) => onSortKeyChange(e.target.value as SortKey)}
+          value={`${sortKey}:${sortDir}`}
+          onChange={(e) => onSortChange(e.target.value)}
         />
-      </div>
-      <Button
-        variant="secondary"
-        onClick={onToggleSortDir}
-        title="Reverse the sort order"
-        icon={<SortIcon size={16} strokeWidth={2} aria-hidden="true" />}
-      >
-        {direction}
-      </Button>
-      {trailing}
-      <div className="inq-toolbar__end">
+        {trailing}
         {active.length > 0 ? (
-          <Button variant="quiet" size="sm" onClick={onResetFilters}>
-            Clear filters
-          </Button>
+          <IconButton label="Clear filters" onClick={onResetFilters} icon={<X size={16} strokeWidth={2} />} />
         ) : null}
-        <p className="inq-toolbar__count" aria-live="polite">
-          Showing {showing} of {total}
-        </p>
       </div>
     </div>
   );

@@ -1,0 +1,19 @@
+/* The four-leaf mark of GoalIcon: the landing page goals and the survey thank-you screen. */
+.goal__icon {
+  --goal-on-from: #ffcb0a;
+  --goal-on-to: #ffe57a;
+  --goal-leaf-from: var(--pal-accent);
+  --goal-leaf-to: color-mix(in srgb, var(--pal-accent) 70%, #0b0b0b);
+  --goal-ink: var(--pal-ink);
+  flex: none;
+  width: 88px;
+  height: 88px;
+}
+
+[data-theme='dark'] .goal__icon {
+  --goal-on-from: #ebcb68;
+  --goal-on-to: #b99c45;
+  --goal-leaf-from: #3c9b6b;
+  --goal-leaf-to: #1f6343;
+  --goal-ink: var(--pal-ink);
+}

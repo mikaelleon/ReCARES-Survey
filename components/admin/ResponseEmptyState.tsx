@@ -1,7 +1,7 @@
 'use client';
 
 import { Inbox, RefreshCw, SearchX, TriangleAlert, CalendarX } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import { Button, EmptyState } from '@/components/admin/ui';
 
 type EmptyKind = 'filtered' | 'empty' | 'error' | 'range';
 
@@ -22,67 +22,49 @@ export function ResponseEmptyState({
 }) {
   if (kind === 'error') {
     return (
-      <div className="admin-empty" role="alert">
-        <TriangleAlert className="admin-empty__icon" size={28} strokeWidth={2} aria-hidden="true" />
-        <p className="admin-empty__title">Could not load responses</p>
-        <p className="admin-empty__body">
-          {detail ?? 'Something went wrong while loading. Check your connection, then try again.'}
-        </p>
-        {onReset ? (
-          <Button
-            variant="secondary"
-            onClick={onReset}
-            icon={<RefreshCw size={16} aria-hidden="true" />}
-          >
-            Try again
-          </Button>
-        ) : null}
-      </div>
+      <EmptyState
+        icon={<TriangleAlert size={28} />}
+        title="Could not load responses"
+        reason={detail ?? 'Something went wrong while loading. Check your connection, then try again.'}
+        action={
+          onReset ? (
+            <Button onClick={onReset} icon={<RefreshCw size={16} aria-hidden="true" />}>
+              Try again
+            </Button>
+          ) : null
+        }
+      />
     );
   }
 
   if (kind === 'empty') {
     return (
-      <div className="admin-empty">
-        <Inbox className="admin-empty__icon" size={28} strokeWidth={2} aria-hidden="true" />
-        <p className="admin-empty__title">No responses yet</p>
-        <p className="admin-empty__body">
-          When residents submit the survey, aggregates and responses will appear here.
-        </p>
-        <Button variant="secondary" href="/admin/dashboard/">
-          Go to dashboard
-        </Button>
-      </div>
+      <EmptyState
+        icon={<Inbox size={28} />}
+        title="No responses yet"
+        reason="When residents submit the survey, their answers and totals appear here."
+        action={<Button href="/admin/dashboard/">Go to dashboard</Button>}
+      />
     );
   }
 
   if (kind === 'range') {
     return (
-      <div className="admin-empty">
-        <CalendarX className="admin-empty__icon" size={28} strokeWidth={2} aria-hidden="true" />
-        <p className="admin-empty__title">No responses in this date range</p>
-        <p className="admin-empty__body">Responses exist, but none were submitted in the selected range.</p>
-        {onReset ? (
-          <Button variant="secondary" onClick={onReset}>
-            Show all time
-          </Button>
-        ) : null}
-      </div>
+      <EmptyState
+        icon={<CalendarX size={28} />}
+        title="No responses in this date range"
+        reason="Responses exist, but none were submitted in the selected range."
+        action={onReset ? <Button onClick={onReset}>Show all time</Button> : null}
+      />
     );
   }
 
   return (
-    <div className="admin-empty">
-      <SearchX className="admin-empty__icon" size={28} strokeWidth={2} aria-hidden="true" />
-      <p className="admin-empty__title">No responses match</p>
-      <p className="admin-empty__body">
-        {detail ? `Nothing matches ${detail}.` : 'Try a different search or clear the filters.'}
-      </p>
-      {onReset ? (
-        <Button variant="secondary" onClick={onReset}>
-          Clear filters
-        </Button>
-      ) : null}
-    </div>
+    <EmptyState
+      icon={<SearchX size={28} />}
+      title="No responses match"
+      reason={detail ? `Nothing matches ${detail}.` : 'Try a different search or clear the filters.'}
+      action={onReset ? <Button onClick={onReset}>Clear filters</Button> : null}
+    />
   );
 }

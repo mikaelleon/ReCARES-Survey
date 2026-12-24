@@ -5,6 +5,16 @@
   text-align: left;
   font-size: 16px;
   line-height: 1.5;
+  color: var(--pal-ink);
+  --border-focus: var(--pal-focus);
+  --shadow-focus-ring: 0 0 0 2px var(--pal-focus);
+}
+
+.privacy-page h1,
+.privacy-page h2,
+.privacy-page a,
+.privacy-page a:hover {
+  color: var(--pal-accent);
 }
 
 .privacy-page h1 {
@@ -25,4 +35,10 @@
 
 .privacy-page a {
   text-decoration: underline;
+}
+
+/* globals.css makes links and hovers orange. */
+body:has(.privacy-page) {
+  --accent-primary: var(--pal-accent);
+  --accent-hover: var(--pal-accent);
 }

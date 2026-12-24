@@ -1,0 +1,40 @@
+/* The survey screens' colors (.sx-flow in survey-ux-shell.css), shared with the landing
+   page and the admin. Change a value there, change it here. Loaded before every other sheet
+   that uses it (app/layout.tsx). */
+
+:root {
+  --pal-bg: #e5ebe8;
+  --pal-card: #ffffff;
+  --pal-card-2: color-mix(in srgb, var(--pal-ink) 6%, var(--pal-card));
+  --pal-ink: #0b0b0b;
+  --pal-ink-soft: rgba(0, 0, 0, 0.7);
+  --pal-line: color-mix(in srgb, var(--pal-ink) 14%, transparent);
+  --pal-line-strong: color-mix(in srgb, var(--pal-ink) 58%, var(--pal-card));
+  --pal-accent: #13693f; /* headings, links, selected state, progress */
+  --pal-on-accent: #e5ebe8;
+  --pal-tint: color-mix(in srgb, #13693f 11%, transparent);
+  --pal-primary: #ffcb0a; /* the main action: the landing page's yellow */
+  --pal-primary-hover: #e9b800;
+  --pal-on-primary: #2c2203;
+  --pal-amber: #feca09;
+  --pal-on-amber: #0b0b0b;
+  --pal-error: #9c1d17;
+  --pal-focus: #0b0b0b;
+  --pal-field-bg: #ffffff;
+}
+
+[data-theme='dark'] {
+  --pal-bg: #0b0b0b;
+  --pal-card: #030504; /* darker than the page, as on the survey */
+  --pal-ink: #e5ebe8;
+  --pal-ink-soft: rgba(255, 255, 255, 0.7);
+  --pal-line-strong: color-mix(in srgb, var(--pal-ink) 40%, var(--pal-card));
+  --pal-accent: #8ee4b5;
+  --pal-on-accent: #0b0b0b;
+  --pal-tint: color-mix(in srgb, #8ee4b5 12%, transparent);
+  --pal-error: #ffb7ab;
+  --pal-focus: #feca09;
+  --pal-field-bg: #1a1a18;
+  --pal-primary: #ebcb68; /* calmer yellow on near-black */
+  --pal-primary-hover: #d9b850;
+}

@@ -17,13 +17,32 @@
   }
 }
 
+/* ── Filter bar: labelled fields and buttons share one 44px height and one bottom edge ── */
+.admin-app.admin-app .resp-page .responses-toolbar :is(.field, .date-range) {
+  margin: 0;
+}
+
+.admin-app.admin-app .resp-page .resp-sort {
+  align-items: flex-end;
+}
+
+.admin-app.admin-app .resp-page .inq-toolbar__end {
+  min-height: 44px;
+}
+
+@media (pointer: fine) {
+  .admin-app.admin-app .resp-page .responses-toolbar .date-range .adm-seg__btn {
+    min-height: 36px;
+  }
+}
+
 /* ── View switcher row ── */
 .admin-app.admin-app .resp-page .gf-panel__bar {
   border-bottom: 0;
 }
 
 /* ── Cards: every chart, answer group, table and empty state ── */
-.admin-app.admin-app .resp-page :is(.gf-card, .gf-individual__card, .gf-list .members-table-wrap, .gf-answers__group, .gf-tabpanel .admin-empty, .gf-summary__empty-widgets, .members-bulk, div.admin-panel:not(.gf-panel)) {
+.admin-app.admin-app .resp-page :is(.gf-card, .gf-individual__card, .gf-list .members-table-wrap, .gf-answers__group, .members-bulk, div.admin-panel:not(.gf-panel)) {
   border: 1px solid var(--adm-line);
   border-radius: 16px;
   background: var(--adm-card);
@@ -42,10 +61,6 @@
 .admin-app.admin-app .resp-page .gf-individual__card .gf-answers__group {
   border-radius: 12px;
   box-shadow: none;
-}
-
-.admin-app.admin-app .resp-page .gf-summary__empty-widgets {
-  padding: 24px;
 }
 
 .admin-app.admin-app .resp-page .gf-answers__note {
@@ -102,7 +117,7 @@
   line-height: 1.25;
 }
 
-.admin-app.admin-app .resp-page :is(.gf-card__title, .gf-individual__sub, .gf-summary__empty-widgets h3) {
+.admin-app.admin-app .resp-page :is(.gf-card__title, .gf-individual__sub) {
   line-height: 1.3;
 }
 
@@ -210,9 +225,8 @@ body:has(.resp-page) .widget-pick__tag {
 /* ── Phones ── */
 
 @media (max-width: 640px) {
-  .admin-app.admin-app .resp-page .responses-toolbar .inq-toolbar__sort {
-    flex: 1 1 calc(50% - 12px);
-    min-width: 0;
+  .admin-app.admin-app .resp-page .resp-sort {
+    flex: 1 1 100%;
   }
 
   /* The list stacks each response instead of scrolling sideways. */
@@ -299,4 +313,25 @@ body:has(.resp-page) .widget-pick__tag {
 
 .admin-app.admin-app .resp-page .gf-hbar__row:is(.is-muted, .is-zero) :is(.gf-hbar__label, .gf-hbar__value) {
   font-weight: 400;
+}
+
+/* The dashboard shell's own light and dark values, mapped to the shared palette. */
+body:has(.admin-shell) .admin-app :is(.resp-page, .iv-page) {
+  --dash-ink: var(--adm-ink);
+  --dash-ink-soft: var(--adm-ink-soft);
+  --dash-muted: var(--adm-ink-soft);
+  --dash-card-bg: var(--adm-card);
+  --dash-card-border: var(--adm-line);
+  --dash-card-shadow: var(--adm-shadow);
+  --dash-card-shadow-hover: var(--adm-shadow);
+  --dash-track: var(--adm-tint);
+  --dash-fill: var(--adm-emerald);
+  --dash-accent: var(--adm-emerald);
+  --dash-accent-soft: var(--adm-card-2);
+  --dash-icon-bg: var(--adm-tint);
+}
+
+/* Chart cards follow the content width (the sidebar is resizable): as many as fit at 240px or wider. */
+body:has(.admin-shell) .admin-app .resp-page .gf-bento__pies.gf-bento__pies {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 }

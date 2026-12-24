@@ -56,12 +56,10 @@ function Row({
 export function DashboardLedger({
   kpis,
   records,
-  empty = false,
   periodTrend = null,
 }: {
   kpis: DashboardKpis;
   records: SampleRecord[];
-  empty?: boolean;
   periodTrend?: string | null;
 }) {
   const { digital, service, wait, interview } = useMemo(
@@ -73,7 +71,7 @@ export function DashboardLedger({
     }),
     [records],
   );
-  const dash = <span className="ledger__none">—</span>;
+  const none = <span className="ledger__none">No answers</span>;
   const counted = Math.min(kpis.total, RESPONDENT_TARGET);
   const progress = Math.round((counted / RESPONDENT_TARGET) * 100);
 
@@ -82,7 +80,7 @@ export function DashboardLedger({
       <div className="ledger__count">
         <p className="ledger__eyebrow">Respondents</p>
         <p className="ledger__figure">
-          {empty ? dash : kpis.total}
+          {kpis.total}
           <span> of {RESPONDENT_TARGET}</span>
         </p>
         <div
@@ -91,16 +89,12 @@ export function DashboardLedger({
           aria-label={`Respondents toward target of ${RESPONDENT_TARGET}`}
           aria-valuemin={0}
           aria-valuemax={RESPONDENT_TARGET}
-          aria-valuenow={empty ? 0 : counted}
+          aria-valuenow={counted}
         >
-          <div className="ledger__track-fill" style={{ transform: `scaleX(${empty ? 0 : progress / 100})` }} />
+          <div className="ledger__track-fill" style={{ transform: `scaleX(${progress / 100})` }} />
         </div>
         <p className="ledger__trend">
-          {empty
-            ? 'None in this date range'
-            : periodTrend
-              ? periodTrend.replace('from prior period', 'vs prior period')
-              : `${progress}% of target`}
+          {periodTrend ? periodTrend.replace('from prior period', 'vs prior period') : `${progress}% of target`}
         </p>
       </div>
 
@@ -111,8 +105,8 @@ export function DashboardLedger({
             content:
               'Grouped total: A1 options 1–4 (living-in, OFW, absentee, and family/household member of a homeowner).',
           }}
-          value={empty ? dash : kpis.homeownerCount}
-          note={empty ? undefined : `${kpis.homeownerPct}%`}
+          value={kpis.homeownerCount}
+          note={`${kpis.homeownerPct}%`}
         />
         <Row
           label="Tenants"
@@ -120,37 +114,37 @@ export function DashboardLedger({
             content:
               'Grouped total: A1 options 5–6 (tenant/lessee and family/household member of a tenant).',
           }}
-          value={empty ? dash : kpis.tenantCount}
-          note={empty ? undefined : `${kpis.tenantPct}%`}
+          value={kpis.tenantCount}
+          note={`${kpis.tenantPct}%`}
         />
         <Row
           label="Accessibility screening"
           hint={{ content: FIELD_CODE_HELP.a4 }}
-          value={empty ? dash : kpis.pwdRelatedCount}
-          note={empty ? undefined : `${kpis.pwdRelatedPct}%`}
+          value={kpis.pwdRelatedCount}
+          note={`${kpis.pwdRelatedPct}%`}
         />
         <Row
           label="Interview opt-ins"
           href="/admin/interviews/"
           hint={{ content: FIELD_CODE_HELP.iv1 }}
-          value={empty ? dash : interview.yes}
+          value={interview.yes}
         />
         <Row
           label="Digital feasibility"
           href="/admin/responses/?focus=digital-feasibility"
           note="smartphone + internet"
-          value={empty ? dash : `${digital.pct}%`}
+          value={`${digital.pct}%`}
         />
         <Row
           label="Service quality"
           href="/admin/responses/?focus=service-quality"
           hint={{
             content:
-              empty || service.n === 0
+              service.n === 0
                 ? FIELD_CODE_HELP.s1s3
                 : `${FIELD_CODE_HELP.s1s3} Current average ${service.average}/5 from ${service.respondentN} respondent${service.respondentN === 1 ? '' : 's'}.`,
           }}
-          value={empty || service.n === 0 ? dash : `${service.pctOfScale}%`}
+          value={service.n === 0 ? none : `${service.pctOfScale}%`}
           note="office access, response time"
         />
         <Row
@@ -162,7 +156,7 @@ export function DashboardLedger({
                 ? `${FIELD_CODE_HELP.p4} Based on ${wait.answered} answer${wait.answered === 1 ? '' : 's'} in this range.`
                 : FIELD_CODE_HELP.p4,
           }}
-          value={empty || wait.averageMinutes == null ? dash : `${wait.averageMinutes} min`}
+          value={wait.averageMinutes == null ? none : `${wait.averageMinutes} min`}
         />
       </dl>
     </section>

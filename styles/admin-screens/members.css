@@ -2,7 +2,7 @@
    Controls are styled by ../admin-controls.css. */
 
 /* ── Roster: one card, the same as every other admin panel ── */
-.admin-app.admin-app .members-page :is(.mem-list, .mem-state) {
+.admin-app.admin-app .members-page .mem-list {
   box-sizing: border-box;
   background: var(--adm-card);
   border: 1px solid var(--adm-line);
@@ -14,10 +14,6 @@
   padding: 4px 20px;
 }
 
-.admin-app.admin-app .members-page .mem-state {
-  padding: 24px;
-}
-
 .admin-app .members-page .mem-row:last-child {
   border-bottom: 0;
 }
@@ -26,6 +22,16 @@
   .admin-app.admin-app .members-page .mem-list {
     padding: 4px 16px;
   }
+}
+
+/* ── Filters: search, role and sort share one bottom line and one height ── */
+.admin-app.admin-app .members-page .mem-toolbar :is(.adm-search, select.adm-select) {
+  height: 44px;
+}
+
+/* Deleting for good reads as danger without competing with the yellow primary */
+.admin-app.admin-app .members-page .adm-btn.mem-row__delete {
+  color: var(--pal-error);
 }
 
 /* ── Drawers (portaled to body) ── */
@@ -40,4 +46,20 @@ body:has(.members-page) .members-drawer .access-code-box__value {
 
 body:has(.members-page) .ui-modal__panel {
   border-radius: 16px !important;
+}
+
+/* The dashboard shell's own greens and greys give way to the shared palette. */
+.admin-app .dash-page.members-page {
+  --dash-ink: var(--adm-ink);
+  --dash-ink-soft: var(--adm-ink-soft);
+  --dash-muted: var(--adm-ink-soft);
+  --dash-card-bg: var(--adm-card);
+  --dash-card-border: var(--adm-line);
+  --dash-card-shadow: var(--adm-shadow);
+  --dash-card-shadow-hover: var(--adm-shadow);
+  --dash-track: var(--adm-tint);
+  --dash-fill: var(--adm-emerald);
+  --dash-accent: var(--adm-emerald);
+  --dash-accent-soft: var(--adm-tint);
+  --dash-icon-bg: var(--adm-tint);
 }

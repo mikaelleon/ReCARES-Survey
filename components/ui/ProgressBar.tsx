@@ -4,7 +4,7 @@ export interface ProgressBarProps {
   value?: number;
   max?: number;
   /**
-   * accent = Harvest Orange (actions / survey step progress).
+   * accent = the palette accent (actions / survey step progress).
    * data = Dark Emerald (dashboard / analytics fills).
    */
   tone?: 'accent' | 'data';
@@ -24,7 +24,7 @@ export function ProgressBar({ value = 0, max = 100, tone = 'accent' }: ProgressB
   const fillStyle: CSSProperties = {
     width: `${pct}%`,
     height: '100%',
-    background: tone === 'data' ? 'var(--dark-emerald)' : 'var(--accent-primary)',
+    background: tone === 'data' ? 'var(--dark-emerald)' : 'var(--pal-accent)',
     transition: 'width var(--motion-duration) var(--motion-ease)',
   };
 

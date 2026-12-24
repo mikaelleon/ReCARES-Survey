@@ -56,7 +56,7 @@ export function NoticeRule() {
     <div className="notice__rule" aria-hidden="true">
       <i style={{ background: 'var(--dark-emerald)' }} />
       <i style={{ background: 'var(--emerald-400)' }} />
-      <i style={{ background: 'var(--harvest-orange)' }} />
+      <i style={{ background: 'var(--pal-primary)' }} />
       <i style={{ background: 'var(--bright-amber)' }} />
     </div>
   );

@@ -56,7 +56,7 @@ export function MeanBars({
             </div>
             {!hideValues ? (
               <div className="gf-hbar__value">
-                {item.n === 0 ? '—' : item.mean.toFixed(1)}
+                {item.n === 0 ? 'n/a' : item.mean.toFixed(1)}
               </div>
             ) : null}
           </li>

@@ -294,7 +294,7 @@ body:has(.admin-app) :is(button, a)[style*='uppercase'] {
 
 @media (hover: hover) and (pointer: fine) {
   .admin-app .inq-toolbar__reset:hover {
-    background: color-mix(in srgb, var(--dark-emerald) 8%, transparent);
+    background: var(--adm-tint);
   }
 }
 

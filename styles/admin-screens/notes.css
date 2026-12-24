@@ -20,34 +20,6 @@ body:has(.finding-notes-page) .ui-modal__panel:has(.confirm-delete__danger) {
   color-scheme: dark;
 }
 
-/* ── Toolbar ── */
-body:has(.admin-shell) .admin-app .finding-notes-page > .inq-toolbar {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 12px;
-  align-items: center;
-}
-
-body:has(.admin-shell) .admin-app .finding-notes-page > .inq-toolbar > :is(.adm-search, .adm-switch) {
-  grid-column: 1 / -1;
-}
-
-body:has(.admin-shell) .admin-app .finding-notes-page > .inq-toolbar > * {
-  max-width: none;
-  min-width: 0;
-  margin-left: 0;
-}
-
-@media (min-width: 1200px) {
-  body:has(.admin-shell) .admin-app .finding-notes-page > .inq-toolbar {
-    grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)) auto;
-  }
-
-  body:has(.admin-shell) .admin-app .finding-notes-page > .inq-toolbar > :is(.adm-search, .adm-switch) {
-    grid-column: auto;
-  }
-}
-
 body:has(.admin-shell) .admin-app.admin-app .finding-notes-page .finding-notes-grid > li {
   animation: none;
 }
@@ -101,7 +73,7 @@ body:has(.admin-shell) .finding-note-drawer {
 body:has(.admin-shell) .finding-note-drawer .finding-note-detail__head {
   margin: -20px -20px 0;
   padding: 18px 18px 14px 20px;
-  background: var(--dark-emerald);
+  background: var(--adm-nav);
 }
 
 body:has(.admin-shell) .finding-note-drawer :is(.finding-note-detail__title, .finding-note-detail__meta) {
@@ -147,10 +119,8 @@ body:has(.finding-notes-page) .ui-modal__panel:has(.confirm-delete__danger) {
 }
 
 /* ── Empty and error states ── */
-body:has(.admin-shell) .admin-app .finding-notes-empty {
-  align-items: flex-start;
-  gap: 8px;
-  padding: 24px 0;
+body:has(.admin-shell) .finding-notes-page .na-error {
+  margin: 0 0 16px;
 }
 
 /* ── Type: sentence case, regular body, tight headings ── */
